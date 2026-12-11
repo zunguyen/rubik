@@ -1,5 +1,9 @@
 # Rubik Interactive
 
+## v1.16.7
+
+- Hiện các cách giải thành nút chọn trong menu thay cho danh sách thả xuống. Trên màn hình rộng, menu nằm cố định bên trái. Thêm bài Hiểu khối Rubik vào danh sách bước. Dòng dưới tên trang hiện cách giải đang học.
+
 ## v1.16.6
 
 - Thêm cách xem mẫu F2L theo cụm xoay và mẫu trắng sang phải, hai ô trên khác màu, cạnh ở trái.
