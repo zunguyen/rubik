@@ -1,0 +1,205 @@
+# Rubik Interactive
+
+## v1.16.6
+
+- Thêm cách xem mẫu F2L theo cụm xoay và mẫu trắng sang phải, hai ô trên khác màu, cạnh ở trái.
+
+## v1.16.5
+
+- Hiện nút xem phần công thức nằm ngoài khung khi dãy nước xoay dài hơn khung hiển thị.
+
+## v1.16.4
+
+- Gom mẫu F2L theo bốn dấu hiệu nhận biết. Thêm mẫu trắng sang phải, hai ô trên cùng màu và cạnh ở sau vào bài học và tra cứu.
+
+## v1.16.3
+
+- Gom Tìm, Ghép và Lắp cặp vào hướng dẫn đầy đủ. Bàn xoay F2L hiện lời nhắc ngắn cho từng tình huống.
+
+## v1.16.2
+
+- Đưa công thức và nút xoay lên đầu bảng F2L trên điện thoại và máy tính bảng.
+
+## v1.16.1
+
+- Làm rõ nút Tra cứu nhanh, Chọn mẫu F2L và Đọc hướng dẫn đầy đủ trên màn hình cảm ứng.
+
+## v1.16.0
+
+- Dạy bốn thế F2L cơ bản trước, sau đó minh họa cách ghép, tách, đưa viên bị kẹt lên và dùng F hoặc F′ để xử lý thế khó.
+
+## v1.15.4
+
+- Gỡ trang luyện F2L riêng và các liên kết tới trang đó.
+
+## v1.15.3
+
+- Giữ vị trí khối và nút điều khiển khi lời hướng dẫn thay đổi trong bài học và bản demo F2L.
+
+## v1.15.2
+
+- Gom năm mẫu F2L trong Tra cứu nhanh theo đoạn lắp chung, kèm dấu hiệu nhận diện và nút mở từng mẫu.
+
+## v1.15.1
+
+- Hiện chuyển động của lớp khi xoay, lùi và xem lời giải F2L. Thêm chỉ dẫn hướng xoay và sửa thao tác kéo góc nhìn.
+
+## v1.15.0
+
+- Thêm trang luyện F2L với khối xoay tự do, tình huống theo hướng ô trắng và vị trí cạnh, gợi ý theo yêu cầu.
+
+## v1.14.12
+
+- Ghi rõ Find, Pair và Insert bên cạnh công thức F2L. Phần Insert liên hệ vị trí góc trắng và viên cạnh khi lắp cả cặp.
+
+## v1.14.11
+
+- Hiện nguyên tắc F2L cạnh công thức, gợi nhớ Sexy Move ở mẫu có đúng cụm R U R′ và bỏ lời dẫn từng nước trên bàn F2L.
+
+## v1.14.10
+
+- Bỏ nút “Chỉ khe” trong F2L. Chỗ lắp tự sáng khi cặp đã ghép.
+
+## v1.14.9
+
+- Đặt nhãn “Chọn mẫu F2L” trên ô chọn. Tên mẫu hiện tại và dấu mở danh sách nằm trong cùng vùng bấm.
+
+## v1.14.8
+
+- Bài F2L chỉ rõ góc, cạnh và khe đích trên khối 3D. Tách chặng ghép và lắp, giải thích từng nước ở mẫu đầu và cho chọn mẫu bằng hình khối thu nhỏ.
+- Thêm bài đọc và video F2L trực giác vào hướng dẫn.
+
+## v1.14.7
+
+- Bước Cross của CFOP chỉ minh họa đích cần đạt và cách kiểm tra bốn cạnh. Bỏ các chuỗi xoay mẫu và nút chạy công thức ở bước này.
+
+## v1.14.6
+
+- Nêu nguyên tắc làm thập trắng trực tiếp ngay đầu Bước 1 CFOP và giải thích cách xử lý khi miếng trắng quay sang bên.
+
+## v1.14.5
+
+- Tách Bước 1 theo cách giải: Cách 1 dùng bông hoa, Cách 2 dùng thập trắng trực tiếp. Tra cứu hiển thị hướng dẫn tương ứng.
+
+## v1.14.4
+
+- Thêm hai ví dụ thập trắng trực tiếp ở Bước 1 của cả hai cách giải.
+- Thêm hai tình huống F2L trắng ra trước, với cạnh cam–xanh dương ở mép sau hoặc mép trái.
+
+## v1.14.3
+
+- Bổ sung cách nhận biết một viên góc đã đúng chỗ nhưng bị xoắn ở Bước 7, trong Hướng dẫn và chế độ đọc. Giữ nguyên công thức và mô phỏng.
+
+## v1.14.2
+
+- Dùng nền kem #FFFBEE xuyên suốt bàn thực hành, bỏ nền và đường viền của khung Rubik và công thức.
+- Giới hạn tiêu đề bài học ở 2 rem.
+- Thêm nút Bước trước từ bài số 2 ở cả hai cách giải.
+
+## v1.14.1
+
+- Dùng nút hamburger và nút đóng dạng biểu tượng, căn lại chevron ở hai ô chọn và giữ menu mở khi đổi cách giải.
+- Dùng nền một màu sau khối Rubik và rút gọn chân trang còn nguồn công thức.
+
+## v1.14.0
+
+- Áp dụng giao diện scrapbook với nền giấy kem, tiêu đề serif, màu pastel và sân Rubik xếp lớp.
+- Đồng bộ kiểu nút, trạng thái đang chọn, menu, hướng dẫn, tra cứu và chế độ đọc.
+
+## v1.13.0
+
+- Thêm Cách 2 · CFOP nhập môn, với bài ghép cặp F2L tương tác và các tình huống nhận diện tầng vàng 2-Look OLL, 2-Look PLL.
+- Bổ sung các điểm dừng tìm viên, xem cặp đã ghép và xem sau khi lắp. Tra cứu dùng phương pháp đang chọn.
+
+## v1.12.4
+
+- Làm rõ cách nhận ra góc đúng và vì sao góc làm mốc trở về chỗ cũ ở bước 6.
+- Giải thích vì sao bước 7 chỉ xoay tầng trên khi đổi góc, ngay cạnh công thức và trong Hướng dẫn.
+
+## v1.12.3
+
+- Đánh số các lượt xoay theo từng góc ở bước 7, trên bàn thực hành và trong Hướng dẫn.
+
+## v1.12.2
+
+- Tăng khoảng cách giữa các lượt xoay ở công thức bước 7.
+
+## v1.12.1
+
+- Sửa chiều kéo ngang để mặt khối Rubik đang nhìn di chuyển theo tay.
+
+## v1.12
+
+- Bàn Rubik cuộn theo trang để nút Bước tiếp theo và nội dung cuối bài hiện trọn vẹn.
+- Menu mở bên phải trên desktop và từ đáy màn hình trên điện thoại. Làm rõ mục Tra cứu nhanh và rút gọn danh sách menu.
+
+## v1.11.2
+
+- Thu nhẹ chiều rộng và chiều cao của bàn thực hành trên desktop.
+
+## v1.11.1
+
+- Mở rộng bàn thực hành trên desktop và tăng chiều cao khung 3D theo chiều cao cửa sổ.
+- Tăng khoảng cách ở cột điều khiển để dễ đọc công thức và thao tác.
+
+## v1.11
+
+- Mỗi bài có mục tiêu và dấu hiệu hoàn thành dành cho khối thật.
+- Bước 6 giải thích cách nhận ra góc đúng, cách dùng góc đó làm mốc và kết quả sau một lượt xoay.
+
+## v1.10
+
+- Đưa cách cầm và chỗ cần nhìn vào bàn thực hành, làm đậm vị trí quan trọng.
+- Gắn nhãn tiếng Việt lên mặt khối 3D và tách liên kết hướng dẫn đầy đủ khỏi nút chọn tình huống.
+
+## v1.9.3
+
+- Tô nền cho đúng cụm Sexy Move R U R′ U′. Hai cụm bước 5 hiển thị chữ thường, cách nhau bằng dấu ngắt nhịp.
+
+## v1.9.2
+
+- Giữ nền xanh cho Sexy Move và cụm R U R′ U ở bước 5. Hiển thị R U2 R′ U và R′ D′ R D bằng kiểu chữ thường ở bàn thực hành, Hướng dẫn và Tra cứu nhanh.
+
+## v1.9.1
+
+- Dùng nền xanh nhạt để đánh dấu cụm ở bàn thực hành, Hướng dẫn và Tra cứu nhanh. Bỏ ngoặc vuông trên website.
+
+## v1.9
+
+- Đưa cách chia cụm vào Công thức có thể bấm và cập nhật phần Nhớ công thức theo cụm.
+- Dùng Sexy Move làm cụm chính, đánh dấu hai cụm lặp ở bước 5 và chỉ ngắt nhịp ở bước 6.
+
+## v1.8.1
+
+- Đặt nút Hướng dẫn cạnh các trường hợp. Nội dung mở dưới dạng sheet trên điện thoại và panel bên phải trên máy tính.
+
+## v1.8
+
+- Menu chung mở bài học, các bước thực hành, Tra cứu và chế độ Tự xoay.
+- Bàn thực hành giữ khối 3D, trường hợp, công thức và điều khiển xoay trong cùng khung.
+- Bấm từng ký hiệu hoặc dùng Lùi, Tiếp, Tự chạy và Đặt lại. Hướng dẫn chi tiết mở ở dưới.
+
+## v1.7
+
+- Đưa mô phỏng 3D lên đầu bài 6 và bỏ sơ đồ so màu riêng.
+- Bấm một lần để xem ba góc có số đổi chỗ quanh góc ✓, hoặc chơi từng động tác.
+
+## v1.6.1
+
+- Thay bảng vị trí bước 6 bằng sơ đồ chạm từng góc, ghi tên màu và giải thích góc đúng hoặc sai chỗ.
+- Viền góc đang xem trên mô phỏng 3D.
+
+## v1.6
+
+- Gọi rõ mục tiêu từng bước của tầng cuối trên thanh điều hướng, trong bài học và trong Tra cứu.
+- Nhóm bước 4–7 trong Tra cứu và thêm dấu hiệu để tìm đúng công thức theo trạng thái khối thật.
+
+## v1.5.1
+
+- Bỏ theo dõi tiến độ học, ô đánh dấu hoàn thành và nút đặt lại. Trang vẫn nhớ bài đang mở.
+
+## v1.5
+
+- Gộp công thức ôn nhanh và ký hiệu xoay vào nút Tra cứu trên thanh đầu trang.
+- Làm nổi bước đang học và cho phép mở lại bài từ danh sách công thức.
+- Thu gọn phần cuối bài thành ô đánh dấu đã xong trên khối thật và nút chuyển bước.
