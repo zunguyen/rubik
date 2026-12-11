@@ -1,0 +1,13 @@
+.playback-text-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.playback-text-stack > span {
+  grid-area: 1 / 1;
+  align-self: start;
+}
+.playback-text-stack > [aria-hidden="true"] {
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+}
