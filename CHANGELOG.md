@@ -1,5 +1,10 @@
 # Rubik Interactive
 
+## v1.21.1 — Khối 3D nhỏ lại trên điện thoại
+
+- Vùng khối 3D trên điện thoại cao tối đa 42% màn hình (không quá 340px), các nút Xáo trộn, Hoàn tác, Đặt lại, Chia sẻ hiện ngay trong màn hình đầu.
+- Bộ đếm, nút góc nhìn và dòng gợi ý gọn hơn.
+
 ## v1.21.0 — Trang Luyện tập với khối Rubik 3D
 
 - Trang mới practice.html: khối 3D (three.js) kéo một tầng để xoay, kéo ra ngoài khối để đổi góc nhìn, nhấp đúp để về góc nhìn ban đầu.

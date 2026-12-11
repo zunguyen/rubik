@@ -120,11 +120,17 @@ kbd { display: inline-block; min-width: 22px; padding: 0 5px; border: 1px solid 
   .sim-header { height: 60px; }
   .sim-top { margin-bottom: 16px; }
   .sim-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .sim-stage { position: sticky; top: 0; z-index: 5; height: min(62vh, 460px); border-radius: 24px; }
+  .sim-stage { position: sticky; top: 0; z-index: 5; height: min(42vh, 340px); border-radius: 20px; }
   .sim-stage-top { top: 14px; left: 14px; right: 14px; }
   .sim-hint { bottom: 12px; font-size: 13px; }
   .sim-toast { bottom: 44px; }
   .sim-panel { gap: 24px; padding-top: 0; }
   .sim-actions { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
   .sim-actions .btn { flex-direction: column; gap: 4px; min-height: 56px; padding: 6px 4px; font-size: 13px; }
+}
+@media (max-width: 860px) {
+  .sim-stats { min-height: 32px; padding: 0 10px; font-size: 13px; }
+  .sim-stage-top .icon-btn { width: 32px; min-height: 32px; border-radius: 10px; }
+  .sim-stage-top { top: 10px; left: 10px; right: 10px; }
+  .sim-hint { bottom: 8px; font-size: 12px; }
 }
