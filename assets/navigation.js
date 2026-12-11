@@ -1,8 +1,11 @@
-/* Site navigation
-   - Method buttons instead of a dropdown.
-   - Wide screens (1100px and up): the menu stays open on the left.
-   - Narrower screens: a "where am I" button in the header opens the menu.
-   - Practice and quick reference live at the bottom of the menu. */
+/* Site navigation (v1.19)
+   Wide screens (900px and up):
+     header  = logo, method switch, quick reference, practice
+     stepper = every step of the chosen method in one row, grouped by stage
+   Narrow screens:
+     header  = logo and a "where am I" button that opens the menu sheet
+     sheet   = method switch, grouped steps, tools
+   The original #steps list stays the single source: the stepper mirrors it and clicks it. */
 (function () {
   const select = document.getElementById('method');
   const steps = document.getElementById('steps');
@@ -14,141 +17,150 @@
   const trigger = document.getElementById('menuTrigger');
   const caption = document.querySelector('.shell .brand .caption');
   const reference = document.getElementById('openReference');
-  if (!select || !steps || !nav || !menu || !shell || !main) return;
+  const footer = document.querySelector('.shell .footer');
+  if (!select || !steps || !nav || !menu || !shell || !main || !header) return;
 
-  const version = ((caption && caption.textContent.match(/v[\d.]+/)) || [''])[0];
   const methods = typeof METHODS !== 'undefined' ? METHODS : [];
-  const heading = nav.querySelector('h3');
-  if (heading) heading.textContent = 'Cách giải';
+  const version = ((caption && caption.textContent.match(/v[\d.]+/)) || [''])[0];
+  if (footer && version) footer.insertAdjacentHTML('beforeend', ` <span class="footer-version">· ${version}</span>`);
+  const sheetHeading = nav.querySelector('h3');
+  if (sheetHeading) sheetHeading.textContent = 'Cách giải';
 
-  /* Method buttons */
-  const tabs = document.createElement('div');
-  tabs.className = 'method-tabs';
-  tabs.setAttribute('role', 'group');
-  tabs.setAttribute('aria-label', 'Cách giải');
-  [...select.options].forEach(option => {
-    const parts = option.textContent.split('·');
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'method-tab';
-    button.dataset.value = option.value;
-    const num = document.createElement('span');
-    num.className = 'method-tab-num';
-    num.textContent = parts[0].trim();
-    const name = document.createElement('span');
-    name.className = 'method-tab-name';
-    name.textContent = parts.slice(1).join('·').trim() || option.textContent;
-    button.append(num, name);
-    button.addEventListener('click', () => {
-      if (select.value !== option.value) {
-        select.value = option.value;
-        select.dispatchEvent(new Event('change'));
-      }
-      sync();
+  const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const methodName = i => (methods[i] && methods[i].shortName) || select.options[i].textContent;
+  const methodLong = i => (select.options[i].textContent.split('·')[1] || '').trim();
+
+  function chooseMethod(value) {
+    if (select.value !== String(value)) {
+      select.value = String(value);
+      select.dispatchEvent(new Event('change'));
+    }
+    sync();
+  }
+
+  /* Segmented method switch: one in the header, one in the sheet */
+  function segmented(cls) {
+    const group = el('div', 'segmented ' + cls);
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', 'Cách giải');
+    [...select.options].forEach((option, i) => {
+      const b = el('button', 'segment', `<span class="segment-name">${esc(methodName(i))}</span><span class="segment-sub">${esc(methodLong(i))}</span>`);
+      b.type = 'button';
+      b.dataset.value = option.value;
+      b.addEventListener('click', () => chooseMethod(option.value));
+      group.append(b);
     });
-    tabs.appendChild(button);
-  });
+    return group;
+  }
+  const headerSwitch = segmented('segmented--header');
+  const sheetSwitch = segmented('segmented--sheet');
   select.classList.add('method-select-hidden');
   select.setAttribute('tabindex', '-1');
   select.setAttribute('aria-hidden', 'true');
-  select.before(tabs);
+  select.before(sheetSwitch);
 
-  /* Tools at the bottom of the menu: practice and quick reference */
-  const tools = document.createElement('div');
-  tools.className = 'nav-tools';
-  const toolsTitle = document.createElement('div');
-  toolsTitle.className = 'step-group';
-  toolsTitle.textContent = 'Công cụ';
-  const practice = document.createElement('button');
-  practice.type = 'button';
-  practice.className = 'nav-tool';
-  practice.innerHTML = '<span class="nav-tool-icon" aria-hidden="true">⟳</span><span><strong>Luyện tập tự do</strong><span>Tự xoay, xáo trộn, hoàn tác</span></span>';
-  practice.addEventListener('click', () => {
+  /* Practice */
+  function openPractice() {
     if (menu.open) menu.close();
     if (typeof setMode === 'function') setMode('practice');
     if (typeof renderNav === 'function') renderNav();
     sync();
     window.scrollTo({ top: 0 });
-  });
-  tools.append(toolsTitle, practice);
+  }
+
+  /* Tools in the sheet */
+  const tools = el('div', 'nav-tools');
+  tools.append(el('div', 'step-group', 'Công cụ'));
+  const practiceRow = el('button', 'nav-tool', '<strong>Luyện tập tự do</strong><span>Tự xoay, xáo trộn, hoàn tác</span>');
+  practiceRow.type = 'button';
+  practiceRow.addEventListener('click', openPractice);
+  tools.append(practiceRow);
   if (reference) {
-    reference.classList.add('nav-tool');
-    reference.querySelector('.menu-reference-action')?.remove();
-    const icon = document.createElement('span');
-    icon.className = 'nav-tool-icon';
-    icon.setAttribute('aria-hidden', 'true');
-    icon.textContent = '≡';
-    const text = document.createElement('span');
-    text.append(...reference.querySelectorAll('strong, #menuReferenceDescription'));
-    reference.replaceChildren(icon, text);
+    reference.className = 'nav-tool';
+    reference.replaceChildren(el('strong', null, 'Tra cứu nhanh'), el('span', null, 'Công thức theo bước và ký hiệu xoay'));
+    reference.removeAttribute('aria-labelledby');
+    reference.removeAttribute('aria-describedby');
     tools.append(reference);
   }
   nav.append(tools);
 
-  /* "Where am I" button for screens without the side menu */
-  const where = document.createElement('button');
+  /* Header: method switch and tools (wide), where-am-I button (narrow) */
+  const headerTools = el('div', 'header-tools');
+  const refButton = el('button', 'btn btn-ghost', 'Tra cứu nhanh');
+  refButton.type = 'button';
+  refButton.addEventListener('click', () => reference && reference.click());
+  const practiceButton = el('button', 'btn btn-ghost', 'Luyện tập');
+  practiceButton.type = 'button';
+  practiceButton.addEventListener('click', openPractice);
+  headerTools.append(refButton, practiceButton);
+
+  const where = el('button', 'where-button', '<span class="where-text"><span class="where-meta"></span><span class="where-name"></span></span><span class="where-chevron" aria-hidden="true"></span>');
   where.type = 'button';
-  where.className = 'where-button';
   where.setAttribute('aria-haspopup', 'dialog');
   where.setAttribute('aria-controls', 'siteMenu');
-  where.innerHTML = '<span class="where-text"><span class="where-meta"></span><span class="where-name"></span></span><span class="where-chevron" aria-hidden="true">▾</span>';
   where.addEventListener('click', () => trigger ? trigger.click() : menu.showModal());
-  if (trigger) trigger.before(where);
+
+  const brand = header.querySelector('.brand');
+  if (brand) brand.after(headerSwitch);
+  if (trigger) trigger.before(headerTools, where);
+  else header.append(headerTools, where);
+  header.classList.add('has-where');
+
+  /* Stepper: all steps in one row, grouped by stage */
+  const stepper = el('nav', 'course-steps');
+  stepper.setAttribute('aria-label', 'Các bước');
+  main.before(stepper);
+
+  function renderStepper(method, activeIndex) {
+    if (!method) { stepper.replaceChildren(); return; }
+    const seen = new Set([...steps.querySelectorAll('.step.seen')].map(b => +b.dataset.step));
+    const groups = [];
+    method.steps.forEach((s, i) => {
+      const last = groups[groups.length - 1];
+      if (last && last.stage === s.stage) last.items.push(i);
+      else groups.push({ stage: s.stage, items: [i] });
+    });
+    stepper.innerHTML = groups.map(g => `<div class="cs-group" style="--n:${g.items.length}"><div class="cs-label">${esc(g.stage || '')}</div><div class="cs-row">${g.items.map(i => {
+      const s = method.steps[i];
+      const cur = i === activeIndex;
+      const done = seen.has(i) && !cur;
+      return `<button type="button" class="cs-step${cur ? ' is-current' : ''}${done ? ' is-seen' : ''}" data-step="${i}"${cur ? ' aria-current="step"' : ''}><span class="cs-num" aria-hidden="true">${done ? '✓' : (i === 0 ? 'i' : i)}</span><span class="cs-name">${esc(s.short)}</span></button>`;
+    }).join('')}</div></div>`).join('');
+    stepper.querySelectorAll('.cs-step').forEach(b => b.addEventListener('click', () => {
+      const target = steps.querySelector(`.step[data-step="${b.dataset.step}"]`);
+      if (target) target.click();
+    }));
+  }
 
   function sync() {
-    tabs.querySelectorAll('.method-tab').forEach(button => {
-      button.setAttribute('aria-pressed', String(button.dataset.value === select.value));
-    });
-    const option = select.options[select.selectedIndex];
-    if (caption && option) caption.textContent = option.textContent + (version ? ' · ' + version : '');
-
-    const method = methods[+select.value];
+    const value = select.value;
+    [headerSwitch, sheetSwitch].forEach(g => g.querySelectorAll('.segment').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.value === value))));
+    const method = methods[+value];
     const active = steps.querySelector('.step.active');
-    const inPractice = !active;
-    practice.toggleAttribute('aria-current', inPractice);
-    practice.classList.toggle('active', inPractice);
+    const index = active ? +active.dataset.step : -1;
+    const inPractice = index < 0;
+    practiceButton.setAttribute('aria-pressed', String(inPractice));
+    practiceRow.classList.toggle('active', inPractice);
+    renderStepper(method, index);
+
     const meta = where.querySelector('.where-meta');
     const name = where.querySelector('.where-name');
     if (inPractice) {
       meta.textContent = 'Công cụ';
       name.textContent = 'Luyện tập tự do';
     } else {
-      const index = +active.dataset.step;
       const step = method && method.steps[index];
       const total = method ? method.steps.length - 1 : 0;
-      meta.textContent = method ? `${method.shortName} · ${step ? step.stage : ''}` : '';
-      name.textContent = index === 0
-        ? (step ? step.short : '')
-        : `${index}/${total} · ${step ? step.short : ''}`;
+      meta.textContent = `${methodName(+value)} · ${step ? step.stage : ''}`;
+      name.textContent = index === 0 ? (step ? step.short : '') : `${index}/${total} · ${step ? step.short : ''}`;
     }
     where.setAttribute('aria-label', `Mở menu. Đang học: ${meta.textContent}, ${name.textContent}`);
   }
   new MutationObserver(sync).observe(steps, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
   sync();
 
-  /* Side menu on wide screens */
-  const aside = document.createElement('aside');
-  aside.className = 'side-nav';
-  aside.setAttribute('aria-label', 'Điều hướng Rubik');
-  const home = nav.parentNode;
-  const wide = matchMedia('(min-width: 1100px)');
-  function place() {
-    if (wide.matches) {
-      if (menu.open) menu.close();
-      aside.appendChild(nav);
-      if (!aside.isConnected) main.before(aside);
-      shell.classList.add('has-side');
-    } else {
-      home.appendChild(nav);
-      aside.remove();
-      shell.classList.remove('has-side');
-    }
-  }
-  wide.addEventListener('change', place);
-  place();
-  if (header) header.classList.add('has-where');
-
-  /* Case count, used by the phone layout to say how many cases there are */
+  /* Case count, for the phone layout */
   const cases = document.getElementById('cases');
   const toolbar = cases && cases.closest('.case-toolbar');
   if (cases && toolbar) {
@@ -156,8 +168,6 @@
       const n = cases.children.length;
       toolbar.dataset.caseCount = n > 1 ? `Tình huống · ${n} mẫu, vuốt ngang để xem hết` : '';
       toolbar.classList.toggle('has-many-cases', n > 3);
-      const active = cases.querySelector('[aria-pressed="true"]');
-      if (active && toolbar.classList.contains('has-many-cases')) active.scrollIntoView({ block: 'nearest', inline: 'center' });
     };
     new MutationObserver(count).observe(cases, { childList: true });
     count();

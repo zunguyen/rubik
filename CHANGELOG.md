@@ -1,5 +1,13 @@
 # Rubik Interactive
 
+## v1.19.0 — Giao diện mới theo design system của Claude
+
+- Bỏ menu dọc bên trái của bản cũ. Màn hình rộng có thanh bước nằm ngang dưới đầu trang, chia nhóm theo chặng (Tầng dưới, Tầng giữa, Tầng trên hoặc Cross, F2L, OLL, PLL).
+- Chọn cách giải (Cơ bản, CFOP) chuyển lên đầu trang. Tra cứu nhanh và Luyện tập nằm góc phải đầu trang.
+- Màu: nền trắng ấm, chữ gần đen, viền xám mảnh. Xanh dương chỉ cho thứ đang chọn. Vàng nhạt chỉ cho nước xoay đang chạy.
+- Nút bo góc 8px, không còn nút bo tròn hẳn. Sửa các chấm bước bị méo (bỏ hẳn hàng chấm, vì thanh bước đã cho biết tiến độ).
+- Điện thoại giữ nút "đang ở đâu" và ngăn kéo menu, cùng màu và kiểu nút mới.
+
 ## v1.18.0 — Thống nhất màu và nút bấm
 
 - Mỗi màu một nghĩa. Đen: nút đi tiếp ("Tiếp", "Bài sau"). Xanh lá: đang chọn hoặc đang ở đây. Vàng: chỉ nước xoay đang chạy trong công thức. Còn lại là màu trung tính.

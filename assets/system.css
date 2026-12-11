@@ -1,72 +1,184 @@
-/* Rubik Interactive design rules (v1.18)
-   Loaded last. One meaning per color, three button kinds, two sizes.
+/* Rubik Interactive theme (v1.19), modelled on Claude's design system.
+   Loaded after every other stylesheet, so its tokens replace the old ones.
 
-   Colors
-   - Black (ink): the one action that moves you forward: "Tiếp" and "Bài sau".
-   - Green (accent): "this is selected / you are here": current step, chosen method,
-     chosen case, chosen view, current stage.
-   - Yellow (marigold): only the move being played right now, in the formula.
-   - Everything else is neutral: cream page, white controls, one line color.
+   Colors, one meaning each
+   - Near black: text, and the single forward action (Tiếp, Bài sau).
+   - Blue: selected, or "you are here" (current step, chosen case, chosen method, current stage).
+   - Highlighter yellow: only the move being played right now in a formula.
+   - Everything else: warm white page, white controls, thin gray lines.
 
-   Buttons
-   - Primary: black pill. Secondary: white pill with a thin line. Ghost: no box (menu rows).
-   - Medium 40px / 14px text for actions. Small 34px / 13px for chips and toggles.
-   - Pills for buttons and chips; 10px corners for formula keys, menu rows and small cards. */
+   Buttons, three kinds: primary (filled near black), secondary (white with a line),
+   ghost (no box until hover). Corners 8px on every control, 12px on panels. No pills. */
 
 :root {
-  --line-strong: #cbbfb2;
-  --now: var(--marigold);
-  --now-line: #c9a227;
-  --btn-md: 40px;
-  --btn-sm: 34px;
+  --bg: #faf9f5;
+  --paper: #ffffff;
+  --ink: #1f1e1d;
+  --muted: #6b6a64;
+  --line: #e7e5dd;
+  --line-strong: #d3d0c5;
+  --soft: #f2f0e9;
+  --hover: rgb(31 30 29 / 5%);
+  --accent: #1d64ad;
+  --accent-soft: #e9f1fa;
+  --accent-line: #a8c5e6;
+  --mint: var(--accent-soft);
+  --marigold: #fcefc0;
+  --now-line: #e0c25a;
+  --radius: 12px;
+  --control-radius: 8px;
+  --pill-radius: 8px;
+  --serif: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --paper-shadow: 0 8px 24px rgb(0 0 0 / 8%), 0 2px 6px rgb(0 0 0 / 5%);
+  --btn: 36px;
+  --chip: 32px;
 }
 
-/* ---------- Neutral surfaces ---------- */
+html, html body { font-family: var(--sans); color: var(--ink); background: var(--bg); }
+html body button, html body select { font-family: var(--sans); }
+
+/* ---------- Surfaces ---------- */
 html body .site-menu-header,
 html body .guide-header,
-html body .reference-header { background: var(--bg); }
-html body .board-controls .case-cue { background: var(--soft); }
+html body .reference-header { background: var(--paper); border-bottom: 1px solid var(--line); }
+html body .site-menu-header h2,
+html body .guide-header h2,
+html body .reference-heading h2 { font-family: var(--serif); font-weight: 400; font-size: 22px; letter-spacing: -.01em; }
+html body #siteMenu, html body .board-notes, html body #referenceDialog { background: var(--paper); box-shadow: var(--paper-shadow); }
+html body #siteMenu::backdrop, html body .board-notes::backdrop, html body #referenceDialog::backdrop { background: rgb(20 20 19 / 35%); }
+html body .board-controls .case-cue { background: var(--soft); border: 0; border-radius: var(--radius); }
 html body .pattern-formula span { background: var(--soft); border-color: var(--line); }
-html body .board-turns .direct-move.completed:not(.turning) { background: var(--soft); color: var(--muted); }
-html body .menu-trigger,
-html body .menu-close { background: var(--paper); border: 1px solid var(--line); }
+html body .memory-tip, html body .board-notes .note { background: var(--soft); }
+html body .logo { background: var(--ink); box-shadow: none; border-radius: 7px; }
 
-/* ---------- Secondary buttons, medium ---------- */
+/* ---------- Lesson title ---------- */
+html body .practice-board .lesson-top h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(26px, 3vw, 32px);
+  letter-spacing: -.015em;
+  line-height: 1.15;
+}
+html body .practice-board .lesson-top .lesson-crumb {
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+
+/* ---------- Secondary buttons ---------- */
 html body .board-controls .play-controls button:not(.primary),
 html body .board-controls .play-controls #speed,
 html body #practiceControls button,
 html body .guide-header form button,
 html body .reference-header form button,
 html body .board-controls .case-cue .guide-trigger,
-html body .board-turn-scroll button {
-  min-height: var(--btn-md);
-  padding: 0 16px;
+html body .board-turn-scroll button,
+html body #lessonNavigation .lesson-prev {
+  min-height: var(--btn);
+  padding: 0 14px;
   border: 1px solid var(--line-strong);
-  border-radius: var(--pill-radius);
+  border-radius: 8px;
   background-color: var(--paper);
   box-shadow: none;
   color: var(--ink);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
 }
-html body .board-controls .play-controls #speed { padding-right: 34px; }
-html body .board-controls .case-cue .guide-trigger { margin-top: 8px; }
+html body .board-controls .play-controls #speed { padding: 0 28px 0 12px; background-position: right 10px center; }
+html body .board-controls .case-cue .guide-trigger { margin-top: 10px; }
 
 /* ---------- Primary buttons ---------- */
-html body .board-controls .play-controls button.primary {
-  min-height: var(--btn-md);
-  padding: 0 20px;
+html body .board-controls .play-controls button.primary,
+html body #lessonNavigation .lesson-next {
+  min-height: var(--btn);
+  padding: 0 16px;
   border: 1px solid var(--ink);
-  border-radius: var(--pill-radius);
+  border-radius: 8px;
   background: var(--ink);
   color: #fff;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
+  box-shadow: none;
 }
 
-/* ---------- Hover and press, the same for every button kind ---------- */
+/* ---------- Ghost buttons ---------- */
+html body .btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--btn);
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: none;
+}
+html body .btn[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+
+/* ---------- Chips: case choice, views, F2L view toggle ---------- */
+html body .practice-board .viewtools button,
+html body .practice-board .case-tabs button,
+html body .f2l-view-options button {
+  min-height: var(--chip);
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: none;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+html body .practice-board .viewtools { gap: 6px; }
+html body .practice-board .case-tabs { gap: 6px; }
+
+/* Selected is blue everywhere */
+html body .practice-board .case-tabs button.active,
+html body .practice-board .case-tabs button[aria-pressed="true"],
+html body .f2l-view-options button[aria-pressed="true"],
+html body .practice-board .viewtools button[aria-pressed="true"] {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ---------- Formula keys ---------- */
+html body .board-turns .direct-move,
+html body #directManual button {
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background-color: var(--paper);
+  box-shadow: none;
+}
+html body .board-turns .direct-move.current,
+html body .board-turns .direct-move.turning { border-color: var(--now-line); background: var(--marigold); color: var(--ink); }
+html body .board-turns .direct-move.completed:not(.turning) { background: var(--soft); color: var(--muted); }
+
+/* ---------- Picker field (F2L cases) ---------- */
+html body #chooseF2L {
+  min-height: 40px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: none;
+}
+
+/* ---------- F2L picker cards and quick reference ---------- */
+html body #f2lExampleList button { border-color: var(--line); border-radius: var(--radius); box-shadow: none; }
+html body #f2lExampleList button[aria-pressed="true"],
+html body #f2lExampleList button.active { border-color: var(--accent-line); background: var(--accent-soft); }
+html body .reference-row.is-current { background: var(--accent-soft); }
+
+/* ---------- Hover, same for every control ---------- */
 @media (hover: hover) {
+  html body .btn:not([aria-pressed="true"]):hover,
   html body .board-controls .play-controls button:not(.primary):not(:disabled):hover,
   html body #practiceControls button:not(:disabled):hover,
   html body .guide-header form button:hover,
@@ -76,83 +188,31 @@ html body .board-controls .play-controls button.primary {
   html body .practice-board .case-tabs button:not(.active):hover,
   html body .f2l-view-options button:not([aria-pressed="true"]):hover,
   html body #lessonNavigation .lesson-prev:hover,
-  html body .lesson-dot:not(.is-current):hover { background-color: var(--soft); }
+  html body #chooseF2L:hover { background-color: var(--soft); }
+  html body .board-controls .play-controls button.primary:hover,
+  html body #lessonNavigation .lesson-next:hover { background: #3a3936; border-color: #3a3936; }
 }
+html body button:focus-visible, html body select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ---------- Small chips and toggles ---------- */
-html body .practice-board .viewtools button,
-html body .practice-board .case-tabs button,
-html body .f2l-view-options button {
-  min-height: var(--btn-sm);
-  padding: 0 14px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--pill-radius);
-  background: var(--paper);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 500;
-}
-html body .practice-board .viewtools button { padding: 0 12px; }
-
-/* Selected = green, everywhere */
-html body .practice-board .case-tabs button.active,
-html body .practice-board .case-tabs button[aria-pressed="true"],
-html body .f2l-view-options button[aria-pressed="true"],
-html body .practice-board .viewtools button.active,
-html body .practice-board .viewtools button[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 650;
-}
-
-/* ---------- Formula keys: 10px corners; yellow only for the move playing now ---------- */
-html body .board-turns .direct-move,
-html body #directManual button {
-  border: 1px solid var(--line-strong);
-  border-radius: 10px;
-  background-color: var(--paper);
-}
-html body .board-turns .direct-move.current,
-html body .board-turns .direct-move.turning {
-  border-color: var(--now-line);
-  background: var(--now);
-  color: var(--ink);
-}
-
-/* ---------- Field that opens a picker (F2L cases) ---------- */
-html body #chooseF2L {
-  min-height: 44px;
-  border: 1px solid var(--line-strong);
-  border-radius: 12px;
-  box-shadow: none;
-}
-
-/* ---------- Lesson bar: both buttons are pills, same height ---------- */
-html body #lessonNavigation .lesson-prev {
-  border: 1px solid var(--line-strong);
-  border-radius: var(--pill-radius);
-  background: var(--paper);
-  color: var(--ink);
-}
-html body #lessonNavigation .lesson-next { border-radius: var(--pill-radius); }
-html body .lesson-dot { border-color: var(--line-strong); }
-
-/* ---------- Menu: method choice uses the same green selection ---------- */
-html body .method-tab { border-color: var(--line-strong); border-radius: 12px; }
-html body .site-menu-content .step .num { border-color: var(--line-strong); }
-
-/* Player row must fit on one line */
+/* ---------- Player row fits one line ---------- */
 html body .board-controls .play-controls { flex-wrap: nowrap; gap: 6px; }
-html body .board-controls .play-controls button:not(.primary),
-html body .board-controls .play-controls button.primary { padding: 0 13px; flex: 0 0 auto; }
-html body .board-controls .play-controls #speed { padding: 0 28px 0 12px; background-position: right 10px center; flex: 0 0 auto; width: auto; }
+html body .board-controls .play-controls > * { flex: 0 0 auto; }
 @media (max-width: 420px) {
   html body .board-controls .play-controls button:not(.primary),
-  html body .board-controls .play-controls button.primary { padding: 0 10px; font-size: 13px; }
-  html body .board-controls .play-controls #speed { font-size: 13px; padding: 0 24px 0 9px; background-position: right 8px center; }
-}
-@media (max-width: 420px) {
+  html body .board-controls .play-controls button.primary { padding: 0 9px; font-size: 13px; min-width: 0; }
+  html body .board-controls .play-controls { gap: 4px; }
+  html body .board-controls .play-controls #speed { padding: 0 24px 0 9px; font-size: 13px; background-position: right 8px center; }
   html body .practice-board .viewtools { gap: 4px; padding-inline: 0; flex-wrap: nowrap; justify-content: center; }
-  html body .practice-board .viewtools button { padding: 0 9px; flex: 0 0 auto; }
+  html body .practice-board .viewtools button { padding: 0 9px; }
 }
+
+/* ---------- Lesson bar buttons are taller than ordinary buttons ---------- */
+html body #lessonNavigation .lesson-prev,
+html body #lessonNavigation .lesson-next { min-height: 48px; }
+
+/* ---------- Menu sheet buttons ---------- */
+html body .menu-close,
+html body .menu-trigger { background: var(--paper); border: 1px solid var(--line-strong); border-radius: 8px; width: 40px; height: 40px; }
+
+/* ---------- Less empty space above the lesson ---------- */
+html body .practice-board { padding-top: 24px; }

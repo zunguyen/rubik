@@ -1,299 +1,209 @@
-.method-select-hidden {
-  position: absolute !important;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
+/* Navigation layout (v1.19). Colors and buttons come from system.css. */
+.method-select-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Page frame: no side menu, content centered ---------- */
+html body .shell { max-width: 1240px; display: block; }
+
+/* ---------- Header ---------- */
+html body .shell .header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 60px;
+  padding: 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
 }
-.method-tabs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-  margin: 4px 0 10px;
-}
-.method-tab {
+html body .shell .header .brand { margin-right: 0; gap: 10px; align-items: center; }
+html body .shell .header .logo { width: 28px; height: 28px; padding: 3px; gap: 1.5px; }
+html body .shell .header h1 { font-family: var(--serif); font-weight: 400; font-size: 20px; letter-spacing: -.01em; }
+html body .shell .header .brand .caption { display: none; }
+.header-tools { display: flex; gap: 2px; margin-left: auto; }
+
+/* Segmented method switch */
+.segmented { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--soft); }
+html body .segment {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 2px;
-  min-height: 54px;
-  padding: 8px 10px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--paper);
-  color: var(--ink);
-  text-align: left;
-}
-.method-tab-num { font-size: 12px; color: var(--muted); }
-.method-tab-name { font-size: 14px; font-weight: 650; line-height: 1.25; }
-.method-tab[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-.method-tab[aria-pressed="true"] .method-tab-num { color: var(--accent); }
-
-@media (min-width: 1100px) {
-  .shell.has-side {
-    max-width: 1400px;
-    display: grid;
-    grid-template-columns: 272px minmax(0, 1fr);
-    column-gap: 36px;
-  }
-  .shell.has-side > .header { grid-column: 1 / -1; }
-  .shell.has-side .menu-trigger { display: none; }
-  .side-nav {
-    position: sticky;
-    top: calc(var(--header-height, 62px) + 12px);
-    align-self: start;
-    max-height: calc(100dvh - var(--header-height, 62px) - 24px);
-    overflow-y: auto;
-    padding: 16px 0 24px;
-    overscroll-behavior: contain;
-  }
-  .side-nav .site-menu-content { padding: 0; }
-  .side-nav .steps { display: flex; flex-direction: column; gap: 1px; }
-  .side-nav .step {
-    width: 100%;
-    min-height: 42px;
-    border: 0;
-    border-radius: 8px;
-    font-size: .875rem;
-  }
-  .side-nav .step:hover { background: var(--soft); }
-  .side-nav .step.active { background: var(--accent-soft); color: var(--accent); }
-}
-@media (min-width: 1100px) {
-  .side-nav .menu-reference, .side-nav .menu-reference > * { white-space: normal !important; }
-  .side-nav .menu-reference > strong,
-  .side-nav .menu-reference > #menuReferenceDescription { grid-column: 1; min-width: 0; }
-}
-
-/* ===== v1.17 navigation ===== */
-
-/* Step groups and progress marks (side menu and phone menu) */
-.site-menu-content .step-group {
-  margin: 14px 10px 4px;
-  font-size: 12px;
-  font-weight: 650;
-  letter-spacing: .02em;
-  color: var(--muted);
-}
-.site-menu-content .steps > .step-group:first-child { margin-top: 4px; }
-.site-menu-content .step { display: flex; align-items: center; gap: 10px; text-align: left; }
-.site-menu-content .step .step-name { flex: 1; min-width: 0; }
-.site-menu-content .step-seen { font-size: 12px; color: var(--accent); }
-.site-menu-content .step.seen .num { border-color: var(--accent); color: var(--accent); }
-
-/* Tools: practice and quick reference, as plain rows */
-.nav-tools { margin-top: 12px; padding-top: 4px; border-top: 1px solid var(--line); }
-.site-menu-content .nav-tool,
-.site-menu-content .nav-tool.menu-reference {
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  min-height: 52px;
-  margin: 2px 0;
-  padding: 8px 10px;
-  border: 0;
-  border-radius: 10px;
+  min-height: 30px;
+  padding: 4px 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
   background: transparent;
   box-shadow: none;
-  color: var(--ink);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
   text-align: left;
-  white-space: normal;
 }
-.site-menu-content .nav-tool strong { display: block; font-size: 14px; font-weight: 650; }
-.site-menu-content .nav-tool strong + span,
-.site-menu-content .nav-tool #menuReferenceDescription { display: block; font-size: 12px; color: var(--muted); }
-.nav-tool-icon {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
+html body .segment[aria-pressed="true"] { background: var(--paper); border-color: var(--line); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / 6%); }
+.segment-sub { display: none; font-size: 12px; font-weight: 400; color: var(--muted); }
+.segmented--header .segment { justify-content: center; }
+.segmented--sheet { display: grid; grid-template-columns: 1fr 1fr; width: 100%; margin: 4px 0 8px; }
+.segmented--sheet .segment-sub { display: block; }
+
+/* ---------- Stepper (wide screens) ---------- */
+.course-steps {
+  display: flex;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.cs-group { flex: var(--n) 1 0; min-width: 0; }
+.cs-label { margin: 0 0 6px 2px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.cs-row { display: flex; gap: 4px; }
+html body .cs-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 46px;
+  padding: 5px 8px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--paper);
-  font-size: 15px;
-  line-height: 1;
-}
-.site-menu-content .nav-tool:hover,
-.site-menu-content .nav-tool.menu-reference:hover { background: var(--soft); }
-.site-menu-content .nav-tool.active { background: var(--accent-soft); color: var(--accent); }
-
-/* Breadcrumb above the lesson title */
-.practice-board .lesson-top .lesson-crumb {
+  box-shadow: none;
+  color: var(--ink);
   font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--muted);
+  text-align: left;
 }
-
-/* "Tình huống" label for case buttons; all cases visible, no hidden scroll */
-.practice-board .case-tabs { flex-wrap: wrap; overflow: visible; }
-.practice-board .case-tabs:not(:empty)::before {
-  content: 'Tình huống';
-  flex-basis: 100%;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-/* F2L stages: numbered steps joined by arrows, so they never look like case buttons */
-#cfopCheckpoints {
-  counter-reset: stage;
-  align-items: center;
-  gap: 4px 6px;
-}
-#cfopCheckpoints::before {
-  content: 'Các chặng của mẫu này';
-  flex-basis: 100%;
-  font-size: 12px;
-  color: var(--muted);
-}
-#cfopCheckpoints button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 34px;
-  padding: 3px 6px 3px 3px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  box-shadow: none;
-  font-size: 13px;
-  color: var(--muted);
-}
-#cfopCheckpoints button::before {
-  counter-increment: stage;
-  content: counter(stage);
+.cs-num {
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
-  border: 1px solid var(--line);
+  flex: none;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  background: var(--paper);
+  background: var(--soft);
+  color: var(--muted);
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 600;
+}
+.cs-name { min-width: 0; line-height: 1.2; overflow-wrap: anywhere; }
+html body .cs-step.is-seen .cs-num { color: var(--accent); }
+html body .cs-step.is-current { border-color: var(--accent-line); background: var(--accent-soft); color: var(--accent); }
+html body .cs-step.is-current .cs-num { background: var(--accent); color: #fff; }
+@media (hover: hover) { html body .cs-step:not(.is-current):hover { background: var(--soft); } }
+
+/* ---------- Sheet (narrow screens) ---------- */
+.site-menu-content .step-group { margin: 14px 8px 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.site-menu-content .steps > .step-group:first-child { margin-top: 6px; }
+html body #siteMenu .step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  text-align: left;
+}
+html body #siteMenu .step .num { width: 24px; height: 24px; border: 0; border-radius: 50%; background: var(--soft); color: var(--muted); font-size: 12px; font-weight: 600; }
+html body #siteMenu .step .step-name { flex: 1; min-width: 0; }
+html body #siteMenu .step-seen { font-size: 12px; color: var(--accent); }
+html body #siteMenu .step.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+html body #siteMenu .step.active .num { background: var(--accent); color: #fff; }
+.nav-tools { margin-top: 12px; padding-top: 4px; border-top: 1px solid var(--line); }
+html body .site-menu-content .nav-tool {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin: 2px 0;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+  text-align: left;
+}
+html body .site-menu-content .nav-tool strong { display: block; font-size: 15px; font-weight: 600; color: var(--ink); }
+html body .site-menu-content .nav-tool span { display: block; font-size: 13px; color: var(--muted); }
+html body .site-menu-content .nav-tool.active { background: var(--accent-soft); }
+
+/* ---------- Case label ---------- */
+.practice-board .case-tabs { flex-wrap: wrap; overflow: visible; }
+.practice-board .case-tabs:not(:empty)::before { content: 'Tình huống'; flex-basis: 100%; font-size: 13px; font-weight: 600; }
+html body #f2lPickerLabel { font-size: 13px; font-weight: 600; }
+
+/* ---------- F2L stages: numbered, joined by arrows ---------- */
+#cfopCheckpoints { counter-reset: stage; align-items: center; gap: 4px 6px; }
+#cfopCheckpoints::before { content: 'Các chặng của mẫu này'; flex-basis: 100%; font-size: 12px; color: var(--muted); }
+html body #cfopCheckpoints button {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 32px; padding: 0 6px 0 2px;
+  border: 0; border-radius: 8px; background: transparent; box-shadow: none;
+  font-size: 13px; font-weight: 500; color: var(--muted);
+}
+#cfopCheckpoints button::before {
+  counter-increment: stage; content: counter(stage);
+  display: grid; place-items: center; width: 22px; height: 22px;
+  border-radius: 50%; background: var(--soft); font-size: 12px; font-weight: 600;
 }
 #cfopCheckpoints button:not(:last-child)::after { content: '→'; margin-left: 4px; color: var(--muted); }
-#cfopCheckpoints button[aria-pressed="true"] { color: var(--accent); font-weight: 650; background: transparent; }
-#cfopCheckpoints button[aria-pressed="true"]::before { border-color: var(--accent); background: var(--accent); color: #fff; }
+html body #cfopCheckpoints button[aria-pressed="true"] { color: var(--accent); background: transparent; }
+html body #cfopCheckpoints button[aria-pressed="true"]::before { background: var(--accent); color: #fff; }
 
-/* Bottom lesson bar: previous, every step as a dot, next. Stays in view. */
+/* ---------- Lesson bar: previous and next, stays in view ---------- */
 #lessonNavigation {
-  position: sticky;
-  bottom: 0;
-  z-index: 4;
+  position: sticky; bottom: 0; z-index: 4;
   margin-top: 16px;
   padding: 10px 0 max(10px, env(safe-area-inset-bottom));
   background: var(--bg);
   border-top: 1px solid var(--line);
 }
 #lessonNavigation:empty { display: none; }
-#lessonNavigation .lesson-end {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
+html body #lessonNavigation .lesson-end { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0; padding: 0; }
+html body #lessonNavigation .lesson-prev,
+html body #lessonNavigation .lesson-next {
+  display: flex; flex-direction: column; justify-content: center; gap: 0;
+  min-height: 48px; max-width: 280px; margin: 0; padding: 4px 16px;
 }
-#lessonNavigation .lesson-prev,
-#lessonNavigation .lesson-next {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 1px;
-  min-height: 52px;
-  max-width: 260px;
-  padding: 6px 16px;
-  text-align: left;
-  margin: 0;
-}
-#lessonNavigation .lesson-prev { justify-self: start; align-items: flex-start; }
-#lessonNavigation .lesson-next { justify-self: end; align-items: flex-end; text-align: right; padding-right: 40px; position: relative; }
-#lessonNavigation .lesson-next::after { content: '→'; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 16px; }
-.lesson-end-label { font-size: 12px; opacity: .72; }
-.lesson-end-name { font-size: 15px; font-weight: 650; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
-.lesson-dots { display: flex; gap: 6px; }
-.lesson-dot {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  min-height: 30px;
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--paper);
-  font-size: 12px;
-  font-weight: 650;
-  color: var(--muted);
-}
-.lesson-dot.is-current { border-color: var(--ink); background: var(--ink); color: #fff; }
+html body #lessonNavigation .lesson-prev { align-items: flex-start; text-align: left; }
+html body #lessonNavigation .lesson-next { align-items: flex-end; text-align: right; margin-left: auto; }
+.lesson-end-label { font-size: 12px; opacity: .7; font-weight: 400; }
+.lesson-end-name { font-size: 14px; font-weight: 600; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
 
-/* "Where am I" button: replaces the hamburger below 1100px */
+/* ---------- Where-am-I button ---------- */
 .where-button { display: none; }
-@media (max-width: 1099px) {
-  .shell .header.has-where .menu-trigger { display: none; }
-  .shell .header.has-where .where-button {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex: 0 1 300px;
-    min-width: 0;
-    min-height: 46px;
-    margin-left: auto;
-    padding: 5px 12px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--paper);
-    color: var(--ink);
-    text-align: left;
+
+@media (min-width: 900px) {
+  html body .shell .header .menu-trigger { display: none; }
+}
+@media (max-width: 899px) {
+  .course-steps, .segmented--header, .header-tools { display: none; }
+  html body .shell .header .menu-trigger { display: none; }
+  html body .shell .header.has-where .where-button {
+    display: flex; align-items: center; gap: 8px;
+    flex: 0 1 320px; min-width: 0; min-height: 44px; margin-left: auto;
+    padding: 4px 12px;
+    border: 1px solid var(--line-strong); border-radius: 8px;
+    background: var(--paper); color: var(--ink); text-align: left;
   }
   .where-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
   .where-meta { font-size: 12px; color: var(--muted); }
-  .where-name { font-size: 14px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .where-chevron { font-size: 12px; color: var(--muted); }
+  .where-name { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .where-chevron { width: 8px; height: 8px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg) translateY(-2px); }
 }
 @media (max-width: 700px) {
-  .shell .header.has-where { display: flex; gap: 10px; }
-  .shell .header.has-where .brand .caption { display: none; }
-  .shell .header.has-where .where-button { flex: 1 1 auto; }
-  .lesson-dots { display: none; }
-  #lessonNavigation .lesson-end { grid-template-columns: auto minmax(0, 1fr); gap: 8px; }
-  #lessonNavigation .lesson-prev { padding: 6px 12px; }
-  #lessonNavigation .lesson-prev .lesson-end-name { display: none; }
-  #lessonNavigation .lesson-next { max-width: none; width: 100%; }
-  .lesson-prev-empty { display: none; }
-  #lessonNavigation .lesson-end:has(.lesson-prev-empty) { grid-template-columns: minmax(0, 1fr); }
-}
+  html body .shell .header { height: 60px; gap: 10px; }
+  html body .shell .header.has-where .where-button { flex: 1 1 auto; }
+  html body #lessonNavigation .lesson-prev { padding: 4px 12px; }
+  html body #lessonNavigation .lesson-prev .lesson-end-name { display: none; }
+  html body #lessonNavigation .lesson-next { flex: 1; max-width: none; }
 
-/* Quick reference row: same look as the practice row */
-.site-menu-content #openReference strong { color: var(--ink); font-size: 14px; }
-.site-menu-content #openReference .nav-tool-icon { display: grid; font-size: 15px; color: var(--ink); width: 28px; height: 28px; margin: 0; }
-
-/* Phones: many cases stay on one swipeable row, so the cube stays near the top */
-@media (max-width: 700px) {
+  /* Many cases: one swipeable row so the cube stays near the top */
   .case-toolbar.has-many-cases { display: block; }
-  .case-toolbar.has-many-cases::before {
-    content: attr(data-case-count);
-    display: block;
-    margin-bottom: 6px;
-    font-size: 13px;
-    font-weight: 600;
-  }
+  .case-toolbar.has-many-cases::before { content: attr(data-case-count); display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; }
   .case-toolbar.has-many-cases .case-tabs {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding-bottom: 2px;
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px;
     -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
             mask-image: linear-gradient(to right, #000 85%, transparent);
   }
