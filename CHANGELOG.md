@@ -1,5 +1,13 @@
 # Rubik Interactive
 
+## v1.20.2 — Sửa icon và tab trên điện thoại
+
+- Icon ⟲ (về đầu) nằm giữa nút, không lệch lên trên nữa.
+- Điện thoại: tab tình huống vuốt ngang, bỏ "Xem thêm". Tab đang chọn tự cuộn vào tầm nhìn.
+- Mọi nút đóng (menu, hướng dẫn, tra cứu, chọn mẫu F2L) dùng chung icon X.
+- Nút menu ☰ vẽ lại bằng icon 24px nét 1.5, không còn nét dày mỏng không đều.
+- Bỏ khung xanh quanh tiêu đề khi mở hướng dẫn.
+
 ## v1.20.1 — Cỡ chữ và khoảng cách đúng theo Figma (Desktop - 3)
 
 - Tiêu đề Inter Semi Bold 28. Tab, phím công thức, nút, Lùi và Tiếp Inter 14. "Công thức" và "Xem thêm hướng dẫn" Semi Bold 16. RUBIK Semi Bold 18.

@@ -98,6 +98,13 @@
     label();
   }
 
+  /* Close buttons in dialogs: X icon, label kept for screen readers */
+  document.querySelectorAll('dialog form[method="dialog"] button').forEach(b => {
+    if (!b.getAttribute('aria-label')) b.setAttribute('aria-label', b.textContent.trim() || 'Đóng');
+    b.title = 'Đóng';
+    b.classList.add('icon-close');
+  });
+
   /* Full guide becomes a text link at the end of the formula column */
   const guide = $('openGuide');
   const controls = document.querySelector('.practice-board .board-controls');
@@ -131,6 +138,7 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
     let fitting = false;
+    const narrow = matchMedia('(max-width: 700px)');
     function fit() {
       if (fitting) return;
       fitting = true;
@@ -138,7 +146,11 @@
       tabs.forEach(t => t.classList.remove('is-overflow'));
       more.hidden = true;
       list.replaceChildren();
-      if (tabs.length > 1) {
+      if (narrow.matches) {
+        /* Phones: every tab stays in one row that scrolls sideways */
+        const active = cases.querySelector('.active');
+        if (active) cases.scrollTo({ left: Math.max(0, active.offsetLeft - 24), behavior: 'auto' });
+      } else if (tabs.length > 1) {
         const gap = 4;
         const widths = tabs.map(t => t.getBoundingClientRect().width);
         const total = widths.reduce((a, b) => a + b + gap, 0);
@@ -167,6 +179,7 @@
     }
     new MutationObserver(() => requestAnimationFrame(fit)).observe(cases, { childList: true });
     window.addEventListener('resize', () => requestAnimationFrame(fit));
+    narrow.addEventListener('change', () => requestAnimationFrame(fit));
     requestAnimationFrame(fit);
   }
 })();
