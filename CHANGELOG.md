@@ -1,5 +1,11 @@
 # Rubik Interactive
 
+## v1.20.1 — Cỡ chữ và khoảng cách đúng theo Figma (Desktop - 3)
+
+- Tiêu đề Inter Semi Bold 28. Tab, phím công thức, nút, Lùi và Tiếp Inter 14. "Công thức" và "Xem thêm hướng dẫn" Semi Bold 16. RUBIK Semi Bold 18.
+- Nút trắng viền 1px #e8e8e8, bo 12, bóng 0 1 2. Thẻ khối bo 28, nền #fffcd7. Nền trang #fffdf8.
+- Thẻ khối 710 trên 1196, cột công thức cách 73. Tải font Inter.
+
 ## v1.20.0 — Giao diện bài học theo bản thiết kế của Zu
 
 - Đầu trang chỉ còn chữ RUBIK và nút menu. Menu chứa chọn cách giải, các bước và công cụ.

@@ -318,3 +318,124 @@ html body .practice-board .stage #cube { height: clamp(260px, calc(100svh - 420p
   html body .practice-board .viewtools { gap: 4px; justify-content: center; flex-wrap: nowrap; width: 100%; }
   html body .practice-board .viewtools button { padding: 0 8px; font-size: 13px; min-height: 36px; flex: 0 1 auto; }
 }
+
+/* =========================================================
+   Figma spec: General UI › Rubik › Desktop - 3 (1440 wide)
+   Every number below is read from that frame.
+   ========================================================= */
+:root {
+  --bg: #fffdf8;
+  --stage: #fffcd7;
+  --ink: #202020;
+  --title: #000000;
+  --muted: #737373;
+  --line: #e8e8e8;
+  --key-current: #111111;
+  --control: 0 1px 2px rgb(0 0 0 / 5%);
+  --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+html body .shell { max-width: 1196px; }
+
+/* Header: RUBIK Semi Bold 18, menu icon 24 */
+html body .shell .header { height: 76px; }
+html body .shell .header h1 { font-size: 18px; font-weight: 600; letter-spacing: 0; color: var(--title); }
+html body .shell .header .menu-trigger { width: 40px; height: 40px; margin-right: -8px; }
+html body .shell .header .menu-trigger i { width: 16px; height: 12px; border-block-width: 1.5px; }
+html body .shell .header .menu-trigger i::before { top: 3.75px; border-top-width: 1.5px; }
+
+/* Breadcrumb: Regular 14/20, parent #737373, current #202020, gap 4 */
+html body .practice-board { padding-top: 12px; }
+html body .practice-board .lesson-top .lesson-crumb { gap: 4px; margin: 0 0 9px; font-size: 14px; line-height: 20px; }
+html body .crumb-sep { font-size: 12px; padding: 0 2px; }
+/* Title: Semi Bold 28 */
+html body .practice-board .lesson-top h2 { font-size: 28px; font-weight: 600; line-height: 34px; letter-spacing: 0; color: var(--title); }
+html body .practice-board .lesson-top { margin-bottom: 32px; }
+
+/* Tabs: Medium 14/20, height 40, gap 4, padding 0 12, line #e8e8e8, active #202020 with 2px underline */
+html body .case-toolbar { margin-bottom: 75px; border-bottom-color: var(--line); gap: 4px; }
+html body .practice-board .case-tabs { gap: 4px; }
+html body .practice-board .case-tabs button,
+html body .tab-more-button,
+html body #chooseF2L { min-height: 40px; padding: 0 12px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--muted); }
+html body .practice-board .case-tabs button.active,
+html body #chooseF2L { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
+html body .tab-more-item { font-size: 14px; min-height: 36px; }
+
+/* Body: card 710 of 1196, formula column after a 73px gap */
+html body .practice-board .viewer { grid-template-columns: minmax(0, 710fr) minmax(0, 413fr); gap: 73px; }
+html body .practice-board .viewer .stage { min-height: 633px; padding: 31px 40px 25px; border-radius: 28px; background: var(--stage); justify-content: space-between; }
+.stage-actions { top: 31px; right: 40px; gap: 6px; }
+
+/* Shared control: white, 1px #e8e8e8, radius 12, shadow 0 1 2 / 5%, Medium 14/20, padding 10 12 */
+html body .stage-actions button,
+html body .practice-board .viewtools button,
+html body .board-turns button.direct-move,
+html body #directManual button,
+html body #practiceControls button,
+html body .f2l-view-options button {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--control);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--ink);
+}
+html body .stage-actions button { width: 40px; height: 40px; min-height: 40px; }
+html body .stage-actions button::before { width: 16px; height: 16px; }
+html body .practice-board .viewtools { gap: 7px; }
+html body .practice-board .viewtools button { min-height: 40px; padding: 0 16px; }
+
+/* Formula: heading Semi Bold 16/20, 24 below; keys 56x40, gap 12 */
+html body .practice-board .board-controls { justify-content: flex-start; padding: 132px 0 29px; }
+html body .board-formula-heading { margin-bottom: 24px; }
+html body .board-formula-heading > strong { font-size: 16px; line-height: 20px; font-weight: 600; letter-spacing: 0; color: var(--title); }
+html body .board-turns, html body .board-turns .board-turn-group { gap: 12px; }
+html body .board-turns button.direct-move { min-width: 56px; min-height: 40px; padding: 0 12px; font-size: 14px; }
+html body .board-turns .direct-move.current,
+html body .board-turns .direct-move.turning { background: var(--key-current); border-color: var(--key-current); color: #fff; }
+html body .board-controls .group-title,
+html body .board-round-label { font-size: 12px; }
+
+/* Lùi / Tiếp: Regular 14/20 with 16px chevrons, 33 below the keys */
+html body .board-controls .play-controls { margin-top: 33px; }
+html body .board-controls .play-controls #prev,
+html body .board-controls .play-controls #next { min-height: 32px; gap: 8px; padding: 0 8px; font-size: 14px; line-height: 20px; font-weight: 400; color: #000; }
+html body .board-controls .play-controls #prev { padding-left: 4px; }
+html body .board-controls .play-controls #next { padding-right: 4px; }
+html body .board-controls .play-controls #prev::before,
+html body .board-controls .play-controls #next::after { width: 6px; height: 6px; border-width: 0 0 1.5px 1.5px; }
+
+/* Guide link: Semi Bold 16/20, at the bottom of the column */
+html body .board-controls .guide-link { margin-top: auto; min-height: 20px; font-size: 16px; line-height: 20px; font-weight: 600; color: #000; gap: 4px; }
+html body .board-controls .guide-link::after { content: '>'; font-size: 16px; }
+
+/* Lesson bar text sizes follow the same scale */
+.lesson-end-label { font-size: 12px; }
+.lesson-end-name { font-size: 14px; }
+html body #lessonNavigation .lesson-prev, html body #lessonNavigation .lesson-next { min-height: 52px; border-radius: 12px; }
+
+/* Narrow screens: same sizes, stacked */
+@media (max-width: 860px) {
+  html body .case-toolbar { margin-bottom: 24px; }
+  html body .practice-board .viewer { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  html body .practice-board .viewer .stage { min-height: 0; padding: 72px 16px 20px; border-radius: 24px; }
+  .stage-actions { top: 16px; right: 16px; }
+  html body .practice-board .board-controls { padding: 0; }
+  html body .board-controls .guide-link { margin-top: 32px; }
+  html body .practice-board .case-tabs button, html body .tab-more-button, html body #chooseF2L { font-size: 14px; min-height: 40px; }
+}
+@media (max-width: 480px) {
+  html body .practice-board .viewtools { gap: 4px; }
+  html body .practice-board .viewtools button { padding: 0 8px; font-size: 13px; min-height: 36px; }
+  html body .board-turns, html body .board-turns .board-turn-group { gap: 8px; }
+  html body .board-turns button.direct-move { min-width: 48px; }
+}
+/* Icon buttons keep their text for screen readers only */
+html body .stage-actions button { font-size: 0; line-height: 0; }
+/* The title receives focus after a step change; no box around it */
+html body .practice-board .lesson-top h2[tabindex="-1"]:focus { outline: none; }
+/* Cube fills the card like the design */
+@media (min-width: 861px) { html body .practice-board .stage #cube { height: clamp(300px, calc(100svh - 360px), 420px); } }
+/* Content width 1196 at 1440, like the frame */
+@media (min-width: 1300px) { html body .shell { max-width: 1196px; padding-inline: 0; } }
