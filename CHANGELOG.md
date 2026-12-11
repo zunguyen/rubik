@@ -1,5 +1,14 @@
 # Rubik Interactive
 
+## v1.20.0 — Giao diện bài học theo bản thiết kế của Zu
+
+- Đầu trang chỉ còn chữ RUBIK và nút menu. Menu chứa chọn cách giải, các bước và công cụ.
+- Đường dẫn "CFOP › OLL › Bước 4/6", tiêu đề lớn chữ đậm.
+- Tình huống thành tab gạch chân. Tab không vừa chỗ gom vào "Xem thêm". Ở F2L, tab mở bảng hình chọn mẫu.
+- Khối Rubik nằm trên thẻ nền vàng nhạt, nút Chạy và Về đầu ở góc thẻ, nút góc nhìn ở đáy thẻ.
+- Cột phải: Công thức (nước đang chạy tô đen), Lùi và Tiếp dạng chữ, link "Xem thêm hướng dẫn".
+- Bỏ các dòng gợi ý, chú thích góc cạnh, chặng, bộ đếm và ô tốc độ khỏi màn hình chính. Phần đọc thêm nằm trong hướng dẫn đầy đủ.
+
 ## v1.19.0 — Giao diện mới theo design system của Claude
 
 - Bỏ menu dọc bên trái của bản cũ. Màn hình rộng có thanh bước nằm ngang dưới đầu trang, chia nhóm theo chặng (Tầng dưới, Tầng giữa, Tầng trên hoặc Cross, F2L, OLL, PLL).

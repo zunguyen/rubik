@@ -1,218 +1,320 @@
-/* Rubik Interactive theme (v1.19), modelled on Claude's design system.
+/* Rubik Interactive theme (v1.20), following Zu's lesson design.
    Loaded after every other stylesheet, so its tokens replace the old ones.
 
-   Colors, one meaning each
-   - Near black: text, and the single forward action (Tiếp, Bài sau).
-   - Blue: selected, or "you are here" (current step, chosen case, chosen method, current stage).
-   - Highlighter yellow: only the move being played right now in a formula.
-   - Everything else: warm white page, white controls, thin gray lines.
+   Colors
+   - Near black: text, the active tab underline, and the move being played now.
+   - Pale yellow: only the card behind the cube.
+   - Everything else: warm off-white page, white controls with a soft shadow, thin lines.
 
-   Buttons, three kinds: primary (filled near black), secondary (white with a line),
-   ghost (no box until hover). Corners 8px on every control, 12px on panels. No pills. */
+   Controls: white, 10px corners, soft shadow, no visible border.
+   Text actions (Lùi, Tiếp, Xem thêm hướng dẫn) are plain text with a chevron. */
 
 :root {
-  --bg: #faf9f5;
+  --bg: #fffdf6;
   --paper: #ffffff;
-  --ink: #1f1e1d;
-  --muted: #6b6a64;
-  --line: #e7e5dd;
-  --line-strong: #d3d0c5;
-  --soft: #f2f0e9;
-  --hover: rgb(31 30 29 / 5%);
-  --accent: #1d64ad;
-  --accent-soft: #e9f1fa;
-  --accent-line: #a8c5e6;
-  --mint: var(--accent-soft);
-  --marigold: #fcefc0;
-  --now-line: #e0c25a;
+  --ink: #111111;
+  --muted: #74716a;
+  --line: #e9e6dc;
+  --line-strong: #dcd8cc;
+  --soft: #f3f1ea;
+  --hover: rgb(17 17 17 / 5%);
+  --stage: #fffad6;
+  --accent: #111111;
+  --accent-soft: #f3f1ea;
+  --accent-line: #dcd8cc;
+  --mint: #f3f1ea;
+  --marigold: #f3f1ea;
   --radius: 12px;
-  --control-radius: 8px;
-  --pill-radius: 8px;
-  --serif: ui-serif, Georgia, Cambria, "Times New Roman", serif;
-  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --paper-shadow: 0 8px 24px rgb(0 0 0 / 8%), 0 2px 6px rgb(0 0 0 / 5%);
-  --btn: 36px;
-  --chip: 32px;
+  --control-radius: 10px;
+  --pill-radius: 10px;
+  --lift: 0 0 0 1px rgb(0 0 0 / 5%), 0 1px 2px rgb(0 0 0 / 6%), 0 2px 6px rgb(0 0 0 / 4%);
+  --serif: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --paper-shadow: 0 12px 40px rgb(0 0 0 / 10%), 0 2px 6px rgb(0 0 0 / 5%);
 }
 
 html, html body { font-family: var(--sans); color: var(--ink); background: var(--bg); }
 html body button, html body select { font-family: var(--sans); }
+html body button:focus-visible, html body select:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
-/* ---------- Surfaces ---------- */
+/* ---------- Dialogs ---------- */
 html body .site-menu-header,
 html body .guide-header,
 html body .reference-header { background: var(--paper); border-bottom: 1px solid var(--line); }
 html body .site-menu-header h2,
 html body .guide-header h2,
-html body .reference-heading h2 { font-family: var(--serif); font-weight: 400; font-size: 22px; letter-spacing: -.01em; }
+html body .reference-heading h2 { font-family: var(--sans); font-weight: 700; font-size: 20px; letter-spacing: -.01em; }
 html body #siteMenu, html body .board-notes, html body #referenceDialog { background: var(--paper); box-shadow: var(--paper-shadow); }
-html body #siteMenu::backdrop, html body .board-notes::backdrop, html body #referenceDialog::backdrop { background: rgb(20 20 19 / 35%); }
-html body .board-controls .case-cue { background: var(--soft); border: 0; border-radius: var(--radius); }
-html body .pattern-formula span { background: var(--soft); border-color: var(--line); }
-html body .memory-tip, html body .board-notes .note { background: var(--soft); }
-html body .logo { background: var(--ink); box-shadow: none; border-radius: 7px; }
-
-/* ---------- Lesson title ---------- */
-html body .practice-board .lesson-top h2 {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(26px, 3vw, 32px);
-  letter-spacing: -.015em;
-  line-height: 1.15;
-}
-html body .practice-board .lesson-top .lesson-crumb {
-  margin-bottom: 6px;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--muted);
-}
-
-/* ---------- Secondary buttons ---------- */
-html body .board-controls .play-controls button:not(.primary),
-html body .board-controls .play-controls #speed,
-html body #practiceControls button,
+html body #siteMenu::backdrop, html body .board-notes::backdrop, html body #referenceDialog::backdrop { background: rgb(17 17 17 / 30%); }
 html body .guide-header form button,
 html body .reference-header form button,
-html body .board-controls .case-cue .guide-trigger,
-html body .board-turn-scroll button,
-html body #lessonNavigation .lesson-prev {
-  min-height: var(--btn);
+html body .menu-close {
+  min-height: 40px;
   padding: 0 14px;
-  border: 1px solid var(--line-strong);
-  border-radius: 8px;
-  background-color: var(--paper);
-  box-shadow: none;
+  border: 0;
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: var(--lift);
   color: var(--ink);
   font-size: 14px;
   font-weight: 500;
-  text-decoration: none;
 }
-html body .board-controls .play-controls #speed { padding: 0 28px 0 12px; background-position: right 10px center; }
-html body .board-controls .case-cue .guide-trigger { margin-top: 10px; }
+html body .menu-close { width: 40px; padding: 0; }
+html body .pattern-formula span { background: var(--soft); border-color: var(--line); }
+html body .memory-tip, html body .board-notes .note { background: var(--soft); }
+html body #f2lExampleList button { border-color: var(--line); border-radius: var(--radius); box-shadow: none; }
+html body #f2lExampleList button[aria-pressed="true"],
+html body #f2lExampleList button.active { border-color: var(--ink); background: var(--soft); }
+html body .f2l-view-options button { min-height: 36px; border: 0; border-radius: 10px; background: var(--paper); box-shadow: var(--lift); color: var(--ink); font-size: 14px; }
+html body .f2l-view-options button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+html body .reference-row.is-current { background: var(--soft); }
 
-/* ---------- Primary buttons ---------- */
-html body .board-controls .play-controls button.primary,
-html body #lessonNavigation .lesson-next {
-  min-height: var(--btn);
-  padding: 0 16px;
-  border: 1px solid var(--ink);
-  border-radius: 8px;
-  background: var(--ink);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 500;
+/* ---------- Lesson body: cube card left, formula right ---------- */
+html body .practice-board { padding-top: 24px; }
+html body .practice-board .viewer {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: stretch;
+  border: 0;
+  background: transparent;
   box-shadow: none;
 }
 
-/* ---------- Ghost buttons ---------- */
-html body .btn {
+/* Cube card */
+html body .practice-board .viewer .stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: clamp(420px, 52vh, 560px);
+  padding: 72px 24px 32px;
+  border-radius: 32px;
+  background: var(--stage);
+}
+html body .practice-board .stage #cube { height: clamp(240px, 34vh, 360px); filter: drop-shadow(0 18px 18px rgb(60 50 10 / 14%)); }
+html body .practice-board .viewtools { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0; }
+html body .practice-board .viewtools button {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: var(--lift);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+html body .practice-board .viewtools button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+/* Play and Back-to-start: icon buttons in the card corner */
+.stage-actions { position: absolute; top: 24px; right: 24px; display: flex; gap: 8px; }
+html body .stage-actions button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: var(--lift);
+  color: var(--ink);
+  font-size: 0;
+}
+html body .stage-actions button > * { display: none; }
+html body .stage-actions button::before {
+  content: '';
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+          mask: var(--icon) center / contain no-repeat;
+}
+#play { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M7 4.5v15l12-7.5z'/%3E%3C/svg%3E"); }
+#play[data-state="pause"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M8 5v14M16 5v14'/%3E%3C/svg%3E"); }
+#play[data-state="again"],
+#restart { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 2l3 3-3 3'/%3E%3Cpath d='M4 11V9a4 4 0 0 1 4-4h12'/%3E%3Cpath d='M7 22l-3-3 3-3'/%3E%3Cpath d='M20 13v2a4 4 0 0 1-4 4H4'/%3E%3C/svg%3E"); }
+html body .stage-actions button:disabled { opacity: .45; }
+@media (hover: hover) {
+  html body .stage-actions button:not(:disabled):hover,
+  html body .practice-board .viewtools button:not([aria-pressed="true"]):hover { background: #faf8f2; }
+}
+
+/* Formula column */
+html body .practice-board .board-controls {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  padding: 24px 0;
+  border: 0;
+  background: transparent;
+}
+html body .board-controls .case-cue,
+html body .board-controls #focusHint,
+html body .board-controls #f2lPair,
+html body .board-controls #cfopCheckpoints,
+html body .board-controls #turnDetail,
+html body .board-controls .viewer-bottom,
+html body .board-controls #speed { display: none !important; }
+html body .board-formula-heading { margin-bottom: 20px; }
+html body .board-formula-heading > strong { font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
+html body .board-formula-heading code,
+html body .board-formula-heading .pattern-formula { display: none; }
+html body .board-controls .group-title { margin: 14px 0 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
+html body .board-controls .direct-moves { background: transparent; }
+html body .board-turns .chunk-buttons,
+html body .board-turns .chunk-grid { gap: 12px; }
+html body .board-turns .direct-move,
+html body #directManual button {
+  min-width: 60px;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: var(--lift);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 500;
+}
+html body .board-turns .direct-move.current,
+html body .board-turns .direct-move.turning { background: var(--ink); color: #fff; box-shadow: none; }
+html body .board-turns .direct-move.completed:not(.turning) { background: var(--paper); color: var(--muted); }
+html body .board-turn-scroll button { border: 0; background: transparent; color: var(--muted); }
+
+/* Lùi and Tiếp: plain text with chevrons */
+html body .board-controls .play-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 36px;
+}
+html body .board-controls .play-controls #prev,
+html body .board-controls .play-controls #next {
   display: inline-flex;
   align-items: center;
-  min-height: var(--btn);
-  padding: 0 12px;
+  gap: 12px;
+  min-height: 44px;
+  min-width: 0;
+  padding: 0 4px;
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 500;
-  box-shadow: none;
-}
-html body .btn[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
-
-/* ---------- Chips: case choice, views, F2L view toggle ---------- */
-html body .practice-board .viewtools button,
-html body .practice-board .case-tabs button,
-html body .f2l-view-options button {
-  min-height: var(--chip);
-  padding: 0 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: 8px;
-  background: var(--paper);
   box-shadow: none;
   color: var(--ink);
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 18px;
+  font-weight: 400;
 }
-html body .practice-board .viewtools { gap: 6px; }
-html body .practice-board .case-tabs { gap: 6px; }
-
-/* Selected is blue everywhere */
-html body .practice-board .case-tabs button.active,
-html body .practice-board .case-tabs button[aria-pressed="true"],
-html body .f2l-view-options button[aria-pressed="true"],
-html body .practice-board .viewtools button[aria-pressed="true"] {
-  border-color: var(--accent-line);
-  background: var(--accent-soft);
-  color: var(--accent);
+html body .board-controls .play-controls #prev::before,
+html body .board-controls .play-controls #next::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
 }
+html body .board-controls .play-controls #next::after { transform: rotate(-135deg); }
+html body .board-controls .play-controls #prev:disabled,
+html body .board-controls .play-controls #next:disabled { color: var(--muted); opacity: .5; }
 
-/* ---------- Formula keys ---------- */
-html body .board-turns .direct-move,
-html body #directManual button {
-  border: 1px solid var(--line-strong);
-  border-radius: 8px;
-  background-color: var(--paper);
+/* Guide link */
+html body .board-controls .guide-link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 56px;
+  padding: 0;
+  border: 0;
+  background: transparent;
   box-shadow: none;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 600;
+  text-decoration: none;
 }
-html body .board-turns .direct-move.current,
-html body .board-turns .direct-move.turning { border-color: var(--now-line); background: var(--marigold); color: var(--ink); }
-html body .board-turns .direct-move.completed:not(.turning) { background: var(--soft); color: var(--muted); }
+html body .board-controls .guide-link::after { content: '›'; font-size: 24px; line-height: 1; }
 
-/* ---------- Picker field (F2L cases) ---------- */
-html body #chooseF2L {
+/* Practice mode keys and buttons */
+html body #practiceControls button {
   min-height: 40px;
-  border: 1px solid var(--line-strong);
-  border-radius: 8px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
   background: var(--paper);
-  box-shadow: none;
+  box-shadow: var(--lift);
+  color: var(--ink);
+  font-size: 15px;
 }
 
-/* ---------- F2L picker cards and quick reference ---------- */
-html body #f2lExampleList button { border-color: var(--line); border-radius: var(--radius); box-shadow: none; }
-html body #f2lExampleList button[aria-pressed="true"],
-html body #f2lExampleList button.active { border-color: var(--accent-line); background: var(--accent-soft); }
-html body .reference-row.is-current { background: var(--accent-soft); }
-
-/* ---------- Hover, same for every control ---------- */
-@media (hover: hover) {
-  html body .btn:not([aria-pressed="true"]):hover,
-  html body .board-controls .play-controls button:not(.primary):not(:disabled):hover,
-  html body #practiceControls button:not(:disabled):hover,
-  html body .guide-header form button:hover,
-  html body .reference-header form button:hover,
-  html body .board-controls .case-cue .guide-trigger:hover,
-  html body .practice-board .viewtools button:hover,
-  html body .practice-board .case-tabs button:not(.active):hover,
-  html body .f2l-view-options button:not([aria-pressed="true"]):hover,
-  html body #lessonNavigation .lesson-prev:hover,
-  html body #chooseF2L:hover { background-color: var(--soft); }
-  html body .board-controls .play-controls button.primary:hover,
-  html body #lessonNavigation .lesson-next:hover { background: #3a3936; border-color: #3a3936; }
-}
-html body button:focus-visible, html body select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-/* ---------- Player row fits one line ---------- */
-html body .board-controls .play-controls { flex-wrap: nowrap; gap: 6px; }
-html body .board-controls .play-controls > * { flex: 0 0 auto; }
-@media (max-width: 420px) {
-  html body .board-controls .play-controls button:not(.primary),
-  html body .board-controls .play-controls button.primary { padding: 0 9px; font-size: 13px; min-width: 0; }
-  html body .board-controls .play-controls { gap: 4px; }
-  html body .board-controls .play-controls #speed { padding: 0 24px 0 9px; font-size: 13px; background-position: right 8px center; }
-  html body .practice-board .viewtools { gap: 4px; padding-inline: 0; flex-wrap: nowrap; justify-content: center; }
-  html body .practice-board .viewtools button { padding: 0 9px; }
-}
-
-/* ---------- Lesson bar buttons are taller than ordinary buttons ---------- */
+/* ---------- Lesson bar: previous and next lesson ---------- */
+#lessonNavigation { margin-top: 56px; padding: 20px 0 8px; border-top: 1px solid var(--line); }
+#lessonNavigation:empty { display: none; }
+html body #lessonNavigation .lesson-end { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0; padding: 0; }
 html body #lessonNavigation .lesson-prev,
-html body #lessonNavigation .lesson-next { min-height: 48px; }
+html body #lessonNavigation .lesson-next {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 56px;
+  max-width: 300px;
+  margin: 0;
+  padding: 6px 18px;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: var(--lift);
+}
+html body #lessonNavigation .lesson-prev { align-items: flex-start; text-align: left; background: var(--paper); color: var(--ink); }
+html body #lessonNavigation .lesson-next { align-items: flex-end; text-align: right; margin-left: auto; background: var(--ink); color: #fff; box-shadow: none; }
+.lesson-end-label { font-size: 13px; opacity: .7; }
+.lesson-end-name { font-size: 16px; font-weight: 600; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
 
-/* ---------- Menu sheet buttons ---------- */
-html body .menu-close,
-html body .menu-trigger { background: var(--paper); border: 1px solid var(--line-strong); border-radius: 8px; width: 40px; height: 40px; }
+/* ---------- Narrow screens: stack card and formula ---------- */
+@media (max-width: 860px) {
+  html body .practice-board .viewer { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  html body .practice-board .viewer .stage { min-height: 0; padding: 64px 12px 20px; border-radius: 24px; gap: 16px; }
+  html body .practice-board .stage #cube { height: clamp(220px, 60vw, 300px); }
+  html body .practice-board .board-controls { padding: 0; }
+  html body .board-controls .guide-link { margin-top: 28px; font-size: 18px; }
+  html body .board-controls .play-controls { margin-top: 24px; }
+}
+@media (max-width: 480px) {
+  .stage-actions { top: 14px; right: 14px; }
+  html body .practice-board .viewtools { gap: 6px; flex-wrap: nowrap; }
+  html body .practice-board .viewtools button { padding: 0 10px; font-size: 14px; min-height: 38px; }
+  html body .board-turns .direct-move { min-width: 52px; min-height: 44px; font-size: 16px; }
+  html body .board-turns .chunk-buttons, html body .board-turns .chunk-grid { gap: 8px; }
+  html body #lessonNavigation .lesson-prev .lesson-end-name { display: none; }
+  html body #lessonNavigation .lesson-next { flex: 1; max-width: none; }
+}
 
-/* ---------- Less empty space above the lesson ---------- */
-html body .practice-board { padding-top: 24px; }
+/* ---------- Fixes after first render ---------- */
+html body .practice-board .case-tabs button.active { background: transparent; }
+/* Formula wraps into rows like the design; no sideways scroll */
+html body .board-turns { flex-wrap: wrap; overflow: visible; gap: 12px; padding: 0; }
+html body .board-turns .board-turn-group { flex-wrap: wrap; gap: 12px; padding: 0; background: transparent; }
+html body .board-turns .board-turn-group.is-pattern { background: transparent; padding: 0; }
+html body .board-turn-scroll { display: none !important; }
+html body .board-round-label { font-size: 13px; font-weight: 600; }
+html body .board-turns button.direct-move { display: inline-grid; place-items: center; min-width: 60px; min-height: 46px; padding: 0 12px; font-size: 17px; }
+/* Bigger cube */
+html body .practice-board .stage #cube { height: clamp(260px, calc(100svh - 420px), 400px); }
+@media (max-width: 860px) { html body .practice-board .stage #cube { height: clamp(220px, 62vw, 300px); } }
+@media (max-width: 480px) {
+  html body .board-turns, html body .board-turns .board-turn-group { gap: 8px; }
+  html body .board-turns button.direct-move { min-width: 50px; min-height: 44px; font-size: 16px; }
+}
+@media (max-width: 480px) {
+  html body .practice-board .viewtools { gap: 4px; justify-content: center; flex-wrap: nowrap; width: 100%; }
+  html body .practice-board .viewtools button { padding: 0 8px; font-size: 13px; min-height: 36px; flex: 0 1 auto; }
+}
