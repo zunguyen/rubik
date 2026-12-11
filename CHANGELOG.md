@@ -1,5 +1,13 @@
 # Rubik Interactive
 
+## v1.18.0 — Thống nhất màu và nút bấm
+
+- Mỗi màu một nghĩa. Đen: nút đi tiếp ("Tiếp", "Bài sau"). Xanh lá: đang chọn hoặc đang ở đây. Vàng: chỉ nước xoay đang chạy trong công thức. Còn lại là màu trung tính.
+- Tình huống đang chọn đổi từ vàng sang xanh lá, giống bước đang học và cách giải đang chọn.
+- Ba loại nút: chính (đen), phụ (trắng viền mảnh), không viền (dòng trong menu). Hai cỡ: 40px cho hành động, 34px cho nút chọn.
+- Nút và nút chọn bo tròn hẳn; phím công thức và dòng menu bo 10px. Bỏ các viền nâu, viền xanh dương và bóng đổ lẻ.
+- Quy tắc nằm ở đầu file assets/system.css.
+
 ## v1.17.0 — Sắp xếp lại điều hướng
 
 - Mỗi bước có một tên duy nhất, giống nhau ở menu, tiêu đề bài và Tra cứu nhanh.

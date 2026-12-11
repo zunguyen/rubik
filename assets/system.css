@@ -1,0 +1,158 @@
+/* Rubik Interactive design rules (v1.18)
+   Loaded last. One meaning per color, three button kinds, two sizes.
+
+   Colors
+   - Black (ink): the one action that moves you forward: "Tiếp" and "Bài sau".
+   - Green (accent): "this is selected / you are here": current step, chosen method,
+     chosen case, chosen view, current stage.
+   - Yellow (marigold): only the move being played right now, in the formula.
+   - Everything else is neutral: cream page, white controls, one line color.
+
+   Buttons
+   - Primary: black pill. Secondary: white pill with a thin line. Ghost: no box (menu rows).
+   - Medium 40px / 14px text for actions. Small 34px / 13px for chips and toggles.
+   - Pills for buttons and chips; 10px corners for formula keys, menu rows and small cards. */
+
+:root {
+  --line-strong: #cbbfb2;
+  --now: var(--marigold);
+  --now-line: #c9a227;
+  --btn-md: 40px;
+  --btn-sm: 34px;
+}
+
+/* ---------- Neutral surfaces ---------- */
+html body .site-menu-header,
+html body .guide-header,
+html body .reference-header { background: var(--bg); }
+html body .board-controls .case-cue { background: var(--soft); }
+html body .pattern-formula span { background: var(--soft); border-color: var(--line); }
+html body .board-turns .direct-move.completed:not(.turning) { background: var(--soft); color: var(--muted); }
+html body .menu-trigger,
+html body .menu-close { background: var(--paper); border: 1px solid var(--line); }
+
+/* ---------- Secondary buttons, medium ---------- */
+html body .board-controls .play-controls button:not(.primary),
+html body .board-controls .play-controls #speed,
+html body #practiceControls button,
+html body .guide-header form button,
+html body .reference-header form button,
+html body .board-controls .case-cue .guide-trigger,
+html body .board-turn-scroll button {
+  min-height: var(--btn-md);
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--pill-radius);
+  background-color: var(--paper);
+  box-shadow: none;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+html body .board-controls .play-controls #speed { padding-right: 34px; }
+html body .board-controls .case-cue .guide-trigger { margin-top: 8px; }
+
+/* ---------- Primary buttons ---------- */
+html body .board-controls .play-controls button.primary {
+  min-height: var(--btn-md);
+  padding: 0 20px;
+  border: 1px solid var(--ink);
+  border-radius: var(--pill-radius);
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ---------- Hover and press, the same for every button kind ---------- */
+@media (hover: hover) {
+  html body .board-controls .play-controls button:not(.primary):not(:disabled):hover,
+  html body #practiceControls button:not(:disabled):hover,
+  html body .guide-header form button:hover,
+  html body .reference-header form button:hover,
+  html body .board-controls .case-cue .guide-trigger:hover,
+  html body .practice-board .viewtools button:hover,
+  html body .practice-board .case-tabs button:not(.active):hover,
+  html body .f2l-view-options button:not([aria-pressed="true"]):hover,
+  html body #lessonNavigation .lesson-prev:hover,
+  html body .lesson-dot:not(.is-current):hover { background-color: var(--soft); }
+}
+
+/* ---------- Small chips and toggles ---------- */
+html body .practice-board .viewtools button,
+html body .practice-board .case-tabs button,
+html body .f2l-view-options button {
+  min-height: var(--btn-sm);
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--pill-radius);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+html body .practice-board .viewtools button { padding: 0 12px; }
+
+/* Selected = green, everywhere */
+html body .practice-board .case-tabs button.active,
+html body .practice-board .case-tabs button[aria-pressed="true"],
+html body .f2l-view-options button[aria-pressed="true"],
+html body .practice-board .viewtools button.active,
+html body .practice-board .viewtools button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 650;
+}
+
+/* ---------- Formula keys: 10px corners; yellow only for the move playing now ---------- */
+html body .board-turns .direct-move,
+html body #directManual button {
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background-color: var(--paper);
+}
+html body .board-turns .direct-move.current,
+html body .board-turns .direct-move.turning {
+  border-color: var(--now-line);
+  background: var(--now);
+  color: var(--ink);
+}
+
+/* ---------- Field that opens a picker (F2L cases) ---------- */
+html body #chooseF2L {
+  min-height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+/* ---------- Lesson bar: both buttons are pills, same height ---------- */
+html body #lessonNavigation .lesson-prev {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--pill-radius);
+  background: var(--paper);
+  color: var(--ink);
+}
+html body #lessonNavigation .lesson-next { border-radius: var(--pill-radius); }
+html body .lesson-dot { border-color: var(--line-strong); }
+
+/* ---------- Menu: method choice uses the same green selection ---------- */
+html body .method-tab { border-color: var(--line-strong); border-radius: 12px; }
+html body .site-menu-content .step .num { border-color: var(--line-strong); }
+
+/* Player row must fit on one line */
+html body .board-controls .play-controls { flex-wrap: nowrap; gap: 6px; }
+html body .board-controls .play-controls button:not(.primary),
+html body .board-controls .play-controls button.primary { padding: 0 13px; flex: 0 0 auto; }
+html body .board-controls .play-controls #speed { padding: 0 28px 0 12px; background-position: right 10px center; flex: 0 0 auto; width: auto; }
+@media (max-width: 420px) {
+  html body .board-controls .play-controls button:not(.primary),
+  html body .board-controls .play-controls button.primary { padding: 0 10px; font-size: 13px; }
+  html body .board-controls .play-controls #speed { font-size: 13px; padding: 0 24px 0 9px; background-position: right 8px center; }
+}
+@media (max-width: 420px) {
+  html body .practice-board .viewtools { gap: 4px; padding-inline: 0; flex-wrap: nowrap; justify-content: center; }
+  html body .practice-board .viewtools button { padding: 0 9px; flex: 0 0 auto; }
+}
