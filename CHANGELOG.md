@@ -1,5 +1,14 @@
 # Rubik Interactive
 
+## v1.22.0 — Luyện tập theo tình huống
+
+- Trang Luyện tập có mục "Tập theo tình huống": 41 tình huống lấy từ bài học, chia 6 nhóm (F2L nhét ngay, F2L cần ghép trước, Cơ bản, Tầng trên cơ bản, OLL, PLL).
+- Chọn một tình huống: khối được đặt sẵn, hiện cách nghĩ và công thức để đi từng nước.
+- Chọn "Ngẫu nhiên trong nhóm này": tình huống bị giấu tên và xoay tầng trên ngẫu nhiên. Tự giải thử; Gợi ý mở dần tên tình huống, cách nghĩ, rồi công thức. Có Làm lại và Tình huống khác.
+- Giải xong một tình huống thì báo số nước và thời gian.
+- Ô tự gõ công thức chuyển xuống mục "Tự nhập công thức" (thu gọn).
+- Nút "Tự xoay trên khối 3D" trong bài học mở đúng tình huống đang xem.
+
 ## v1.21.1 — Khối 3D nhỏ lại trên điện thoại
 
 - Vùng khối 3D trên điện thoại cao tối đa 42% màn hình (không quá 340px), các nút Xáo trộn, Hoàn tác, Đặt lại, Chia sẻ hiện ngay trong màn hình đầu.

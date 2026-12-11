@@ -5,6 +5,7 @@
    - Algorithm box: load moves, step through them, or set up the case they solve.
    Colours follow the lessons: yellow on top, white below, green in front, red on the right. */
 import * as THREE from './vendor/three.module.min.js';
+import { CASE_GROUPS } from './sim-cases.js';
 
 const $ = id => document.getElementById(id);
 const stageEl = $('simStage');
@@ -286,7 +287,9 @@ function afterMove(item) {
   if (state.timer === 'running' && !queue.length && isSolved()) {
     state.timer = 'done';
     state.finishedMs = performance.now() - state.startedAt;
-    toast(`Giải xong trong ${formatTime(state.finishedMs)} với ${state.userMoves} nước`);
+    toast(session
+      ? `Xong tình huống: ${state.userMoves} nước, ${formatTime(state.finishedMs)}. Bấm "Tình huống khác" để tập tiếp.`
+      : `Giải xong trong ${formatTime(state.finishedMs)} với ${state.userMoves} nước`);
   }
   render();
 }
@@ -311,10 +314,10 @@ function render() {
   ui.count.textContent = String(state.userMoves);
   if (state.timer === 'done') ui.time.textContent = formatTime(state.finishedMs);
   else if (state.timer !== 'running') ui.time.textContent = state.timer === 'ready' ? '0.0s' : '—';
-  const tail = state.history.slice(-60).map(m => pretty(m.text)).join(' ');
+  const tail = state.history.slice(state.base || 0).slice(-60).map(m => pretty(m.text)).join(' ');
   ui.history.textContent = tail || 'Các nước bạn xoay sẽ hiện ở đây.';
   ui.history.classList.toggle('is-empty', !tail);
-  ui.undo.disabled = !state.history.length;
+  ui.undo.disabled = state.history.length <= (state.base || 0);
   ui.scrambleText.textContent = state.scramble.length ? state.scramble.map(m => pretty(m.text)).join(' ') : '';
   ui.scrambleText.parentElement.hidden = !state.scramble.length;
 
@@ -351,6 +354,7 @@ function resetCube({ keepAlg = false } = {}) {
   state.timer = 'idle';
   state.scramble = [];
   if (!keepAlg) { state.alg = []; state.algIndex = 0; }
+  state.base = 0;
   dirty = true;
   render();
 }
@@ -373,6 +377,7 @@ function randomScramble(n = 20) {
 }
 
 ui.scramble.addEventListener('click', () => {
+  endSession();
   resetCube();
   const s = randomScramble();
   state.scramble = s;
@@ -382,12 +387,12 @@ ui.scramble.addEventListener('click', () => {
 });
 ui.undo.addEventListener('click', undo);
 function undo() {
-  if (!state.history.length || anim || queue.length) return;
+  if (state.history.length <= (state.base || 0) || anim || queue.length) return;
   const last = state.history[state.history.length - 1];
   enqueue(inverse(last), { record: false, undo: true });
   if (state.userMoves > 0) state.userMoves -= 1;
 }
-ui.reset.addEventListener('click', () => resetCube());
+ui.reset.addEventListener('click', () => { endSession(); resetCube(); });
 ui.share.addEventListener('click', async () => {
   const url = new URL(location.href);
   url.search = '';
@@ -415,6 +420,7 @@ function loadAlg(setup) {
     resetCube({ keepAlg: true });
     applyInstant(moves.slice().reverse().map(inverse));
     state.history = moves.slice().reverse().map(inverse);
+    state.base = state.history.length;
   } else {
     clearQueue();
   }
@@ -424,7 +430,7 @@ function loadAlg(setup) {
   render();
 }
 ui.algApply.addEventListener('click', () => loadAlg(false));
-ui.algSetup.addEventListener('click', () => loadAlg(true));
+ui.algSetup.addEventListener('click', () => { endSession(); loadAlg(true); });
 ui.algInput.addEventListener('keydown', e => { if (e.key === 'Enter') loadAlg(false); });
 ui.algInput.addEventListener('input', () => { ui.algError.hidden = true; });
 
@@ -444,6 +450,118 @@ ui.algStart.addEventListener('click', () => {
 ui.algPlay.addEventListener('click', () => {
   if (algBusy()) return;
   for (let i = state.algIndex; i < state.alg.length; i++) enqueue(state.alg[i], { algTo: i + 1 });
+});
+
+/* ---------- Practice by case ----------
+   Pick a case (or a random one from a group). The cube is set up so that the case's formula solves it.
+   Random cases also get a random top-layer turn, so you practise spotting the case from any side.
+   Hints come in three steps: the case name, how to think about it, then the formula. */
+const CASES = {};
+CASE_GROUPS.forEach(g => g.cases.forEach(c => { CASES[c.id] = { ...c, group: g }; }));
+const caseUi = {
+  select: $('simCase'), card: $('simCaseCard'), group: $('simCaseGroup'), name: $('simCaseName'),
+  setup: $('simCaseSetup'), steps: $('simCaseSteps'), hint: $('simHint'), hintLabel: $('simHintLabel'),
+  redo: $('simCaseRedo'), next: $('simCaseNext')
+};
+CASE_GROUPS.forEach(g => {
+  const og = document.createElement('optgroup');
+  og.label = g.title;
+  const r = document.createElement('option');
+  r.value = 'random:' + g.id;
+  r.textContent = 'Ngẫu nhiên trong nhóm này';
+  og.append(r);
+  g.cases.forEach(c => {
+    const o = document.createElement('option');
+    o.value = 'case:' + c.id;
+    o.textContent = c.label;
+    og.append(o);
+  });
+  caseUi.select.append(og);
+});
+
+let session = null; // { c, random, k, hint }
+const q4 = mv => (mv.quarters === -1 ? 3 : mv.quarters);
+const fromQ = (letter, q) => (q === 1 ? makeMove(letter, 1, false) : q === 2 ? makeMove(letter, 2, false) : makeMove(letter, 1, true));
+
+function solutionFor(c, k) {
+  const alg = parseAlg(c.moves);
+  if (!k) return alg;
+  const lead = fromQ('U', (4 - k) % 4);
+  if (alg.length && alg[0].letter === 'U') {
+    const q = (q4(lead) + q4(alg[0])) % 4;
+    return q ? [fromQ('U', q), ...alg.slice(1)] : alg.slice(1);
+  }
+  return [lead, ...alg];
+}
+function setupSession() {
+  const { c, k } = session;
+  resetCube();
+  const sol = solutionFor(c, k);
+  applyInstant(sol.slice().reverse().map(inverse));
+  state.timer = 'ready';
+  state.base = 0;
+  if (session.hint >= 3) { state.alg = sol; state.algIndex = 0; }
+  dirty = true;
+  renderCase();
+  render();
+}
+function startCase(c, random) {
+  session = { c, random, k: random ? Math.floor(Math.random() * 4) : 0, hint: random ? 0 : 3 };
+  caseUi.select.value = (random ? 'random:' + c.group.id : 'case:' + c.id);
+  setupSession();
+}
+function endSession() {
+  session = null;
+  caseUi.select.value = '';
+  renderCase();
+}
+function renderCase() {
+  caseUi.card.hidden = !session;
+  if (!session) return;
+  const { c, hint } = session;
+  caseUi.group.textContent = c.group.title;
+  caseUi.name.textContent = hint >= 1 ? c.label : 'Tình huống chưa lộ tên';
+  caseUi.setup.textContent = hint >= 1
+    ? c.setup
+    : 'Tự nhìn khối và thử giải. Bí thì bấm Gợi ý: lần 1 cho biết tên tình huống, lần 2 cho cách nghĩ, lần 3 cho công thức.';
+  caseUi.steps.hidden = hint < 2 || !c.steps.length;
+  caseUi.steps.innerHTML = c.steps.map(t => `<li>${t.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]))}</li>`).join('');
+  caseUi.hint.hidden = hint >= 3;
+  caseUi.hintLabel.textContent = hint === 0 ? 'Gợi ý' : hint === 1 ? 'Gợi ý cách nghĩ' : 'Xem công thức';
+}
+caseUi.select.addEventListener('change', () => {
+  const v = caseUi.select.value;
+  if (!v) { endSession(); return; }
+  const [kind, id] = v.split(':');
+  if (kind === 'random') {
+    const g = CASE_GROUPS.find(x => x.id === id);
+    startCase({ ...g.cases[Math.floor(Math.random() * g.cases.length)], group: g }, true);
+  } else {
+    startCase(CASES[id], false);
+  }
+});
+caseUi.hint.addEventListener('click', () => {
+  if (!session) return;
+  session.hint += 1;
+  if (session.hint >= 3) {
+    setupSession();
+    toast('Khối đã về đầu tình huống. Đi từng nước theo công thức bên dưới.');
+  } else {
+    renderCase();
+  }
+});
+caseUi.redo.addEventListener('click', () => { if (session) setupSession(); });
+caseUi.next.addEventListener('click', () => {
+  if (!session) return;
+  const g = session.c.group;
+  if (session.random) {
+    let pick;
+    do { pick = g.cases[Math.floor(Math.random() * g.cases.length)]; } while (g.cases.length > 1 && pick.id === session.c.id);
+    startCase({ ...pick, group: g }, true);
+  } else {
+    const i = g.cases.findIndex(x => x.id === session.c.id);
+    startCase(CASES[g.cases[(i + 1) % g.cases.length].id], false);
+  }
 });
 
 /* ---------- Keyboard ---------- */
@@ -563,7 +681,9 @@ if (params.get('state')) {
   applyInstant(moves);
   state.history = moves;
 }
-if (params.get('alg')) {
+if (params.get('case') && CASES[params.get('case')]) {
+  startCase(CASES[params.get('case')], params.get('random') === '1');
+} else if (params.get('alg')) {
   ui.algInput.value = params.get('alg');
   loadAlg(params.get('setup') === '1');
   if (params.get('from') && $('simFrom')) {

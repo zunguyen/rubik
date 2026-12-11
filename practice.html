@@ -52,21 +52,25 @@
           <p class="sim-mono" id="simScrambleText"></p>
         </div>
 
-        <div class="sim-block">
-          <h2>Nước đã xoay</h2>
-          <p class="sim-mono is-empty" id="simHistory">Các nước bạn xoay sẽ hiện ở đây.</p>
-        </div>
-
-        <div class="sim-block">
-          <h2><label for="simAlg">Công thức</label></h2>
-          <div class="sim-alg-row">
-            <input id="simAlg" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="R U R′ U′">
-            <button type="button" class="btn" id="simAlgApply">Áp dụng</button>
+        <div class="sim-block sim-cases">
+          <h2><label for="simCase">Tập theo tình huống</label></h2>
+          <select id="simCase" class="sim-select">
+            <option value="">Chọn một tình huống…</option>
+          </select>
+          <div class="sim-case" id="simCaseCard" hidden>
+            <p class="sim-case-group" id="simCaseGroup"></p>
+            <p class="sim-case-name" id="simCaseName"></p>
+            <p class="sim-case-setup" id="simCaseSetup"></p>
+            <ol class="sim-case-steps" id="simCaseSteps" hidden></ol>
+            <div class="sim-case-actions">
+              <button type="button" class="btn" id="simHint"><span class="i i-bulb" aria-hidden="true"></span><span id="simHintLabel">Gợi ý</span></button>
+              <button type="button" class="btn" id="simCaseRedo"><span class="i i-reset" aria-hidden="true"></span>Làm lại</button>
+              <button type="button" class="btn" id="simCaseNext"><span class="i i-next" aria-hidden="true"></span>Tình huống khác</button>
+            </div>
           </div>
-          <p class="sim-error" id="simAlgError" hidden></p>
-          <button type="button" class="link-btn" id="simAlgSetup">Tạo tình huống mà công thức này giải được</button>
 
           <div class="sim-player" id="simPlayer" hidden>
+            <p class="sim-player-label">Công thức</p>
             <div class="sim-moves" id="simAlgMoves"></div>
             <div class="sim-player-row">
               <button type="button" class="icon-btn" id="simAlgStart" aria-label="Về đầu công thức" title="Về đầu công thức"><span class="i i-first" aria-hidden="true"></span></button>
@@ -77,6 +81,21 @@
             </div>
           </div>
         </div>
+
+        <div class="sim-block">
+          <h2>Nước đã xoay</h2>
+          <p class="sim-mono is-empty" id="simHistory">Các nước bạn xoay sẽ hiện ở đây.</p>
+        </div>
+
+        <details class="sim-help" id="simCustom">
+          <summary>Tự nhập công thức</summary>
+          <div class="sim-alg-row">
+            <input id="simAlg" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="R U R′ U′" aria-label="Công thức">
+            <button type="button" class="btn" id="simAlgApply">Áp dụng</button>
+          </div>
+          <p class="sim-error" id="simAlgError" hidden></p>
+          <button type="button" class="link-btn" id="simAlgSetup">Tạo tình huống mà công thức này giải được</button>
+        </details>
 
         <details class="sim-help">
           <summary>Phím tắt và ký hiệu</summary>

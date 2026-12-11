@@ -119,7 +119,11 @@
       const title = (document.querySelector('.practice-board .lesson-top h2') || {}).textContent || '';
       const caseName = (document.querySelector('#cases .active') || document.getElementById('f2lPickerValue') || {}).textContent || '';
       const from = [title.trim(), caseName.trim()].filter(Boolean).join(' · ');
-      location.href = 'practice.html?' + new URLSearchParams({ alg: moves.join(' '), setup: '1', from });
+      let id = '';
+      try { id = (current.cases[caseIndex] || {}).id || ''; } catch (err) { id = ''; }
+      const query = { alg: moves.join(' '), setup: '1', from };
+      if (id) query.case = id;
+      location.href = 'practice.html?' + new URLSearchParams(query);
     });
     controls.insertBefore(try3d, guide);
   }
