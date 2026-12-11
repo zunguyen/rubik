@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luyện tập Rubik 3D · Rubik Interactive</title>
+<meta name="description" content="Tự xoay khối Rubik 3x3 trong trình duyệt: kéo để xoay tầng, xáo trộn, bấm giờ, dán công thức và đi từng nước.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/sim.css">
+</head>
+<body>
+<div class="sim-shell">
+  <header class="sim-header">
+    <a class="sim-brand" href="index.html">RUBIK</a>
+    <a class="sim-back" href="index.html">Về bài học</a>
+  </header>
+
+  <main class="sim-main">
+    <div class="sim-top">
+      <nav class="sim-crumb" aria-label="Đường dẫn"><a href="index.html">Bài học</a><span aria-hidden="true">›</span><span class="here">Luyện tập</span></nav>
+      <h1>Luyện tập tự do</h1>
+      <p id="simFrom" class="sim-from" hidden></p>
+    </div>
+
+    <div class="sim-layout">
+      <section class="sim-stage" id="simStage" aria-label="Khối Rubik 3D">
+        <div class="sim-canvas" id="simCanvas"></div>
+        <div class="sim-stage-top">
+          <div class="sim-stats" aria-live="polite">
+            <span><strong id="simCount">0</strong> nước</span>
+            <span class="dot" aria-hidden="true">·</span>
+            <span id="simTime">—</span>
+          </div>
+          <button type="button" class="icon-btn" id="simView" aria-label="Về góc nhìn ban đầu" title="Về góc nhìn ban đầu"><span class="i i-view" aria-hidden="true"></span></button>
+        </div>
+        <p class="sim-hint">Kéo một tầng để xoay · kéo ra ngoài khối để đổi góc nhìn</p>
+        <div class="sim-toast" id="simToast" role="status" hidden></div>
+      </section>
+
+      <aside class="sim-panel">
+        <div class="sim-actions">
+          <button type="button" class="btn btn-primary" id="simScramble"><span class="i i-shuffle" aria-hidden="true"></span>Xáo trộn</button>
+          <button type="button" class="btn" id="simUndo"><span class="i i-undo" aria-hidden="true"></span>Hoàn tác</button>
+          <button type="button" class="btn" id="simReset"><span class="i i-reset" aria-hidden="true"></span>Đặt lại</button>
+          <button type="button" class="btn" id="simShare"><span class="i i-link" aria-hidden="true"></span>Chia sẻ</button>
+        </div>
+
+        <div class="sim-block" hidden>
+          <h2>Đề xáo trộn</h2>
+          <p class="sim-mono" id="simScrambleText"></p>
+        </div>
+
+        <div class="sim-block">
+          <h2>Nước đã xoay</h2>
+          <p class="sim-mono is-empty" id="simHistory">Các nước bạn xoay sẽ hiện ở đây.</p>
+        </div>
+
+        <div class="sim-block">
+          <h2><label for="simAlg">Công thức</label></h2>
+          <div class="sim-alg-row">
+            <input id="simAlg" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="R U R′ U′">
+            <button type="button" class="btn" id="simAlgApply">Áp dụng</button>
+          </div>
+          <p class="sim-error" id="simAlgError" hidden></p>
+          <button type="button" class="link-btn" id="simAlgSetup">Tạo tình huống mà công thức này giải được</button>
+
+          <div class="sim-player" id="simPlayer" hidden>
+            <div class="sim-moves" id="simAlgMoves"></div>
+            <div class="sim-player-row">
+              <button type="button" class="icon-btn" id="simAlgStart" aria-label="Về đầu công thức" title="Về đầu công thức"><span class="i i-first" aria-hidden="true"></span></button>
+              <button type="button" class="icon-btn" id="simAlgPrev" aria-label="Lùi một nước" title="Lùi một nước"><span class="i i-prev" aria-hidden="true"></span></button>
+              <span class="sim-pos" id="simAlgPos">0/0</span>
+              <button type="button" class="icon-btn" id="simAlgNext" aria-label="Tiến một nước" title="Tiến một nước"><span class="i i-next" aria-hidden="true"></span></button>
+              <button type="button" class="icon-btn" id="simAlgPlay" aria-label="Chạy hết công thức" title="Chạy hết công thức"><span class="i i-play" aria-hidden="true"></span></button>
+            </div>
+          </div>
+        </div>
+
+        <details class="sim-help">
+          <summary>Phím tắt và ký hiệu</summary>
+          <ul>
+            <li>Phím <kbd>U</kbd> <kbd>R</kbd> <kbd>F</kbd> <kbd>D</kbd> <kbd>L</kbd> <kbd>B</kbd> xoay mặt Trên, Phải, Trước, Dưới, Trái, Sau theo chiều kim đồng hồ khi nhìn thẳng vào mặt đó.</li>
+            <li>Giữ <kbd>Shift</kbd> để xoay ngược chiều, ví dụ Shift+R là R′.</li>
+            <li><kbd>M</kbd> <kbd>E</kbd> <kbd>S</kbd> xoay tầng giữa. <kbd>X</kbd> <kbd>Y</kbd> <kbd>Z</kbd> xoay cả khối.</li>
+            <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> hoặc <kbd>⌘</kbd>+<kbd>Z</kbd> để hoàn tác.</li>
+            <li>Đồng hồ chạy từ nước đầu tiên sau khi xáo trộn và dừng khi khối được giải xong.</li>
+          </ul>
+        </details>
+      </aside>
+    </div>
+  </main>
+  <footer class="sim-footer">Khối 3D dùng three.js (MIT).</footer>
+</div>
+<script type="module" src="assets/sim3d.js"></script>
+</body>
+</html>

@@ -1,5 +1,13 @@
 # Rubik Interactive
 
+## v1.21.0 — Trang Luyện tập với khối Rubik 3D
+
+- Trang mới practice.html: khối 3D (three.js) kéo một tầng để xoay, kéo ra ngoài khối để đổi góc nhìn, nhấp đúp để về góc nhìn ban đầu.
+- Bàn phím: U R F D L B, M E S, X Y Z; giữ Shift để xoay ngược; Ctrl/⌘+Z để hoàn tác.
+- Xáo trộn 20 nước, Hoàn tác, Đặt lại, Chia sẻ liên kết giữ đúng trạng thái khối. Đếm nước và bấm giờ, tự dừng khi giải xong.
+- Ô công thức: Áp dụng để đi từng nước (về đầu, lùi, tiến, chạy hết); "Tạo tình huống" đặt khối vào đúng tình huống mà công thức giải được.
+- Mỗi bài học có nút "Tự xoay trên khối 3D" mở trang này với công thức của tình huống đang xem. Mục Luyện tập tự do trong menu mở trang này.
+
 ## v1.20.2 — Sửa icon và tab trên điện thoại
 
 - Icon ⟲ (về đầu) nằm giữa nút, không lệch lên trên nữa.

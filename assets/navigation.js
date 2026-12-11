@@ -50,15 +50,11 @@
   select.before(switcher);
 
   function openPractice() {
-    if (menu.open) menu.close();
-    if (typeof setMode === 'function') setMode('practice');
-    if (typeof renderNav === 'function') renderNav();
-    sync();
-    window.scrollTo({ top: 0 });
+    location.href = 'practice.html';
   }
   const tools = el('div', 'nav-tools');
   tools.append(el('div', 'step-group', 'Công cụ'));
-  const practiceRow = el('button', 'nav-tool', '<strong>Luyện tập tự do</strong><span>Tự xoay, xáo trộn, hoàn tác</span>');
+  const practiceRow = el('button', 'nav-tool', '<strong>Luyện tập tự do</strong><span>Khối 3D: kéo để xoay, xáo trộn, bấm giờ</span>');
   practiceRow.type = 'button';
   practiceRow.addEventListener('click', openPractice);
   tools.append(practiceRow);
@@ -112,6 +108,20 @@
     guide.textContent = 'Xem thêm hướng dẫn';
     guide.classList.add('guide-link');
     controls.append(guide);
+
+    /* Open this formula on the 3D cube, set up so the formula solves it */
+    const try3d = el('a', 'try3d-link', 'Tự xoay trên khối 3D');
+    try3d.href = 'practice.html';
+    try3d.addEventListener('click', e => {
+      const moves = [...document.querySelectorAll('.board-turns .direct-move')].map(b => b.textContent.trim()).filter(Boolean);
+      if (!moves.length) return;
+      e.preventDefault();
+      const title = (document.querySelector('.practice-board .lesson-top h2') || {}).textContent || '';
+      const caseName = (document.querySelector('#cases .active') || document.getElementById('f2lPickerValue') || {}).textContent || '';
+      const from = [title.trim(), caseName.trim()].filter(Boolean).join(' · ');
+      location.href = 'practice.html?' + new URLSearchParams({ alg: moves.join(' '), setup: '1', from });
+    });
+    controls.insertBefore(try3d, guide);
   }
 
   /* Case tabs: show what fits, put the rest under "Xem thêm" */
