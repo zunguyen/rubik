@@ -1,5 +1,16 @@
 # Rubik Interactive
 
+## v1.17.0 — Sắp xếp lại điều hướng
+
+- Mỗi bước có một tên duy nhất, giống nhau ở menu, tiêu đề bài và Tra cứu nhanh.
+- Menu chia nhóm: Nền tảng, Tầng dưới, Tầng giữa, Tầng trên (Cách 1) và Nền tảng, Cross, F2L, OLL, PLL (Cách 2). Bước đã xem có dấu ✓.
+- Đầu bài có đường dẫn, ví dụ "CFOP › F2L · Bước 2 / 6".
+- Cuối bài có thanh luôn hiện: bài trước, các chấm bước, nút "Bài sau" ghi tên bài kế tiếp. Xong Cách 1 có nút học tiếp CFOP.
+- Màn hình dưới 1100px: nút ở đầu trang cho biết đang ở bước nào, bấm vào để mở menu.
+- Luyện tập tự do và Tra cứu nhanh nằm ở cuối menu, mục Công cụ.
+- Các chặng của mẫu F2L hiện thành bước đánh số nối bằng mũi tên, đặt ngay trên công thức.
+- Nút tình huống không còn bị che: màn hình rộng xuống hàng, điện thoại vuốt ngang và ghi rõ số mẫu.
+
 ## v1.16.7
 
 - Hiện các cách giải thành nút chọn trong menu thay cho danh sách thả xuống. Trên màn hình rộng, menu nằm cố định bên trái. Thêm bài Hiểu khối Rubik vào danh sách bước. Dòng dưới tên trang hiện cách giải đang học.

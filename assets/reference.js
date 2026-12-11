@@ -44,7 +44,7 @@ function initializeRubikReference({ getContext, openLesson, describeMove, format
           : formulas.map(([formula, label]) => `<div>${formulas.length > 1 ? escapeHTML(label) + ' · ' : ''}<code class="pattern-formula">${formatFormula(formula)}</code></div>`).join('');
         const current = step.id === stepId;
         const stageHeading = step.stage && step.stage !== steps[index - 1]?.stage
-          ? `<h3 class="reference-stage">${escapeHTML(step.stage)} · Mặt vàng và hàng trên</h3>` : '';
+          ? `<h3 class="reference-stage">${escapeHTML(step.stage)}</h3>` : '';
         return `${stageHeading}<div class="reference-row${current ? ' is-current' : ''}${step.id === 'f2l' ? ' reference-row--f2l' : ''}">
           <div>
             <button class="reference-lesson" type="button" data-lesson="${index}"${current ? ' aria-current="step"' : ''}>${index}. ${escapeHTML(step.short)}</button>
