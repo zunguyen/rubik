@@ -45,53 +45,47 @@ const f2lReadingLinks = `<p>Đọc thêm <a href="https://kubixel.com/en/academy
 
 const f2lFormulaGroups = [
   {
-    formula: "U' R U R'",
-    cue: 'U′ căn góc. R U R′ giấu góc, dời cạnh rồi trả góc.',
+    title: 'Đã ghép đúng · lắp cả cặp',
+    cue: 'Hai viên chạm nhau và khớp cả hai màu. Mở khe, đưa cặp vào rồi đóng khe.',
     examples: [
-      ['f2l-front-back', 'Ghép ngay khi trả góc', 0, 4],
-      ['f2l-side-different-left', 'Căn lại trước khi ghép', 0, 4]
+      ['f2l-basic-right', 'Cặp chờ bên trái. Mở khe phải rồi đưa cả cặp sang phải.', 0, 3],
+      ['f2l-basic-left', 'Cặp chờ bên phải. Mở khe trái rồi đưa cả cặp sang trái.', 0, 3],
+      ['f2l-paired', 'Cặp đang vướng mặt phải. Dời cả cặp bằng U rồi mới mở khe.', 0, 4]
     ]
   },
   {
-    formula: "R U R' / L' U' L",
-    cue: 'Cạnh đã chờ ở mép sau. Mở khe để ghép, xoay tầng trên đưa cặp về, rồi hạ xuống.',
+    title: 'Cạnh đã chờ đúng chỗ · ghép một nước',
+    cue: 'Tưởng tượng nước mở khe. Nếu góc sẽ đến sát cạnh và hai màu khớp, xoay để ghép ngay.',
     examples: [
-      ['f2l-side', 'Ghép và lắp bên phải', 0, 3],
-      ['f2l-basic-join-left', 'Ghép và lắp bên trái', 0, 3],
-      ['f2l-trapped', 'Lấy cạnh lên trước, rồi ghép và lắp', 4, 3],
-      ['f2l-split', 'Tách hai viên trước, rồi ghép và lắp', 4, 3]
+      ['f2l-side', 'Mở mặt phải bằng R. Góc đi ra sau, cạnh giữa mép sau đứng yên.', 0, 3],
+      ['f2l-basic-join-left', 'Mở mặt trái bằng L′. Góc đi ra sau, cạnh giữa mép sau đứng yên.', 0, 3]
     ]
   },
   {
-    formula: "U' R U2 R'",
-    cue: 'Cùng cách giấu góc bằng R. Cạnh phải đi nửa vòng ở nhịp giữa.',
-    examples: [['f2l-front-left', 'Ghép cặp khi cạnh ở mép trái', 0, 4]]
-  },
-  {
-    formula: "U F' U2 F",
-    cue: 'Căn bằng U, giấu một viên bằng F′, dời viên kia nửa vòng rồi trả mặt trước.',
+    title: 'Cất góc để dời riêng cạnh',
+    cue: 'Hai ô trên cùng màu và hai viên còn rời nhau? Nhìn màu bên hông của góc để biết cạnh phải chờ ở mép nào khi góc trở lên.',
     examples: [
-      ['f2l-side-same-back', 'Giấu góc · lặp cùng cụm để lắp', 0, 4],
-      ['f2l-front-turn', 'Giấu cạnh', 0, 4]
+      ['f2l-front-back', 'Sau khi cất góc, cạnh ở mép trái. Đích là mép sau, cách một nấc U.', 0, 4],
+      ['f2l-front-left', 'Cùng đích là mép sau. Cạnh đang ở mép trước nên cần U2.', 0, 4],
+      ['f2l-side-same-back', 'Cất bằng F′. Cạnh ở mép phải, cần sang mép trái nên dùng U2.', 0, 4],
+      ['f2l-side-different-left', 'Hai ô trên khác màu. Cất góc để căn lại. Sau khi trả góc, thêm U để đưa cạnh ra mép sau chờ.', 0, 4]
     ]
   },
   {
-    formula: "U R U2 R'",
-    cue: 'Căn bằng U, giấu cạnh bằng R, dời góc nửa vòng rồi trả mặt phải.',
-    examples: [['f2l-up', 'Trắng ngửa, cạnh ở mép sau', 0, 4]]
-  },
-  {
-    formula: "U R U R'",
-    cue: 'Căn cạnh sang phải, giấu cạnh rồi dời góc để chuẩn bị ghép.',
-    examples: [['f2l-different', 'Căn hai viên trước khi ghép ở mép trước', 0, 4]]
-  },
-  {
-    formula: "R U' R' / L' U L / U R U' R'",
-    cue: 'Cặp đã ghép đúng. Mở khe, đưa cả cặp vào rồi đóng khe.',
+    title: 'Cất cạnh để dời riêng góc',
+    cue: 'Nếu ô trắng ngửa lên, căn cạnh với tâm cùng màu, cất cạnh xuống rồi đưa góc tới ngay trên cạnh đang cất.',
     examples: [
-      ['f2l-basic-right', 'Lắp bên phải', 0, 3],
-      ['f2l-basic-left', 'Lắp bên trái', 0, 3],
-      ['f2l-paired', 'Dời cặp ra trước khi mở khe · Sexy Move ngược', 0, 4]
+      ['f2l-up', 'Cạnh vào mặt phải. Cất bằng R, đưa góc tới chỗ đón rồi trả bằng R′.', 0, 4],
+      ['f2l-front-turn', 'Cạnh vào mặt trước. Cất bằng F′, đưa góc tới chỗ đón rồi trả bằng F.', 0, 4],
+      ['f2l-different', 'Hai ô trên khác màu. Cất cạnh một nhịp để đổi chỗ góc so với cạnh, rồi mới ghép.', 0, 4]
+    ]
+  },
+  {
+    title: 'Đưa về thế quen',
+    cue: 'Lấy viên bị kẹt lên hoặc tách hai viên dính sai. Sau đó nhìn lại vị trí của góc và cạnh.',
+    examples: [
+      ['f2l-trapped', 'Lấy cạnh lên và căn góc. Cạnh chờ ở mép sau rồi mới ghép.', 4, 3],
+      ['f2l-split', 'Cất cạnh để tách hai viên, rồi căn về thế cạnh ở mép sau.', 4, 3]
     ]
   }
 ];
@@ -109,11 +103,12 @@ function setupF2LBoard({ trigger, dialog, list, pair, onChoose, escape }) {
 
   function renderFormulas(step, example) {
     const moves = tokens => escape(displayTurn(tokens.join(' ')));
-    return f2lFormulaGroups.map(({ formula, cue, examples }) => {
+    const principle = '<p class="f2l-formula-cue">Khi cả hai viên nằm trên tầng trên, xoay U kéo cả hai đi cùng nhau. Muốn dời riêng một viên, tạm cất viên kia. Nhìn ô đích để chọn U, U′ hay U2.</p>';
+    return principle + f2lFormulaGroups.map(({ title, cue, examples }) => {
       const open = examples.some(([id]) => id === example.id);
       return `<details class="f2l-formula-group"${open ? ' open' : ''}>
         <summary>
-          <span class="f2l-formula-title">${formula.split(' / ').map(part => `<code>${escape(displayTurn(part))}</code>`).join('')}</span>
+          <span class="f2l-formula-title">${escape(title)}</span>
           <span class="f2l-formula-cue">${escape(cue)}</span>
         </summary>
         <div class="f2l-formula-examples">${examples.map(([id, role, start, length]) => {
@@ -125,7 +120,7 @@ function setupF2LBoard({ trigger, dialog, list, pair, onChoose, escape }) {
           return `<button type="button" data-sample="${index}" aria-current="${sample === example}">
             <span class="f2l-formula-case">${escape(sample.label)}</span>
             <small>${escape(role)}</small>
-            ${lead || tail ? `<code>${lead} <strong>${shared}</strong> ${tail}</code>` : ''}
+            <code>${lead} <strong>${shared}</strong> ${tail}</code>
           </button>`;
         }).join('')}</div>
       </details>`;
