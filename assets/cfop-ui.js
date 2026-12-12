@@ -96,7 +96,8 @@ function setupF2LBoard({ trigger, dialog, list, pair, onChoose, escape }) {
           return `<button type="button" data-sample="${index}" aria-current="${sample === example}">
             <svg viewBox="51 21 238 238" aria-hidden="true">${drawing}</svg>
             <span>${escape(sample.label)}</span>
-            ${nextAction[id] ? `<small>${escape(nextAction[id])}</small>` : `<code>${escape(displayTurn(sample.moves.join(' ')))}</code>`}</button>`;
+            <code>${escape(displayTurn(sample.moves.join(' ')))}</code>
+            ${nextAction[id] ? `<small>${escape(nextAction[id])}</small>` : ''}</button>`;
         }).join('')}</div></section>`).join('');
     },
     markTargets(marks, turn, example) {
