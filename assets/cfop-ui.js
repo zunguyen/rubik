@@ -109,17 +109,27 @@ function setupF2LBoard({ trigger, dialog, list, pair, onChoose, escape }) {
 
   function renderFormulas(step, example) {
     const moves = tokens => escape(displayTurn(tokens.join(' ')));
-    return f2lFormulaGroups.map(({ formula, cue, examples }) => `<section class="f2l-example-section">
-      <h3><code>${escape(displayTurn(formula))}</code></h3><p>${escape(cue)}</p>
-      <div class="f2l-formula-examples">${examples.map(([id, role, start, length]) => {
-        const index = step.cases.findIndex(candidate => candidate.id === id);
-        const sample = step.cases[index];
-        return `<button type="button" data-sample="${index}" aria-current="${sample === example}">
-          <strong>${escape(sample.label)}</strong>
-          <small>${escape(role)}</small>
-          <code>${moves(sample.moves.slice(0, start))} <mark>${moves(sample.moves.slice(start, start + length))}</mark> ${moves(sample.moves.slice(start + length))}</code>
-        </button>`;
-      }).join('')}</div></section>`).join('');
+    return f2lFormulaGroups.map(({ formula, cue, examples }) => {
+      const open = examples.some(([id]) => id === example.id);
+      return `<details class="f2l-formula-group"${open ? ' open' : ''}>
+        <summary>
+          <span class="f2l-formula-title">${formula.split(' / ').map(part => `<code>${escape(displayTurn(part))}</code>`).join('')}</span>
+          <span class="f2l-formula-cue">${escape(cue)}</span>
+        </summary>
+        <div class="f2l-formula-examples">${examples.map(([id, role, start, length]) => {
+          const index = step.cases.findIndex(candidate => candidate.id === id);
+          const sample = step.cases[index];
+          const lead = moves(sample.moves.slice(0, start));
+          const shared = moves(sample.moves.slice(start, start + length));
+          const tail = moves(sample.moves.slice(start + length));
+          return `<button type="button" data-sample="${index}" aria-current="${sample === example}">
+            <span class="f2l-formula-case">${escape(sample.label)}</span>
+            <small>${escape(role)}</small>
+            ${lead || tail ? `<code>${lead} <strong>${shared}</strong> ${tail}</code>` : ''}
+          </button>`;
+        }).join('')}</div>
+      </details>`;
+    }).join('');
   }
 
   list.addEventListener('click', event => {

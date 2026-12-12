@@ -548,33 +548,82 @@
 .f2l-view-options {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 4px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
 }
-.f2l-view-options button,
-.f2l-formula-examples button {
-  padding: 7px 10px;
+.f2l-view-options button {
+  min-height: 44px;
+  padding: 6px 10px;
+  color: var(--muted);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
 }
-.f2l-view-options button[aria-pressed="true"],
-.f2l-formula-examples button[aria-current="true"] {
+.f2l-view-options button[aria-pressed="true"] {
   color: var(--accent);
-  border-color: var(--accent);
-  background: var(--accent-soft);
+  border-bottom-color: var(--accent);
+  font-weight: 650;
+}
+.f2l-formula-group {
+  border-bottom: 1px solid var(--line);
+}
+.f2l-formula-group summary,
+.f2l-formula-examples button {
+  position: relative;
+  display: grid;
+  width: 100%;
+  gap: 4px;
+  padding: 11px 26px 11px 8px;
+  text-align: start;
+  cursor: pointer;
+}
+.f2l-formula-group summary { list-style: none; }
+.f2l-formula-group summary::-webkit-details-marker { display: none; }
+.f2l-formula-group summary::after,
+.f2l-formula-examples button::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 10px;
+  top: 19px;
+  width: 7px;
+  height: 7px;
+  border-inline-end: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+.f2l-formula-group[open] summary::after { transform: rotate(225deg); }
+.f2l-formula-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.f2l-formula-title code { white-space: nowrap; }
+.f2l-formula-cue {
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.4;
 }
 .f2l-formula-examples {
-  display: grid;
-  gap: 6px;
+  margin: 0 4px 8px 8px;
+  border-inline-start: 1px solid var(--line);
 }
 .f2l-formula-examples button {
-  display: grid;
   justify-items: start;
   gap: 2px;
-  text-align: start;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
-.f2l-formula-examples small { color: var(--muted); }
-.f2l-formula-examples mark {
-  background: var(--accent-soft);
-  color: var(--accent);
-  border-radius: 4px;
-  padding: 1px 3px;
-  white-space: nowrap;
-}
+.f2l-formula-examples button + button { border-top: 1px solid var(--line); }
+.f2l-formula-examples button::after { transform: rotate(-45deg); }
+.f2l-formula-examples button[aria-current="true"],
+.f2l-formula-examples button:hover { background: var(--accent-soft); }
+.f2l-formula-case { font-weight: 600; }
+.f2l-formula-examples small,
+.f2l-formula-examples code { color: var(--muted); }
+.f2l-formula-examples code strong { color: var(--accent); }
