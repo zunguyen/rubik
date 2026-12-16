@@ -63,10 +63,9 @@ html body .menu-close { width: 40px; padding: 0; }
 html body .pattern-formula span { background: var(--soft); border-color: var(--line); }
 html body .memory-tip, html body .board-notes .note { background: var(--soft); }
 html body #f2lExampleList button { border-color: var(--line); border-radius: var(--radius); box-shadow: none; }
-html body #f2lExampleList button[aria-pressed="true"],
-html body #f2lExampleList button.active { border-color: var(--ink); background: var(--soft); }
-html body .f2l-view-options button { min-height: 36px; border: 0; border-radius: 10px; background: var(--paper); box-shadow: var(--lift); color: var(--ink); font-size: 14px; }
-html body .f2l-view-options button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+html body #f2lExampleList button[aria-current="true"] { border-color: var(--ink); background: var(--soft); }
+html body #f2lFacing button { min-height: 42px; border: 0; border-radius: 10px; background: var(--paper); box-shadow: var(--lift); color: var(--ink); font-size: 14px; }
+html body #f2lFacing button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 html body .reference-row.is-current { background: var(--soft); }
 
 /* ---------- Lesson body: cube card left, formula right ---------- */
@@ -372,7 +371,7 @@ html body .practice-board .viewtools button,
 html body .board-turns button.direct-move,
 html body #directManual button,
 html body #practiceControls button,
-html body .f2l-view-options button {
+html body #f2lFacing button {
   border: 1px solid var(--line);
   border-radius: 12px;
   box-shadow: var(--control);
@@ -530,3 +529,15 @@ html body .board-controls .try3d-link::before {
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2 3 7v10l9 5 9-5V7z'/%3E%3Cpath d='M3 7l9 5 9-5M12 12v10'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 @media (hover: hover) { html body .board-controls .try3d-link:hover { background: #faf9f5; } }
+
+/* Keep the picker aligned with the lesson controls and dialog gutters. */
+#f2lExamples .guide-header,
+#f2lExamples .guide-body { padding-inline: clamp(16px, 4vw, 24px); }
+#f2lExamples .f2l-orient,
+#f2lExamples #f2lExampleList p { font: 400 14px/1.5 var(--sans); margin: 0 0 12px; }
+#f2lExamples #f2lFacing { gap: 8px; margin-block: 16px; }
+#f2lExamples .f2l-example-section { margin-block: 24px 0; }
+#f2lExamples .f2l-example-section h3 { font: 600 16px/1.4 var(--sans); margin-bottom: 4px; }
+#f2lExamples .f2l-examples button { font: 500 14px/20px var(--sans); }
+#f2lExamples .f2l-examples code { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+#f2lExamples button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
