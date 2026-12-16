@@ -52,10 +52,10 @@ function f2lHeading(sample) {
 
 function f2lDiagram(step, sample, state, turn, only = '') {
   const marks = focusFor(step, sample, state, turn);
-  const tiles = state.map(tile => {
+  const tiles = only ? state.map(tile => {
     const kind = marks.get(tile.p.join(','));
     return kind && (!only || only === kind) ? tile : { ...tile, c: 'muted' };
-  });
+  }) : state;
   const destination = only ? new Map() : marks;
   if (sample.target && turn === 2) destination.set(sample.target.join(','), 'destination');
   const yaw = sample.slot === 'left' ? -.65 : .65;
