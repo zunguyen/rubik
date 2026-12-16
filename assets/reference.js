@@ -7,20 +7,16 @@ function initializeRubikReference({ getContext, openLesson, describeMove, format
 
   function f2lGroups(step, index) {
     const formula = moves => `<code class="pattern-formula">${formatFormula(moves.join(' '))}</code>`;
-    return F2L_REFERENCE_GROUPS.map(group => {
-      const examples = group.cases.map(([id, cue, splitAt]) => {
-        const caseIndex = step.cases.findIndex(example => example.id === id);
-        const example = step.cases[caseIndex];
-        return { caseIndex, cue, pair: example.moves.slice(0, splitAt), insert: example.moves.slice(splitAt) };
-      });
+    return Object.entries(F2L_PATTERNS).map(([pattern, info]) => {
+      const examples = step.cases.filter(example => example.pattern === pattern);
       return `<section class="reference-f2l-group">
-        <h3>${escapeHTML(group.title)}</h3>
-        ${group.cue ? `<p class="reference-recognition">${escapeHTML(group.cue)}</p>` : ''}
-        ${examples.map(({ caseIndex, cue, pair }) => `<div class="reference-f2l-case">
-          <button class="reference-lesson" type="button" data-lesson="${index}" data-example="${caseIndex}">${escapeHTML(cue)}</button>
-          ${pair.length ? `<div><strong>Ghép</strong> ${formula(pair)}</div>` : ''}
+        <h3>${escapeHTML(info.title)}</h3>
+        <p class="reference-recognition">${escapeHTML(info.rule)}</p>
+        ${examples.map(example => `<div class="reference-f2l-case">
+          <button class="reference-lesson" type="button" data-lesson="${index}" data-example="${step.cases.indexOf(example)}">${escapeHTML(f2lHeading(example))}</button>
+          <div><strong>Ghép</strong> ${formula(example.moves.slice(0, example.pairedAt))}</div>
+          <div><strong>Lắp</strong> ${formula(example.moves.slice(example.pairedAt))}</div>
         </div>`).join('')}
-        <div class="reference-f2l-insert"><strong>${examples.length > 1 ? 'Lắp chung' : 'Lắp'}</strong> ${formula(examples[0].insert)}</div>
       </section>`;
     }).join('');
   }

@@ -1,5 +1,10 @@
 # Rubik Interactive
 
+## v1.23.0
+
+- Tình huống F2L theo hướng ô trắng rồi so màu trên góc và cạnh. Bắt đầu từ hai viên rời nhau.
+- Minh họa đường đi của ô màu, đánh dấu đích và dừng tự chạy khi cần chọn chiều xoay. Dùng chung các mẫu cho bài học và tra cứu nhanh.
+
 ## v1.22.0 — Luyện tập theo tình huống
 
 - Trang Luyện tập có mục "Tập theo tình huống": 41 tình huống lấy từ bài học, chia 6 nhóm (F2L nhét ngay, F2L cần ghép trước, Cơ bản, Tầng trên cơ bản, OLL, PLL).
