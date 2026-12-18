@@ -2,7 +2,7 @@
    - Header: wordmark and a menu button. The menu holds the method switch, the steps and the tools.
    - Case tabs with underline; tabs that do not fit go under "Xem thêm".
    - Cube on a soft card, with Play and Back-to-start as icon buttons in its corner.
-   - Formula on the right, with Lùi and Tiếp under it, and a link to the full guide.
+   - Formula on the right, with lesson navigation below, and a link to the full guide.
    The original #steps list and the original buttons stay the source of truth: this file only moves and restyles them. */
 (function () {
   const $ = id => document.getElementById(id);
@@ -54,7 +54,7 @@
   }
   const tools = el('div', 'nav-tools');
   tools.append(el('div', 'step-group', 'Công cụ'));
-  const practiceRow = el('button', 'nav-tool', '<strong>Luyện tập tự do</strong><span>Khối 3D: kéo để xoay, xáo trộn, bấm giờ</span>');
+  const practiceRow = el('button', 'nav-tool', '<strong>Tự luyện tập</strong><span>Khối 3D: kéo để xoay, xáo trộn, bấm giờ</span>');
   practiceRow.type = 'button';
   practiceRow.addEventListener('click', openPractice);
   tools.append(practiceRow);
@@ -109,23 +109,35 @@
     guide.classList.add('guide-link');
     controls.append(guide);
 
-    /* Open this formula on the 3D cube, set up so the formula solves it */
-    const try3d = el('a', 'try3d-link', 'Tự xoay trên khối 3D');
-    try3d.href = 'practice.html';
-    try3d.addEventListener('click', e => {
-      const moves = [...document.querySelectorAll('.board-turns .direct-move')].map(b => b.textContent.trim()).filter(Boolean);
-      if (!moves.length) return;
-      e.preventDefault();
-      const title = (document.querySelector('.practice-board .lesson-top h2') || {}).textContent || '';
-      const caseName = (document.querySelector('#cases .active') || document.getElementById('f2lPickerValue') || {}).textContent || '';
-      const from = [title.trim(), caseName.trim()].filter(Boolean).join(' · ');
-      let id = '';
-      try { id = (current.cases[caseIndex] || {}).id || ''; } catch (err) { id = ''; }
-      const query = { alg: moves.join(' '), setup: '1', from };
-      if (id) query.case = id;
-      location.href = 'practice.html?' + new URLSearchParams(query);
-    });
-    controls.insertBefore(try3d, guide);
+    // Reuse the lesson buttons so method transitions and focus still work.
+    const pager = $('lessonNavigation');
+    if (pager) {
+      controls.append(pager);
+      const updatePager = () => {
+        const next = pager.querySelector('.lesson-next[data-lesson-target]:not([data-lesson-target="0"]) .lesson-end-label');
+        if (next && next.textContent !== 'Bài tiếp theo') next.textContent = 'Bài tiếp theo';
+      };
+      new MutationObserver(updatePager).observe(pager, { childList: true });
+      updatePager();
+    }
+  }
+
+  const top = $('lessonTop');
+  if (top) {
+    const updateHeading = () => {
+      const crumb = top.querySelector('.lesson-crumb');
+      const title = top.querySelector('h2');
+      if (!crumb || !title || !crumb.querySelector('.crumb-here')) return;
+      const methodName = crumb.firstChild.textContent.trim();
+      const step = crumb.querySelector('.crumb-here').textContent.split('/')[0];
+      const separator = crumb.querySelector('.crumb-sep');
+      crumb.replaceChildren(document.createTextNode(methodName), separator,
+        el('span', 'crumb-here step-name', esc(step)),
+        el('span', 'crumb-here compact-title', esc(title.textContent)));
+      crumb.lastChild.setAttribute('aria-hidden', 'true');
+    };
+    new MutationObserver(updateHeading).observe(top, { childList: true });
+    updateHeading();
   }
 
   /* Case tabs: show what fits, put the rest under "Xem thêm" */
@@ -152,7 +164,7 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
     let fitting = false;
-    const narrow = matchMedia('(max-width: 700px)');
+    const narrow = matchMedia('(max-width: 860px)');
     function fit() {
       if (fitting) return;
       fitting = true;
