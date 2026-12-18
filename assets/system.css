@@ -3,14 +3,14 @@
 
    Colors
    - Near black: text, the active tab underline, and the move being played now.
-   - Pale yellow: only the card behind the cube.
-   - Everything else: warm off-white page, white controls with a soft shadow, thin lines.
+   - Light gray: only the card behind the cube.
+   - Everything else: white page, white controls with a soft shadow, thin lines.
 
    Controls: white, 10px corners, soft shadow, no visible border.
    Text actions (Lùi, Tiếp, Xem thêm hướng dẫn) are plain text with a chevron. */
 
 :root {
-  --bg: #fffdf6;
+  --bg: #ffffff;
   --paper: #ffffff;
   --ink: #111111;
   --muted: #74716a;
@@ -18,7 +18,7 @@
   --line-strong: #dcd8cc;
   --soft: #f3f1ea;
   --hover: rgb(17 17 17 / 5%);
-  --stage: #fffad6;
+  --stage: #e9e9e9;
   --accent: #111111;
   --accent-soft: #f3f1ea;
   --accent-line: #dcd8cc;
@@ -93,7 +93,7 @@ html body .practice-board .viewer .stage {
   border-radius: 32px;
   background: var(--stage);
 }
-html body .practice-board .stage #cube { height: clamp(240px, 34vh, 360px); filter: drop-shadow(0 18px 18px rgb(60 50 10 / 14%)); }
+html body .practice-board .stage #cube { height: clamp(240px, 34vh, 360px); filter: drop-shadow(0 5px 6px rgb(0 0 0 / 7%)); }
 html body .practice-board .viewtools { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0; }
 html body .practice-board .viewtools button {
   min-height: 40px;
@@ -306,9 +306,9 @@ html body .board-turns .board-turn-group.is-pattern { background: transparent; p
 html body .board-turn-scroll { display: none !important; }
 html body .board-round-label { font-size: 13px; font-weight: 600; }
 html body .board-turns button.direct-move { display: inline-grid; place-items: center; min-width: 60px; min-height: 46px; padding: 0 12px; font-size: 17px; }
-/* Bigger cube */
+/* Responsive cube sizing */
 html body .practice-board .stage #cube { height: clamp(260px, calc(100svh - 420px), 400px); }
-@media (max-width: 860px) { html body .practice-board .stage #cube { height: clamp(220px, 62vw, 300px); } }
+@media (max-width: 860px) { html body .practice-board .stage #cube { height: clamp(174px, 54vw, 264px); } }
 @media (max-width: 480px) {
   html body .board-turns, html body .board-turns .board-turn-group { gap: 8px; }
   html body .board-turns button.direct-move { min-width: 50px; min-height: 44px; font-size: 16px; }
@@ -323,8 +323,8 @@ html body .practice-board .stage #cube { height: clamp(260px, calc(100svh - 420p
    Every number below is read from that frame.
    ========================================================= */
 :root {
-  --bg: #fffdf8;
-  --stage: #fffcd7;
+  --bg: #ffffff;
+  --stage: #e9e9e9;
   --ink: #202020;
   --title: #000000;
   --muted: #737373;
@@ -362,8 +362,10 @@ html body .tab-more-item { font-size: 14px; min-height: 36px; }
 
 /* Body: card 710 of 1196, formula column after a 73px gap */
 html body .practice-board .viewer { grid-template-columns: minmax(0, 710fr) minmax(0, 413fr); gap: 73px; }
-html body .practice-board .viewer .stage { min-height: 633px; padding: 31px 40px 25px; border-radius: 28px; background: var(--stage); justify-content: space-between; }
-.stage-actions { top: 31px; right: 40px; gap: 6px; }
+html body .practice-board .viewer .stage { min-height: 0; align-self: start; width: 100%; min-width: 0;
+  padding: 60px 24px 24px; border-radius: 24px; background: var(--stage);
+  justify-content: center; }
+.stage-actions { top: 20px; right: 24px; gap: 6px; }
 
 /* Shared control: white, 1px #e8e8e8, radius 12, shadow 0 1 2 / 5%, Medium 14/20, padding 10 12 */
 html body .stage-actions button,
@@ -382,11 +384,16 @@ html body #f2lFacing button {
 }
 html body .stage-actions button { width: 40px; height: 40px; min-height: 40px; }
 html body .stage-actions button::before { width: 16px; height: 16px; }
-html body .practice-board .viewtools { gap: 7px; }
-html body .practice-board .viewtools button { min-height: 40px; padding: 0 16px; }
+html body .practice-board .viewtools {
+  width: 100%; min-width: 0; flex-wrap: nowrap; justify-content: flex-start;
+  overflow-x: auto; padding: 3px 14px 5px; gap: 8px; scrollbar-width: none;
+}
+html body .practice-board .viewtools button:first-child { margin-inline-start: auto; }
+html body .practice-board .viewtools button:last-child { margin-inline-end: auto; }
+html body .practice-board .viewtools button { flex: none; min-height: 40px; padding: 0 16px; }
 
 /* Formula: heading Semi Bold 16/20, 24 below; keys 56x40, gap 12 */
-html body .practice-board .board-controls { justify-content: flex-start; padding: 132px 0 29px; }
+html body .practice-board .board-controls { justify-content: flex-start; padding: 96px 0 29px; }
 html body .board-formula-heading { margin-bottom: 24px; }
 html body .board-formula-heading > strong { font-size: 16px; line-height: 20px; font-weight: 600; letter-spacing: 0; color: var(--title); }
 html body .board-turns, html body .board-turns .board-turn-group { gap: 12px; }
@@ -417,16 +424,16 @@ html body #lessonNavigation .lesson-prev, html body #lessonNavigation .lesson-ne
 /* Narrow screens: same sizes, stacked */
 @media (max-width: 860px) {
   html body .case-toolbar { margin-bottom: 24px; }
-  html body .practice-board .viewer { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  html body .practice-board .viewer .stage { min-height: 0; padding: 72px 16px 20px; border-radius: 24px; }
-  .stage-actions { top: 16px; right: 16px; }
+  html body .practice-board .viewer { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  html body .practice-board .viewer .stage { min-height: 0; padding: 44px 0 14px; border-radius: 16px; gap: 14px; }
+  .stage-actions { top: 12px; right: 14px; }
   html body .practice-board .board-controls { padding: 0; }
   html body .board-controls .guide-link { margin-top: 32px; }
   html body .practice-board .case-tabs button, html body .tab-more-button, html body #chooseF2L { font-size: 14px; min-height: 40px; }
 }
 @media (max-width: 480px) {
-  html body .practice-board .viewtools { gap: 4px; }
-  html body .practice-board .viewtools button { padding: 0 8px; font-size: 13px; min-height: 36px; }
+  html body .practice-board .viewtools { gap: 8px; }
+  html body .practice-board .viewtools button { padding: 0 12px; font-size: 14px; min-height: 36px; }
   html body .board-turns, html body .board-turns .board-turn-group { gap: 8px; }
   html body .board-turns button.direct-move { min-width: 48px; }
 }
@@ -435,7 +442,7 @@ html body .stage-actions button { font-size: 0; line-height: 0; }
 /* The title receives focus after a step change; no box around it */
 html body .practice-board .lesson-top h2[tabindex="-1"]:focus { outline: none; }
 /* Cube fills the card like the design */
-@media (min-width: 861px) { html body .practice-board .stage #cube { height: clamp(300px, calc(100svh - 360px), 420px); } }
+@media (min-width: 861px) { html body .practice-board .stage #cube { height: clamp(264px, calc(88svh - 317px), 370px); } }
 /* Content width 1196 at 1440, like the frame */
 @media (min-width: 1300px) { html body .shell { max-width: 1196px; padding-inline: 0; } }
 
