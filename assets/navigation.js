@@ -232,6 +232,36 @@
       #boardNotes .oll-transition code {font-size:11px;padding:3px}
     }
   `;
+  style.textContent += `
+    html body .shell {max-width:960px;padding-inline:24px}
+    html body .shell .header {border:0;padding:24px 0 20px}
+    html body .shell .shared-lesson-bar {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 20px}
+    .shared-crumb {min-width:0;flex:1;font-size:14px}
+    .reading-toggle {flex:none;display:grid;place-items:center;width:38px;height:38px;min-height:38px;border-radius:50%;padding:8px;background:#fff1bc;border:1px solid #d7c88b;color:#39331b}
+    .reading-toggle:hover {background:#ffeb9b}
+    .reading-toggle svg {width:20px;height:20px}
+    html body .practice-board .lesson-top {display:none!important}
+    html body .practice-board .viewer {display:flex!important;flex-direction:column!important;gap:10px;position:static!important;overflow:visible!important;border:0!important;background:transparent!important;box-shadow:none!important}
+    html body .practice-board .viewer .stage {width:100%;position:relative!important;top:auto!important;min-height:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 12px 56px;overflow:visible}
+    html body .practice-board .stage #cube {height:clamp(220px,36vw,360px);width:100%}
+    html body .practice-board .stage-actions {position:absolute!important;bottom:14px!important;top:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%);display:flex;gap:8px}
+    html body .practice-board .board-controls {width:100%;min-width:0;padding:16px 20px;background:var(--soft);border-radius:16px;border:0}
+    html body .practice-board .case-toolbar {margin-bottom:10px;min-width:0}
+    html body .practice-board .case-tabs {min-width:0}
+    html body .practice-board #openGuide {display:none!important}
+    html body .reading-mode #practiceBoard {display:none!important}
+    html body:has(#boardNotes[open]) {overflow:visible!important}
+    html body #boardNotes[open] {display:block!important;position:static!important;inset:auto!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;background:transparent!important;margin:0!important}
+    html body #boardNotes .guide-header {display:none!important}
+    html body #boardNotes .guide-body {width:100%;max-width:800px;min-height:0;overflow:visible;padding:24px 0 40px;margin:auto;background:transparent}
+    html body #boardNotes [data-reader-case],html body #boardNotes .lesson-example,html body #boardNotes .pll-recognition {scroll-margin-top:24px}
+    .reader-practice-action {margin:14px 0 0;min-height:36px}
+    html body #siteMenu[open] {position:fixed!important;inset:auto!important;top:var(--menu-top,72px)!important;right:var(--menu-right,16px)!important;left:auto!important;bottom:auto!important;margin:0!important;width:min(340px,calc(100vw - 24px))!important;max-height:calc(100dvh - var(--menu-top,72px) - 16px)!important;height:auto!important;overflow:auto!important;background:#eee!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:0 8px 28px #0001!important;z-index:40;padding:14px!important}
+    html body #siteMenu .site-menu-header,html body #siteMenu .site-menu-content>h3,html body #siteMenu .nav-tool span,html body #siteMenu .nav-tools .step-group {display:none!important}
+    html body #siteMenu .site-menu-content {padding:0!important}
+    html body #siteMenu .nav-tool {min-height:38px;padding:8px;text-align:left;background:transparent;border:0}
+    @media(max-width:640px){html body .shell{padding-inline:12px}html body .shell .shared-lesson-bar{margin:8px 0 12px;gap:6px}.shared-crumb{font-size:12px}html body #boardNotes .guide-body{padding:16px 0 32px}html body .practice-board .board-controls{padding:12px}html body .practice-board .viewer .stage{padding-inline:4px}}
+  `;
   document.head.append(style);
 
   function navigateLesson(mi, si, stayInReader) {
@@ -243,11 +273,12 @@
     if (typeof stepIndex !== 'undefined' && stepIndex !== si) openStep(si);
     if (stayInReader && reader) {
       if(playing||anim){stop();draw();updateUI();}
-      if (!reader.open) reader.showModal();
+      if (!reader.open) reader.show();
+      setReadingLayout(true);
       reader.scrollTop = 0;
       reader.querySelector('.guide-body').scrollTop=0;
       refreshReader();
-      $('guideTitle').focus({ preventScroll: true });
+      window.scrollTo({top:0,behavior:'instant'});
     }
   }
 
@@ -432,8 +463,7 @@
     }
     return group;
   }
-  const readerSwitch=makeViewSwitch(true);
-  if(reader)reader.querySelector('.guide-header').append(readerSwitch);
+
 
 
   const recognitionVisual=el('section','lesson-recognition-visual');
@@ -553,6 +583,10 @@
     syncOLLArticle();
     refreshSharedArticle();
     renderReaderCases();
+    reader.querySelectorAll('.reader-practice-action').forEach(n=>n.remove());
+    const practiceAction=(i)=>{const b=el('button','reader-practice-action','Thực hành trường hợp này →');b.type='button';b.onclick=()=>{if(caseIndex!==i)openCase(i);reader.close();setReadingLayout(false);window.scrollTo({top:0,behavior:'instant'})};return b};
+    if(!ollArticle.hidden)ollArticle.querySelectorAll('[data-reader-case]').forEach((section,i)=>section.append(practiceAction(i)));
+    else if(!examples.hidden)examples.append(practiceAction(caseIndex));
     const mi = methods.indexOf(method);
     const before = el('button'), after = el('button');
     before.type = after.type = 'button';
@@ -566,20 +600,52 @@
     before.setAttribute('aria-label','Bài trước: '+before.textContent);
     after.setAttribute('aria-label','Bài tiếp theo: '+after.textContent);
     readerPager.replaceChildren(before, after);
-    if(reader.querySelector('.reader-sidebar'))syncReaderSidebar();
+
   }
+  const sharedBar=el('div','shared-lesson-bar');
+  const sharedCrumb=el('nav','rubik-crumb shared-crumb');
+  sharedCrumb.setAttribute('aria-label','Điều hướng bài học');
+  const readToggle=el('button','reading-toggle');
+  readToggle.type='button';
+  sharedBar.append(sharedCrumb,readToggle);
+  const board=$('practiceBoard');
+  board.before(sharedBar);
+  const main=board.parentElement;
+  main.insertBefore(reader,board.nextSibling);
+  reader.removeAttribute('aria-modal');
+  function setReadingLayout(reading){
+    document.body.classList.toggle('reading-mode',reading);
+    readToggle.setAttribute('aria-label',reading?'Quay lại thực hành':'Đọc hướng dẫn');
+    readToggle.title=reading?'Quay lại thực hành':'Đọc hướng dẫn';
+    readToggle.setAttribute('aria-pressed',String(reading));
+    readToggle.innerHTML=reading?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5v8l-9 5-9-5V8z M3 8l9 5 9-5 M12 13v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+    buildCrumb(sharedCrumb,reading);
+  }
+  function openReading(){
+    if(playing||anim){stop();draw();updateUI();}
+    if(!reader.open)reader.show();
+    setReadingLayout(true);
+    refreshReader();
+    window.scrollTo({top:0,behavior:'instant'});
+    if(current.cases.length>1&&caseIndex>0)requestAnimationFrame(jumpToCase);
+  }
+  readToggle.onclick=()=>{if(reader.open){reader.close();setReadingLayout(false);window.scrollTo({top:0,behavior:'instant'});}else openReading();};
+  guide.onclick=openReading;
+  reader.addEventListener('close',()=>{if(!reader.open)setReadingLayout(false)});
+  setReadingLayout(reader.open);
   function updateHeading() {
     if (!top) return;
     const crumb = top.querySelector('.lesson-crumb');
     top.querySelector('.lesson-view-switch')?.remove();
-    if(guide&&reader&&crumb)crumb.parentElement.append(makeViewSwitch(false));
+
     sync();
-    if (crumb) buildCrumb(crumb, false);
+    if (crumb) buildCrumb(crumb, reader.open);
+    buildCrumb(sharedCrumb,reader.open);
     refreshReader();
     if (guide) guide.textContent = 'Đọc bài học đầy đủ ↗';
   }
   if (top) new MutationObserver(updateHeading).observe(top, { childList: true });
-  if (guide) guide.addEventListener('click', refreshReader);
+
   updateHeading();
 
 
@@ -595,7 +661,7 @@
       button.addEventListener('click',()=>{
         if(menu.open)menu.close();
         if(mi===-1)openFoundation(item.key);
-        else navigateLesson(mi,item.i,true);
+        else navigateLesson(mi,item.i,reader.open);
         revealActiveGroup();
       });
       list.append(button);return button;
@@ -605,35 +671,23 @@
   addGroup(-1,'Nền tảng',foundationItems.map(([key,label])=>({key,label})));
   methods.forEach((m,mi)=>addGroup(mi,m.shortName||m.name,m.steps.map((step,i)=>({i,label:i+'. '+(step.short||step.title)})).filter(item=>m.steps[item.i].id!=='intro')));
   revealActiveGroup();
-  // Reader sidebar uses the same curriculum data and original navigation actions.
-  const readerSidebar=el('aside','reader-sidebar');
-  readerSidebar.setAttribute('aria-label','Danh sách bài học');
-  reader.querySelector('.guide-body').before(readerSidebar);
-  function syncReaderSidebar(){
-    readerSidebar.replaceChildren();
-    const heading=el('div','reader-sidebar-heading','Học Rubik');
-    readerSidebar.append(heading);
-    for(const g of navGroups){
-      const group=el('details','curriculum-group');
-      group.open=g.mi===(current.id==='intro'?-1:methods.indexOf(method));
-      group.append(el('summary',null,esc(g.details.querySelector('summary').textContent)));
-      const list=el('div','curriculum-items');
-      for(const source of g.buttons){
-        const b=el('button','curriculum-step',esc(source.textContent));
-        b.type='button';
-        const active=g.mi===-1?current.id==='intro'&&source.dataset.section===foundationSection:methods[g.mi]===method&&Number(source.dataset.step)===stepIndex;
-        b.classList.toggle('active',active);
-        if(active)b.setAttribute('aria-current','page');
-        b.onclick=()=>source.click();
-        list.append(b);
-      }
-      group.append(list);readerSidebar.append(group);
-    }
-    const ref=el('button','curriculum-step','Tra cứu nhanh');ref.type='button';ref.onclick=()=>{reader.close();reference.click()};readerSidebar.append(ref);
-    const free=el('button','curriculum-step','Tự luyện tập');free.type='button';free.onclick=openPractice;readerSidebar.append(free);
-  }
-  syncReaderSidebar();
   menu.addEventListener('close',sync);
+  const menuTrigger=$('menuTrigger');
+  function positionMenu(){
+    const rect=menuTrigger.getBoundingClientRect();
+    menu.style.setProperty('--menu-top',Math.round(rect.bottom+12)+'px');
+    menu.style.setProperty('--menu-right',Math.max(12,Math.round(innerWidth-rect.right))+'px');
+  }
+  menuTrigger.addEventListener('click',e=>{
+    e.preventDefault();e.stopImmediatePropagation();
+    if(menu.open){menu.close();return;}
+    revealActiveGroup();positionMenu();menu.show();
+  },true);
+  document.addEventListener('pointerdown',e=>{if(menu.open&&!menu.contains(e.target)&&!menuTrigger.contains(e.target))menu.close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.close();menuTrigger.focus()}});
+  window.addEventListener('resize',()=>{if(menu.open)positionMenu()});
+  window.addEventListener('scroll',()=>{if(menu.open)positionMenu()},{passive:true});
+
   if(reference)reference.addEventListener('click',()=>{if(menu.open)menu.close()},true);
 
   /* Case tabs: show what fits, put the rest under "Xem thêm" */
