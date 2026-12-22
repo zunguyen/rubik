@@ -241,6 +241,7 @@
       if(playing||anim){stop();draw();updateUI();}
       if (!reader.open) reader.showModal();
       reader.scrollTop = 0;
+      reader.querySelector('.guide-body').scrollTop=0;
       refreshReader();
       $('guideTitle').focus({ preventScroll: true });
     }
@@ -341,7 +342,7 @@
     const titles=edgesOnly?'Tạo dấu thập vàng (EO)':'Làm kín mặt vàng (OLL)';
     ollArticle.innerHTML='<small>CFOP · Tầng cuối</small><h1>'+titles+'</h1><p>'+ (edgesOnly?'Giữ vàng ở trên, chỉ nhìn bốn ô cạnh quanh tâm vàng. Bỏ qua các góc.':'Khi đã có thập vàng, chỉ cần làm các ô vàng còn lại hướng lên. Chưa cần màu bên hông khớp tâm.')+'</p><p>Mỗi hình nhìn từ trên xuống; F là mặt trước. Ô xám là phần chưa cần quan tâm.</p>'
       +(edgesOnly?'':'<p><strong>Headlights (hai đèn pha):</strong> Hai ô vàng ở hai đầu hàng trên cùng một mặt bên. Double Headlights nghĩa là có hai cặp như vậy.</p>')
-      +cases.map(c=>'<section data-reader-case="'+esc(c.id)+'"><h3>'+esc(c.label)+'</h3><p>'+esc(c.setup)+'</p>'+caseFlow(c)+'<p><strong>Công thức đầy đủ:</strong></p><div class="reader-formula">'+formulaPatternHTML(c.moves.join(' '),esc)+'</div><p><p><strong>Kiểm tra:</strong> '+esc(c.result)+'</p></section>').join('')
+      +cases.map(c=>'<section data-reader-case="'+esc(c.id)+'"><h3>'+esc(c.label)+'</h3><p>'+esc(c.setup)+'</p>'+caseFlow(c)+'<p><strong>Công thức đầy đủ:</strong></p><div class="reader-formula">'+formulaPatternHTML(c.moves.join(' '),esc)+'</div><p><strong>Kiểm tra:</strong> '+esc(c.result)+'</p></section>').join('')
       +'<p><strong>Khi nào bỏ qua?</strong> '+(edgesOnly?'Nếu bốn cạnh đã tạo dấu thập vàng, sang bài Làm kín mặt vàng.':'Nếu cả 9 ô trên đã vàng, sang bài Xếp góc.')+'</p>';
   }
   let ollRenderedStep='';
@@ -508,7 +509,7 @@
     if(i<0||i>=current.cases.length)return;
     if(i!==caseIndex)openCase(i);
     refreshReader();
-    requestAnimationFrame(()=>{jumpToCase();readerCases.querySelector('select')?.focus({preventScroll:true})});
+    requestAnimationFrame(()=>{jumpToCase();const selected=readerCases.querySelector('[aria-pressed=true]');if(selected&&selected.offsetWidth)selected.focus({preventScroll:true});else readerCases.querySelector('select')?.focus({preventScroll:true})});
   }
   function renderReaderCases(){
     const count=current.cases.length;
