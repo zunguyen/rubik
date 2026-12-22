@@ -241,7 +241,7 @@
     }
   `;
   style.textContent += `
-    html body .shell {max-width:960px;padding-inline:24px}
+    html body .shell {max-width:846px;padding-inline:24px}
     html body .shell .header {border:0;padding:24px 0 20px}
     html body .shell .shared-lesson-bar {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 20px}
     .shared-crumb {min-width:0;flex:1;font-size:14px}
@@ -253,7 +253,7 @@
     html body .practice-board .viewer .stage {width:100%;position:relative!important;top:auto!important;min-height:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:8px 12px 12px;overflow:visible}
     html body .practice-board .stage #cube {height:clamp(160px,calc(100dvh - 480px),290px);width:100%}
     html body .practice-board .stage-actions {position:static!important;inset:auto!important;transform:none;display:flex;gap:8px}
-    html body .practice-board .board-controls {width:100%;min-width:0;padding:16px 20px;background:var(--soft);border-radius:16px;border:0}
+    html body .practice-board .board-controls {width:100%;min-width:0;padding:16px 20px;background:#F0F0F0;border-radius:16px;border:0}
     html body .practice-board .case-toolbar {margin-bottom:10px;min-width:0}
     html body .practice-board .case-tabs {min-width:0}
     html body .practice-board #openGuide {display:none!important}
@@ -296,7 +296,7 @@
     html body .practice-board .viewtools{position:static;inset:auto;justify-content:center;flex-wrap:wrap;padding:0;gap:4px}
     html body .practice-board .viewtools button{min-height:30px;padding:0 10px;font-size:12px}
     html body .practice-board .stage-actions button{width:34px;height:34px;min-height:34px;border-radius:50%}
-    html body .practice-board .case-toolbar{align-items:center;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:3px;gap:4px;margin-bottom:8px}
+    html body .practice-board .case-toolbar{align-items:center;border:1px solid #D0D0D0;background:#EDEDED;border-radius:10px;padding:3px;gap:4px;margin-bottom:8px}
     html body .practice-board .case-tabs{gap:3px;flex:1 1 auto}
     html body .practice-board .case-tabs button,html body .tab-more-button,html body #chooseF2L{min-height:30px;padding:4px 10px;border-radius:7px;font-size:13px;line-height:20px;box-shadow:none}
     html body .practice-board .case-tabs button.active,html body #chooseF2L{background:var(--paper);box-shadow:0 1px 3px #0001;color:var(--ink)}
@@ -318,6 +318,17 @@
     html body .practice-board .stage-actions .reset-camera::before,
     html body .practice-board .stage-actions .reset-camera::after {content:none!important;display:none!important}
     html body .practice-board .stage-actions .reset-camera svg {display:block;width:18px;height:18px;flex:none}
+  `;
+  style.textContent += `
+    html body .shell {width:100%;max-width:846px;box-sizing:border-box}
+    html body .practice-board .case-toolbar {max-width:100%;overflow:hidden}
+    html body .practice-board .case-tabs {display:flex;flex-wrap:nowrap!important;flex:1 1 0;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+    html body .practice-board .case-tabs::-webkit-scrollbar {display:none}
+    html body .practice-board .case-tabs button {flex:0 0 auto;white-space:nowrap}
+    html body .practice-board .case-tabs button.is-overflow {display:inline-flex}
+    html body .case-toolbar .tab-more {display:none!important}
+    html body .practice-board .board-controls {background:#F0F0F0}
+    @media(max-width:640px){html body .shell{padding-inline:12px}}
   `;
   document.head.append(style);
 
@@ -772,49 +783,20 @@
     document.addEventListener('click', e => { if (!more.contains(e.target)) close(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
-    let fitting = false;
-    const narrow = matchMedia('(max-width: 860px)');
-    function fit() {
-      if (fitting) return;
-      fitting = true;
-      const tabs = [...cases.children];
-      tabs.forEach(t => t.classList.remove('is-overflow'));
-      more.hidden = true;
+    // One horizontally scrollable case strip at all viewport widths.
+    function fit(){
+      [...cases.children].forEach(t=>t.classList.remove('is-overflow'));
+      more.hidden=true;
       list.replaceChildren();
-      if (narrow.matches) {
-        /* Phones: every tab stays in one row that scrolls sideways */
-        const active = cases.querySelector('.active');
-        if (active) cases.scrollTo({ left: Math.max(0, active.offsetLeft - 24), behavior: 'auto' });
-      } else if (tabs.length > 1) {
-        const gap = 4;
-        const widths = tabs.map(t => t.getBoundingClientRect().width);
-        const total = widths.reduce((a, b) => a + b + gap, 0);
-        const room = toolbar.getBoundingClientRect().width;
-        if (total > room) {
-          more.hidden = false;
-          const budget = room - more.getBoundingClientRect().width - 8;
-          const activeIndex = Math.max(0, tabs.findIndex(t => t.classList.contains('active')));
-          let used = widths[activeIndex] + gap;
-          const keep = new Set([activeIndex]);
-          tabs.forEach((t, i) => {
-            if (i === activeIndex) return;
-            if (used + widths[i] + gap <= budget) { keep.add(i); used += widths[i] + gap; }
-          });
-          tabs.forEach((t, i) => {
-            if (keep.has(i)) return;
-            t.classList.add('is-overflow');
-            const item = el('button', 'tab-more-item', esc(t.textContent));
-            item.type = 'button';
-            item.addEventListener('click', () => { close(); t.click(); });
-            list.append(item);
-          });
-        }
+      const active=cases.querySelector('.active');
+      if(active){
+        const strip=cases.getBoundingClientRect(),tab=active.getBoundingClientRect();
+        if(tab.left<strip.left)cases.scrollLeft+=tab.left-strip.left;
+        else if(tab.right>strip.right)cases.scrollLeft+=tab.right-strip.right;
       }
-      fitting = false;
     }
-    new MutationObserver(() => requestAnimationFrame(fit)).observe(cases, { childList: true });
-    window.addEventListener('resize', () => requestAnimationFrame(fit));
-    narrow.addEventListener('change', () => requestAnimationFrame(fit));
+    new MutationObserver(()=>requestAnimationFrame(fit)).observe(cases,{childList:true});
+    window.addEventListener('resize',()=>requestAnimationFrame(fit));
     requestAnimationFrame(fit);
   }
 })();
