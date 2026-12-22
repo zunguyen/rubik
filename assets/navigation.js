@@ -173,6 +173,8 @@
     }
   `;
   style.textContent += "\n    #boardNotes .oll-article[hidden] { display:none !important; }\n    #boardNotes.oll-reader #lessonDescription, #boardNotes.oll-reader #guide, #boardNotes.oll-reader #legend { display:none !important; }\n    #boardNotes .oll-article { font: 17px/1.7 system-ui,-apple-system,sans-serif; color:var(--ink); }\n    #boardNotes .oll-article h1 { font-size:clamp(30px,5vw,43px); line-height:1.12; margin:12px 0; letter-spacing:-1px; }\n    #boardNotes .oll-article h2 { font-size:26px; line-height:1.25; margin:42px 0 12px; scroll-margin-top:130px; }\n    #boardNotes .oll-article h3 { font-size:20px; margin:0 0 6px; }\n    #boardNotes .oll-article p { margin:0 0 14px; }\n    #boardNotes .oll-article nav { display:flex; flex-wrap:wrap; gap:10px 20px; margin:20px 0 28px; }\n    #boardNotes .oll-article section { border-top:1px solid var(--line); padding:22px 0; }\n    #boardNotes .oll-article .oll-flow { display:flex; align-items:center; justify-content:center; gap:8px; margin:16px 0; }\n    #boardNotes .oll-article .oll-flow svg { width:120px; max-width:32%; height:auto; flex-shrink:1; min-width:0; }\n    #boardNotes .oll-article .oll-arrow { flex:1; min-width:0; text-align:center; display:flex; flex-direction:column; align-items:center; font-size:20px; }\n    #boardNotes .oll-article .oll-arrow code { font-size:13px; }\n    #boardNotes .oll-article code { font:600 15px/1.5 ui-monospace,monospace; background:var(--soft); border-radius:5px; padding:3px 6px; white-space:normal; overflow-wrap:anywhere; }\n    #boardNotes .oll-article table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:15px; }\n    #boardNotes .oll-article th,#boardNotes .oll-article td { text-align:left; padding:10px 6px; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }\n    #boardNotes .oll-article footer { margin-top:32px; font-size:14px; color:var(--muted); }\n    @media(max-width:560px) {\n      #boardNotes .oll-article { font-size:16px; }\n      #boardNotes .oll-article h2 { font-size:23px; }\n      #boardNotes .oll-article .oll-flow svg { width:90px; }\n      #boardNotes .oll-article .oll-flow.oll-long { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:8px; }\n      #boardNotes .oll-article .oll-flow.oll-long svg { max-width:100%; width:100px; justify-self:center; }\n      #boardNotes .oll-article .oll-flow.oll-long .oll-arrow { justify-self:stretch; }\n    }\n";
+  style.textContent += "\n#boardNotes .lesson-article {font:17px/1.7 system-ui,-apple-system,sans-serif;color:var(--ink)}\n#boardNotes .lesson-article h1 {font-size:clamp(30px,5vw,43px);line-height:1.12;margin:12px 0;letter-spacing:-1px}\n#boardNotes .lesson-article .lesson-toc {display:flex;flex-wrap:wrap;gap:10px 20px;margin:20px 0 28px}\n#boardNotes .lesson-article .lesson-toc button {border:0;background:transparent;color:var(--accent);padding:0;min-height:32px;text-decoration:underline;text-underline-offset:3px;text-align:left}\n#boardNotes .lesson-article #lessonDescription {font:inherit;color:var(--ink);margin:0 0 24px}\n#boardNotes .lesson-article #guide {display:flex;flex-direction:column;gap:0}\n#boardNotes .lesson-article #guide > .card {display:block;width:100%;min-width:0;padding:22px 0;margin:0;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;background:transparent}\n#boardNotes .lesson-article #guide > .card h3,#boardNotes .lesson-article #lessonDescription h3 {font-size:26px;line-height:1.25;margin:12px 0}\n#boardNotes .lesson-article #guide > .card p,#boardNotes .lesson-article #guide > .card li {font:inherit;color:var(--ink)}\n#boardNotes .lesson-article #guide > .card p {margin:0 0 14px}\n#boardNotes .lesson-article #guide ol,#boardNotes .lesson-article #guide ul {padding-inline-start:24px}\n#boardNotes .lesson-article #guide li {margin-bottom:8px}\n#boardNotes .lesson-article #guide > * {scroll-margin-top:140px;min-width:0;max-width:100%}\n#boardNotes .lesson-article #guide svg,#boardNotes .lesson-article #guide img {max-width:100%;height:auto}\n#boardNotes .lesson-article .lesson-example {border-top:1px solid var(--line);padding:22px 0}\n#boardNotes .lesson-article .lesson-example h2 {font-size:26px;line-height:1.25;margin:0 0 12px}\n#boardNotes .lesson-article .lesson-example h3 {font-size:20px;line-height:1.3;margin:16px 0 8px}\n#boardNotes .lesson-article .lesson-example p {margin:0 0 14px}\n#boardNotes .lesson-article .example-flow {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;margin:16px 0}\n#boardNotes .lesson-article .example-flow figure {margin:0;min-width:0;text-align:center}\n#boardNotes .lesson-article .example-flow svg {width:100%;max-width:240px;height:auto;display:block;margin:auto}\n#boardNotes .lesson-article .example-flow figcaption {font-size:13px;color:var(--muted)}\n#boardNotes .lesson-article .example-formula {font:600 15px/1.7 ui-monospace,monospace;background:var(--soft);border-radius:5px;padding:10px 12px;overflow-wrap:anywhere}\n#boardNotes .lesson-article .example-formula code {white-space:normal}\n@media(max-width:560px){#boardNotes .lesson-article{font-size:16px}#boardNotes .lesson-article #guide > .card h3,#boardNotes .lesson-article .lesson-example h2{font-size:23px}#boardNotes .lesson-article .example-flow{gap:4px}}\n";
+  style.textContent += '#boardNotes .lesson-article[hidden], #boardNotes .lesson-example[hidden] {display:none !important}';
   document.head.append(style);
 
   function navigateLesson(mi, si, stayInReader) {
@@ -299,10 +301,54 @@
     if(enabled && !ollArticle.hasChildNodes())renderOLLArticle();
   }
 
+
+  /* Shared article presentation: keep the original guide nodes and their event handlers. */
+  const lessonArticle = el('article','lesson-article');
+  const articleHeader = el('header');
+  const articleToc = el('nav','lesson-toc');
+  articleToc.setAttribute('aria-label','Mục lục bài học');
+  const examples = el('section','lesson-example');
+  if(reader){
+    const body=reader.querySelector('.guide-body');
+    lessonArticle.append(articleHeader,articleToc,$('lessonDescription'),examples,$('guide'),$('legend'));
+    body.insertBefore(lessonArticle,readerPager);
+  }
+  function refreshSharedArticle(){
+    if(!reader) return;
+    const isOLL=method.id==='cfop'&&['yellow-cross','cfop-oll'].includes(current.id);
+    lessonArticle.hidden=isOLL;
+    if(isOLL) return;
+    articleHeader.replaceChildren(el('small',null,esc(method.shortName+' · '+(current.stage||'Bài học'))),el('h1',null,esc(current.title)));
+    if(current.overview||current.desc)articleHeader.append(el('p',null,esc(current.overview||current.desc)));
+    examples.replaceChildren();
+    examples.hidden=!activeCase.moves.length;
+    if(!examples.hidden){
+      const before=activeCase.start;
+      const after=apply(before,activeCase.moves);
+      const renderCube=(state,label)=>{
+        const colors=activeCase.displayColors;
+        const shown=colors?state.map(tile=>({...tile,c:colors[tile.c]||tile.c})):state;
+        return '<figure><svg viewBox="0 0 340 280" role="img" aria-label="'+esc(label)+'">'+cubeMarkup(shown,.64,.48)+'</svg><figcaption>'+esc(label)+'</figcaption></figure>';
+      };
+      examples.innerHTML='<h2>Ví dụ đang chọn: '+esc(activeCase.label)+'</h2><p>Quan sát trạng thái trước và sau khi thực hiện toàn bộ chuỗi động tác.</p><div class="example-flow">'+renderCube(before,'Trước')+'<span aria-hidden="true">→</span>'+renderCube(after,'Sau')+'</div><div class="example-formula"><code>'+esc(activeCase.moves.join(' '))+'</code></div>';
+    }
+    articleToc.replaceChildren();
+    const sections=[!examples.hidden?examples:null,...$('guide').children].filter(Boolean);
+    sections.forEach((section,i)=>{
+      const heading=section.querySelector('h2,h3');
+      if(!heading)return;
+      const b=el('button',null,esc(heading.textContent));
+      b.type='button';
+      b.addEventListener('click',()=>section.scrollIntoView({block:'start',behavior:'smooth'}));
+      articleToc.append(b);
+    });
+  }
+
   function refreshReader() {
     if (!readerCrumb || !readerPager || !method) return;
     buildCrumb(readerCrumb, true);
     syncOLLArticle();
+    refreshSharedArticle();
     const mi = methods.indexOf(method);
     const before = el('button'), after = el('button');
     before.type = after.type = 'button';
