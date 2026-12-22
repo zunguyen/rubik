@@ -1,0 +1,75 @@
+# AGENTS.md — Rubik learning website
+
+## Purpose and scope
+
+This repository teaches Rubik 3×3 through interactive practice and readable explanations. The goal is understanding and transfer, not memorizing as many algorithms as possible. Apply these instructions to all changes in this repository. Preserve user-approved design decisions; do not redesign unrelated screens during a content or bug fix.
+
+## Canonical design reference
+
+The OLL full-screen lesson is the approved visual reference for all instructional and reference content. Inspect its current implementation in assets/navigation.js before changing a lesson. Reuse the existing shared lesson presentation, site tokens and CSS. Do not create a new visual language per lesson.
+
+- Reading surfaces: calm, editorial article layout; existing paper/background/ink/line tokens; generous whitespace; thin dividers; avoid redundant cards, decorative badges, gradients and shadows.
+- Reading column: max-width 800px, centered; responsive horizontal padding. Body 16–17px with line-height 1.7; article title 30–43px; section headings approximately 23–26px; subheadings approximately 20px. Keep typography roles consistent and use existing tokens where possible.
+- Formulas: monospace, neutral base, wrap at sensible chunk boundaries. Color only meaningful movement chunks; pair colors with names, not color alone. The same movement has the same name and color across lessons and quick reference.
+- Diagrams: place next to the explanation they support; make them large enough to distinguish stickers. Use 2D face/top diagrams for recognition and 3D for spatial movement. Label U/F/L/R/B/D orientation; distinguish ignored stickers from relevant stickers. Use actual cube states, not invented sticker arrangements.
+- Mobile: natural vertical scrolling, no clipped labels, no page-level horizontal overflow, no fixed content heights that truncate text. Controls remain quiet and compact, with adequate touch targets.
+- Preserve the existing visual style of the practice workspace, playback and cube controls. Do not apply article styling indiscriminately to interactive controls.
+
+## Navigation contract
+
+There are three distinct destinations:
+
+1. Practice View — interactive cube, case selection, formula and playback.
+2. Lesson View — full-screen reading surface; accessible directly from the global menu's Bài học section and from the relevant practice step.
+3. Reference View (Tra cứu nhanh) — same full-screen reading style as lessons; formula and notation tabs; accessible from global navigation.
+
+Keep the existing method/step controls as the source of truth. Do not create independent conflicting navigation state. Global navigation must expose the lesson library, not hide lessons behind practice-only links. Avoid duplicating identical destinations without a clear difference between practice and reading.
+
+Lesson breadcrumb: Rubik › method dropdown › step dropdown. Method selects Beginner or CFOP; step selects any valid step in that method. Previous/Next follows the selected method's lesson order. Reader navigation must remain in the reader when switching lessons. Close returns to the current practice state; opening/closing the same lesson must not reset the cube, case, move index or view. Explicit step/case changes may initialize their own state. Stop playback safely before reading.
+
+Do not regress full-screen readers into drawers, bottom sheets or small popups. Current implementation uses native full-screen dialogs; this is an implementation detail, not a requirement to use dialogs forever. If migrating to route-based pages, preserve deep linking, Back/close semantics, reader navigation, and practice state. Do not claim URL/history support until implemented and tested.
+
+## Instructional contract
+
+For each lesson, use the relevant parts of this sequence:
+1. Goal and prerequisites: what is already solved and what this step changes.
+2. Recognition: which stickers/pieces matter, which to ignore, and how to distinguish cases.
+3. Setup: exact holding orientation; distinguish rotating the entire cube from turning U.
+4. Movement: use known chunks first, show the complete executable formula and explain any new chunk.
+5. Visual transformation: before → intermediate states when helpful → after.
+6. Result check: what should be true, what may still be unsolved, and when to skip the algorithm.
+7. Quick reference: concise recognition-to-movement mapping.
+
+Do not force all sections onto short lessons with no meaningful content. Avoid generic instructions such as "match the corners" without identifying the exact stickers and comparison target. Do not confuse the top-middle edge sticker with the fixed center sticker.
+
+Teach first principles, pattern recognition, 80/20, chunking, visual learning and transfer. Prefer reducing an unfamiliar state to a known pattern over adding unrelated algorithms. Distinguish a case (state), movement (operation), and transformation (sequence). Introduce standard terminology alongside clear Vietnamese explanations. Label invented mnemonic names explicitly as mnemonics, not standard speedcubing terminology.
+
+Canonical movement vocabulary includes Sexy Move (R U R' U'), Inverse Sexy (U R U' R'), Sune (R U R' U R U2 R'), Anti-Sune (R U2 R' U' R U' R'), and Sledgehammer (R' F R F'). Reuse FORMULA_PATTERNS in assets/formula-patterns.js; keep chunk labels and colors consistent. T-perm and Y-perm share Sexy Move and the mnemonic Closing chunk (R U R' F'). Never change an algorithm merely to make it look like a familiar chunk. Concatenating chunks must reproduce the original move sequence exactly.
+
+PLL corner recognition: Headlights means the top-left and top-right side-facing stickers of one side face match. Ignore the top-middle edge sticker and the yellow top face. With one matching pair use the verified setup for T-perm; with none use the verified Y-perm setup. If all four side faces have matching pairs, align U to the fixed centers and skip corner permutation. Do not conflate this with yellow headlights in OLL.
+
+## Code ownership and implementation
+
+Inspect current files and actual call sites before editing. Existing important locations:
+- index.html: main application, state, lesson rendering, playback, practice navigation.
+- assets/navigation.js: global menu, breadcrumbs, full-screen readers, shared article presentation and current OLL/PLL lesson enhancements.
+- assets/cfop-lessons.js: CFOP lesson data and cases.
+- assets/cube-core.js: canonical cube model, moves, sticker lookup and SVG rendering.
+- assets/formula-patterns.js: canonical formula chunks and mnemonic notes.
+- assets/reference.js and assets/reference.css: quick reference rendering and styles.
+- assets/system.css and other existing stylesheets: shared site tokens and components.
+
+Prefer shared components/styles/data over new per-lesson overrides. Keep original guide event handlers and accessible controls functional. If refactoring CSS out of navigation.js, preserve cascade and remove redundant overrides deliberately; do not add parallel style systems. Keep scope small; preserve existing formulas, case data and user progress unless the task explicitly requires changing them.
+
+## Verification before delivery
+
+- Check JS syntax and inspect all changed call sites. Verify chunks reconstruct their source formulas exactly.
+- For new/changed algorithms, use the cube engine to verify the actual start state, recognition cues, required holding orientation, intermediate states if described, and intended result. Confirm previously solved pieces remain solved as required. Generating a start state by inverting a formula alone is insufficient to prove it matches the claimed recognition pattern.
+- Test direct lesson access from global nav, breadcrumb method/step switching, Previous/Next, close/return, quick-reference tabs and links; confirm no unintended cube resets and no broken playback.
+- Render and inspect desktop and mobile (including narrow widths around 320–390px), long labels/formulas, diagrams, scroll behavior, sticky headers and keyboard focus. Check that article style transfers beyond OLL.
+- Do not claim visual, runtime, physical-cube or deployment tests that were not executed. Report actual tests, blockers and remaining limitations separately.
+- Keep unfinished teaching content marked as a working draft. Update existing lesson content rather than creating duplicate guides. When a design decision changes, update this file and the shared implementation together.
+
+## User-approved decisions
+
+OLL article style is the canonical reading design (user approved December 22, 2026). Global direct lesson access and full-screen quick reference are required. Movement chunks and explicit 2D recognition diagrams are approved teaching patterns. These are project-specific requirements, not universal design rules.
