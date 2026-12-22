@@ -242,8 +242,8 @@
   `;
   style.textContent += `
     html body .shell {max-width:846px;padding-inline:24px}
-    html body .shell .header {border:0;padding:24px 0 20px}
-    html body .shell .shared-lesson-bar {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 20px}
+    html body .shell .header {border:0;height:56px;padding:16px 0 10px}
+    html body .shell .shared-lesson-bar {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 10px}
     .shared-crumb {min-width:0;flex:1;font-size:14px}
     .reading-toggle {flex:none;display:grid;place-items:center;width:38px;height:38px;min-height:38px;border-radius:50%;padding:8px;background:#fff1bc;border:1px solid #d7c88b;color:#39331b}
     .reading-toggle:hover {background:#ffeb9b}
@@ -273,8 +273,8 @@
   style.textContent += `
     /* Keep the practice task in the first viewport; reading remains naturally scrollable. */
     @media(min-width:641px){
-      html body:not(.reading-mode) .shell .header{padding:16px 0 10px}
-      html body:not(.reading-mode) .shell .shared-lesson-bar{margin:6px 0 10px}
+      html body .shell .header{padding:16px 0 10px}
+      html body .shell .shared-lesson-bar{margin:6px 0 10px}
       html body .practice-board .viewer{gap:8px}
       html body .practice-board .viewer .stage{padding:8px 12px 12px}
       html body .practice-board .stage #cube{height:clamp(160px,calc(100dvh - 480px),290px)}
@@ -284,8 +284,8 @@
     }
     @media(min-width:641px) and (max-height:760px){
       html body .practice-board .stage #cube{height:clamp(140px,calc(100dvh - 490px),230px)}
-      html body:not(.reading-mode) .shell .header{padding:10px 0 6px}
-      html body:not(.reading-mode) .shell .shared-lesson-bar{margin:4px 0 6px}
+      html body .shell .header{padding:10px 0 6px}
+      html body .shell .shared-lesson-bar{margin:4px 0 6px}
       html body .practice-board .board-controls{padding:8px 12px}
     }
   `;
@@ -303,7 +303,7 @@
     html body .practice-board .case-tabs button.is-overflow{display:none}
     html body .practice-board .board-controls #guidedControls:not(.hidden){display:block}
     html body .practice-board .board-controls #lessonNavigation{padding:0;margin:8px 0 0}
-    html body:not(.reading-mode) .shell .header{height:56px}
+    html body .shell .header{height:56px}
     html body .practice-board{padding-top:0}
     @media(max-width:640px){html body .practice-board .stage #cube{height:clamp(150px,36svh,240px)}html body .practice-board .case-tabs button.is-overflow{display:inline-flex}}
   `;
