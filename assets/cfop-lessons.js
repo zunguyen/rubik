@@ -14,10 +14,10 @@ function createCfopMethod(beginnerSteps) {
   ], formula, 'Mặt trên đã vàng kín. Sang bước 5 để xếp lại các viên cho khớp màu bên hông.',
   'Nếu mặt trên đã vàng kín thì sang bước 5. Màu bên hông sẽ được căn sau.');
   const cornerSwap = (id, label, setup, formula) => example(id, label, setup, [
-    'Để mặt vàng ở trên. Chỉ xét hai ô ở hai đầu của hàng trên mỗi mặt bên.',
-    'Cầm đúng hướng và chạy đủ công thức. Nếu cần, xoay tầng trên để màu hai góc trên mỗi mặt trùng ô giữa của mặt đó.'
+    'Giữ vàng ở trên. Nhìn thẳng từng mặt bên: so sticker ở ô trên–trái và ô trên–phải. Bỏ qua ô trên–giữa và màu vàng trên đỉnh.',
+    'Cầm đúng hướng rồi làm đủ các cụm động tác. Sau đó xoay U, U′ hoặc U2 nếu cần để hai sticker góc trên mỗi mặt khớp với tâm cố định của mặt đó.'
   ], formula, 'Bốn góc đã đúng chỗ. Sang bước 6 nếu các ô giữa của hàng trên còn lệch màu.',
-  'Nếu cả bốn mặt đã có hai ô góc cùng màu, chỉ cần căn tầng trên và sang bước 6.');
+  'Nếu cả bốn mặt bên đã có Headlights, bỏ qua công thức: căn U cho góc khớp tâm rồi sang bước 6.');
   const edgeSwap = (id, label, setup, formula, groups) => example(id, label, setup, [
     'Căn bốn góc cho khớp màu ô giữa trước. Giữ mặt vàng ở trên.',
     'Nhìn ô giữa hàng trên ở mỗi mặt bên. So với ô giữa của mặt đó để biết viên nào cần di chuyển.',
@@ -59,11 +59,11 @@ function createCfopMethod(beginnerSteps) {
           yellow('oll-t', '2 góc vàng · hai ô vàng nhìn ra hai phía', 'Hai góc bên phải hướng vàng lên. Hai miếng vàng còn lại nhìn ra mặt trước và mặt sau.', sune + " U' " + antisune)
         ]),
       lesson('cfop-pll-corners', 'Xếp bốn góc tầng trên', 'Xếp bốn góc về đúng mặt bên · PLL',
-        'Mặt trên vàng kín. Nhìn hai ô ở hai đầu hàng trên mỗi mặt bên.',
+        'Mặt vàng đã kín. Tìm Headlights: hai sticker ở hai đầu hàng trên của cùng một mặt bên có cùng màu. Không xét ô cạnh ở giữa.',
         'Đưa các viên góc về đúng vị trí mà vẫn giữ mặt trên vàng kín.',
-        'Ở mỗi mặt bên, hai đầu hàng trên khớp màu với ô giữa.', [
-          cornerSwap('pll-adjacent', 'Có một mặt với hai góc cùng màu', 'Tìm mặt bên có hai ô góc cùng màu. Xoay cả khối, vẫn giữ vàng ở trên, để cặp cùng màu ở bên trái.', "R U R' U' R' F R2 U' R' U' R U R' F'"),
-          cornerSwap('pll-diagonal', 'Chưa có mặt nào có hai góc cùng màu', 'Nếu cả bốn mặt bên đều có hai ô góc khác màu, giữ vàng ở trên và chọn mặt trước bất kỳ.', "F R U' R' U' R U R' F' R U R' U' R' F R F'")
+        'Ở mỗi mặt bên, hai sticker góc hàng trên khớp màu với tâm cố định; ô cạnh hàng trên có thể vẫn lệch.', [
+          cornerSwap('pll-adjacent', 'Có Headlights · T-perm', 'Tìm một mặt bên có hai sticker ở trên–trái và trên–phải cùng màu. Xoay cả khối quanh trục đứng (không xoay riêng U) để mặt có Headlights nằm bên trái L, vàng vẫn ở trên.', "R U R' U' R' F R2 U' R' U' R U R' F'"),
+          cornerSwap('pll-diagonal', 'Không có Headlights · Y-perm', 'Kiểm tra đủ bốn mặt bên. Nếu trên–trái và trên–phải khác màu ở mọi mặt, giữ vàng ở trên và chọn mặt trước bất kỳ.', "F R U' R' U' R U R' F' R U R' U' R' F R F'")
         ]),
       lesson('cfop-pll-edges', 'Xếp bốn cạnh và hoàn tất', 'Xếp các cạnh tầng trên · PLL',
         'Mặt vàng đã kín và bốn góc đã khớp màu. Giờ chỉ kiểm tra ô giữa của hàng trên.',
