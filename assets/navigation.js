@@ -332,24 +332,27 @@
   `;
   style.textContent += `
     #boardNotes .lesson-toc{display:none!important}
-    #boardNotes .reader-floating-toc{position:fixed;right:max(12px,calc((100vw - 798px)/2 - 62px));top:50%;transform:translateY(-50%);z-index:30}
+    #boardNotes .reader-floating-toc{position:fixed;right:max(16px,calc((100vw - 798px)/2 - 96px));top:50%;transform:translateY(-50%);z-index:30}
     #boardNotes .reader-floating-toc[hidden],#boardNotes .reader-toc-panel[hidden]{display:none!important}
-    #boardNotes .reader-toc-toggle{display:flex;flex-direction:column;align-items:flex-end;gap:7px;padding:10px 8px;border:0;background:var(--paper);border-radius:8px;min-width:36px;box-shadow:none}
+    #boardNotes .reader-toc-toggle{display:flex;flex-direction:column;align-items:flex-end;gap:8px;padding:12px 10px;border:0;background:var(--paper);border-radius:8px;min-width:36px;box-shadow:none}
     #boardNotes .reader-toc-marker{display:block;width:18px;height:2px;border-radius:2px;background:#d9d9d9}
     #boardNotes .reader-toc-marker:nth-child(even){width:13px}
     #boardNotes .reader-toc-marker.active{background:var(--ink)}
-    #boardNotes .reader-toc-panel{position:absolute;right:100%;top:50%;transform:translateY(-50%);width:min(280px,calc(100vw - 64px));max-height:65vh;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 8px 24px #0001}
+    #boardNotes .reader-toc-panel{position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);width:min(300px,calc(100vw - 76px));max-height:65vh;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 8px 24px #0001}
     #boardNotes .reader-toc-panel strong{display:block;font-size:12px;margin:0 8px 6px;color:var(--muted)}
-    #boardNotes .reader-toc-entry{display:block;width:100%;text-align:left;border:0;background:transparent;min-height:32px;padding:6px 8px;font-size:13px;line-height:1.45;white-space:normal}
+    #boardNotes .reader-toc-entry{display:block;width:100%;text-align:left;border:0;background:transparent;min-height:34px;padding:8px 10px;font-size:13px;line-height:1.45;white-space:normal}
     #boardNotes .reader-toc-entry[aria-current=location]{background:var(--soft);font-weight:650}
     #boardNotes .lesson-article .oll-flow-steps{display:grid;gap:12px;margin:18px 0}
     #boardNotes .lesson-article .oll-transition code{font:600 13px/1.5 ui-monospace,monospace;background:var(--soft);border-radius:5px;padding:3px 6px}
-    @media(max-width:920px){#boardNotes .reader-floating-toc{right:6px;top:auto;bottom:22px;transform:none}#boardNotes .reader-toc-panel{top:auto;bottom:0;transform:none}#boardNotes .reader-toc-toggle{border:1px solid var(--line)}}
+    @media(max-width:980px){#boardNotes .reader-floating-toc{right:12px;top:auto;bottom:22px;transform:none}#boardNotes .reader-toc-panel{top:auto;bottom:0;transform:none}#boardNotes .reader-toc-toggle{border:1px solid var(--line)}}
   `;
   style.textContent += `
     html body .practice-board .case-tabs {overflow-x:auto!important;overflow-y:hidden!important;flex:1 1 0!important;min-width:0!important;max-width:100%;touch-action:pan-x pan-y;user-select:none}
     html body .practice-board .case-tabs button {flex:0 0 auto!important;max-width:none;white-space:nowrap}
     html body .practice-board .case-tabs.is-dragging,html body .practice-board .case-tabs.is-dragging button {cursor:grabbing}
+  `;
+  style.textContent += `
+    #boardNotes .reader-floating-toc:has(.reader-toc-panel:not([hidden]))::before{content:'';position:absolute;right:100%;top:0;width:10px;height:100%}
   `;
   document.head.append(style);
 
@@ -698,7 +701,23 @@
   floatingToc.append(tocToggle,tocPanel);reader.append(floatingToc);
   let tocEntries=[];
   function setTocOpen(open){tocPanel.hidden=!open;tocToggle.setAttribute('aria-expanded',String(open))}
-  tocToggle.onclick=()=>setTocOpen(tocPanel.hidden);
+  let tocLeaveTimer;
+  floatingToc.addEventListener('pointerenter',e=>{
+    if(e.pointerType!=='mouse'&&e.pointerType!=='pen')return;
+    clearTimeout(tocLeaveTimer);
+    setTocOpen(true);
+  });
+  floatingToc.addEventListener('pointerleave',e=>{
+    if(e.pointerType!=='mouse'&&e.pointerType!=='pen')return;
+    clearTimeout(tocLeaveTimer);
+    tocLeaveTimer=setTimeout(()=>{if(!floatingToc.matches(':hover')&&!tocPanel.contains(document.activeElement))setTocOpen(false)},160);
+  });
+  tocToggle.addEventListener('pointerdown',e=>{tocToggle.dataset.pointerType=e.pointerType});
+  tocToggle.onclick=e=>{
+    clearTimeout(tocLeaveTimer);
+    if(e.detail!==0&&['mouse','pen'].includes(tocToggle.dataset.pointerType)){setTocOpen(true);return}
+    setTocOpen(tocPanel.hidden);
+  };
   document.addEventListener('pointerdown',e=>{if(!floatingToc.contains(e.target))setTocOpen(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tocPanel.hidden){setTocOpen(false);tocToggle.focus({preventScroll:true})}});
   function updateTocActive(){
