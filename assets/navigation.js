@@ -299,6 +299,11 @@
     html body .practice-board{padding-top:0}
     @media(max-width:640px){html body .practice-board .stage #cube{height:clamp(150px,36svh,240px)}html body .practice-board .case-tabs button.is-overflow{display:inline-flex}}
   `;
+  style.textContent += `
+    html body .shell .footer, html body #lessonNavigation, html body #boardNotes .reader-pager,
+    html body #boardNotes .reader-case-pager, html body .practice-board #prev,
+    html body .practice-board #next {display:none!important}
+  `;
   document.head.append(style);
 
   function navigateLesson(mi, si, stayInReader) {
