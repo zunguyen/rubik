@@ -176,6 +176,8 @@
   style.textContent += "\n#boardNotes .lesson-article {font:17px/1.7 system-ui,-apple-system,sans-serif;color:var(--ink)}\n#boardNotes .lesson-article h1 {font-size:clamp(30px,5vw,43px);line-height:1.12;margin:12px 0;letter-spacing:-1px}\n#boardNotes .lesson-article .lesson-toc {display:flex;flex-wrap:wrap;gap:10px 20px;margin:20px 0 28px}\n#boardNotes .lesson-article .lesson-toc button {border:0;background:transparent;color:var(--accent);padding:0;min-height:32px;text-decoration:underline;text-underline-offset:3px;text-align:left}\n#boardNotes .lesson-article #lessonDescription {font:inherit;color:var(--ink);margin:0 0 24px}\n#boardNotes .lesson-article #guide {display:flex;flex-direction:column;gap:0}\n#boardNotes .lesson-article #guide > .card {display:block;width:100%;min-width:0;padding:22px 0;margin:0;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;background:transparent}\n#boardNotes .lesson-article #guide > .card h3,#boardNotes .lesson-article #lessonDescription h3 {font-size:26px;line-height:1.25;margin:12px 0}\n#boardNotes .lesson-article #guide > .card p,#boardNotes .lesson-article #guide > .card li {font:inherit;color:var(--ink)}\n#boardNotes .lesson-article #guide > .card p {margin:0 0 14px}\n#boardNotes .lesson-article #guide ol,#boardNotes .lesson-article #guide ul {padding-inline-start:24px}\n#boardNotes .lesson-article #guide li {margin-bottom:8px}\n#boardNotes .lesson-article #guide > * {scroll-margin-top:140px;min-width:0;max-width:100%}\n#boardNotes .lesson-article #guide svg,#boardNotes .lesson-article #guide img {max-width:100%;height:auto}\n#boardNotes .lesson-article .lesson-example {border-top:1px solid var(--line);padding:22px 0}\n#boardNotes .lesson-article .lesson-example h2 {font-size:26px;line-height:1.25;margin:0 0 12px}\n#boardNotes .lesson-article .lesson-example h3 {font-size:20px;line-height:1.3;margin:16px 0 8px}\n#boardNotes .lesson-article .lesson-example p {margin:0 0 14px}\n#boardNotes .lesson-article .example-flow {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;margin:16px 0}\n#boardNotes .lesson-article .example-flow figure {margin:0;min-width:0;text-align:center}\n#boardNotes .lesson-article .example-flow svg {width:100%;max-width:240px;height:auto;display:block;margin:auto}\n#boardNotes .lesson-article .example-flow figcaption {font-size:13px;color:var(--muted)}\n#boardNotes .lesson-article .example-formula {font:600 15px/1.7 ui-monospace,monospace;background:var(--soft);border-radius:5px;padding:10px 12px;overflow-wrap:anywhere}\n#boardNotes .lesson-article .example-formula code {white-space:normal}\n@media(max-width:560px){#boardNotes .lesson-article{font-size:16px}#boardNotes .lesson-article #guide > .card h3,#boardNotes .lesson-article .lesson-example h2{font-size:23px}#boardNotes .lesson-article .example-flow{gap:4px}}\n";
   style.textContent += '#boardNotes .lesson-article[hidden], #boardNotes .lesson-example[hidden] {display:none !important}';
   style.textContent += "\nhtml body .lesson-library select{width:100%;margin:6px 0 10px}\nhtml body .lesson-library-list{display:grid;gap:2px}\nhtml body .lesson-library-list .nav-tool{text-align:left;min-height:38px;padding:8px 10px}\nhtml body #referenceDialog{position:fixed!important;inset:0!important;margin:0!important;width:100%!important;max-width:none!important;height:100vh!important;height:100dvh!important;max-height:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;background:var(--paper)!important;overflow-y:auto;overscroll-behavior:contain}\nhtml body #referenceDialog[open]{display:block!important}\nhtml body:has(#referenceDialog[open]){overflow:hidden}\nhtml body #referenceDialog .reference-header{position:sticky;top:0;z-index:4;background:var(--paper);padding:max(12px,env(safe-area-inset-top)) clamp(16px,4vw,40px) 0}\nhtml body #referenceDialog .reference-heading h2{font-size:17px}\nhtml body #referenceDialog .reference-body{box-sizing:border-box;width:100%;max-width:800px;margin:0 auto;padding:28px clamp(16px,4vw,32px) 36px;font:17px/1.7 system-ui,-apple-system,sans-serif}\nhtml body #referenceDialog .reference-page-title{font-size:clamp(30px,5vw,43px);line-height:1.12;letter-spacing:-1px;margin:12px 0}\nhtml body #referenceDialog .reference-page-intro{margin-bottom:24px}\nhtml body #referenceDialog .reference-stage{font-size:26px;line-height:1.25;margin:32px 0 12px;padding:0}\nhtml body #referenceDialog .reference-row{font-size:inherit;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);background:transparent;border-radius:0;align-items:start;min-width:0}\nhtml body #referenceDialog .reference-formula{min-width:0;overflow-wrap:anywhere}\nhtml body #referenceDialog .reference-formula .pattern-formula{display:inline-flex;flex-wrap:wrap;white-space:normal;font-size:15px;max-width:100%}\nhtml body #referenceDialog .reference-f2l-group{padding:18px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}\nhtml body #referenceDialog .reference-f2l-group h3{font-size:20px;line-height:1.3;margin-bottom:8px}\nhtml body #referenceDialog .reference-note{font-size:14px;line-height:1.6}\n@media(max-width:640px){html body #referenceDialog .reference-body{font-size:16px}html body #referenceDialog .reference-row:not(.reference-notes .reference-row){grid-template-columns:minmax(0,1fr)}html body #referenceDialog .reference-stage{font-size:23px}}\n";
+  style.textContent += "\nhtml body .pll-chunk{display:inline-block;padding:4px 8px;border-radius:5px;white-space:normal;font-family:ui-monospace,monospace;font-weight:600}\nhtml body .pll-sexy{background:#dceee4;color:#205c3b}\nhtml body .pll-middle{background:#dfe8fa;color:#264e91}\nhtml body .pll-closing{background:#fbe9ce;color:#895719}\nhtml body .pll-modified{background:#eadff5;color:#69458f}\nhtml body .pll-sledge{background:#f6dce1;color:#9b344e}\nhtml body .pll-opening{background:#e5e7eb;color:#374151}\n#boardNotes .pll-recognition{border-top:1px solid var(--line);padding:22px 0;scroll-margin-top:140px}\n#boardNotes .pll-recognition h2{font-size:26px;line-height:1.25;margin:0 0 12px}\n#boardNotes .pll-recognition h3{font-size:20px;margin:20px 0 8px}\n#boardNotes .pll-recognition p{margin:0 0 14px}\n#boardNotes .pll-face-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}\n#boardNotes .pll-face-grid figure{margin:0;text-align:center;min-width:0}\n#boardNotes .pll-face-grid svg{width:100%;max-width:110px;height:auto;display:block;margin:auto}\n#boardNotes .pll-face-grid figcaption{font-size:13px;line-height:1.4}\n#boardNotes .pll-chunk-list{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}\n#boardNotes .pll-chunk-item{display:flex;flex-direction:column;gap:3px}\n#boardNotes .pll-chunk-item small{font-size:12px}\n@media(max-width:480px){#boardNotes .pll-face-grid{gap:6px}#boardNotes .pll-face-grid figcaption{font-size:11px}}\n";
+  style.textContent += '#boardNotes .pll-recognition[hidden]{display:none!important}';
   document.head.append(style);
 
   function navigateLesson(mi, si, stayInReader) {
@@ -314,11 +316,53 @@
     lessonArticle.append(articleHeader,articleToc,$('lessonDescription'),examples,$('guide'),$('legend'));
     body.insertBefore(lessonArticle,readerPager);
   }
+
+  const pllRecognition=el('section','pll-recognition');
+  pllRecognition.hidden=true;
+  if(reader)lessonArticle.insertBefore(pllRecognition,examples);
+  function renderPLLRecognition(){
+    const enabled=current.id==='cfop-pll-corners';
+    pllRecognition.hidden=!enabled;
+    if(!enabled)return;
+    const faces=[
+      {name:'Trước (F)',axis:2,sign:1},
+      {name:'Phải (R)',axis:0,sign:1},
+      {name:'Sau (B)',axis:2,sign:-1},
+      {name:'Trái (L)',axis:0,sign:-1}
+    ];
+    function faceData(state,f){
+      const normal=[0,0,0];normal[f.axis]=f.sign;
+      const p=[0,1,0];p[f.axis]=f.sign;
+      const other=f.axis===2?0:2;
+      const order=f.axis===2?f.sign:-f.sign;
+      return [-order,0,order].map(n=>{const point=p.slice();point[other]=n;return sticker(state,point,normal)});
+    }
+    function faceStrip(state,f){
+      const row=faceData(state,f),same=row[0]===row[2];
+      let svg='<svg viewBox="0 0 110 110" role="img" aria-label="'+esc(f.name+': '+(same?'có Headlights':'không có Headlights'))+'">';
+      for(let i=0;i<9;i++){
+        const x=8+(i%3)*32,y=8+Math.floor(i/3)*32;
+        svg+='<rect x="'+x+'" y="'+y+'" width="29" height="29" rx="3" fill="'+(i===0||i===2?COL[row[i]]:'#dce1e5')+'"/>';
+        if(i===0||i===2)svg+='<rect x="'+(x-2)+'" y="'+(y-2)+'" width="33" height="33" rx="4" fill="none" stroke="#333" stroke-width="1.5"/>';
+      }
+      return '<figure>'+svg+'</svg><figcaption>'+esc(f.name)+'<br>'+(same?'✓ Cùng màu':'Khác màu')+'</figcaption></figure>';
+    }
+    const cases=current.cases;
+    const matching=cases.map(c=>{
+      const count=faces.filter(f=>{const a=faceData(c.start,f);return a[0]===a[2]}).length;
+      const spec=FORMULA_PATTERNS[c.formula];
+      const chunks=spec?spec.chunks.map(ch=>'<div class="pll-chunk-item"><small>'+esc(ch.label)+'</small><code class="pll-chunk pll-'+ch.tone+'">'+esc(ch.moves.join(' '))+'</code></div>').join(''):'';
+      return '<h3>'+esc(c.label)+'</h3><div class="pll-face-grid">'+faces.map(f=>faceStrip(c.start,f)).join('')+'</div><p>'+esc(count===1?'Có đúng một mặt có Headlights. Xoay cả khối để mặt đó ở L, không xoay riêng U.':count===0?'Không có Headlights trên cả bốn mặt. Giữ vàng ở trên, chọn mặt trước bất kỳ.':'Quan sát các cặp sticker cùng màu trong hình.')+'</p><div class="pll-chunk-list">'+chunks+'</div>'+(spec?'<p>'+esc(spec.note)+'</p>':'');
+    }).join('');
+    pllRecognition.innerHTML='<h2>Nhận diện Headlights &amp; nhớ công thức</h2><p>Giữ mặt vàng ở trên. Nhìn thẳng từng mặt bên: chỉ so ô trên–trái và trên–phải (hai ô có viền). Ô xám là phần bỏ qua, kể cả ô cạnh trên–giữa.</p>'+matching+'<h3>Khi nào không cần công thức?</h3><p>Nếu cả bốn mặt bên đã có Headlights, chỉ cần căn U, U′ hoặc U2 để hai sticker góc khớp tâm cố định mỗi mặt, rồi sang bước 6. Ô cạnh hàng trên chưa cần khớp.</p>';
+  }
+
   function refreshSharedArticle(){
     if(!reader) return;
     const isOLL=method.id==='cfop'&&['yellow-cross','cfop-oll'].includes(current.id);
     lessonArticle.hidden=isOLL;
     if(isOLL) return;
+    renderPLLRecognition();
     articleHeader.replaceChildren(el('small',null,esc(method.shortName+' · '+(current.stage||'Bài học'))),el('h1',null,esc(current.title)));
     if(current.overview||current.desc)articleHeader.append(el('p',null,esc(current.overview||current.desc)));
     examples.replaceChildren();
@@ -331,10 +375,10 @@
         const shown=colors?state.map(tile=>({...tile,c:colors[tile.c]||tile.c})):state;
         return '<figure><svg viewBox="0 0 340 280" role="img" aria-label="'+esc(label)+'">'+cubeMarkup(shown,.64,.48)+'</svg><figcaption>'+esc(label)+'</figcaption></figure>';
       };
-      examples.innerHTML='<h2>Ví dụ đang chọn: '+esc(activeCase.label)+'</h2><p>Quan sát trạng thái trước và sau khi thực hiện toàn bộ chuỗi động tác.</p><div class="example-flow">'+renderCube(before,'Trước')+'<span aria-hidden="true">→</span>'+renderCube(after,'Sau')+'</div><div class="example-formula"><code>'+esc(activeCase.moves.join(' '))+'</code></div>';
+      examples.innerHTML='<h2>Ví dụ đang chọn: '+esc(activeCase.label)+'</h2><p>Quan sát trạng thái trước và sau khi thực hiện toàn bộ chuỗi động tác.</p><div class="example-flow">'+renderCube(before,'Trước')+'<span aria-hidden="true">→</span>'+renderCube(after,'Sau')+'</div><div class="example-formula"><code>'+(current.id==='cfop-pll-corners'?formulaPatternHTML(activeCase.formula,esc):esc(activeCase.moves.join(' ')))+'</code></div>';
     }
     articleToc.replaceChildren();
-    const sections=[!examples.hidden?examples:null,...$('guide').children].filter(Boolean);
+    const sections=[!pllRecognition.hidden?pllRecognition:null,!examples.hidden?examples:null,...$('guide').children].filter(Boolean);
     sections.forEach((section,i)=>{
       const heading=section.querySelector('h2,h3');
       if(!heading)return;
