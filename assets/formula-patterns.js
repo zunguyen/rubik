@@ -157,13 +157,35 @@ function displayTurn(move) {
   return move.replace(/'/g, '′');
 }
 
+// One source for named chunks and readable fallback groups.
+const KNOWN_MOVEMENTS = [
+ ["Anti-Sune","R U2 R' U' R U' R'","anti"],
+ ["Sune","R U R' U R U2 R'","sune"],
+ ["Inverse Sexy","U R U' R'","inverse"],
+ ["Sexy Move","R U R' U'","sexy"],
+ ["Sledgehammer","R' F R F'","sledge"]
+].map(([label,formula,tone])=>({label,moves:formula.split(' '),tone,highlighted:true}));
+function formulaChunks(formula) {
+ const moves=String(formula||'').trim().split(/\s+/).filter(Boolean);
+ const spec=FORMULA_PATTERNS[moves.join(' ')];
+ if(spec && spec.chunks.flatMap(c=>c.moves).join(' ')===moves.join(' '))return spec.chunks;
+ const matchAt=i=>KNOWN_MOVEMENTS.find(c=>c.moves.every((m,j)=>moves[i+j]===m));
+ const chunks=[];
+ for(let i=0;i<moves.length;){
+   const hit=matchAt(i);
+   if(hit){chunks.push({...hit});i+=hit.moves.length;continue;}
+   const start=i++;
+   while(i<moves.length&&i-start<4&&!matchAt(i))i++;
+   const group=moves.slice(start,i);
+   chunks.push({moves:group,label:group.length===1?group[0]:'Cụm '+(chunks.length+1)});
+ }
+ return chunks;
+}
 function formulaPatternHTML(formula, escapeHTML) {
-  const spec = FORMULA_PATTERNS[formula];
-  if (!spec) return escapeHTML(displayTurn(formula));
-
-  return spec.chunks.map(chunk => {
+  const chunks = formulaChunks(formula);
+  return chunks.map((chunk,i) => {
     const turns = chunk.moves.map(displayTurn).join(' ');
-    return `${chunk.breakBefore ? '<i aria-hidden="true">·</i>' : ''}
-      <span class="${chunk.highlighted ? 'formula-pattern' : 'formula-plain'}${chunk.tone ? ' pll-chunk pll-'+chunk.tone : ''}">${escapeHTML(turns)}</span>`;
+    return `${i ? '<i aria-hidden="true">·</i>' : ''}
+      <span class="formula-readable-chunk ${chunk.highlighted ? 'formula-pattern' : 'formula-plain'}${chunk.tone ? ' pll-chunk pll-'+chunk.tone : ''}">${escapeHTML(turns)}</span>`;
   }).join('');
 }
