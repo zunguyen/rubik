@@ -26,28 +26,31 @@
   const version = ((caption && caption.textContent.match(/v[\d.]+/)) || [''])[0];
   if (footer && version) footer.insertAdjacentHTML('beforeend', ` <span class="footer-version">· ${version}</span>`);
 
-  /* Menu: method switch, steps, tools */
+  /* One curriculum navigation; legacy controls remain the state bridge. */
   const sheetHeading = nav.querySelector('h3');
-  if (sheetHeading) sheetHeading.textContent = 'Cách giải';
-  const switcher = el('div', 'segmented');
-  switcher.setAttribute('role', 'group');
-  switcher.setAttribute('aria-label', 'Cách giải');
-  [...select.options].forEach((option, i) => {
-    const name = (methods[i] && methods[i].shortName) || option.textContent;
-    const sub = (option.textContent.split('·')[1] || '').trim();
-    const b = el('button', 'segment', `<span class="segment-name">${esc(name)}</span><span class="segment-sub">${esc(sub)}</span>`);
-    b.type = 'button';
-    b.dataset.value = option.value;
-    b.addEventListener('click', () => {
-      if (select.value !== option.value) { select.value = option.value; select.dispatchEvent(new Event('change')); }
-      sync();
+  if(sheetHeading) sheetHeading.textContent='Học Rubik';
+  select.hidden=true; select.classList.add('method-select-hidden');
+  steps.hidden=true;
+  const accordion=el('div','curriculum-nav');
+  nav.insertBefore(accordion,steps);
+  const foundationItems=[['pieces','Hiểu khối Rubik'],['notation','Ký hiệu xoay'],['movement','Movement cơ bản']];
+  const navGroups=[];
+  let foundationSection='pieces';
+  function sync(){
+    navGroups.forEach(g=>{
+      const active=g.mi===-1?current.id==='intro':current.id!=='intro'&&methods[g.mi]===method;
+      g.buttons.forEach(b=>{
+        const on=active&&(g.mi===-1?b.dataset.section===foundationSection:Number(b.dataset.step)===stepIndex);
+        b.classList.toggle('active',on);
+        if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+      });
     });
-    switcher.append(b);
-  });
-  select.classList.add('method-select-hidden');
-  select.setAttribute('tabindex', '-1');
-  select.setAttribute('aria-hidden', 'true');
-  select.before(switcher);
+  }
+  function revealActiveGroup(){
+    const g=navGroups.find(g=>g.mi===(current.id==='intro'?-1:methods.indexOf(method)));
+    if(g)g.details.open=true;
+    sync();
+  }
 
   function openPractice() {
     location.href = 'practice.html';
@@ -67,13 +70,7 @@
   }
   nav.append(tools);
 
-  function sync() {
-    switcher.querySelectorAll('.segment').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.value === select.value)));
-    practiceRow.classList.toggle('active', !steps.querySelector('.step.active'));
-  }
-  new MutationObserver(sync).observe(steps, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
-  sync();
-
+  new MutationObserver(sync).observe(steps,{childList:true});
   /* Cube card: Play and Back-to-start move into its corner as icon buttons */
   const stage = document.querySelector('.practice-board .viewer .stage');
   const play = $('play');
@@ -178,6 +175,7 @@
   style.textContent += "\nhtml body .lesson-library select{width:100%;margin:6px 0 10px}\nhtml body .lesson-library-list{display:grid;gap:2px}\nhtml body .lesson-library-list .nav-tool{text-align:left;min-height:38px;padding:8px 10px}\nhtml body #referenceDialog{position:fixed!important;inset:0!important;margin:0!important;width:100%!important;max-width:none!important;height:100vh!important;height:100dvh!important;max-height:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;background:var(--paper)!important;overflow-y:auto;overscroll-behavior:contain}\nhtml body #referenceDialog[open]{display:block!important}\nhtml body:has(#referenceDialog[open]){overflow:hidden}\nhtml body #referenceDialog .reference-header{position:sticky;top:0;z-index:4;background:var(--paper);padding:max(12px,env(safe-area-inset-top)) clamp(16px,4vw,40px) 0}\nhtml body #referenceDialog .reference-heading h2{font-size:17px}\nhtml body #referenceDialog .reference-body{box-sizing:border-box;width:100%;max-width:800px;margin:0 auto;padding:28px clamp(16px,4vw,32px) 36px;font:17px/1.7 system-ui,-apple-system,sans-serif}\nhtml body #referenceDialog .reference-page-title{font-size:clamp(30px,5vw,43px);line-height:1.12;letter-spacing:-1px;margin:12px 0}\nhtml body #referenceDialog .reference-page-intro{margin-bottom:24px}\nhtml body #referenceDialog .reference-stage{font-size:26px;line-height:1.25;margin:32px 0 12px;padding:0}\nhtml body #referenceDialog .reference-row{font-size:inherit;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);background:transparent;border-radius:0;align-items:start;min-width:0}\nhtml body #referenceDialog .reference-formula{min-width:0;overflow-wrap:anywhere}\nhtml body #referenceDialog .reference-formula .pattern-formula{display:inline-flex;flex-wrap:wrap;white-space:normal;font-size:15px;max-width:100%}\nhtml body #referenceDialog .reference-f2l-group{padding:18px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}\nhtml body #referenceDialog .reference-f2l-group h3{font-size:20px;line-height:1.3;margin-bottom:8px}\nhtml body #referenceDialog .reference-note{font-size:14px;line-height:1.6}\n@media(max-width:640px){html body #referenceDialog .reference-body{font-size:16px}html body #referenceDialog .reference-row:not(.reference-notes .reference-row){grid-template-columns:minmax(0,1fr)}html body #referenceDialog .reference-stage{font-size:23px}}\n";
   style.textContent += "\nhtml body .pll-chunk{display:inline-block;padding:4px 8px;border-radius:5px;white-space:normal;font-family:ui-monospace,monospace;font-weight:600}\nhtml body .pll-sexy{background:#dceee4;color:#205c3b}\nhtml body .pll-middle{background:#dfe8fa;color:#264e91}\nhtml body .pll-closing{background:#fbe9ce;color:#895719}\nhtml body .pll-modified{background:#eadff5;color:#69458f}\nhtml body .pll-sledge{background:#f6dce1;color:#9b344e}\nhtml body .pll-opening{background:#e5e7eb;color:#374151}\n#boardNotes .pll-recognition{border-top:1px solid var(--line);padding:22px 0;scroll-margin-top:140px}\n#boardNotes .pll-recognition h2{font-size:26px;line-height:1.25;margin:0 0 12px}\n#boardNotes .pll-recognition h3{font-size:20px;margin:20px 0 8px}\n#boardNotes .pll-recognition p{margin:0 0 14px}\n#boardNotes .pll-face-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}\n#boardNotes .pll-face-grid figure{margin:0;text-align:center;min-width:0}\n#boardNotes .pll-face-grid svg{width:100%;max-width:110px;height:auto;display:block;margin:auto}\n#boardNotes .pll-face-grid figcaption{font-size:13px;line-height:1.4}\n#boardNotes .pll-chunk-list{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}\n#boardNotes .pll-chunk-item{display:flex;flex-direction:column;gap:3px}\n#boardNotes .pll-chunk-item small{font-size:12px}\n@media(max-width:480px){#boardNotes .pll-face-grid{gap:6px}#boardNotes .pll-face-grid figcaption{font-size:11px}}\n";
   style.textContent += '#boardNotes .pll-recognition[hidden]{display:none!important}';
+  style.textContent += "\nhtml body #steps[hidden],html body #method[hidden],#boardNotes .foundation-content[hidden]{display:none!important}\n.curriculum-nav{display:grid;gap:4px}.curriculum-group{border-bottom:1px solid var(--line);padding:4px 0}\n.curriculum-group summary{cursor:pointer;font-weight:650;min-height:44px;padding:10px 4px;display:list-item}\n.curriculum-items{display:grid;gap:2px;padding:0 0 8px 12px}\n.curriculum-step{border:0;background:transparent;text-align:left;min-height:40px;padding:8px 10px;white-space:normal}\n.curriculum-step.active{background:var(--accent-soft);color:var(--accent);font-weight:650}\n.lesson-view-switch{display:inline-flex;gap:2px;padding:3px;background:var(--soft);border:1px solid var(--line);border-radius:8px;align-self:flex-start;margin:8px 0}\n.lesson-view-switch button{border:0;min-height:32px;padding:4px 12px;background:transparent}\n.lesson-view-switch button[aria-pressed=true]{background:var(--paper);font-weight:650;box-shadow:0 1px 3px #0001}\n#boardNotes .foundation-content section{border-top:1px solid var(--line);padding:22px 0;scroll-margin-top:180px}\n#boardNotes .foundation-content h2{font-size:26px;line-height:1.25;margin:0 0 12px}\n#boardNotes .foundation-content p{margin:0 0 12px}\n#boardNotes .foundation-content code{font:600 15px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}\n";
   document.head.append(style);
 
   function navigateLesson(mi, si, stayInReader) {
@@ -188,6 +186,7 @@
     }
     if (typeof stepIndex !== 'undefined' && stepIndex !== si) openStep(si);
     if (stayInReader && reader) {
+      if(playing||anim){stop();draw();updateUI();}
       if (!reader.open) reader.showModal();
       reader.scrollTop = 0;
       refreshReader();
@@ -200,30 +199,33 @@
     const active = methods[mi];
     if (!active) return;
     container.classList.add('rubik-crumb');
-    const methodMenu = el('select');
-    methodMenu.setAttribute('aria-label', 'Chọn phương pháp giải');
-    methods.forEach((m, i) => {
-      const o = el('option'); o.value = String(i); o.textContent = m.shortName || m.name;
-      methodMenu.append(o);
+    const methodMenu=el('select');
+    methodMenu.setAttribute('aria-label','Chọn nhóm kiến thức');
+    const f=el('option');f.value='foundation';f.textContent='Nền tảng';methodMenu.append(f);
+    methods.forEach((m,i)=>{const o=el('option');o.value=String(i);o.textContent=m.shortName||m.name;methodMenu.append(o)});
+    methodMenu.value=current.id==='intro'?'foundation':String(mi);
+    methodMenu.addEventListener('change',()=>{
+      if(methodMenu.value==='foundation'){openFoundation('pieces');return;}
+      const n=Number(methodMenu.value);
+      navigateLesson(n,1,inReader);
     });
-    methodMenu.value = String(mi);
-    methodMenu.addEventListener('change', () => {
-      const n = Number(methodMenu.value);
-      const target = methods[n];
-      const start = target.start ? target.steps.findIndex(s => s.id === target.start) : 1;
-      navigateLesson(n, Math.max(0, start), inReader);
-    });
-    const stepMenu = el('select');
-    stepMenu.setAttribute('aria-label', 'Chọn bước giải');
-    active.steps.forEach((s, i) => {
-      const o = el('option'); o.value = String(i);
-      o.textContent = (i === 0 ? '' : i + '. ') + (s.short || s.title);
-      stepMenu.append(o);
-    });
-    stepMenu.value = String(stepIndex);
-    stepMenu.addEventListener('change', () => navigateLesson(mi, Number(stepMenu.value), inReader));
-    container.replaceChildren(el('span', null, 'Rubik'), el('span', 'crumb-sep', '›'),
-      methodMenu, el('span', 'crumb-sep', '›'), stepMenu);
+    const stepMenu=el('select');
+    stepMenu.setAttribute('aria-label','Chọn bài');
+    if(current.id==='intro'){
+      foundationItems.forEach(([key,label])=>{const o=el('option');o.value=key;o.textContent=label;stepMenu.append(o)});
+      stepMenu.value=foundationSection;
+      stepMenu.addEventListener('change',()=>openFoundation(stepMenu.value));
+    }else{
+      active.steps.forEach((step,i)=>{if(step.id==='intro')return;const o=el('option');o.value=String(i);o.textContent=i+'. '+(step.short||step.title);stepMenu.append(o)});
+      stepMenu.value=String(stepIndex);
+      stepMenu.addEventListener('change',()=>navigateLesson(mi,Number(stepMenu.value),inReader));
+    }
+    container.replaceChildren(el('span',null,'Rubik'),el('span','crumb-sep','›'),methodMenu,el('span','crumb-sep','›'),stepMenu);
+  }
+  function openFoundation(key){
+    foundationSection=key;
+    navigateLesson(Math.max(0,methods.indexOf(method)),0,true);
+    requestAnimationFrame(()=>{const target=reader.querySelector('#foundation-'+key);if(target)target.scrollIntoView({block:'start'})});
   }
   let readerCrumb, readerPager;
   if (reader) {
@@ -357,12 +359,35 @@
     pllRecognition.innerHTML='<h2>Nhận diện Headlights &amp; nhớ công thức</h2><p>Giữ mặt vàng ở trên. Nhìn thẳng từng mặt bên: chỉ so ô trên–trái và trên–phải (hai ô có viền). Ô xám là phần bỏ qua, kể cả ô cạnh trên–giữa.</p>'+matching+'<h3>Khi nào không cần công thức?</h3><p>Nếu cả bốn mặt bên đã có Headlights, chỉ cần căn U, U′ hoặc U2 để hai sticker góc khớp tâm cố định mỗi mặt, rồi sang bước 6. Ô cạnh hàng trên chưa cần khớp.</p>';
   }
 
+
+  const foundationContent=el('section','foundation-content');
+  if(reader)lessonArticle.insertBefore(foundationContent,examples);
+  function renderFoundation(){
+    foundationContent.hidden=current.id!=='intro';
+    if(foundationContent.hidden)return;
+    const moves=[['Sexy Move',"R U R' U'"],['Inverse Sexy',"U R U' R'"],['Sune',"R U R' U R U2 R'"],['Anti-Sune',"R U2 R' U' R U' R'"],['Sledgehammer',"R' F R F'"]];
+    foundationContent.innerHTML='<section id="foundation-pieces"><h2>1. Hiểu khối Rubik</h2><p>Tâm có một màu và xác định mặt. Cạnh có hai màu, góc có ba màu. Vị trí đúng của viên được xác định bằng màu của các tâm.</p></section><section id="foundation-notation"><h2>2. Ký hiệu xoay</h2><p>U trên, D dưới, R phải, L trái, F trước, B sau. Nhìn thẳng vào mặt đang xoay: chữ cái không có dấu (ví dụ R) là 90° theo chiều kim đồng hồ; dấu nháy là ngược chiều; số 2 là 180°.</p><button type="button" class="quiet foundation-notation-link">Xem bảng ký hiệu đầy đủ</button></section><section id="foundation-movement"><h2>3. Movement cơ bản</h2><p>Học từng cụm để nhận ra chúng trong các công thức dài. Không cần thuộc tất cả trước khi bắt đầu.</p>'+moves.map(([label,formula])=>'<p><strong>'+esc(label)+'</strong> · <code>'+esc(formula)+'</code></p>').join('')+'</section>';
+    foundationContent.querySelector('button').onclick=()=>{reader.close();openNotation()};
+  }
+  function makeViewSwitch(inReader){
+    const group=el('div','lesson-view-switch');group.setAttribute('role','group');group.setAttribute('aria-label','Chế độ bài');
+    for(const [label,isLesson] of [['Bài học',true],['Thực hành',false]]){
+      const b=el('button',null,label);b.type='button';b.setAttribute('aria-pressed',String(inReader===isLesson));
+      b.onclick=()=>{if(isLesson&&!reader.open)guide.click();else if(!isLesson&&reader.open)reader.close()};
+      group.append(b);
+    }
+    return group;
+  }
+  const readerSwitch=makeViewSwitch(true);
+  if(reader)reader.querySelector('.guide-header').append(readerSwitch);
+
   function refreshSharedArticle(){
     if(!reader) return;
     const isOLL=method.id==='cfop'&&['yellow-cross','cfop-oll'].includes(current.id);
     lessonArticle.hidden=isOLL;
     if(isOLL) return;
     renderPLLRecognition();
+    renderFoundation();
     articleHeader.replaceChildren(el('small',null,esc(method.shortName+' · '+(current.stage||'Bài học'))),el('h1',null,esc(current.title)));
     if(current.overview||current.desc)articleHeader.append(el('p',null,esc(current.overview||current.desc)));
     examples.replaceChildren();
@@ -378,7 +403,7 @@
       examples.innerHTML='<h2>Ví dụ đang chọn: '+esc(activeCase.label)+'</h2><p>Quan sát trạng thái trước và sau khi thực hiện toàn bộ chuỗi động tác.</p><div class="example-flow">'+renderCube(before,'Trước')+'<span aria-hidden="true">→</span>'+renderCube(after,'Sau')+'</div><div class="example-formula"><code>'+(current.id==='cfop-pll-corners'?formulaPatternHTML(activeCase.formula,esc):esc(activeCase.moves.join(' ')))+'</code></div>';
     }
     articleToc.replaceChildren();
-    const sections=[!pllRecognition.hidden?pllRecognition:null,!examples.hidden?examples:null,...$('guide').children].filter(Boolean);
+    const sections=[...(!foundationContent.hidden?foundationContent.children:[]),!pllRecognition.hidden?pllRecognition:null,!examples.hidden?examples:null,...$('guide').children].filter(Boolean);
     sections.forEach((section,i)=>{
       const heading=section.querySelector('h2,h3');
       if(!heading)return;
@@ -397,7 +422,8 @@
     const mi = methods.indexOf(method);
     const before = el('button'), after = el('button');
     before.type = after.type = 'button';
-    before.disabled = stepIndex <= 0;
+    before.disabled = stepIndex <= 1;
+    if(current.id==='intro'){before.disabled=true;after.disabled=false;}
     after.disabled = stepIndex >= method.steps.length - 1;
     before.textContent = '← ' + (method.steps[stepIndex - 1]?.short || 'Bài trước');
     after.textContent = (method.steps[stepIndex + 1]?.short || 'Bài tiếp theo') + ' →';
@@ -408,6 +434,9 @@
   function updateHeading() {
     if (!top) return;
     const crumb = top.querySelector('.lesson-crumb');
+    top.querySelector('.lesson-view-switch')?.remove();
+    if(guide&&reader)top.append(makeViewSwitch(false));
+    sync();
     if (crumb) buildCrumb(crumb, false);
     refreshReader();
     if (guide) guide.textContent = 'Đọc bài học đầy đủ ↗';
@@ -417,35 +446,29 @@
   updateHeading();
 
 
-  // Global reading entry: select a lesson directly without visiting the practice screen.
-  const library = el('section','nav-tools lesson-library');
-  library.append(el('div','step-group','Bài học'));
-  const libraryMethod = el('select');
-  libraryMethod.setAttribute('aria-label','Phương pháp bài học');
-  methods.forEach((m,i)=>{const o=el('option');o.value=String(i);o.textContent=m.shortName||m.name;libraryMethod.append(o)});
-  const libraryList=el('div','lesson-library-list');
-  function renderLibrary(){
-    const mi=Number(libraryMethod.value), m=methods[mi];
-    libraryList.replaceChildren();
-    if(!m)return;
-    m.steps.forEach((step,i)=>{
-      const button=el('button','nav-tool');
+  // Accordion: shared foundation, then each method, without duplicate step lists.
+  function addGroup(mi,label,items){
+    const details=el('details','curriculum-group');
+    const summary=el('summary',null,esc(label));
+    const list=el('div','curriculum-items');
+    const buttons=items.map(item=>{
+      const button=el('button','curriculum-step',esc(item.label));
       button.type='button';
-      button.textContent=(i?i+'. ':'')+(step.short||step.title);
+      if(mi===-1)button.dataset.section=item.key;else button.dataset.step=String(item.i);
       button.addEventListener('click',()=>{
         if(menu.open)menu.close();
-        navigateLesson(mi,i,true);
-        if(playing||anim){stop();draw();updateUI();}
+        if(mi===-1)openFoundation(item.key);
+        else navigateLesson(mi,item.i,true);
+        revealActiveGroup();
       });
-      libraryList.append(button);
+      list.append(button);return button;
     });
+    details.append(summary,list);accordion.append(details);navGroups.push({mi,details,buttons});
   }
-  libraryMethod.value=select.value;
-  libraryMethod.addEventListener('change',renderLibrary);
-  library.append(libraryMethod,libraryList);
-  nav.insertBefore(library,tools);
-  renderLibrary();
-  menu.addEventListener('close',()=>{libraryMethod.value=select.value;renderLibrary()});
+  addGroup(-1,'Nền tảng',foundationItems.map(([key,label])=>({key,label})));
+  methods.forEach((m,mi)=>addGroup(mi,m.shortName||m.name,m.steps.map((step,i)=>({i,label:i+'. '+(step.short||step.title)})).filter(item=>m.steps[item.i].id!=='intro')));
+  revealActiveGroup();
+  menu.addEventListener('close',sync);
   if(reference)reference.addEventListener('click',()=>{if(menu.open)menu.close()},true);
 
   /* Case tabs: show what fits, put the rest under "Xem thêm" */
