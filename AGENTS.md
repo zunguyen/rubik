@@ -15,6 +15,21 @@ The website is for people learning and playing with a physical Rubik, including 
 - Quick reference must clearly identify the active method, allow switching methods, and take users directly to the relevant explanation/case. Do not make users infer which method they are viewing.
 - Review each change using the real task of a learner holding a cube: can they identify their situation, locate the right case, follow it, and check the outcome without unnecessary jumps? Preserve the plain-language explanations that already work. Do not add new components or terminology solely for completeness.
 
+## Mandatory teaching rule: Never make the learner guess
+
+Applies to EVERY lesson, case, foundation explanation, practice cue, diagram and quick-reference entry in Beginner and CFOP, not just PLL. A learner holding a physical cube must be able to follow the instructions without relying on unstated knowledge or asking a follow-up question.
+
+- Explain the basis for every decision: what to observe, exactly where to look, what to compare it with, what the comparison means, and which action follows. Do not merely name the desired action.
+- Establish the reference frame before using relative directions: which face is up, how to determine front, right, left and back from observable cues, and whether to rotate the whole cube or turn a layer. Do not assume a particular center color is always front.
+- Define ambiguous words locally: correct, matched, opposite, adjacent, aligned, flipped, paired and similar terms must identify the pieces/stickers and comparison target. Explain what to ignore.
+- For each case, describe prerequisites, distinguishing cues, exact setup, complete movement, expected transformation, result check, and skip/alternative conditions where relevant. Explain how to distinguish easily confused cases side by side.
+- Every diagram must answer a concrete question. Label viewpoint, reference faces, relevant stickers, target positions and arrow meanings. If two cases differ, show the actual distinguishing difference in their illustrations; never reuse a generic image that conceals it. Keep text, diagram, selected case and formula synchronized from verified cube states.
+- Explain what changes and what stays unchanged. Distinguish a piece's target direction from a face-turn direction. If an action must be repeated or a setup undone, explain when and why to stop.
+- Use short, natural Vietnamese sentences, with technical English terms only when useful. Prefer explicit comparisons and concrete examples to vague instructions such as "cầm đúng hướng", "căn theo hình", "cạnh đúng", or "đưa sang phải" without the criteria that establish them.
+- The lesson may reuse knowledge already taught, but repeat the minimum actionable cue wherever omitting it would force guessing. Avoid unnecessary repetition and formalism.
+
+Acceptance test: read each case as a beginner holding an unfamiliar scrambled cube. Can the learner independently identify the case, determine the holding orientation, select the correct formula, execute it, and verify the result? If any answer depends on inference not explained by the text or labeled illustration, revise the instruction before shipping. Check the actual cube-engine start state and transformation, not merely whether the formula solves its inverse-generated state. Apply this test to existing lessons when reviewing or editing them, as well as all new content. User explicitly established this as a site-wide rule, not a PLL-specific exception.
+
 ## Canonical design reference
 
 The OLL full-screen lesson is the approved visual reference for all instructional and reference content. Inspect its current implementation in assets/navigation.js before changing a lesson. Reuse the existing shared lesson presentation, site tokens and CSS. Do not create a new visual language per lesson.
