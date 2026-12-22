@@ -262,6 +262,25 @@
     html body #siteMenu .nav-tool {min-height:38px;padding:8px;text-align:left;background:transparent;border:0}
     @media(max-width:640px){html body .shell{padding-inline:12px}html body .shell .shared-lesson-bar{margin:8px 0 12px;gap:6px}.shared-crumb{font-size:12px}html body #boardNotes .guide-body{padding:16px 0 32px}html body .practice-board .board-controls{padding:12px}html body .practice-board .viewer .stage{padding-inline:4px}}
   `;
+  style.textContent += `
+    /* Keep the practice task in the first viewport; reading remains naturally scrollable. */
+    @media(min-width:641px){
+      html body:not(.reading-mode) .shell .header{padding:16px 0 10px}
+      html body:not(.reading-mode) .shell .shared-lesson-bar{margin:6px 0 10px}
+      html body .practice-board .viewer{gap:8px}
+      html body .practice-board .viewer .stage{padding:8px 12px 46px}
+      html body .practice-board .stage #cube{height:clamp(160px,calc(100dvh - 480px),290px)}
+      html body .practice-board .stage-actions{bottom:8px!important}
+      html body .practice-board .board-controls{padding:12px 16px}
+      html body .practice-board .case-toolbar{margin-bottom:6px}
+    }
+    @media(min-width:641px) and (max-height:760px){
+      html body .practice-board .stage #cube{height:clamp(140px,calc(100dvh - 490px),230px)}
+      html body:not(.reading-mode) .shell .header{padding:10px 0 6px}
+      html body:not(.reading-mode) .shell .shared-lesson-bar{margin:4px 0 6px}
+      html body .practice-board .board-controls{padding:8px 12px}
+    }
+  `;
   document.head.append(style);
 
   function navigateLesson(mi, si, stayInReader) {
