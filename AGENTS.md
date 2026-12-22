@@ -117,3 +117,5 @@ User approved the supplied stacked Practice mockup and shared Read Mode on Decem
 - Read Mode must hide the entire interactive practice workspace (3D playground, practice case tabs, playback controls and formula panel). Keep only shared navigation and lesson content, including instructional formulas and diagrams inside the article. Preserve the hidden simulator DOM and state; restore it when returning to Practice Mode.
 
 - Keep the interface minimal: no visible formula-source footer, previous/next lesson buttons, or separate previous/next move buttons in either workspace. Retain source attribution in repository documentation/source markup, and preserve clickable formula moves, play/pause, restart, case selection, and shared breadcrumb/menu navigation. Keep legacy control nodes if simulator code depends on them; hide them from the UI rather than breaking event handlers.
+
+- Camera controls: users rotate the cube directly by dragging. Keep one cube-icon button to restore the default lesson-specific 3D camera angle without resetting moves or stickers. Do not expose separate top/front/back/bottom angle presets or a redundant orbit icon in the lesson playground.
