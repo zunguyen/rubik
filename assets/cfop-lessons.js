@@ -113,6 +113,18 @@ const F2L_PATTERNS = {
   }
 };
 
+function describeF2LStart(state, slot) {
+  const left=slot==='left', colors=left?['G','O']:['G','R'], side=left?'trái':'phải';
+  const names={G:'xanh lá',R:'đỏ',O:'cam',B:'xanh dương',W:'trắng',Y:'vàng'};
+  const dirs={'0,1,0':'trên','0,-1,0':'dưới','1,0,0':'phải','-1,0,0':'trái','0,0,1':'trước','0,0,-1':'sau'};
+  const pos=p=>[p[1]===1?'tầng trên':p[1]===-1?'tầng dưới':'tầng giữa',p[2]===1?'trước':p[2]===-1?'sau':'',p[0]===1?'phải':p[0]===-1?'trái':''].filter(Boolean).join('–');
+  const points=[...new Map(state.map(k=>[k.p.join(','),k.p])).values()];
+  const find=n=>points.map(p=>({p,tiles:cubie(state,p)})).find(x=>x.tiles.length===n&&colors.every(c=>x.tiles.some(t=>t.c===c))&&(n===2||x.tiles.some(t=>t.c==='W')));
+  const co=find(3),ed=find(2),ct=co.tiles.find(t=>t.n[1]===1),et=ed.tiles.find(t=>t.n[1]===1);
+  const cmp=ct&&et&&ct.c!=='W'?' Hai ô ngửa lên '+(ct.c===et.c?'cùng':'khác')+' màu.':'';
+  return 'Giữ trắng dưới, vàng trên. Tìm góc trắng và cạnh có cùng hai màu bên hông. Xoay cả khối để khe đích ở trước–'+side+'. Ví dụ: tâm trước xanh lá, tâm '+side+' '+names[colors[1]]+'. Góc ở '+pos(co.p)+', ô trắng hướng '+dirs[co.tiles.find(t=>t.c==='W').n.join(',')]+'. Cạnh ở '+pos(ed.p)+' ('+ed.tiles.map(t=>names[t.c]+' hướng '+dirs[t.n.join(',')]).join(', ')+').'+cmp+' Với khối thật, thay màu ví dụ bằng màu hai tâm của khe. Nếu hai viên ở tầng trên, căn U để khớp cả hai vị trí; nếu không khớp cùng lúc, chọn mẫu khác.';
+}
+
 function createF2LCases() {
   // Each cue describes the decision BEFORE a move. The split also controls autoplay.
   function sample(id, facing, pattern, label, pair, insert, cues, options = {}) {
@@ -122,9 +134,9 @@ function createF2LCases() {
     const groups = [{ at: 0, label: options.first || 'Ghép' }];
     if (options.readyAt) groups.push({ at: options.readyAt, label: 'Ghép' });
     groups.push({ at: pairedAt, label: 'Lắp' });
-    const result = left ? 'Trắng ở đáy, xanh lá phía trước, cam bên trái.' : 'Trắng ở đáy, xanh lá phía trước, đỏ bên phải.';
+    const result = 'Cặp vào đúng khe: trắng hướng xuống, hai màu bên khớp tâm, thập trắng và các khe đã giải vẫn đúng. Ví dụ: '+(left?'xanh lá trước, cam trái.':'xanh lá trước, đỏ phải.');
     return {
-      ...toCase(id, label, cues[0], cues.slice(1, pairedAt), moves, fromEnd(moves), result, '', moves, groups),
+      ...toCase(id, label, describeF2LStart(fromEnd(moves), left?'left':'right'), cues, moves, fromEnd(moves), result, 'Nếu chưa ghép đúng, dừng ở mốc Đã ghép, so hai màu chung trên hai mặt. Nếu không khớp, quay lại đầu và kiểm tra hướng cầm.', moves, groups),
       facing, pattern, cues, pairedAt, slot: left ? 'left' : 'right',
       readyAt: options.readyAt, target: options.target
     };

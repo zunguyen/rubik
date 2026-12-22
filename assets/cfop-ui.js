@@ -82,7 +82,7 @@ function f2lGuideIntro(step, sample) {
     left: 'L′ đưa góc ra sau ở bên trái. Cạnh nằm ngoài mặt trái nên đứng yên.'
   };
   return `<section class="f2l-explain">
-    <h3>${F2L_PATTERNS[sample.pattern].title}</h3>
+    <h3>Nhận diện và cầm đúng hướng</h3><p>${emphasizeCubeDirections(sample.setup, esc)}</p><h3>${F2L_PATTERNS[sample.pattern].title}</h3>
     <p>${F2L_PATTERNS[sample.pattern].rule}</p>
     <div class="f2l-compare">${comparison}</div>
     <p>${why[sample.pattern]}</p>

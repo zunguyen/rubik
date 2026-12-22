@@ -144,3 +144,7 @@ User approved the supplied stacked Practice mockup and shared Read Mode on Decem
 - Canonical content max-width is 798px excluding outer padding. Formula panel #F0F0F0; case strip #EDEDED; selected tab white. Case tabs in Practice Mode scroll horizontally at all widths with partial clipping as overflow affordance; no wrapping or Xem thêm menu. Reader visual case cards retain their separate small-set rule.
 
 - The shared header and breadcrumb bar must have identical height, padding, margins, alignment and responsive breakpoints in Read and Practice modes. Never scope shell spacing to a mode; switching views must not shift navigation or the yellow mode button. Only workspace content below the shared navigation changes.
+
+## Lesson QA gate
+- Authored lesson data lives in `assets/lesson-data.js` and `assets/cfop-lessons.js`. Practice reads the same cases; no copied formula or setup data.
+- Run `node tests/lesson-quality.cjs` before shipping. Test stage-specific goals and intermediate pairing, not just inverse-generated solutions. Random selection preserves documented orientation. Browser, animation and physical-cube checks remain mandatory manual acceptance.

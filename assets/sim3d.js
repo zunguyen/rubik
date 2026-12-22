@@ -95,7 +95,9 @@ const bodyGeo = new THREE.BoxGeometry(0.97, 0.97, 0.97);
 const stickerGeo = roundedSquare(0.82, 0.12);
 
 let cubies = [];
-function buildCube() {
+function buildCube(start = null) {
+  const lookup=start&&new Map(start.map(k=>[k.p.join(',')+'|'+k.n.join(','),k.c]));
+  const colorFace={Y:'U',W:'D',G:'F',B:'B',R:'R',O:'L'};
   cubies.forEach(c => scene.remove(c));
   cubies = [];
   for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) {
@@ -106,10 +108,11 @@ function buildCube() {
       if (f.n.x && f.n.x !== x) return;
       if (f.n.y && f.n.y !== y) return;
       if (f.n.z && f.n.z !== z) return;
-      const s = new THREE.Mesh(stickerGeo, stickerMats[f.key]);
+      const color=lookup?colorFace[lookup.get([x,y,z].join(',')+'|'+[f.n.x,f.n.y,f.n.z].join(','))]:f.key;
+      const s = new THREE.Mesh(stickerGeo, stickerMats[color]);
       s.position.copy(f.n).multiplyScalar(0.487);
       s.lookAt(f.n.clone().multiplyScalar(2));
-      s.userData = { color: f.key, normal: f.n.clone() };
+      s.userData = { color, normal: f.n.clone() };
       g.add(s);
     });
     g.position.set(x, y, z);
@@ -265,6 +268,10 @@ function isSolved() {
   return true;
 }
 
+function lessonStickerState(){
+ const colors={U:'Y',D:'W',F:'G',B:'B',R:'R',L:'O'};
+ return cubies.flatMap(c=>c.children.filter(s=>s.userData.color).map(s=>{const n=s.userData.normal.clone().applyQuaternion(c.quaternion).round();return {p:[Math.round(c.position.x),Math.round(c.position.y),Math.round(c.position.z)],n:[n.x,n.y,n.z],c:colors[s.userData.color]};}));
+}
 /* ---------- Session state ---------- */
 const state = {
   history: [],      // every move on the cube since the last reset, for undo and sharing
@@ -284,11 +291,12 @@ function afterMove(item) {
     if (state.timer === 'ready') { state.timer = 'running'; state.startedAt = performance.now(); }
   }
   if (item.algTo != null) state.algIndex = item.algTo;
-  if (state.timer === 'running' && !queue.length && isSolved()) {
+  const caseDone=session&&!queue.length&&['ready','running'].includes(state.timer)&&globalThis.RubikLessonData.lessonGoalReached(session.c,lessonStickerState());
+  if(caseDone||(!session&&state.timer==='running'&&!queue.length&&isSolved())) {
+    state.finishedMs=state.timer==='running'?performance.now()-state.startedAt:0;
     state.timer = 'done';
-    state.finishedMs = performance.now() - state.startedAt;
     toast(session
-      ? `Xong tình huống: ${state.userMoves} nước, ${formatTime(state.finishedMs)}. Bấm "Tình huống khác" để tập tiếp.`
+      ? `Đạt mục tiêu: ${session.c.result} Bấm "Tình huống khác" để tập tiếp.`
       : `Giải xong trong ${formatTime(state.finishedMs)} với ${state.userMoves} nước`);
   }
   render();
@@ -345,10 +353,10 @@ function toast(text) {
 }
 
 function clearQueue() { queue.length = 0; }
-function resetCube({ keepAlg = false } = {}) {
+function resetCube({ keepAlg = false, start = null } = {}) {
   clearQueue();
   if (anim) { endTurn(anim.turn); anim = null; }
-  buildCube();
+  buildCube(start);
   state.history = [];
   state.userMoves = 0;
   state.timer = 'idle';
@@ -396,6 +404,7 @@ ui.reset.addEventListener('click', () => { endSession(); resetCube(); });
 ui.share.addEventListener('click', async () => {
   const url = new URL(location.href);
   url.search = '';
+  if(session)url.searchParams.set('case',session.c.id);
   if (state.history.length) url.searchParams.set('state', state.history.map(m => m.text).join(' '));
   if (state.alg.length) url.searchParams.set('alg', state.alg.map(m => m.text).join(' '));
   try {
@@ -417,6 +426,7 @@ function loadAlg(setup) {
     return;
   }
   if (setup) {
+    endSession();
     resetCube({ keepAlg: true });
     applyInstant(moves.slice().reverse().map(inverse));
     state.history = moves.slice().reverse().map(inverse);
@@ -453,8 +463,7 @@ ui.algPlay.addEventListener('click', () => {
 });
 
 /* ---------- Practice by case ----------
-   Pick a case (or a random one from a group). The cube is set up so that the case's formula solves it.
-   Random cases also get a random top-layer turn, so you practise spotting the case from any side.
+   Load the exact lesson state. Random selection hides the case name without changing the documented orientation.
    Hints come in three steps: the case name, how to think about it, then the formula. */
 const CASES = {};
 CASE_GROUPS.forEach(g => g.cases.forEach(c => { CASES[c.id] = { ...c, group: g }; }));
@@ -479,34 +488,16 @@ CASE_GROUPS.forEach(g => {
   caseUi.select.append(og);
 });
 
-let session = null; // { c, random, k, hint }
-const q4 = mv => (mv.quarters === -1 ? 3 : mv.quarters);
-const fromQ = (letter, q) => (q === 1 ? makeMove(letter, 1, false) : q === 2 ? makeMove(letter, 2, false) : makeMove(letter, 1, true));
-
-function solutionFor(c, k) {
-  const alg = parseAlg(c.moves);
-  if (!k) return alg;
-  const lead = fromQ('U', (4 - k) % 4);
-  if (alg.length && alg[0].letter === 'U') {
-    const q = (q4(lead) + q4(alg[0])) % 4;
-    return q ? [fromQ('U', q), ...alg.slice(1)] : alg.slice(1);
-  }
-  return [lead, ...alg];
-}
-function setupSession() {
-  const { c, k } = session;
-  resetCube();
-  const sol = solutionFor(c, k);
-  applyInstant(sol.slice().reverse().map(inverse));
-  state.timer = 'ready';
-  state.base = 0;
-  if (session.hint >= 3) { state.alg = sol; state.algIndex = 0; }
-  dirty = true;
-  renderCase();
-  render();
+let session = null; // { c, random, hint }
+function setupSession(){
+ const {c}=session;
+ resetCube({start:c.start});
+ state.timer='ready';
+ if(session.hint>=3){state.alg=parseAlg(c.moves);state.algIndex=0;}
+ dirty=true;renderCase();render();
 }
 function startCase(c, random) {
-  session = { c, random, k: random ? Math.floor(Math.random() * 4) : 0, hint: random ? 0 : 3 };
+  session = { c, random, hint: random ? 0 : 3 };
   caseUi.select.value = (random ? 'random:' + c.group.id : 'case:' + c.id);
   setupSession();
 }
@@ -525,7 +516,7 @@ function renderCase() {
     ? c.setup
     : 'Tự nhìn khối và thử giải. Bí thì bấm Gợi ý: lần 1 cho biết tên tình huống, lần 2 cho cách nghĩ, lần 3 cho công thức.';
   caseUi.steps.hidden = hint < 2 || !c.steps.length;
-  caseUi.steps.innerHTML = c.steps.map(t => `<li>${t.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]))}</li>`).join('');
+  caseUi.steps.innerHTML = [...c.steps,'Kiểm tra: '+c.result,...(c.tip?[c.tip]:[])].map(t => `<li>${t.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]))}</li>`).join('');
   caseUi.hint.hidden = hint >= 3;
   caseUi.hintLabel.textContent = hint === 0 ? 'Gợi ý' : hint === 1 ? 'Gợi ý cách nghĩ' : 'Xem công thức';
 }
@@ -676,20 +667,18 @@ requestAnimationFrame(step);
 
 /* Links from lessons: ?alg=...&setup=1 sets up the case the formula solves; ?state=... rebuilds a shared cube */
 const params = new URLSearchParams(location.search);
-if (params.get('state')) {
-  const moves = parseAlg(params.get('state'));
-  applyInstant(moves);
-  state.history = moves;
-}
-if (params.get('case') && CASES[params.get('case')]) {
-  startCase(CASES[params.get('case')], params.get('random') === '1');
-} else if (params.get('alg')) {
+if(params.get('case')&&CASES[params.get('case')]){
+ startCase(CASES[params.get('case')],params.get('random')==='1');
+ if(params.get('state')){const moves=parseAlg(params.get('state'));applyInstant(moves);state.history=moves;if(state.alg.length&&moves.every((m,i)=>state.alg[i]?.text===m.text))state.algIndex=moves.length;else{state.alg=[];state.algIndex=0;}}
+}else{
+ if(params.get('state')){const moves=parseAlg(params.get('state'));applyInstant(moves);state.history=moves;}
+ if(params.get('alg')){
   ui.algInput.value = params.get('alg');
   loadAlg(params.get('setup') === '1');
   if (params.get('from') && $('simFrom')) {
     $('simFrom').textContent = 'Công thức từ bài: ' + params.get('from');
     $('simFrom').hidden = false;
   }
-}
+}}
 render();
 window.__sim = { parseAlg, isSolved, state, enqueue, makeMove };
