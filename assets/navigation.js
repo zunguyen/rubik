@@ -179,6 +179,55 @@
   style.textContent += '#boardNotes .rubik-glossary dt{font-weight:650;margin:18px 0 3px} #boardNotes .rubik-glossary dd{margin:0 0 12px}';
   style.textContent += "\n#boardNotes .reader-case-selector{display:grid;gap:6px;max-width:800px;margin:12px auto 24px;scroll-margin-top:180px}\n#boardNotes .reader-case-selector label{font-size:13px;font-weight:650;color:var(--muted)}\n#boardNotes .reader-case-selector select{width:100%;min-width:0;min-height:42px}\n#boardNotes .reader-case-pager{display:flex;justify-content:space-between;gap:8px;margin:24px 0 12px}\n#boardNotes .reader-case-selector[hidden],#boardNotes .reader-case-pager[hidden]{display:none!important}\n#boardNotes [data-reader-case]{scroll-margin-top:180px}\n#boardNotes .selected-reader-case{border-inline-start:3px solid var(--accent);padding-inline-start:12px}\n";
   style.textContent += "\n#boardNotes .lesson-recognition-visual{padding:20px 0;border-top:1px solid var(--line);scroll-margin-top:180px}\n#boardNotes .lesson-recognition-visual[hidden]{display:none!important}\n#boardNotes .lesson-recognition-visual figure{margin:12px auto;max-width:300px}\n#boardNotes .lesson-recognition-visual svg{display:block;width:100%;height:auto}\n#boardNotes .edge-map{max-width:300px;margin:16px auto}\n#boardNotes .reader-case-selector{position:sticky;top:0;z-index:2;background:var(--paper);padding:8px 0}\n#boardNotes .oll-arrow small{display:block;overflow-wrap:anywhere}\n";
+  style.textContent += `
+    html body #boardNotes .guide-header {flex-wrap:nowrap;justify-content:flex-start;gap:12px;padding:12px 24px;min-height:58px}
+    html body #boardNotes .guide-header h2 {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    html body #boardNotes .guide-header .reader-crumb {flex:1 1 auto;order:0;min-width:0}
+    html body #boardNotes .guide-header .lesson-view-switch {margin:0;order:1;flex-shrink:0}
+    html body #boardNotes .guide-header form {order:2;margin:0;flex-shrink:0}
+    #boardNotes .reader-sidebar {display:none}
+    #boardNotes .reader-case-selector {position:static;max-width:none;margin:0 0 24px;padding:0}
+    #boardNotes .reader-case-selector select {width:auto;max-width:100%}
+    #boardNotes .reader-case-cards {display:none}
+    #boardNotes .reader-case-pager {display:none!important}
+    #boardNotes .oll-article .selected-reader-case {border-inline-start:0;padding-inline-start:0}
+    #boardNotes .oll-flow-steps {display:grid;gap:12px;margin:18px 0}
+    #boardNotes .oll-flow-step {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+    #boardNotes .oll-flow-step figure {margin:0;min-width:0;text-align:center}
+    #boardNotes .oll-flow-step svg {width:120px;max-width:100%;height:auto;display:block;margin:auto}
+    #boardNotes .oll-flow-step figcaption {font-size:12px;color:var(--muted)}
+    #boardNotes .oll-transition {display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;min-width:0}
+    #boardNotes .oll-transition strong {font-size:14px;overflow-wrap:normal;word-break:normal}
+    #boardNotes .oll-transition code {font-size:13px;overflow-wrap:normal;word-break:normal;white-space:normal}
+    .formula-readable-chunk {display:inline-block;white-space:normal;word-break:normal;overflow-wrap:normal;max-width:100%;padding:3px 6px;border-radius:5px;background:var(--soft)}
+    .reader-formula {display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 16px;font:600 15px/1.6 ui-monospace,monospace}
+    .reader-formula i {font-style:normal;color:var(--muted)}
+    .pll-sune {background:#dfe8fa;color:#264e91}
+    .pll-anti {background:#eadff5;color:#69458f}
+    .pll-inverse {background:#e5e7eb;color:#374151}
+    @media(min-width:1050px){
+      html body #boardNotes[open] {display:grid!important;grid-template-columns:240px minmax(0,1fr);grid-template-rows:auto 1fr;overflow:hidden}
+      html body #boardNotes .guide-header {grid-column:1/-1;position:relative;top:auto}
+      #boardNotes .reader-sidebar {display:block;min-height:0;overflow:auto;padding:24px 16px;border-right:1px solid var(--line)}
+      #boardNotes .reader-sidebar-heading {font-size:12px;color:var(--muted);margin-bottom:12px;font-weight:600}
+      html body #boardNotes .guide-body {min-height:0;overflow:auto;max-width:none;padding:32px max(32px,calc((100% - 800px)/2)) 48px;margin:0;scroll-padding-top:20px}
+      #boardNotes .reader-case-cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:6px}
+      #boardNotes .reader-case-cards button {display:grid;justify-items:center;align-content:start;gap:4px;min-width:0;padding:6px;font-size:12px;line-height:1.3}
+      #boardNotes .reader-case-cards svg {width:64px;height:auto}
+      #boardNotes .reader-case-cards button[aria-pressed=true] {border-color:var(--accent);background:var(--accent-soft)}
+      #boardNotes .reader-case-selector:has(.reader-case-cards) select {display:none}
+      .practice-board .viewer {display:grid;grid-template-columns:minmax(0,3fr) minmax(320px,2fr);align-items:start}
+      .practice-board .viewer .stage {position:sticky;top:16px;min-width:0}
+      .practice-board .board-controls {min-width:0}
+    }
+    @media(max-width:640px){
+      html body #boardNotes .guide-header {flex-wrap:wrap;padding:8px 12px;gap:4px}
+      html body #boardNotes .guide-header .reader-crumb {flex-basis:100%}
+      html body #boardNotes .guide-header .lesson-view-switch {margin-right:auto}
+      #boardNotes .oll-flow-step {grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);gap:6px}
+      #boardNotes .oll-transition code {font-size:11px;padding:3px}
+    }
+  `;
   document.head.append(style);
 
   function navigateLesson(mi, si, stayInReader) {
@@ -276,31 +325,23 @@
     const edgesOnly=current.id==='yellow-cross';
     const cases=current.cases;
     function groupsFor(c){
-      if(edgesOnly&&c.groups)return c.groups.map((g,i)=>[g.label,c.moves.slice(g.at,c.groups[i+1]?.at).join(' ')]);
-      const spec=FORMULA_PATTERNS[c.formula];
-      if(spec)return spec.chunks.map(ch=>[ch.label,ch.moves.join(' ')]);
-      const known=[['Sune',ollAlgorithms.sune],['Anti-Sune',ollAlgorithms.anti],['Sexy Move',ollAlgorithms.sexy],['Inverse Sexy',ollAlgorithms.inverse]];
-      const result=[];let i=0;
-      while(i<c.moves.length){
-        const match=known.find(([label,formula])=>split(formula).every((m,j)=>c.moves[i+j]===m));
-        if(match){result.push(match);i+=split(match[1]).length}
-        else {const move=c.moves[i++];result.push([move,move])}
-      }
-      return result;
+      return formulaChunks(c.moves.join(' ')).map(ch=>[ch.label,ch.moves.join(' ')]);
     }
     function caseFlow(c){
       let state=c.start;
-      let html='<div class="oll-flow oll-long">'+ollDiagram(state,edgesOnly);
-      for(const [label,formula] of groupsFor(c)){
-        state=apply(state,formula);
-        html+='<div class="oll-arrow"><code>'+esc(label)+'</code><small>'+esc(formula)+'</small><span aria-hidden="true">→</span></div>'+ollDiagram(state,edgesOnly);
+      const groups=groupsFor(c);
+      let html='<div class="oll-flow-steps">';
+      for(const [i,[label,formula]] of groups.entries()){
+        const before=state;
+        state=apply(state,split(formula));
+        html+='<div class="oll-flow-step"><figure>'+ollDiagram(before,edgesOnly)+'<figcaption>'+(i===0?'Trước':'Sau cụm '+i)+'</figcaption></figure><div class="oll-transition"><strong>'+esc(label)+'</strong><code>'+esc(formula)+'</code><span aria-hidden="true">→</span></div><figure>'+ollDiagram(state,edgesOnly)+'<figcaption>'+(i===groups.length-1?'Kết quả':'Sau cụm '+(i+1))+'</figcaption></figure></div>';
       }
       return html+'</div>';
     }
     const titles=edgesOnly?'Tạo dấu thập vàng (EO)':'Làm kín mặt vàng (OLL)';
     ollArticle.innerHTML='<small>CFOP · Tầng cuối</small><h1>'+titles+'</h1><p>'+ (edgesOnly?'Giữ vàng ở trên, chỉ nhìn bốn ô cạnh quanh tâm vàng. Bỏ qua các góc.':'Khi đã có thập vàng, chỉ cần làm các ô vàng còn lại hướng lên. Chưa cần màu bên hông khớp tâm.')+'</p><p>Mỗi hình nhìn từ trên xuống; F là mặt trước. Ô xám là phần chưa cần quan tâm.</p>'
       +(edgesOnly?'':'<p><strong>Headlights (hai đèn pha):</strong> Hai ô vàng ở hai đầu hàng trên cùng một mặt bên. Double Headlights nghĩa là có hai cặp như vậy.</p>')
-      +cases.map(c=>'<section data-reader-case="'+esc(c.id)+'"><h3>'+esc(c.label)+'</h3><p>'+esc(c.setup)+'</p>'+caseFlow(c)+'<p><strong>Công thức đầy đủ:</strong> <code>'+esc(c.moves.join(' '))+'</code></p><p><strong>Kiểm tra:</strong> '+esc(c.result)+'</p></section>').join('')
+      +cases.map(c=>'<section data-reader-case="'+esc(c.id)+'"><h3>'+esc(c.label)+'</h3><p>'+esc(c.setup)+'</p>'+caseFlow(c)+'<p><strong>Công thức đầy đủ:</strong></p><div class="reader-formula">'+formulaPatternHTML(c.moves.join(' '),esc)+'</div><p><p><strong>Kiểm tra:</strong> '+esc(c.result)+'</p></section>').join('')
       +'<p><strong>Khi nào bỏ qua?</strong> '+(edgesOnly?'Nếu bốn cạnh đã tạo dấu thập vàng, sang bài Làm kín mặt vàng.':'Nếu cả 9 ô trên đã vàng, sang bài Xếp góc.')+'</p>';
   }
   let ollRenderedStep='';
@@ -434,7 +475,7 @@
         const shown=colors?state.map(tile=>({...tile,c:colors[tile.c]||tile.c})):state;
         return '<figure><svg viewBox="0 0 340 280" role="img" aria-label="'+esc(label)+'">'+cubeMarkup(shown,.64,.48)+'</svg><figcaption>'+esc(label)+'</figcaption></figure>';
       };
-      examples.innerHTML='<h2>Ví dụ đang chọn: '+esc(activeCase.label)+'</h2><p>Quan sát trạng thái trước và sau khi thực hiện toàn bộ chuỗi động tác.</p><div class="example-flow">'+renderCube(before,'Trước')+'<span aria-hidden="true">→</span>'+renderCube(after,'Sau')+'</div><div class="example-formula"><code>'+(current.id==='cfop-pll-corners'?formulaPatternHTML(activeCase.formula,esc):esc(activeCase.moves.join(' ')))+'</code></div>';
+      examples.innerHTML='<h2>Ví dụ đang chọn: '+esc(activeCase.label)+'</h2><p>Quan sát trạng thái trước và sau khi thực hiện toàn bộ chuỗi động tác.</p><div class="example-flow">'+renderCube(before,'Trước')+'<span aria-hidden="true">→</span>'+renderCube(after,'Sau')+'</div><div class="example-formula"><code>'+formulaPatternHTML(activeCase.moves.join(' '),esc)+'</code></div>';
     }
     articleToc.replaceChildren();
     const sections=[...(!foundationContent.hidden?foundationContent.children:[]),!pllRecognition.hidden?pllRecognition:null,!recognitionVisual.hidden?recognitionVisual:null,!examples.hidden?examples:null,...$('guide').children].filter(Boolean);
@@ -479,10 +520,19 @@
     current.cases.forEach((c,i)=>{const o=el('option');o.value=String(i);o.textContent=current.id==='f2l'?[c.facing==='other'?'':('Trắng '+(F2L_FACING[c.facing]||'').toLowerCase()),F2L_PATTERNS[c.pattern]?.title,c.label].filter(Boolean).join(' · '):c.label;picker.append(o)});
     picker.value=String(caseIndex);picker.onchange=()=>chooseReaderCase(Number(picker.value));
     readerCases.append(label,picker);
+    if(method.id==='cfop'&&['yellow-cross','cfop-oll'].includes(current.id)){
+      const cards=el('div','reader-case-cards');
+      current.cases.forEach((c,i)=>{
+        const b=el('button','reader-case-card',ollDiagram(c.start,current.id==='yellow-cross')+'<span>'+esc(c.label)+'</span>');
+        b.type='button';b.setAttribute('aria-pressed',String(i===caseIndex));b.onclick=()=>chooseReaderCase(i);cards.append(b);
+      });
+      readerCases.append(cards);
+    }
     const prev=el('button',null,'← Trường hợp trước'),next=el('button',null,'Trường hợp sau →');
     prev.type=next.type='button';prev.disabled=caseIndex===0;next.disabled=caseIndex===count-1;
     prev.onclick=()=>chooseReaderCase(caseIndex-1);next.onclick=()=>chooseReaderCase(caseIndex+1);
     casePager.append(prev,next);
+    casePager.hidden=true;
   }
 
   function refreshReader() {
@@ -501,7 +551,10 @@
     after.textContent = (method.steps[stepIndex + 1]?.short || 'Bài tiếp theo') + ' →';
     before.addEventListener('click', () => stepIndex===1?openFoundation('pieces'):navigateLesson(mi, stepIndex - 1, true));
     after.addEventListener('click', () => navigateLesson(mi, stepIndex + 1, true));
+    before.setAttribute('aria-label','Bài trước: '+before.textContent);
+    after.setAttribute('aria-label','Bài tiếp theo: '+after.textContent);
     readerPager.replaceChildren(before, after);
+    if(reader.querySelector('.reader-sidebar'))syncReaderSidebar();
   }
   function updateHeading() {
     if (!top) return;
@@ -540,6 +593,34 @@
   addGroup(-1,'Nền tảng',foundationItems.map(([key,label])=>({key,label})));
   methods.forEach((m,mi)=>addGroup(mi,m.shortName||m.name,m.steps.map((step,i)=>({i,label:i+'. '+(step.short||step.title)})).filter(item=>m.steps[item.i].id!=='intro')));
   revealActiveGroup();
+  // Reader sidebar uses the same curriculum data and original navigation actions.
+  const readerSidebar=el('aside','reader-sidebar');
+  readerSidebar.setAttribute('aria-label','Danh sách bài học');
+  reader.querySelector('.guide-body').before(readerSidebar);
+  function syncReaderSidebar(){
+    readerSidebar.replaceChildren();
+    const heading=el('div','reader-sidebar-heading','Học Rubik');
+    readerSidebar.append(heading);
+    for(const g of navGroups){
+      const group=el('details','curriculum-group');
+      group.open=g.mi===(current.id==='intro'?-1:methods.indexOf(method));
+      group.append(el('summary',null,esc(g.details.querySelector('summary').textContent)));
+      const list=el('div','curriculum-items');
+      for(const source of g.buttons){
+        const b=el('button','curriculum-step',esc(source.textContent));
+        b.type='button';
+        const active=g.mi===-1?current.id==='intro'&&source.dataset.section===foundationSection:methods[g.mi]===method&&Number(source.dataset.step)===stepIndex;
+        b.classList.toggle('active',active);
+        if(active)b.setAttribute('aria-current','page');
+        b.onclick=()=>source.click();
+        list.append(b);
+      }
+      group.append(list);readerSidebar.append(group);
+    }
+    const ref=el('button','curriculum-step','Tra cứu nhanh');ref.type='button';ref.onclick=()=>{reader.close();reference.click()};readerSidebar.append(ref);
+    const free=el('button','curriculum-step','Tự luyện tập');free.type='button';free.onclick=openPractice;readerSidebar.append(free);
+  }
+  syncReaderSidebar();
   menu.addEventListener('close',sync);
   if(reference)reference.addEventListener('click',()=>{if(menu.open)menu.close()},true);
 
