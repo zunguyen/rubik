@@ -177,6 +177,7 @@
   style.textContent += '#boardNotes .pll-recognition[hidden]{display:none!important}';
   style.textContent += "\nhtml body #steps[hidden],html body #method[hidden],#boardNotes .foundation-content[hidden]{display:none!important}\n.curriculum-nav{display:grid;gap:4px}.curriculum-group{border-bottom:1px solid var(--line);padding:4px 0}\n.curriculum-group summary{cursor:pointer;font-weight:650;min-height:44px;padding:10px 4px;display:list-item}\n.curriculum-items{display:grid;gap:2px;padding:0 0 8px 12px}\n.curriculum-step{border:0;background:transparent;text-align:left;min-height:40px;padding:8px 10px;white-space:normal}\n.curriculum-step.active{background:var(--accent-soft);color:var(--accent);font-weight:650}\n.lesson-view-switch{display:inline-flex;gap:2px;padding:3px;background:var(--soft);border:1px solid var(--line);border-radius:8px;align-self:flex-start;margin:8px 0}\n.lesson-view-switch button{border:0;min-height:32px;padding:4px 12px;background:transparent}\n.lesson-view-switch button[aria-pressed=true]{background:var(--paper);font-weight:650;box-shadow:0 1px 3px #0001}\n#boardNotes .foundation-content section{border-top:1px solid var(--line);padding:22px 0;scroll-margin-top:180px}\n#boardNotes .foundation-content h2{font-size:26px;line-height:1.25;margin:0 0 12px}\n#boardNotes .foundation-content p{margin:0 0 12px}\n#boardNotes .foundation-content code{font:600 15px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}\n";
   style.textContent += '#boardNotes .rubik-glossary dt{font-weight:650;margin:18px 0 3px} #boardNotes .rubik-glossary dd{margin:0 0 12px}';
+  style.textContent += "\n#boardNotes .reader-case-selector{display:grid;gap:6px;max-width:800px;margin:12px auto 24px;scroll-margin-top:180px}\n#boardNotes .reader-case-selector label{font-size:13px;font-weight:650;color:var(--muted)}\n#boardNotes .reader-case-selector select{width:100%;min-width:0;min-height:42px}\n#boardNotes .reader-case-pager{display:flex;justify-content:space-between;gap:8px;margin:24px 0 12px}\n#boardNotes .reader-case-selector[hidden],#boardNotes .reader-case-pager[hidden]{display:none!important}\n#boardNotes [data-reader-case]{scroll-margin-top:180px}\n#boardNotes .selected-reader-case{border-inline-start:3px solid var(--accent);padding-inline-start:12px}\n";
   document.head.append(style);
 
   function navigateLesson(mi, si, stayInReader) {
@@ -290,7 +291,7 @@
       +co('Pi','Không có góc vàng; hai sticker hướng sau, hai sticker hướng trái/phải. Đặt đúng như hình đầu.',[['Sune',A.sune],['U','U'],['Sune',A.sune]])
       +co('T · Chameleon','Hai góc vàng ở trước; hai sticker sau hướng ra hai bên.',[['Anti-Sune',A.anti],['U','U'],['Sune',A.sune]])
       +co('L · Bowtie','Hai góc vàng nằm chéo nhau.',[['Anti-Sune',A.anti],['U2','U2'],['Sune',A.sune]])
-      +co('U · Headlights','Hai góc vàng ở trái; hai sticker vàng bên phải tạo headlights.',[['Anti-Sune',A.anti],["U'","U'"],['Sune',A.sune]])
+      +co('U · Headlights','Hai góc vàng hướng lên. Headlights (hai đèn pha) là hai sticker vàng ở hai đầu hàng trên cùng một mặt bên, giống hai đèn pha ô tô. Căn đúng hình minh họa.',[['Anti-Sune',A.anti],["U'","U'"],['Sune',A.sune]])
       +'<h2 id="oll-quick">4. Tra cứu nhanh</h2><table><thead><tr><th>Movement</th><th>Công thức</th></tr></thead><tbody>'
       +[['Sexy',A.sexy],['Inverse Sexy',A.inverse],['Sune',A.sune],['Anti-Sune',A.anti]].map(([n,f])=>'<tr><td>'+n+'</td><td><code>'+esc(f)+'</code></td></tr>').join('')
       +'</tbody></table><footer>Bản nháp cập nhật theo phản hồi thực hành. Hình minh họa tạo từ cube engine. Chưa kiểm thử trên Rubik vật lý.</footer>';
@@ -305,6 +306,10 @@
     reader.classList.toggle('oll-reader',enabled);
     ollArticle.hidden=!enabled;
     if(enabled && !ollArticle.hasChildNodes())renderOLLArticle();
+    if(enabled){
+      const ids=['line','L','dot','sune','antisune','oll-h','oll-pi','oll-t','oll-diagonal','oll-u'];
+      ollArticle.querySelectorAll('section').forEach((section,i)=>{if(ids[i]){section.dataset.readerCase=ids[i];section.classList.toggle('selected-reader-case',ids[i]===activeCase.id)}});
+    }
   }
 
 
@@ -350,7 +355,7 @@
       }
       return '<figure>'+svg+'</svg><figcaption>'+esc(f.name)+'<br>'+(same?'✓ Cùng màu':'Khác màu')+'</figcaption></figure>';
     }
-    const cases=current.cases;
+    const cases=[activeCase];
     const matching=cases.map(c=>{
       const count=faces.filter(f=>{const a=faceData(c.start,f);return a[0]===a[2]}).length;
       const spec=FORMULA_PATTERNS[c.formula];
@@ -416,11 +421,49 @@
     });
   }
 
+
+  // Case selection is a local reader control, using the same case index as practice.
+  const readerCases=el('section','reader-case-selector');
+  const casePager=el('nav','reader-case-pager');
+  casePager.setAttribute('aria-label','Trường hợp trước và sau');
+  if(reader){
+    const body=reader.querySelector('.guide-body');
+    body.prepend(readerCases);
+    readerPager.before(casePager);
+  }
+  function jumpToCase(){
+    if(!reader.open)return;
+    const target=ollArticle.hidden?readerCases:ollArticle.querySelector('[data-reader-case="'+activeCase.id+'"]');
+    (target||readerCases).scrollIntoView({block:'start'});
+  }
+  function chooseReaderCase(i){
+    if(i<0||i>=current.cases.length)return;
+    if(i!==caseIndex)openCase(i);
+    refreshReader();
+    requestAnimationFrame(()=>{jumpToCase();readerCases.querySelector('select')?.focus({preventScroll:true})});
+  }
+  function renderReaderCases(){
+    const count=current.cases.length;
+    readerCases.hidden=casePager.hidden=count<2;
+    readerCases.replaceChildren();casePager.replaceChildren();
+    if(count<2)return;
+    const label=el('label',null,'Trường hợp · '+(caseIndex+1)+'/'+count);
+    const picker=el('select');picker.id='readerCasePicker';label.htmlFor=picker.id;
+    current.cases.forEach((c,i)=>{const o=el('option');o.value=String(i);o.textContent=c.label;picker.append(o)});
+    picker.value=String(caseIndex);picker.onchange=()=>chooseReaderCase(Number(picker.value));
+    readerCases.append(label,picker);
+    const prev=el('button',null,'← Trường hợp trước'),next=el('button',null,'Trường hợp sau →');
+    prev.type=next.type='button';prev.disabled=caseIndex===0;next.disabled=caseIndex===count-1;
+    prev.onclick=()=>chooseReaderCase(caseIndex-1);next.onclick=()=>chooseReaderCase(caseIndex+1);
+    casePager.append(prev,next);
+  }
+
   function refreshReader() {
     if (!readerCrumb || !readerPager || !method) return;
     buildCrumb(readerCrumb, true);
     syncOLLArticle();
     refreshSharedArticle();
+    renderReaderCases();
     const mi = methods.indexOf(method);
     const before = el('button'), after = el('button');
     before.type = after.type = 'button';
