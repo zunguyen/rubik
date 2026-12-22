@@ -23,9 +23,9 @@ There are three distinct destinations:
 2. Lesson View — full-screen reading surface; accessible directly from the global menu's Bài học section and from the relevant practice step.
 3. Reference View (Tra cứu nhanh) — same full-screen reading style as lessons; formula and notation tabs; accessible from global navigation.
 
-Keep the existing method/step controls as the source of truth. Do not create independent conflicting navigation state. Global navigation must expose the lesson library, not hide lessons behind practice-only links. Avoid duplicating identical destinations without a clear difference between practice and reading.
+Keep the existing method/step controls as the source of truth. Global navigation uses one accordion with three peer groups: Nền tảng, Cơ bản, CFOP. Nền tảng is shared prerequisite knowledge (cube structure, notation, movements), not a child of either method. Exclude intro from both method lists; preserve its existing underlying record for compatibility. Selecting a curriculum item opens its reading view directly. Allow multiple accordion groups to remain expanded; highlight the current item and expand its parent. Tra cứu nhanh and Tự luyện tập remain independent tools. Never duplicate method or step lists for practice versus reading. Place the Bài học / Thực hành segmented control locally at the selected lesson, not in the global navigation; switching view alone preserves cube state.
 
-Lesson breadcrumb: Rubik › method dropdown › step dropdown. Method selects Beginner or CFOP; step selects any valid step in that method. Previous/Next follows the selected method's lesson order. Reader navigation must remain in the reader when switching lessons. Close returns to the current practice state; opening/closing the same lesson must not reset the cube, case, move index or view. Explicit step/case changes may initialize their own state. Stop playback safely before reading.
+Lesson breadcrumb: Rubik › knowledge group dropdown › lesson dropdown. Group selects Nền tảng, Beginner or CFOP; lesson selects a foundation section or a valid method step. Previous/Next follows the selected method's lesson order. Reader navigation must remain in the reader when switching lessons. Close returns to the current practice state; opening/closing the same lesson must not reset the cube, case, move index or view. Explicit step/case changes may initialize their own state. Stop playback safely before reading.
 
 Do not regress full-screen readers into drawers, bottom sheets or small popups. Current implementation uses native full-screen dialogs; this is an implementation detail, not a requirement to use dialogs forever. If migrating to route-based pages, preserve deep linking, Back/close semantics, reader navigation, and practice state. Do not claim URL/history support until implemented and tested.
 
@@ -73,3 +73,5 @@ Prefer shared components/styles/data over new per-lesson overrides. Keep origina
 ## User-approved decisions
 
 OLL article style is the canonical reading design (user approved December 22, 2026). Global direct lesson access and full-screen quick reference are required. Movement chunks and explicit 2D recognition diagrams are approved teaching patterns. These are project-specific requirements, not universal design rules.
+
+Accordion curriculum navigation with shared Nền tảng and local Bài học / Thực hành switching was approved by the user on December 22, 2026. Foundation entries may be sections of the existing introduction article rather than new independent records; do not invent duplicated lesson data.
