@@ -4,6 +4,17 @@
 
 This repository teaches Rubik 3×3 through interactive practice and readable explanations. The goal is understanding and transfer, not memorizing as many algorithms as possible. Apply these instructions to all changes in this repository. Preserve user-approved design decisions; do not redesign unrelated screens during a content or bug fix.
 
+## Highest priority: help a person solve the cube
+
+The website is for people learning and playing with a physical Rubik, including beginners. Practical usefulness, friendly language and findability take precedence over demonstrating expertise, formal terminology, visual polish or rigid lesson templates.
+
+- Use plain Vietnamese first, English terminology second. Prefer "Làm kín mặt vàng (OLL)" to an unexplained technical heading. Explain only terms that help the current task; repeat short definitions beside the recognition image whenever needed.
+- Every case must answer: What am I looking at? How do I hold the cube? What do I turn? When do I stop? What do I do next? A learner should not have to leave the case to answer these questions.
+- Use recognition-first navigation labels that are distinguishable without knowing the algorithm name. F2L labels must include the white sticker direction and relevant matching-color pattern, not merely the edge location; group long lists when useful. Keep the current case selector reachable without returning to the top of a long article.
+- Lesson, practice and quick reference must agree on the selected case, start state, holding orientation, formula and outcome. Derive them from shared case data. If offering an alternate algorithm, label it explicitly and provide a matching example/state; never silently substitute it.
+- Quick reference must clearly identify the active method, allow switching methods, and take users directly to the relevant explanation/case. Do not make users infer which method they are viewing.
+- Review each change using the real task of a learner holding a cube: can they identify their situation, locate the right case, follow it, and check the outcome without unnecessary jumps? Preserve the plain-language explanations that already work. Do not add new components or terminology solely for completeness.
+
 ## Canonical design reference
 
 The OLL full-screen lesson is the approved visual reference for all instructional and reference content. Inspect its current implementation in assets/navigation.js before changing a lesson. Reuse the existing shared lesson presentation, site tokens and CSS. Do not create a new visual language per lesson.
@@ -20,7 +31,7 @@ The OLL full-screen lesson is the approved visual reference for all instructiona
 There are three distinct destinations:
 
 1. Practice View — interactive cube, case selection, formula and playback.
-2. Lesson View — full-screen reading surface; accessible directly from the global menu's Bài học section and from the relevant practice step.
+2. Lesson View — full-screen reading surface; accessible directly from the global curriculum accordion and from the relevant practice step.
 3. Reference View (Tra cứu nhanh) — same full-screen reading style as lessons; formula and notation tabs; accessible from global navigation.
 
 Keep the existing method/step controls as the source of truth. Global navigation uses one accordion with three peer groups: Nền tảng, Cơ bản, CFOP. Nền tảng is shared prerequisite knowledge (cube structure, notation, movements), not a child of either method. Exclude intro from both method lists; preserve its existing underlying record for compatibility. Selecting a curriculum item opens its reading view directly. Allow multiple accordion groups to remain expanded; highlight the current item and expand its parent. Tra cứu nhanh and Tự luyện tập remain independent tools. Never duplicate method or step lists for practice versus reading. Place the Bài học / Thực hành segmented control locally at the selected lesson, not in the global navigation; switching view alone preserves cube state.
