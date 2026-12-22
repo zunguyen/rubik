@@ -92,3 +92,12 @@ Prefer shared components/styles/data over new per-lesson overrides. Keep origina
 OLL article style is the canonical reading design (user approved December 22, 2026). Global direct lesson access and full-screen quick reference are required. Movement chunks and explicit 2D recognition diagrams are approved teaching patterns. These are project-specific requirements, not universal design rules.
 
 Accordion curriculum navigation with shared Nền tảng and local Bài học / Thực hành switching was approved by the user on December 22, 2026. Foundation entries may be sections of the existing introduction article rather than new independent records; do not invent duplicated lesson data.
+
+## Responsive workspace refinement (December 22, 2026)
+
+- Foundation is a shared curriculum group at the same hierarchy as Beginner and CFOP; never duplicate it under both methods.
+- Desktop reading uses a curriculum sidebar, centered article and compact header; desktop practice prioritizes a viewport and controls/inspector without an always-open curriculum sidebar. Mobile uses compact navigation and a single reading column. Share method, step and case state; switching views must not reset the cube. Retain native dialog behavior until a tested shared-shell migration is available.
+- Reader footer has only previous/next lesson navigation. Case navigation is local to the case selector; desktop OLL uses engine-generated recognition thumbnails and mobile uses a compact select.
+- Long OLL transformations use separate before → movement → after rows, not a single crowded strip. Never break a movement label into individual letters. Preserve all intermediate states and exact moves.
+- Formula rendering uses shared formulaChunks/formulaPatternHTML. Prefer known named patterns, then neutral short groups (up to four moves); wrap between groups when possible. Preserve exact sequence and do not invent algorithm names for arbitrary groups.
+- Check the actual longest OLL case on desktop and mobile, footer hierarchy, and practice cube visibility before marking the UI verified.
