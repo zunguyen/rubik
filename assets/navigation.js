@@ -330,6 +330,22 @@
     html body .practice-board .board-controls {background:#F0F0F0}
     @media(max-width:640px){html body .shell{padding-inline:12px}}
   `;
+  style.textContent += `
+    #boardNotes .lesson-toc{display:none!important}
+    #boardNotes .reader-floating-toc{position:fixed;right:max(12px,calc((100vw - 798px)/2 - 62px));top:50%;transform:translateY(-50%);z-index:30}
+    #boardNotes .reader-floating-toc[hidden],#boardNotes .reader-toc-panel[hidden]{display:none!important}
+    #boardNotes .reader-toc-toggle{display:flex;flex-direction:column;align-items:flex-end;gap:7px;padding:10px 8px;border:0;background:var(--paper);border-radius:8px;min-width:36px;box-shadow:none}
+    #boardNotes .reader-toc-marker{display:block;width:18px;height:2px;border-radius:2px;background:#d9d9d9}
+    #boardNotes .reader-toc-marker:nth-child(even){width:13px}
+    #boardNotes .reader-toc-marker.active{background:var(--ink)}
+    #boardNotes .reader-toc-panel{position:absolute;right:100%;top:50%;transform:translateY(-50%);width:min(280px,calc(100vw - 64px));max-height:65vh;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 8px 24px #0001}
+    #boardNotes .reader-toc-panel strong{display:block;font-size:12px;margin:0 8px 6px;color:var(--muted)}
+    #boardNotes .reader-toc-entry{display:block;width:100%;text-align:left;border:0;background:transparent;min-height:32px;padding:6px 8px;font-size:13px;line-height:1.45;white-space:normal}
+    #boardNotes .reader-toc-entry[aria-current=location]{background:var(--soft);font-weight:650}
+    #boardNotes .lesson-article .oll-flow-steps{display:grid;gap:12px;margin:18px 0}
+    #boardNotes .lesson-article .oll-transition code{font:600 13px/1.5 ui-monospace,monospace;background:var(--soft);border-radius:5px;padding:3px 6px}
+    @media(max-width:920px){#boardNotes .reader-floating-toc{right:6px;top:auto;bottom:22px;transform:none}#boardNotes .reader-toc-panel{top:auto;bottom:0;transform:none}#boardNotes .reader-toc-toggle{border:1px solid var(--line)}}
+  `;
   document.head.append(style);
 
   function navigateLesson(mi, si, stayInReader) {
@@ -408,6 +424,19 @@
         if(sticker(state,p,[x,0,0])==='Y')svg+=tile(x===-1?17:117,yy,5,27,true);
         if(sticker(state,p,[0,0,z])==='Y')svg+=tile(xx,z===-1?19:119,27,5,true);
       }
+    }
+    return svg+'<text x="70" y="145" text-anchor="middle" font-size="11" fill="#656c75">F · Trước</text></svg>';
+  }
+  function pllDiagram(state, cornersOnly=false){
+    let svg='<svg viewBox="0 0 140 156" role="img" aria-label="Mặt U và các sticker tầng trên; F ở dưới">';
+    const tile=(x,y,w,h,color)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="'+color+'"/>';
+    const color=(p,n)=>COL[sticker(state,p,n)]||'#dce1e5';
+    for(let z=-1;z<=1;z++)for(let x=-1;x<=1;x++){
+      const p=[x,1,z],xx=55+x*30,yy=57+z*30;
+      svg+=tile(xx,yy,27,27,sticker(state,p,[0,1,0])==='Y'?'#f5cc35':'#dce1e5');
+      const relevant=cornersOnly?(x!==0&&z!==0):(x===0||z===0);
+      if(x!==0)svg+=tile(x===-1?17:117,yy,5,27,relevant?color(p,[x,0,0]):'#dce1e5');
+      if(z!==0)svg+=tile(xx,z===-1?19:119,27,5,relevant?color(p,[0,0,z]):'#dce1e5');
     }
     return svg+'<text x="70" y="145" text-anchor="middle" font-size="11" fill="#656c75">F · Trước</text></svg>';
   }
@@ -574,11 +603,21 @@
       const before=activeCase.start;
       const after=apply(before,activeCase.moves);
       const renderCube=(state,label)=>{
+        if(method.id==='cfop'&&['cfop-pll-corners','cfop-pll-edges'].includes(current.id))return '<figure>'+pllDiagram(state,current.id==='cfop-pll-corners')+'<figcaption>'+esc(label)+'</figcaption></figure>';
         const colors=activeCase.displayColors;
         const shown=colors?state.map(tile=>({...tile,c:colors[tile.c]||tile.c})):state;
         return '<figure><svg viewBox="0 0 340 280" role="img" aria-label="'+esc(label)+'">'+cubeMarkup(shown,.64,.48)+'</svg><figcaption>'+esc(label)+'</figcaption></figure>';
       };
-      examples.innerHTML='<h2>Ví dụ đang chọn: '+esc(activeCase.label)+'</h2><p>Quan sát trạng thái trước và sau khi thực hiện toàn bộ chuỗi động tác.</p><div class="example-flow">'+renderCube(before,'Trước')+'<span aria-hidden="true">→</span>'+renderCube(after,'Sau')+'</div><div class="example-formula"><code>'+formulaPatternHTML(activeCase.moves.join(' '),esc)+'</code></div>';
+      if(method.id==='cfop'&&['cfop-pll-corners','cfop-pll-edges'].includes(current.id)){
+        const cornersOnly=current.id==='cfop-pll-corners';
+        let state=before;
+        const chunks=formulaChunks(activeCase.moves.join(' '));
+        const flow=chunks.map((ch,i)=>{
+          const prev=state;state=apply(state,ch.moves);
+          return '<div class="oll-flow-step"><figure>'+pllDiagram(prev,cornersOnly)+'<figcaption>'+(i===0?'Trước':'Sau cụm '+i)+'</figcaption></figure><div class="oll-transition"><strong>'+esc(ch.label)+'</strong><code>'+esc(ch.moves.join(' '))+'</code><span aria-hidden="true">→</span></div><figure>'+pllDiagram(state,cornersOnly)+'<figcaption>'+(i===chunks.length-1?'Kết quả':'Sau cụm '+(i+1))+'</figcaption></figure></div>';
+        }).join('');
+        examples.innerHTML='<h2>Ví dụ đang chọn: '+esc(activeCase.label)+'</h2><p>Quan sát các sticker bên hông cần khớp vị trí. Ô xám là phần chưa cần quan tâm.</p><div class="oll-flow-steps">'+flow+'</div><div class="reader-formula">'+formulaPatternHTML(activeCase.moves.join(' '),esc)+'</div>';
+      }else examples.innerHTML='<h2>Ví dụ đang chọn: '+esc(activeCase.label)+'</h2><p>Quan sát trạng thái trước và sau khi thực hiện toàn bộ chuỗi động tác.</p><div class="example-flow">'+renderCube(before,'Trước')+'<span aria-hidden="true">→</span>'+renderCube(after,'Sau')+'</div><div class="example-formula"><code>'+formulaPatternHTML(activeCase.moves.join(' '),esc)+'</code></div>';
     }
     articleToc.replaceChildren();
     const sections=[...(!foundationContent.hidden?foundationContent.children:[]),!pllRecognition.hidden?pllRecognition:null,!recognitionVisual.hidden?recognitionVisual:null,!examples.hidden?examples:null,...$('guide').children].filter(Boolean);
@@ -632,7 +671,8 @@
       const cards=el('div','reader-case-cards');
       current.cases.forEach((c,i)=>{
         const isOLL=method.id==='cfop'&&['yellow-cross','cfop-oll'].includes(current.id);
-        const diagram=isOLL?ollDiagram(c.start,current.id==='yellow-cross'):'<svg viewBox="0 0 340 280" aria-hidden="true">'+cubeMarkup(c.start,.64,.48)+'</svg>';
+        const isPLL=method.id==='cfop'&&['cfop-pll-corners','cfop-pll-edges'].includes(current.id);
+        const diagram=isOLL?ollDiagram(c.start,current.id==='yellow-cross'):isPLL?pllDiagram(c.start,current.id==='cfop-pll-corners'):'<svg viewBox="0 0 340 280" aria-hidden="true">'+cubeMarkup(c.start,.64,.48)+'</svg>';
         const b=el('button','reader-case-card',diagram+'<span>'+esc(c.label)+'</span>');
         b.type='button';b.setAttribute('aria-pressed',String(i===caseIndex));b.onclick=()=>chooseReaderCase(i);cards.append(b);
       });
@@ -645,6 +685,43 @@
     casePager.hidden=true;
   }
 
+  const floatingToc=el('nav','reader-floating-toc');
+  floatingToc.setAttribute('aria-label','Mục lục bài học');
+  const tocToggle=el('button','reader-toc-toggle');
+  tocToggle.type='button';tocToggle.setAttribute('aria-label','Mở mục lục');tocToggle.setAttribute('aria-expanded','false');
+  const tocPanel=el('div','reader-toc-panel');tocPanel.hidden=true;
+  floatingToc.append(tocToggle,tocPanel);reader.append(floatingToc);
+  let tocEntries=[];
+  function setTocOpen(open){tocPanel.hidden=!open;tocToggle.setAttribute('aria-expanded',String(open))}
+  tocToggle.onclick=()=>setTocOpen(tocPanel.hidden);
+  document.addEventListener('pointerdown',e=>{if(!floatingToc.contains(e.target))setTocOpen(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tocPanel.hidden){setTocOpen(false);tocToggle.focus({preventScroll:true})}});
+  function updateTocActive(){
+    if(!reader.open||!tocEntries.length)return;
+    let selected=0;
+    tocEntries.forEach((entry,i)=>{if(entry.target.getBoundingClientRect().top<=120)selected=i});
+    tocEntries.forEach((entry,i)=>{
+      entry.marker.classList.toggle('active',i===selected);
+      if(i===selected)entry.button.setAttribute('aria-current','location');else entry.button.removeAttribute('aria-current');
+    });
+  }
+  let tocFrame=0;
+  window.addEventListener('scroll',()=>{if(!reader.open||tocFrame)return;tocFrame=requestAnimationFrame(()=>{tocFrame=0;updateTocActive()})},{passive:true});
+  function renderFloatingToc(){
+    const sections=!ollArticle.hidden?[...ollArticle.querySelectorAll('[data-reader-case]')]:[...(!foundationContent.hidden?foundationContent.children:[]),!pllRecognition.hidden?pllRecognition:null,!recognitionVisual.hidden?recognitionVisual:null,!examples.hidden?examples:null,...$('guide').children].filter(Boolean);
+    tocToggle.replaceChildren();tocPanel.replaceChildren(el('strong',null,'Mục lục'));tocEntries=[];
+    sections.forEach(section=>{
+      const heading=section.querySelector('h2,h3');
+      if(!heading||section.hidden)return;
+      const marker=el('span','reader-toc-marker');marker.setAttribute('aria-hidden','true');
+      tocToggle.append(marker);
+      const button=el('button','reader-toc-entry',esc(heading.textContent));button.type='button';
+      button.onclick=()=>{setTocOpen(false);tocToggle.focus({preventScroll:true});scrollToReaderAnchor(section)};
+      tocPanel.append(button);tocEntries.push({target:section,marker,button});
+    });
+    floatingToc.hidden=tocEntries.length<2;
+    setTocOpen(false);updateTocActive();
+  }
   function refreshReader() {
     if (!readerCrumb || !readerPager || !method) return;
     buildCrumb(readerCrumb, true);
@@ -668,6 +745,7 @@
     before.setAttribute('aria-label','Bài trước: '+before.textContent);
     after.setAttribute('aria-label','Bài tiếp theo: '+after.textContent);
     readerPager.replaceChildren(before, after);
+    renderFloatingToc();
 
   }
   const sharedBar=el('div','shared-lesson-bar');
@@ -690,6 +768,7 @@
     readToggle.setAttribute('aria-pressed',String(reading));
     readToggle.innerHTML=reading?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5v8l-9 5-9-5V8z M3 8l9 5 9-5 M12 13v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
     buildCrumb(sharedCrumb,reading);
+    if(!reading)setTocOpen(false);
   }
   function openReading(){
     if(playing||anim){stop();draw();updateUI();}
