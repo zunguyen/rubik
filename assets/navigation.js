@@ -361,6 +361,12 @@
     html body .practice-board .case-tabs.has-scroll-right{--fade-right:28px}
     html body .practice-board .case-tabs:not(.has-scroll-left):not(.has-scroll-right){mask-image:none;-webkit-mask-image:none}
   `;
+  style.textContent += `
+    #boardNotes .edge-decision-table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;margin:16px 0}
+    #boardNotes .edge-decision-table th,#boardNotes .edge-decision-table td{text-align:left;padding:8px 5px;border-bottom:1px solid var(--line);overflow-wrap:normal}
+    #boardNotes .edge-swatch{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:baseline}
+    @media(max-width:480px){#boardNotes .edge-decision-table{font-size:12px}#boardNotes .edge-decision-table th,#boardNotes .edge-decision-table td{padding:6px 3px}}
+  `;
   document.head.append(style);
 
   function navigateLesson(mi, si, stayInReader) {
@@ -596,7 +602,16 @@
         if(target>=0&&target!==i){const [tx,ty]=coords[target];svg+='<path d="M'+x+' '+y+' Q125 125 '+tx+' '+ty+'" stroke="currentColor" stroke-width="2" fill="none" marker-end="url(#edgeArrow)"/>'}
         svg+='<rect x="'+(x-17)+'" y="'+(y-17)+'" width="34" height="34" rx="4" fill="'+COL[color]+'"/><rect x="'+(x-5)+'" y="'+(y+6)+'" width="10" height="10" rx="2" fill="'+COL[center]+'" stroke="#fff"/><text x="'+x+'" y="'+(y-22)+'" font-size="11" text-anchor="middle" fill="currentColor">'+face+'</text>';
       });
-      recognitionVisual.innerHTML='<h2>Cạnh nào cần di chuyển?</h2><p>Nhìn ô giữa hàng trên của mỗi mặt bên. Ô lớn là màu cạnh hiện tại; ô nhỏ là màu tâm cần khớp. Mũi tên chỉ mặt mà cạnh cần đến. Giữ vàng ở trên, F ở phía bạn.</p><div class="edge-map">'+svg+'</svg></div>';
+      const names={F:'trước',R:'phải',B:'sau',L:'trái'};
+      const colors={G:'xanh lá',R:'đỏ',B:'xanh dương',O:'cam',Y:'vàng',W:'trắng'};
+      const rows=dirs.map(([name,face,p,n])=>{
+        const col=sticker(c.start,p,n);
+        const target=dirs.find(d=>FACE[d[1]].color===col);
+        return '<tr><td>'+face+' · '+names[face]+'</td><td><span class="edge-swatch" style="background:'+COL[col]+'"></span> '+esc(colors[col])+'</td><td><span class="edge-swatch" style="background:'+COL[FACE[face].color]+'"></span> '+esc(colors[FACE[face].color])+'</td><td>'+ (target?.[1]===face?'Đúng · giữ nguyên': '→ '+esc(target?.[1]||'')+' · '+esc(names[target?.[1]]||''))+'</td></tr>';
+      }).join('');
+      const aligned=dirs.filter(([name,face,p,n])=>sticker(c.start,p,n)===FACE[face].color).length;
+      const isCFOP=current.id==='cfop-pll-edges';
+      recognitionVisual.innerHTML='<h2>Xác định mặt trước và hướng di chuyển</h2><p><strong>1. Tìm cạnh đúng:</strong> Giữ vàng ở trên. '+(isCFOP?'Căn U để bốn góc khớp tâm trước. ':'')+'So sticker giữa hàng trên với tâm ngay dưới nó. Cùng màu nghĩa là cạnh đúng.</p>'+(isCFOP?'<p><strong>2. Cầm đúng hướng:</strong> '+(aligned===1?'Xoay cả khối quanh trục đứng, không xoay riêng U, để cạnh duy nhất đúng ở B (sau). Mặt đối diện là F (trước), R ở bên phải bạn, L ở bên trái.':esc(c.setup))+'</p>':'')+'<p><strong>'+(isCFOP?'3.':'2.')+' Xác định mặt đích:</strong> Màu sticker cạnh cho biết tâm mà nó phải về. Ô lớn trong hình là sticker cạnh, ô nhỏ là tâm hiện tại. Mũi tên chỉ đích của cạnh; không phải hướng xoay một mặt.</p><div class="edge-map">'+svg+'</svg></div><table class="edge-decision-table"><thead><tr><th>Vị trí</th><th>Cạnh</th><th>Tâm</th><th>Đích</th></tr></thead><tbody>'+rows+'</tbody></table><p>Màu trong hình là ví dụ theo hệ màu của khối mô phỏng. Khi cầm khối thật, so màu với tâm thực tế của bạn; không bắt buộc mặt trước phải xanh lá.</p>';
     }else{
       recognitionVisual.innerHTML='<h2>Nhận diện và hướng cầm</h2><p>'+esc(c.setup||current.recognition||'')+'</p><figure><svg viewBox="0 0 340 280" role="img" aria-label="Trạng thái mẫu trước khi xoay">'+cubeMarkup(c.start,.64,.48)+'</svg><figcaption>So trạng thái mẫu với Rubik đang cầm trước khi làm công thức.</figcaption></figure>';
     }
