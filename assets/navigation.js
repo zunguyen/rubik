@@ -78,6 +78,14 @@
   if (stage && play && restart) {
     const actions = el('div', 'stage-actions');
     actions.append(play, restart);
+    const defaultView=$('defaultView');
+    if(defaultView){
+      defaultView.classList.add('reset-camera');
+      defaultView.title='Về góc nhìn 3D';
+      defaultView.setAttribute('aria-label','Về góc nhìn 3D');
+      defaultView.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5v8l-9 5-9-5V8z M3 8l9 5 9-5 M12 13v8"/></svg>';
+      actions.append(defaultView);
+    }
     stage.append(actions);
     restart.setAttribute('aria-label', 'Về đầu công thức');
     restart.title = 'Về đầu công thức';
@@ -303,6 +311,13 @@
     html body .shell .footer, html body #lessonNavigation, html body #boardNotes .reader-pager,
     html body #boardNotes .reader-case-pager, html body .practice-board #prev,
     html body .practice-board #next {display:none!important}
+  `;
+  style.textContent += `
+    html body .practice-board .viewtools {display:none!important}
+    html body .practice-board .stage-actions .reset-camera {display:inline-flex!important;align-items:center;justify-content:center;padding:0}
+    html body .practice-board .stage-actions .reset-camera::before,
+    html body .practice-board .stage-actions .reset-camera::after {content:none!important;display:none!important}
+    html body .practice-board .stage-actions .reset-camera svg {display:block;width:18px;height:18px;flex:none}
   `;
   document.head.append(style);
 
