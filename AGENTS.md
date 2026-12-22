@@ -97,7 +97,13 @@ Accordion curriculum navigation with shared Nền tảng and local Bài học / 
 
 - Foundation is a shared curriculum group at the same hierarchy as Beginner and CFOP; never duplicate it under both methods.
 - Desktop reading uses a curriculum sidebar, centered article and compact header; desktop practice prioritizes a viewport and controls/inspector without an always-open curriculum sidebar. Mobile uses compact navigation and a single reading column. Share method, step and case state; switching views must not reset the cube. Retain native dialog behavior until a tested shared-shell migration is available.
-- Reader footer has only previous/next lesson navigation. Case navigation is local to the case selector; desktop OLL uses engine-generated recognition thumbnails and mobile uses a compact select.
+- Reader footer has only previous/next lesson navigation. Case navigation is local to the shared case selector. On desktop, every lesson with 2–8 cases uses the same visual card selector; 9 or more uses a compact dropdown (or a grouped picker where appropriate). On mobile, retain a compact select. Hide the selector for one case. Use engine-generated OLL top-view thumbnails for OLL and actual cube-state thumbnails for other steps; never use an OLL-specific UI exception to decide between cards and dropdown.
 - Long OLL transformations use separate before → movement → after rows, not a single crowded strip. Never break a movement label into individual letters. Preserve all intermediate states and exact moves.
 - Formula rendering uses shared formulaChunks/formulaPatternHTML. Prefer known named patterns, then neutral short groups (up to four moves); wrap between groups when possible. Preserve exact sequence and do not invent algorithm names for arbitrary groups.
 - Check the actual longest OLL case on desktop and mobile, footer hierarchy, and practice cube visibility before marking the UI verified.
+
+## Case selection and anchor navigation
+
+- Use the same card anatomy across lessons: recognition diagram, concise case label, visible selected state and accessible pressed state. Let cards wrap; do not stretch a two-case set across the entire reading column. The 2–8 threshold is the current implementation default, not a universal UX rule.
+- Selecting a case in Lesson View updates shared case state and smoothly scrolls to its corresponding explanation/recognition section, not back to the selector. Use the shared scrollToReaderAnchor helper for case selection, table of contents, and foundation anchors. Respect prefers-reduced-motion with instant scrolling; keep keyboard focus changes from causing competing scroll jumps. Reserve instant scroll resets for actual page/lesson changes rather than in-page anchor navigation.
+- Verify case cards for both OLL step 4 and PLL step 5, larger-case dropdown fallback, anchor offsets below the header, mobile, and reduced-motion behavior in the browser before reporting runtime verification.
