@@ -178,6 +178,7 @@
   style.textContent += "\nhtml body #steps[hidden],html body #method[hidden],#boardNotes .foundation-content[hidden]{display:none!important}\n.curriculum-nav{display:grid;gap:4px}.curriculum-group{border-bottom:1px solid var(--line);padding:4px 0}\n.curriculum-group summary{cursor:pointer;font-weight:650;min-height:44px;padding:10px 4px;display:list-item}\n.curriculum-items{display:grid;gap:2px;padding:0 0 8px 12px}\n.curriculum-step{border:0;background:transparent;text-align:left;min-height:40px;padding:8px 10px;white-space:normal}\n.curriculum-step.active{background:var(--accent-soft);color:var(--accent);font-weight:650}\n.lesson-view-switch{display:inline-flex;gap:2px;padding:3px;background:var(--soft);border:1px solid var(--line);border-radius:8px;align-self:flex-start;margin:8px 0}\n.lesson-view-switch button{border:0;min-height:32px;padding:4px 12px;background:transparent}\n.lesson-view-switch button[aria-pressed=true]{background:var(--paper);font-weight:650;box-shadow:0 1px 3px #0001}\n#boardNotes .foundation-content section{border-top:1px solid var(--line);padding:22px 0;scroll-margin-top:180px}\n#boardNotes .foundation-content h2{font-size:26px;line-height:1.25;margin:0 0 12px}\n#boardNotes .foundation-content p{margin:0 0 12px}\n#boardNotes .foundation-content code{font:600 15px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}\n";
   style.textContent += '#boardNotes .rubik-glossary dt{font-weight:650;margin:18px 0 3px} #boardNotes .rubik-glossary dd{margin:0 0 12px}';
   style.textContent += "\n#boardNotes .reader-case-selector{display:grid;gap:6px;max-width:800px;margin:12px auto 24px;scroll-margin-top:180px}\n#boardNotes .reader-case-selector label{font-size:13px;font-weight:650;color:var(--muted)}\n#boardNotes .reader-case-selector select{width:100%;min-width:0;min-height:42px}\n#boardNotes .reader-case-pager{display:flex;justify-content:space-between;gap:8px;margin:24px 0 12px}\n#boardNotes .reader-case-selector[hidden],#boardNotes .reader-case-pager[hidden]{display:none!important}\n#boardNotes [data-reader-case]{scroll-margin-top:180px}\n#boardNotes .selected-reader-case{border-inline-start:3px solid var(--accent);padding-inline-start:12px}\n";
+  style.textContent += "\n#boardNotes .lesson-recognition-visual{padding:20px 0;border-top:1px solid var(--line);scroll-margin-top:180px}\n#boardNotes .lesson-recognition-visual[hidden]{display:none!important}\n#boardNotes .lesson-recognition-visual figure{margin:12px auto;max-width:300px}\n#boardNotes .lesson-recognition-visual svg{display:block;width:100%;height:auto}\n#boardNotes .edge-map{max-width:300px;margin:16px auto}\n#boardNotes .reader-case-selector{position:sticky;top:0;z-index:2;background:var(--paper);padding:8px 0}\n#boardNotes .oll-arrow small{display:block;overflow-wrap:anywhere}\n";
   document.head.append(style);
 
   function navigateLesson(mi, si, stayInReader) {
@@ -270,48 +271,48 @@
   function ollCase(name, description, parts, edgesOnly=false) {
     return '<section><h3>'+name+'</h3><p>'+description+'</p>'+ollFlow(parts,edgesOnly)+'</section>';
   }
-  function renderOLLArticle() {
-    const A=ollAlgorithms, line="F "+A.sexy+" F'", lshape="F "+A.inverse+" F'";
-    const caseLine=ollCase('Line · Đường ngang','Đặt hai cạnh vàng ở trái và phải. Chỉ nhìn cạnh, bỏ qua góc.',[["F [Sexy] F'",line]],true);
-    const caseL=ollCase('L-shape · Chữ L','Đặt hai cạnh vàng ở sau và trái như hình.',[["F [Inverse Sexy] F'",lshape]],true);
-    const caseDot=ollCase('Dot · Một chấm','Không có cạnh vàng nào hướng lên. Thực hiện từng cụm như hình, kể cả U2 để căn lại chữ L.',[["F [Sexy] F'",line],["U2","U2"],["F [Inverse Sexy] F'",lshape]],true);
-    const co=(name,desc,parts)=>ollCase(name,desc,parts);
-    const h="F "+Array(3).fill(A.sexy).join(" ")+" F'";
-    ollArticle.innerHTML='<small>BẢN NHÁP · v0.1</small><h1>2-look OLL</h1><p>OLL (Orientation of the Last Layer) là định hướng tầng cuối: đưa tất cả sticker vàng lên trên. Sticker là một ô màu trên viên. Học theo cụm động tác (movement) và dấu hiệu nhận diện (pattern), không học thuộc 57 công thức.</p>'
-      +'<nav aria-label="Mục lục OLL"><a href="#oll-eo">1. Tạo thập vàng</a><a href="#oll-co">2. Làm kín mặt vàng</a><a href="#oll-other">3. Các pattern còn lại</a><a href="#oll-quick">4. Tra cứu nhanh</a></nav>'
-      +'<h2>Trước khi bắt đầu</h2><p>Hoàn thành F2L, giữ trắng dưới, vàng trên. Chỉ định hướng sticker vàng; đúng vị trí là việc của PLL. Mọi hình nhìn từ trên xuống, mặt F ở dưới hình. Ô xám nghĩa là không cần quan tâm màu khác.</p>'
-      +ollFlow([['EO',line],['CO',A.sune]])
-      +'<h2 id="oll-eo">1. Edge Orientation</h2><p>Chỉ nhìn bốn cạnh, bỏ qua bốn góc. Nếu đã có chữ thập, chuyển thẳng sang CO.</p>'+caseLine+caseL+caseDot
-      +'<h2 id="oll-co">2. Corner Orientation</h2><p>Chữ thập vàng đã hoàn thành. Nhìn cả mặt trên và sticker vàng ở mặt bên. Nếu cả bốn góc vàng hướng lên, OLL hoàn thành.</p>'
-      +co('Sune · Một góc vàng','Đặt góc vàng hướng lên ở trước–trái. Sticker góc trước–phải hướng về F; góc sau–trái hướng về B; góc sau–phải hướng về R.',[[A.sune,A.sune]])
-      +co('Anti-Sune · Một góc vàng','Đặt góc vàng hướng lên ở sau–phải. Sticker trước–trái hướng về F; trước–phải hướng về R; sau–trái hướng về L.',[[A.anti,A.anti]])
-      +'<p>Sune và Anti-Sune là nghịch đảo của nhau. Đừng chọn công thức chỉ dựa vào số góc vàng; phải khớp cả hướng sticker bên hông.</p>'
-      +'<h2 id="oll-other">3. Không có đúng một góc vàng?</h2><p>Không cần học thêm movement mới. Khớp hình trước khi làm từng chuỗi. Vị trí viên có thể đổi, nhưng hướng vàng sẽ đúng.</p>'
-      +co('H · Double headlights','Headlights (hai đèn pha) là hai sticker góc cùng màu ở hai đầu hàng trên của cùng một mặt bên. Double Headlights ở đây là hai cặp vàng đối diện: hai sticker hướng trước, hai hướng sau. Không có góc vàng nào hướng lên. Giữ đúng như hình.',[["F [Sexy × 3] F'",h]])
-      +co('Pi','Không có góc vàng; hai sticker hướng sau, hai sticker hướng trái/phải. Đặt đúng như hình đầu.',[['Sune',A.sune],['U','U'],['Sune',A.sune]])
-      +co('T · Chameleon','Hai góc vàng ở trước; hai sticker sau hướng ra hai bên.',[['Anti-Sune',A.anti],['U','U'],['Sune',A.sune]])
-      +co('L · Bowtie','Hai góc vàng nằm chéo nhau.',[['Anti-Sune',A.anti],['U2','U2'],['Sune',A.sune]])
-      +co('U · Headlights','Hai góc vàng hướng lên. Headlights (hai đèn pha) là hai sticker vàng ở hai đầu hàng trên cùng một mặt bên, giống hai đèn pha ô tô. Căn đúng hình minh họa.',[['Anti-Sune',A.anti],["U'","U'"],['Sune',A.sune]])
-      +'<h2 id="oll-quick">4. Tra cứu nhanh</h2><table><thead><tr><th>Movement</th><th>Công thức</th></tr></thead><tbody>'
-      +[['Sexy',A.sexy],['Inverse Sexy',A.inverse],['Sune',A.sune],['Anti-Sune',A.anti]].map(([n,f])=>'<tr><td>'+n+'</td><td><code>'+esc(f)+'</code></td></tr>').join('')
-      +'</tbody></table><footer>Bản nháp cập nhật theo phản hồi thực hành. Hình minh họa tạo từ cube engine. Chưa kiểm thử trên Rubik vật lý.</footer>';
-    ollArticle.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',e=>{
-      e.preventDefault(); const target=ollArticle.querySelector(a.getAttribute('href'));
-      if(target)target.scrollIntoView({block:'start',behavior:'smooth'});
-    }));
+  // Render the same case records used by practice, not independent algorithms.
+  function renderOLLArticle(){
+    const edgesOnly=current.id==='yellow-cross';
+    const cases=current.cases;
+    function groupsFor(c){
+      if(edgesOnly&&c.groups)return c.groups.map((g,i)=>[g.label,c.moves.slice(g.at,c.groups[i+1]?.at).join(' ')]);
+      const spec=FORMULA_PATTERNS[c.formula];
+      if(spec)return spec.chunks.map(ch=>[ch.label,ch.moves.join(' ')]);
+      const known=[['Sune',ollAlgorithms.sune],['Anti-Sune',ollAlgorithms.anti],['Sexy Move',ollAlgorithms.sexy],['Inverse Sexy',ollAlgorithms.inverse]];
+      const result=[];let i=0;
+      while(i<c.moves.length){
+        const match=known.find(([label,formula])=>split(formula).every((m,j)=>c.moves[i+j]===m));
+        if(match){result.push(match);i+=split(match[1]).length}
+        else {const move=c.moves[i++];result.push([move,move])}
+      }
+      return result;
+    }
+    function caseFlow(c){
+      let state=c.start;
+      let html='<div class="oll-flow oll-long">'+ollDiagram(state,edgesOnly);
+      for(const [label,formula] of groupsFor(c)){
+        state=apply(state,formula);
+        html+='<div class="oll-arrow"><code>'+esc(label)+'</code><small>'+esc(formula)+'</small><span aria-hidden="true">→</span></div>'+ollDiagram(state,edgesOnly);
+      }
+      return html+'</div>';
+    }
+    const titles=edgesOnly?'Tạo dấu thập vàng (EO)':'Làm kín mặt vàng (OLL)';
+    ollArticle.innerHTML='<small>CFOP · Tầng cuối</small><h1>'+titles+'</h1><p>'+ (edgesOnly?'Giữ vàng ở trên, chỉ nhìn bốn ô cạnh quanh tâm vàng. Bỏ qua các góc.':'Khi đã có thập vàng, chỉ cần làm các ô vàng còn lại hướng lên. Chưa cần màu bên hông khớp tâm.')+'</p><p>Mỗi hình nhìn từ trên xuống; F là mặt trước. Ô xám là phần chưa cần quan tâm.</p>'
+      +(edgesOnly?'':'<p><strong>Headlights (hai đèn pha):</strong> Hai ô vàng ở hai đầu hàng trên cùng một mặt bên. Double Headlights nghĩa là có hai cặp như vậy.</p>')
+      +cases.map(c=>'<section data-reader-case="'+esc(c.id)+'"><h3>'+esc(c.label)+'</h3><p>'+esc(c.setup)+'</p>'+caseFlow(c)+'<p><strong>Công thức đầy đủ:</strong> <code>'+esc(c.moves.join(' '))+'</code></p><p><strong>Kiểm tra:</strong> '+esc(c.result)+'</p></section>').join('')
+      +'<p><strong>Khi nào bỏ qua?</strong> '+(edgesOnly?'Nếu bốn cạnh đã tạo dấu thập vàng, sang bài Làm kín mặt vàng.':'Nếu cả 9 ô trên đã vàng, sang bài Xếp góc.')+'</p>';
   }
-  function syncOLLArticle() {
-    if (!reader) return;
-    const enabled = method.id==='cfop' && ['yellow-cross','cfop-oll'].includes(current.id);
-    reader.classList.toggle('oll-reader',enabled);
-    ollArticle.hidden=!enabled;
-    if(enabled && !ollArticle.hasChildNodes())renderOLLArticle();
+  let ollRenderedStep='';
+  function syncOLLArticle(){
+    if(!reader)return;
+    const enabled=method.id==='cfop'&&['yellow-cross','cfop-oll'].includes(current.id);
+    reader.classList.toggle('oll-reader',enabled);ollArticle.hidden=!enabled;
     if(enabled){
-      const ids=['line','L','dot','sune','antisune','oll-h','oll-pi','oll-t','oll-diagonal','oll-u'];
-      ollArticle.querySelectorAll('section').forEach((section,i)=>{if(ids[i]){section.dataset.readerCase=ids[i];section.classList.toggle('selected-reader-case',ids[i]===activeCase.id)}});
+      if(ollRenderedStep!==current.id){renderOLLArticle();ollRenderedStep=current.id}
+      ollArticle.querySelectorAll('[data-reader-case]').forEach(section=>section.classList.toggle('selected-reader-case',section.dataset.readerCase===activeCase.id));
     }
   }
-
 
   /* Shared article presentation: keep the original guide nodes and their event handlers. */
   const lessonArticle = el('article','lesson-article');
@@ -388,6 +389,31 @@
   const readerSwitch=makeViewSwitch(true);
   if(reader)reader.querySelector('.guide-header').append(readerSwitch);
 
+
+  const recognitionVisual=el('section','lesson-recognition-visual');
+  if(reader)lessonArticle.insertBefore(recognitionVisual,examples);
+  function renderRecognitionVisual(){
+    const eligible=['white-cross','white-corners','middle','yellow-edges','yellow-corners','finish','cfop-pll-edges','f2l'];
+    recognitionVisual.hidden=!eligible.includes(current.id);
+    if(recognitionVisual.hidden)return;
+    const c=activeCase;
+    if(current.id==='cfop-pll-edges'||current.id==='yellow-edges'){
+      const dirs=[['Sau','B',[0,1,-1],[0,0,-1]],['Phải','R',[1,1,0],[1,0,0]],['Trước','F',[0,1,1],[0,0,1]],['Trái','L',[-1,1,0],[-1,0,0]]];
+      const coords=[[125,25],[225,125],[125,225],[25,125]];
+      let svg='<svg viewBox="0 0 250 250" role="img" aria-label="Mặt trên và hướng di chuyển các cạnh"><defs><marker id="edgeArrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="currentColor"/></marker></defs><rect x="77" y="77" width="96" height="96" rx="6" fill="#f5cc35"/>';
+      dirs.forEach(([name,face,p,n],i)=>{
+        const color=sticker(c.start,p,n),center=FACE[face].color;
+        const target=dirs.findIndex(d=>FACE[d[1]].color===color);
+        const [x,y]=coords[i];
+        if(target>=0&&target!==i){const [tx,ty]=coords[target];svg+='<path d="M'+x+' '+y+' Q125 125 '+tx+' '+ty+'" stroke="currentColor" stroke-width="2" fill="none" marker-end="url(#edgeArrow)"/>'}
+        svg+='<rect x="'+(x-17)+'" y="'+(y-17)+'" width="34" height="34" rx="4" fill="'+COL[color]+'"/><rect x="'+(x-5)+'" y="'+(y+6)+'" width="10" height="10" rx="2" fill="'+COL[center]+'" stroke="#fff"/><text x="'+x+'" y="'+(y-22)+'" font-size="11" text-anchor="middle" fill="currentColor">'+face+'</text>';
+      });
+      recognitionVisual.innerHTML='<h2>Cạnh nào cần di chuyển?</h2><p>Nhìn ô giữa hàng trên của mỗi mặt bên. Ô lớn là màu cạnh hiện tại; ô nhỏ là màu tâm cần khớp. Mũi tên chỉ mặt mà cạnh cần đến. Giữ vàng ở trên, F ở phía bạn.</p><div class="edge-map">'+svg+'</svg></div>';
+    }else{
+      recognitionVisual.innerHTML='<h2>Nhận diện và hướng cầm</h2><p>'+esc(c.setup||current.recognition||'')+'</p><figure><svg viewBox="0 0 340 280" role="img" aria-label="Trạng thái mẫu trước khi xoay">'+cubeMarkup(c.start,.64,.48)+'</svg><figcaption>So trạng thái mẫu với Rubik đang cầm trước khi làm công thức.</figcaption></figure>';
+    }
+  }
+
   function refreshSharedArticle(){
     if(!reader) return;
     const isOLL=method.id==='cfop'&&['yellow-cross','cfop-oll'].includes(current.id);
@@ -395,6 +421,7 @@
     if(isOLL) return;
     renderPLLRecognition();
     renderFoundation();
+    renderRecognitionVisual();
     articleHeader.replaceChildren(el('small',null,esc(method.shortName+' · '+(current.stage||'Bài học'))),el('h1',null,esc(current.title)));
     if(current.overview||current.desc)articleHeader.append(el('p',null,esc(current.overview||current.desc)));
     examples.replaceChildren();
@@ -410,7 +437,7 @@
       examples.innerHTML='<h2>Ví dụ đang chọn: '+esc(activeCase.label)+'</h2><p>Quan sát trạng thái trước và sau khi thực hiện toàn bộ chuỗi động tác.</p><div class="example-flow">'+renderCube(before,'Trước')+'<span aria-hidden="true">→</span>'+renderCube(after,'Sau')+'</div><div class="example-formula"><code>'+(current.id==='cfop-pll-corners'?formulaPatternHTML(activeCase.formula,esc):esc(activeCase.moves.join(' ')))+'</code></div>';
     }
     articleToc.replaceChildren();
-    const sections=[...(!foundationContent.hidden?foundationContent.children:[]),!pllRecognition.hidden?pllRecognition:null,!examples.hidden?examples:null,...$('guide').children].filter(Boolean);
+    const sections=[...(!foundationContent.hidden?foundationContent.children:[]),!pllRecognition.hidden?pllRecognition:null,!recognitionVisual.hidden?recognitionVisual:null,!examples.hidden?examples:null,...$('guide').children].filter(Boolean);
     sections.forEach((section,i)=>{
       const heading=section.querySelector('h2,h3');
       if(!heading)return;
@@ -449,7 +476,7 @@
     if(count<2)return;
     const label=el('label',null,'Trường hợp · '+(caseIndex+1)+'/'+count);
     const picker=el('select');picker.id='readerCasePicker';label.htmlFor=picker.id;
-    current.cases.forEach((c,i)=>{const o=el('option');o.value=String(i);o.textContent=c.label;picker.append(o)});
+    current.cases.forEach((c,i)=>{const o=el('option');o.value=String(i);o.textContent=current.id==='f2l'?[c.facing==='other'?'':('Trắng '+(F2L_FACING[c.facing]||'').toLowerCase()),F2L_PATTERNS[c.pattern]?.title,c.label].filter(Boolean).join(' · '):c.label;picker.append(o)});
     picker.value=String(caseIndex);picker.onchange=()=>chooseReaderCase(Number(picker.value));
     readerCases.append(label,picker);
     const prev=el('button',null,'← Trường hợp trước'),next=el('button',null,'Trường hợp sau →');
