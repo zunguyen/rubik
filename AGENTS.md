@@ -48,6 +48,12 @@ Canonical movement vocabulary includes Sexy Move (R U R' U'), Inverse Sexy (U R 
 
 PLL corner recognition: Headlights means the top-left and top-right side-facing stickers of one side face match. Ignore the top-middle edge sticker and the yellow top face. With one matching pair use the verified setup for T-perm; with none use the verified Y-perm setup. If all four side faces have matching pairs, align U to the fixed centers and skip corner permutation. Do not conflate this with yellow headlights in OLL.
 
+## Terminology and glossary
+
+Explain each unfamiliar technical term at its first meaningful use in a lesson, not only in a separate glossary. Keep the English term, expand acronyms, provide a short Vietnamese explanation, and identify what the learner must look at or do. For visual patterns, show the relevant stickers using a labeled diagram. For movements, show the exact notation and distinguish standard names from local mnemonics. Define Headlights as two matching corner stickers at the two ends of the top row on the same side face, like car headlights; distinguish yellow OLL headlights from side-color PLL headlights. Explain Orientation versus Permutation, sticker versus cubie, and setup versus U turns. Avoid assuming the learner already understands English pattern names.
+
+Keep the shared Thuật ngữ Rubik glossary under Nền tảng. Extend the existing glossary in assets/navigation.js rather than creating duplicate glossaries or navigation destinations. The glossary supplements contextual definitions; it never replaces them. Keep entries concise and introduce only useful terms.
+
 ## Code ownership and implementation
 
 Inspect current files and actual call sites before editing. Existing important locations:
