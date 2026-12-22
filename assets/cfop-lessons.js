@@ -9,8 +9,8 @@ function createCfopMethod(beginnerSteps) {
   const cycleRight = "R U' R U R U R U' R' U' R2";
   const cycleLeft = inverse(cycleRight).join(' ');
   const yellow = (id, label, setup, formula) => example(id, label, setup, [
-    'Giữ tâm vàng ở trên. So các ô vàng trên đỉnh và ở hàng trên của bốn mặt bên với hình mẫu.',
-    'Xoay tầng trên để khớp hướng của mẫu, sau đó thực hiện đủ công thức.'
+    'Giữ tâm vàng ở trên, chọn mặt nhìn về bạn là F. Chỉ đếm bốn ô góc trên đỉnh (không đếm tâm hoặc cạnh). Nhìn thêm sticker vàng ở hai mặt bên của từng góc chưa ngửa vàng.',
+    'Căn U, U′ hoặc U2 để cả bốn góc có đúng hướng sticker như mô tả của case. Sau khi căn, giữ nguyên mặt F trong suốt công thức. Nếu không khớp cả bốn góc, chọn case khác.'
   ], formula, 'Mặt trên đã vàng kín. Sang bước 5 để xếp lại các viên cho khớp màu bên hông.',
   'Nếu mặt trên đã vàng kín thì sang bước 5. Màu bên hông sẽ được căn sau.');
   const cornerSwap = (id, label, setup, formula) => example(id, label, setup, [
@@ -40,7 +40,7 @@ function createCfopMethod(beginnerSteps) {
         referenceSummary: 'Bốn cạnh trắng tạo dấu cộng quanh tâm trắng. Màu bên hông của mỗi cạnh khớp với tâm cùng màu.',
         cases: [
           ...beginner('white-cross').cases,
-          toCase('cross-goal', 'Thập trắng đã khớp', 'Bấm Mặt dưới để xem dấu cộng trắng, rồi kéo khối để kiểm tra bốn mặt bên.', [], '', whiteCornerGoal,
+          toCase('cross-goal', 'Thập trắng đã khớp', 'Kéo khối để nhìn mặt dưới: bốn cạnh trắng bao quanh tâm trắng. Nhìn từng mặt bên, sticker cạnh ngay dưới tâm phải cùng màu với tâm. Bấm biểu tượng khối lập phương để trở về góc nhìn chuẩn.', [], '', whiteCornerGoal,
             'Khi cầm tâm trắng ở dưới, ô ngay dưới mỗi tâm bên phải cùng màu với tâm đó.', '', '')
         ]
       },
@@ -53,13 +53,13 @@ function createCfopMethod(beginnerSteps) {
         'Đã có thập vàng. Nhìn các miếng vàng ở bốn góc, kể cả phía bên hông.',
         'Xoay bốn góc để cả mặt trên thành màu vàng.',
         'Cả 9 ô trên đỉnh đều vàng. Các hàng bên có thể vẫn lệch màu.', [
-          yellow('sune', '1 góc vàng · Sune', 'Một ô vàng ở góc trước–trái hướng lên. Ba ô vàng còn lại hướng ra sau, phải và trước như hình.', sune),
-          yellow('antisune', '1 góc vàng · Anti-Sune', 'Một góc vàng hướng lên ở phía sau bên phải. Miếng vàng của góc trước–phải nhìn sang bên phải.', antisune),
+          yellow('sune', '1 góc vàng · Sune', 'Chỉ một góc vàng ngửa lên. Căn U để góc đó ở trước–trái. Kiểm tra góc sau–trái có vàng hướng B, sau–phải hướng R, trước–phải hướng F. Nếu không đúng cả ba, kiểm tra Anti-Sune.', sune),
+          yellow('antisune', '1 góc vàng · Anti-Sune', 'Chỉ một góc vàng ngửa lên. Căn U để góc đó ở sau–phải. Kiểm tra vàng ở sau–trái hướng L, trước–trái hướng F, trước–phải hướng R. Nếu không khớp, kiểm tra Sune.', antisune),
           yellow('oll-h', '0 góc vàng · hai cặp đối diện', 'Không có ô vàng góc nào hướng lên. Hai ô vàng ở hai đầu hàng trên mặt trước và hai ô ở mặt sau tạo hai cặp đèn pha (Double Headlights).', "F R U R' U' R U R' U' R U R' U' F'"),
-          yellow('oll-pi', '0 góc vàng · một cặp bên', 'Hai miếng vàng nằm ở hai đầu hàng trên của mặt trái. Dùng hình mẫu để căn cả hai miếng vàng còn lại.', sune + " U' " + sune),
-          yellow('oll-u', '2 góc vàng · hai ô vàng nhìn về bạn', 'Hai góc phía sau hướng vàng lên. Hai miếng vàng còn lại nhìn ra mặt trước.', sune + ' U ' + antisune),
-          yellow('oll-diagonal', '2 góc vàng · nằm chéo nhau', 'Hai góc hướng vàng lên nằm chéo nhau. Căn để một góc vàng ở trước–phải và một góc vàng ở sau–trái; hai ô vàng còn lại hướng phải và trước như hình.', sune + ' U2 ' + antisune),
-          yellow('oll-t', '2 góc vàng · hai ô vàng nhìn ra hai phía', 'Hai góc bên phải hướng vàng lên. Hai miếng vàng còn lại nhìn ra mặt trước và mặt sau.', sune + " U' " + antisune)
+          yellow('oll-pi', '0 góc vàng · một cặp bên', 'Không góc nào ngửa vàng. Tìm mặt bên có hai sticker vàng ở hai đầu hàng trên; căn U để cặp đó ở L. Kiểm tra góc sau–phải có vàng hướng B và trước–phải hướng F. Nếu có hai cặp đối diện thì chọn Double Headlights.', sune + " U' " + sune),
+          yellow('oll-u', '2 góc vàng · hai ô vàng nhìn về bạn', 'Hai góc vàng ngửa lên nằm cạnh nhau. Căn U để cả hai ở hàng sau. Hai góc hàng trước phải cùng có sticker vàng hướng F.', sune + ' U ' + antisune),
+          yellow('oll-diagonal', '2 góc vàng · nằm chéo nhau', 'Hai góc vàng ngửa lên nằm chéo nhau. Căn U để chúng ở trước–phải và sau–trái. Kiểm tra góc sau–phải có vàng hướng R, góc trước–trái có vàng hướng F. Nếu cần, thử U2 để đổi hai góc ngửa vàng cho nhau.', sune + ' U2 ' + antisune),
+          yellow('oll-t', '2 góc vàng · hai ô vàng nhìn ra hai phía', 'Hai góc vàng ngửa lên nằm cạnh nhau. Căn U để cả hai ở bên phải. Góc trước–trái có vàng hướng F, góc sau–trái có vàng hướng B. Khác case hai ô vàng cùng nhìn về bạn.', sune + " U' " + antisune)
         ]),
       lesson('cfop-pll-corners', 'Xếp bốn góc tầng trên', 'Xếp bốn góc về đúng mặt bên · PLL',
         'Mặt vàng đã kín. Tìm Headlights: hai sticker ở hai đầu hàng trên của cùng một mặt bên có cùng màu. Không xét ô cạnh ở giữa.',
