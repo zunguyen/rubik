@@ -568,7 +568,7 @@
     foundationContent.hidden=current.id!=='intro';
     if(foundationContent.hidden)return;
     const moves=[['Sexy Move',"R U R' U'"],['Inverse Sexy',"U R U' R'"],['Sune',"R U R' U R U2 R'"],['Anti-Sune',"R U2 R' U' R U' R'"],['Sledgehammer',"R' F R F'"]];
-    foundationContent.innerHTML='<section id="foundation-pieces"><h2>1. Hiểu khối Rubik</h2><p>Tâm có một màu và xác định mặt. Cạnh có hai màu, góc có ba màu. Vị trí đúng của viên được xác định bằng màu của các tâm.</p></section><section id="foundation-notation"><h2>2. Ký hiệu xoay</h2><p>U trên, D dưới, R phải, L trái, F trước, B sau. Nhìn thẳng vào mặt đang xoay: chữ cái không có dấu (ví dụ R) là 90° theo chiều kim đồng hồ; dấu nháy là ngược chiều; số 2 là 180°.</p><button type="button" class="quiet foundation-notation-link">Xem bảng ký hiệu đầy đủ</button></section><section id="foundation-movement"><h2>3. Movement cơ bản</h2><p>Học từng cụm để nhận ra chúng trong các công thức dài. Không cần thuộc tất cả trước khi bắt đầu.</p>'+moves.map(([label,formula])=>'<p><strong>'+esc(label)+'</strong> · <code>'+esc(formula)+'</code></p>').join('')+'</section>';
+    foundationContent.innerHTML='<section id="foundation-pieces"><h2>1. Hiểu khối Rubik</h2><p>Rubik 3×3 có ba loại viên. Hãy nhận diện từng loại trước khi học cách xoay.</p>'+visual()+'<p><strong>Tâm (Center):</strong> 6 viên, mỗi viên có 1 màu, nằm giữa mỗi mặt. Tâm xác định màu của mặt.</p><p><strong>Cạnh (Edge):</strong> 12 viên, mỗi viên có 2 màu, nằm giữa hai góc. Ví dụ cạnh xanh lá–đỏ thuộc khe giữa hai tâm xanh lá và đỏ.</p><p><strong>Góc (Corner):</strong> 8 viên, mỗi viên có 3 màu. Ví dụ góc trắng–xanh lá–đỏ thuộc vị trí giao nhau của ba tâm tương ứng.</p><p>Vị trí đúng của một viên do các màu tâm quyết định, không phải vị trí hiện tại của viên.</p></section><section id="foundation-notation"><h2>2. Ký hiệu xoay</h2><p>U trên, D dưới, R phải, L trái, F trước, B sau. Nhìn thẳng vào mặt đang xoay: chữ cái không có dấu (ví dụ R) là 90° theo chiều kim đồng hồ; dấu nháy là ngược chiều; số 2 là 180°.</p><button type="button" class="quiet foundation-notation-link">Xem bảng ký hiệu đầy đủ</button></section><section id="foundation-movement"><h2>3. Movement cơ bản</h2><p>Học từng cụm để nhận ra chúng trong các công thức dài. Không cần thuộc tất cả trước khi bắt đầu. Thử Sexy Move trên khối đã giải: thực hiện đủ R U R′ U′ sáu lần để trở về trạng thái ban đầu.</p>'+moves.map(([label,formula])=>'<p><strong>'+esc(label)+'</strong> · <code>'+esc(formula)+'</code></p>').join('')+'</section>';
     foundationContent.insertAdjacentHTML('beforeend',"<section id=\"foundation-glossary\"><h2>4. Thuật ngữ Rubik</h2><p>Hiểu ý nghĩa trước khi học công thức. Các thuật ngữ tiếng Anh được giữ lại để bạn dễ đọc tài liệu speedcubing.</p><dl class=\"rubik-glossary\"><dt>Sticker</dt><dd>Một ô màu trên bề mặt viên Rubik. Một viên góc có 3 sticker, một viên cạnh có 2 sticker.</dd><dt>Headlights (hai đèn pha)</dt><dd>Hai sticker ở hai đầu hàng trên của cùng một mặt bên có cùng màu, giống hai đèn pha ô tô. Không xét ô giữa. Trong OLL thường xét cặp sticker vàng; trong PLL xét màu bên hông.</dd><dt>Double Headlights</dt><dd>Hai cặp Headlights xuất hiện đồng thời. Trong OLL H, hai cặp vàng ở hai mặt bên đối diện.</dd><dt>Orientation (định hướng)</dt><dd>Viên đang quay mặt nào về phía nào. Ví dụ sticker vàng hướng lên trên, dù viên chưa ở đúng vị trí.</dd><dt>Permutation (hoán vị)</dt><dd>Viên nằm ở vị trí nào so với các tâm màu, không phải sticker đang hướng về đâu.</dd><dt>CFOP</dt><dd>Cross (thập), F2L (hai tầng đầu), OLL (định hướng tầng cuối), PLL (hoán vị tầng cuối).</dd><dt>F2L — First Two Layers</dt><dd>Ghép góc và cạnh thành cặp rồi lắp vào khe tương ứng để hoàn thành hai tầng đầu.</dd><dt>OLL — Orientation of the Last Layer</dt><dd>Làm tất cả sticker vàng hướng lên. EO định hướng cạnh; CO định hướng góc. Chưa cần khớp màu bên hông.</dd><dt>PLL — Permutation of the Last Layer</dt><dd>Đưa các viên tầng cuối về đúng vị trí sau khi mặt vàng đã kín.</dd><dt>Case / Pattern / Movement / Chunk</dt><dd>Case là tình huống cụ thể; pattern là dấu hiệu hoặc cấu trúc nhận diện lặp lại; movement là động tác hoặc cụm động tác; chunk là nhóm động tác được học như một đơn vị.</dd><dt>Setup / AUF</dt><dd>Setup là căn hướng trước khi thực hiện công thức. AUF (Adjustment of U Face) là căn mặt U để khớp vị trí, thường dùng sau PLL.</dd><dt>2-look</dt><dd>Chia một giai đoạn thành hai lượt nhận diện và xử lý, thay vì giải toàn bộ bằng một công thức.</dd></dl></section>");
     foundationContent.querySelector('button').onclick=()=>{reader.close();openNotation()};
   }
@@ -621,6 +621,10 @@
     if(!reader) return;
     const isOLL=method.id==='cfop'&&['yellow-cross','cfop-oll'].includes(current.id);
     lessonArticle.hidden=isOLL;
+    const isFoundation=current.id==='intro';
+    $('guide').hidden=isFoundation;
+    $('lessonDescription').hidden=isFoundation;
+    $('legend').hidden=isFoundation;
     if(isOLL) return;
     renderPLLRecognition();
     renderFoundation();
@@ -628,7 +632,7 @@
     articleHeader.replaceChildren(el('small',null,esc(method.shortName+' · '+(current.stage||'Bài học'))),el('h1',null,esc(current.title)));
     if(current.overview||current.desc)articleHeader.append(el('p',null,esc(current.overview||current.desc)));
     examples.replaceChildren();
-    examples.hidden=!activeCase.moves.length;
+    examples.hidden=isFoundation||!activeCase.moves.length;
     if(!examples.hidden){
       const before=activeCase.start;
       const after=apply(before,activeCase.moves);
@@ -650,7 +654,7 @@
       }else examples.innerHTML='<h2>Ví dụ đang chọn: '+esc(activeCase.label)+'</h2><p>Quan sát trạng thái trước và sau khi thực hiện toàn bộ chuỗi động tác.</p><div class="example-flow">'+renderCube(before,'Trước')+'<span aria-hidden="true">→</span>'+renderCube(after,'Sau')+'</div><div class="example-formula"><code>'+formulaPatternHTML(activeCase.moves.join(' '),esc)+'</code></div>';
     }
     articleToc.replaceChildren();
-    const sections=[...(!foundationContent.hidden?foundationContent.children:[]),!pllRecognition.hidden?pllRecognition:null,!recognitionVisual.hidden?recognitionVisual:null,!examples.hidden?examples:null,...$('guide').children].filter(Boolean);
+    const sections=[...(!foundationContent.hidden?foundationContent.children:[]),!pllRecognition.hidden?pllRecognition:null,!recognitionVisual.hidden?recognitionVisual:null,!examples.hidden?examples:null,...($('guide').hidden?[]:$('guide').children)].filter(Boolean);
     sections.forEach((section,i)=>{
       const heading=section.querySelector('h2,h3');
       if(!heading)return;
@@ -754,7 +758,7 @@
   let tocFrame=0;
   window.addEventListener('scroll',()=>{if(!reader.open||tocFrame)return;tocFrame=requestAnimationFrame(()=>{tocFrame=0;updateTocActive()})},{passive:true});
   function renderFloatingToc(){
-    const sections=!ollArticle.hidden?[...ollArticle.querySelectorAll('[data-reader-case]')]:[...(!foundationContent.hidden?foundationContent.children:[]),!pllRecognition.hidden?pllRecognition:null,!recognitionVisual.hidden?recognitionVisual:null,!examples.hidden?examples:null,...$('guide').children].filter(Boolean);
+    const sections=!ollArticle.hidden?[...ollArticle.querySelectorAll('[data-reader-case]')]:[...(!foundationContent.hidden?foundationContent.children:[]),!pllRecognition.hidden?pllRecognition:null,!recognitionVisual.hidden?recognitionVisual:null,!examples.hidden?examples:null,...($('guide').hidden?[]:$('guide').children)].filter(Boolean);
     tocToggle.replaceChildren();tocPanel.replaceChildren(el('strong',null,'Mục lục'));tocEntries=[];
     sections.forEach(section=>{
       const heading=section.querySelector('h2,h3');
@@ -777,6 +781,7 @@
     reader.querySelectorAll('.reader-practice-action').forEach(n=>n.remove());
     const practiceAction=(i)=>{const b=el('button','reader-practice-action','Thực hành trường hợp này →');b.type='button';b.onclick=()=>{if(caseIndex!==i)openCase(i);reader.close();setReadingLayout(false);window.scrollTo({top:0,behavior:'instant'})};return b};
     if(!ollArticle.hidden)ollArticle.querySelectorAll('[data-reader-case]').forEach((section,i)=>section.append(practiceAction(i)));
+    else if(current.id==='intro')foundationContent.querySelector('#foundation-movement')?.append(practiceAction(caseIndex));
     else if(!examples.hidden)examples.append(practiceAction(caseIndex));
     const mi = methods.indexOf(method);
     const before = el('button'), after = el('button');
