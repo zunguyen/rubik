@@ -211,9 +211,13 @@
       #boardNotes .reader-sidebar {display:block;min-height:0;overflow:auto;padding:24px 16px;border-right:1px solid var(--line)}
       #boardNotes .reader-sidebar-heading {font-size:12px;color:var(--muted);margin-bottom:12px;font-weight:600}
       html body #boardNotes .guide-body {min-height:0;overflow:auto;max-width:none;padding:32px max(32px,calc((100% - 800px)/2)) 48px;margin:0;scroll-padding-top:20px}
-      #boardNotes .reader-case-cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:6px}
+      #boardNotes .reader-case-cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:6px;max-width:100%}
+      #boardNotes .reader-case-cards:has(> :nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,160px))}
+      #boardNotes .reader-case-cards:has(> :nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,160px))}
+      #boardNotes .guide-body [data-reader-case],#boardNotes .guide-body .pll-recognition,#boardNotes .guide-body .lesson-recognition-visual,#boardNotes .guide-body .lesson-example,#boardNotes .guide-body .foundation-content section{scroll-margin-top:24px}
       #boardNotes .reader-case-cards button {display:grid;justify-items:center;align-content:start;gap:4px;min-width:0;padding:6px;font-size:12px;line-height:1.3}
-      #boardNotes .reader-case-cards svg {width:64px;height:auto}
+      #boardNotes .reader-case-cards svg {width:64px;height:72px;max-width:100%}
+      #boardNotes .reader-case-cards button span {overflow-wrap:normal;word-break:normal}
       #boardNotes .reader-case-cards button[aria-pressed=true] {border-color:var(--accent);background:var(--accent-soft)}
       #boardNotes .reader-case-selector:has(.reader-case-cards) select {display:none}
       .practice-board .viewer {display:grid;grid-template-columns:minmax(0,3fr) minmax(320px,2fr);align-items:start}
@@ -278,7 +282,7 @@
   function openFoundation(key){
     foundationSection=key;
     navigateLesson(Math.max(0,methods.indexOf(method)),0,true);
-    requestAnimationFrame(()=>{const target=reader.querySelector('#foundation-'+key);if(target)target.scrollIntoView({block:'start'})});
+    requestAnimationFrame(()=>{const target=reader.querySelector('#foundation-'+key);scrollToReaderAnchor(target)});
   }
   let readerCrumb, readerPager;
   if (reader) {
@@ -485,7 +489,7 @@
       if(!heading)return;
       const b=el('button',null,esc(heading.textContent));
       b.type='button';
-      b.addEventListener('click',()=>section.scrollIntoView({block:'start',behavior:'smooth'}));
+      b.addEventListener('click',()=>scrollToReaderAnchor(section));
       articleToc.append(b);
     });
   }
@@ -500,16 +504,21 @@
     body.prepend(readerCases);
     readerPager.before(casePager);
   }
+  function scrollToReaderAnchor(target){
+    if(!target)return;
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({block:'start',behavior:reduced?'instant':'smooth'});
+  }
   function jumpToCase(){
     if(!reader.open)return;
-    const target=ollArticle.hidden?readerCases:ollArticle.querySelector('[data-reader-case="'+activeCase.id+'"]');
-    (target||readerCases).scrollIntoView({block:'start'});
+    const target=ollArticle.hidden?(!pllRecognition.hidden?pllRecognition:!recognitionVisual.hidden?recognitionVisual:!examples.hidden?examples:articleHeader):ollArticle.querySelector('[data-reader-case="'+activeCase.id+'"]');
+    scrollToReaderAnchor(target||readerCases);
   }
   function chooseReaderCase(i){
     if(i<0||i>=current.cases.length)return;
     if(i!==caseIndex)openCase(i);
     refreshReader();
-    requestAnimationFrame(()=>{jumpToCase();const selected=readerCases.querySelector('[aria-pressed=true]');if(selected&&selected.offsetWidth)selected.focus({preventScroll:true});else readerCases.querySelector('select')?.focus({preventScroll:true})});
+    requestAnimationFrame(()=>{const selected=readerCases.querySelector('[aria-pressed=true]');if(selected&&selected.offsetWidth)selected.focus({preventScroll:true});else readerCases.querySelector('select')?.focus({preventScroll:true});jumpToCase()});
   }
   function renderReaderCases(){
     const count=current.cases.length;
@@ -521,10 +530,12 @@
     current.cases.forEach((c,i)=>{const o=el('option');o.value=String(i);o.textContent=current.id==='f2l'?[c.facing==='other'?'':('Trắng '+(F2L_FACING[c.facing]||'').toLowerCase()),F2L_PATTERNS[c.pattern]?.title,c.label].filter(Boolean).join(' · '):c.label;picker.append(o)});
     picker.value=String(caseIndex);picker.onchange=()=>chooseReaderCase(Number(picker.value));
     readerCases.append(label,picker);
-    if(method.id==='cfop'&&['yellow-cross','cfop-oll'].includes(current.id)){
+    if(count<=8){
       const cards=el('div','reader-case-cards');
       current.cases.forEach((c,i)=>{
-        const b=el('button','reader-case-card',ollDiagram(c.start,current.id==='yellow-cross')+'<span>'+esc(c.label)+'</span>');
+        const isOLL=method.id==='cfop'&&['yellow-cross','cfop-oll'].includes(current.id);
+        const diagram=isOLL?ollDiagram(c.start,current.id==='yellow-cross'):'<svg viewBox="0 0 340 280" aria-hidden="true">'+cubeMarkup(c.start,.64,.48)+'</svg>';
+        const b=el('button','reader-case-card',diagram+'<span>'+esc(c.label)+'</span>');
         b.type='button';b.setAttribute('aria-pressed',String(i===caseIndex));b.onclick=()=>chooseReaderCase(i);cards.append(b);
       });
       readerCases.append(cards);
