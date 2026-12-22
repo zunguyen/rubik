@@ -19,9 +19,11 @@ function createCfopMethod(beginnerSteps) {
   ], formula, 'Bốn góc đã đúng chỗ. Sang bước 6 nếu các ô giữa của hàng trên còn lệch màu.',
   'Nếu cả bốn mặt bên đã có Headlights, bỏ qua công thức: căn U cho góc khớp tâm rồi sang bước 6.');
   const edgeSwap = (id, label, setup, formula, groups) => example(id, label, setup, [
-    'Căn bốn góc cho khớp màu tâm cố định của mỗi mặt trước. Giữ mặt vàng ở trên.',
-    'Nhìn ô giữa hàng trên ở mỗi mặt bên. So với tâm cố định của mặt đó để biết viên nào cần di chuyển.',
-    'Cầm đúng hướng theo mẫu, rồi làm trọn công thức.'
+    'Giữ tâm vàng ở trên. Nếu các góc hàng trên chưa khớp tâm bên hông, căn U, U′ hoặc U2 trước. Sau khi căn xong, không xoay riêng U để tìm hướng cầm.',
+    'Kiểm tra đúng bốn sticker ở ô giữa hàng trên của bốn mặt bên. Một cạnh đúng khi sticker này cùng màu với tâm cố định ngay bên dưới. Không xét sticker vàng trên đỉnh.',
+    'Nếu chỉ có một cạnh đúng, xoay cả khối quanh trục đứng để cạnh đúng nằm ở mặt sau B, vàng vẫn ở trên. Mặt đối diện B là mặt trước F; bên phải bạn là R, bên trái bạn là L.',
+    'Nhìn sticker cạnh F và so với tâm R hoặc L: trùng tâm R thì cạnh F cần sang phải; trùng tâm L thì cần sang trái. Màu hiện tại của sticker là màu của mặt đích, không phải màu tâm F.',
+    'Nếu không có cạnh đúng, kiểm tra cạnh F cần đến mặt đối diện hay mặt liền kề; chọn H hoặc Z theo mô tả bên dưới. Làm đủ công thức với đúng hướng cầm.'
   ], formula, 'Rubik hoàn chỉnh. Mỗi mặt đều có một màu.',
   'Nếu mọi cạnh đều đã khớp sau khi căn tầng trên, bạn đã giải xong.', groups);
 
@@ -70,11 +72,11 @@ function createCfopMethod(beginnerSteps) {
         'Mặt vàng đã kín và bốn góc đã khớp màu. Giờ chỉ kiểm tra ô giữa của hàng trên.',
         'Đưa bốn cạnh về đúng mặt bên.',
         'Cả sáu mặt đều đồng màu trên từng mặt.', [
-          edgeSwap('pll-ua', 'Một cạnh đúng · mặt trước cần sang phải', 'Giữ cạnh đã đúng ở mặt sau. Nếu màu của ô giữa hàng trên mặt trước khớp tâm bên phải, chọn mẫu này.', cycleRight),
-          edgeSwap('pll-ub', 'Một cạnh đúng · mặt trước cần sang trái', 'Giữ cạnh đã đúng ở mặt sau. Nếu màu của ô giữa hàng trên mặt trước khớp tâm bên trái, chọn mẫu này.', cycleLeft),
-          edgeSwap('pll-h', 'Bốn cạnh lệch · đổi chỗ đối diện', 'Cạnh trước cần sang sau và cạnh trái cần sang phải. Mẫu dùng hai lượt đổi cạnh và một nước căn ở giữa.', cycleRight + ' U ' + cycleRight + " U'",
+          edgeSwap('pll-ua', 'Một cạnh đúng · mặt trước cần sang phải', 'Sau khi căn bốn góc khớp tâm, tìm cạnh duy nhất đã đúng (sticker giữa hàng trên trùng tâm ngay dưới). Xoay cả khối để cạnh đó ở B. Nhìn cạnh F: nếu sticker của nó trùng tâm R, chọn trường hợp này. Cạnh F → R, R → L, L → F; B giữ nguyên. Ví dụ theo màu trong hình: trước xanh lá, phải đỏ, sau xanh dương, trái cam; sticker đỏ ở F cần về R.', cycleRight),
+          edgeSwap('pll-ub', 'Một cạnh đúng · mặt trước cần sang trái', 'Sau khi căn bốn góc khớp tâm, tìm cạnh duy nhất đã đúng và xoay cả khối để cạnh đó ở B. Nhìn cạnh F: nếu sticker của nó trùng tâm L, chọn trường hợp này. Cạnh F → L, L → R, R → F; B giữ nguyên. Ví dụ theo màu trong hình: sticker cam ở F cần về L. Hình này khác hình sang phải ở ba cạnh F, R, L.', cycleLeft),
+          edgeSwap('pll-h', 'Bốn cạnh lệch · đổi chỗ đối diện', 'Không cạnh nào khớp tâm. Cạnh F có màu tâm B, cạnh B có màu tâm F; cạnh L có màu tâm R, cạnh R có màu tâm L. Hai cặp đổi chỗ đối diện. Giữ vàng ở trên, chọn mặt trước bất kỳ vì quan hệ đối diện không đổi khi xoay cả khối.', cycleRight + ' U ' + cycleRight + " U'",
             [{ at: 0, label: 'Đổi cạnh lượt 1' }, { at: 11, label: 'Căn tầng trên' }, { at: 12, label: 'Đổi cạnh lượt 2' }, { at: 23, label: 'Căn lại' }]),
-          edgeSwap('pll-z', 'Bốn cạnh lệch · đổi chỗ liền nhau', 'Cầm sao cho cạnh trước cần sang phải, còn cạnh sau cần sang trái. Mẫu dùng hai lượt đổi cạnh.', cycleRight + " U' " + cycleRight + ' U',
+          edgeSwap('pll-z', 'Bốn cạnh lệch · đổi chỗ liền nhau', 'Không cạnh nào khớp tâm. Hai cặp cạnh cần đổi chỗ với mặt liền kề. Xoay cả khối, vàng vẫn ở trên, đến khi sticker cạnh F trùng tâm R và sticker cạnh B trùng tâm L. Khi đó F ↔ R và B ↔ L, đúng hướng của mẫu. Nếu F cần sang trái, xoay cả khối 90° rồi kiểm tra lại.', cycleRight + " U' " + cycleRight + ' U',
             [{ at: 0, label: 'Đổi cạnh lượt 1' }, { at: 11, label: 'Căn tầng trên' }, { at: 12, label: 'Đổi cạnh lượt 2' }, { at: 23, label: 'Căn lại' }])
         ])
     ]
