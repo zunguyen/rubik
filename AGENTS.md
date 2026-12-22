@@ -28,6 +28,8 @@ Applies to EVERY lesson, case, foundation explanation, practice cue, diagram and
 - Use short, natural Vietnamese sentences, with technical English terms only when useful. Prefer explicit comparisons and concrete examples to vague instructions such as "cầm đúng hướng", "căn theo hình", "cạnh đúng", or "đưa sang phải" without the criteria that establish them.
 - The lesson may reuse knowledge already taught, but repeat the minimum actionable cue wherever omitting it would force guessing. Avoid unnecessary repetition and formalism.
 
+Review procedure: audit existing lessons as well as new ones. Start with recognition and setup, compare each instruction against the actual case record and cube-engine state, and revise ambiguous wording before changing layout. Check Read Mode, Practice Mode and Quick Reference for conflicting descriptions. Distinguish verified cases from pending review; do not claim that a whole curriculum has passed when only a subset was checked.
+
 Acceptance test: read each case as a beginner holding an unfamiliar scrambled cube. Can the learner independently identify the case, determine the holding orientation, select the correct formula, execute it, and verify the result? If any answer depends on inference not explained by the text or labeled illustration, revise the instruction before shipping. Check the actual cube-engine start state and transformation, not merely whether the formula solves its inverse-generated state. Apply this test to existing lessons when reviewing or editing them, as well as all new content. User explicitly established this as a site-wide rule, not a PLL-specific exception.
 
 ## Canonical design reference
