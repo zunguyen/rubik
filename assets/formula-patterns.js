@@ -45,6 +45,114 @@ const FORMULA_PATTERNS = {
   }
 };
 
+Object.assign(FORMULA_PATTERNS, {
+  "R U R' U' R' F R2 U' R' U' R U R' F'": {
+    "chunks": [
+      {
+        "moves": [
+          "R",
+          "U",
+          "R'",
+          "U'"
+        ],
+        "label": "Sexy Move",
+        "tone": "sexy",
+        "highlighted": true,
+        "breakBefore": false
+      },
+      {
+        "moves": [
+          "R'",
+          "F",
+          "R2",
+          "U'",
+          "R'",
+          "U'"
+        ],
+        "label": "Middle chunk",
+        "tone": "middle",
+        "highlighted": true,
+        "breakBefore": true
+      },
+      {
+        "moves": [
+          "R",
+          "U",
+          "R'",
+          "F'"
+        ],
+        "label": "Closing chunk",
+        "tone": "closing",
+        "highlighted": true,
+        "breakBefore": true
+      }
+    ],
+    "note": "T-perm: Sexy Move đã quen → cụm giữa mới → cụm kết thúc. Closing chunk cũng xuất hiện trong Y-perm."
+  },
+  "F R U' R' U' R U R' F' R U R' U' R' F R F'": {
+    "chunks": [
+      {
+        "moves": [
+          "F"
+        ],
+        "label": "Mở F",
+        "tone": "opening",
+        "highlighted": true,
+        "breakBefore": false
+      },
+      {
+        "moves": [
+          "R",
+          "U'",
+          "R'",
+          "U'"
+        ],
+        "label": "Modified Sexy",
+        "tone": "modified",
+        "highlighted": true,
+        "breakBefore": true
+      },
+      {
+        "moves": [
+          "R",
+          "U",
+          "R'",
+          "F'"
+        ],
+        "label": "Closing chunk",
+        "tone": "closing",
+        "highlighted": true,
+        "breakBefore": true
+      },
+      {
+        "moves": [
+          "R",
+          "U",
+          "R'",
+          "U'"
+        ],
+        "label": "Sexy Move",
+        "tone": "sexy",
+        "highlighted": true,
+        "breakBefore": true
+      },
+      {
+        "moves": [
+          "R'",
+          "F",
+          "R",
+          "F'"
+        ],
+        "label": "Sledgehammer",
+        "tone": "sledge",
+        "highlighted": true,
+        "breakBefore": true
+      }
+    ],
+    "note": "Y-perm: mở F → Modified Sexy → Closing chunk → Sexy Move → Sledgehammer. Sledgehammer đi R′ F, về R F′. Modified Sexy và Closing chunk là tên gợi nhớ, không phải thuật ngữ chuẩn."
+  }
+});
+
 function displayTurn(move) {
   return move.replace(/'/g, '′');
 }
@@ -56,6 +164,6 @@ function formulaPatternHTML(formula, escapeHTML) {
   return spec.chunks.map(chunk => {
     const turns = chunk.moves.map(displayTurn).join(' ');
     return `${chunk.breakBefore ? '<i aria-hidden="true">·</i>' : ''}
-      <span class="${chunk.highlighted ? 'formula-pattern' : 'formula-plain'}">${escapeHTML(turns)}</span>`;
+      <span class="${chunk.highlighted ? 'formula-pattern' : 'formula-plain'}${chunk.tone ? ' pll-chunk pll-'+chunk.tone : ''}">${escapeHTML(turns)}</span>`;
   }).join('');
 }
