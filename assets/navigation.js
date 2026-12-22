@@ -172,6 +172,7 @@
       .rubik-crumb select { max-width: 170px; padding-inline: 4px; }
     }
   `;
+  style.textContent += "\n    #boardNotes .oll-article[hidden] { display:none !important; }\n    #boardNotes.oll-reader #lessonDescription, #boardNotes.oll-reader #guide, #boardNotes.oll-reader #legend { display:none !important; }\n    #boardNotes .oll-article { font: 17px/1.7 system-ui,-apple-system,sans-serif; color:var(--ink); }\n    #boardNotes .oll-article h1 { font-size:clamp(30px,5vw,43px); line-height:1.12; margin:12px 0; letter-spacing:-1px; }\n    #boardNotes .oll-article h2 { font-size:26px; line-height:1.25; margin:42px 0 12px; scroll-margin-top:130px; }\n    #boardNotes .oll-article h3 { font-size:20px; margin:0 0 6px; }\n    #boardNotes .oll-article p { margin:0 0 14px; }\n    #boardNotes .oll-article nav { display:flex; flex-wrap:wrap; gap:10px 20px; margin:20px 0 28px; }\n    #boardNotes .oll-article section { border-top:1px solid var(--line); padding:22px 0; }\n    #boardNotes .oll-article .oll-flow { display:flex; align-items:center; justify-content:center; gap:8px; margin:16px 0; }\n    #boardNotes .oll-article .oll-flow svg { width:120px; max-width:32%; height:auto; flex-shrink:1; min-width:0; }\n    #boardNotes .oll-article .oll-arrow { flex:1; min-width:0; text-align:center; display:flex; flex-direction:column; align-items:center; font-size:20px; }\n    #boardNotes .oll-article .oll-arrow code { font-size:13px; }\n    #boardNotes .oll-article code { font:600 15px/1.5 ui-monospace,monospace; background:var(--soft); border-radius:5px; padding:3px 6px; white-space:normal; overflow-wrap:anywhere; }\n    #boardNotes .oll-article table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:15px; }\n    #boardNotes .oll-article th,#boardNotes .oll-article td { text-align:left; padding:10px 6px; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }\n    #boardNotes .oll-article footer { margin-top:32px; font-size:14px; color:var(--muted); }\n    @media(max-width:560px) {\n      #boardNotes .oll-article { font-size:16px; }\n      #boardNotes .oll-article h2 { font-size:23px; }\n      #boardNotes .oll-article .oll-flow svg { width:90px; }\n      #boardNotes .oll-article .oll-flow.oll-long { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:8px; }\n      #boardNotes .oll-article .oll-flow.oll-long svg { max-width:100%; width:100px; justify-self:center; }\n      #boardNotes .oll-article .oll-flow.oll-long .oll-arrow { justify-self:stretch; }\n    }\n";
   document.head.append(style);
 
   function navigateLesson(mi, si, stayInReader) {
@@ -226,9 +227,82 @@
     readerPager = el('nav', 'reader-pager'); readerPager.setAttribute('aria-label', 'Bài trước và tiếp theo');
     reader.querySelector('.guide-body').append(readerPager);
   }
+
+  /* OLL working draft: diagrams are generated from the cube engine, not hand-drawn. */
+  const ollArticle = el('article', 'oll-article');
+  ollArticle.hidden = true;
+  if (reader) reader.querySelector('.guide-body').prepend(ollArticle);
+  const ollAlgorithms = {
+    sexy: "R U R' U'", inverse: "U R U' R'", sune: "R U R' U R U2 R'", anti: "R U2 R' U' R U' R'"
+  };
+  function ollDiagram(state, edgesOnly = false) {
+    let svg = '<svg viewBox="0 0 140 156" role="img" aria-label="Mặt U nhìn từ trên, mặt F ở dưới">';
+    const tile = (x,y,w,h,yes) => '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="'+(yes?'#f5cc35':'#dce1e5')+'"/>';
+    for (let z=-1;z<=1;z++) for (let x=-1;x<=1;x++) {
+      const p=[x,1,z], xx=55+x*30, yy=57+z*30, corner=x!==0&&z!==0;
+      svg+=tile(xx,yy,27,27,(!edgesOnly||!corner)&&sticker(state,p,[0,1,0])==='Y');
+      if (!edgesOnly && corner) {
+        if(sticker(state,p,[x,0,0])==='Y')svg+=tile(x===-1?17:117,yy,5,27,true);
+        if(sticker(state,p,[0,0,z])==='Y')svg+=tile(xx,z===-1?19:119,27,5,true);
+      }
+    }
+    return svg+'<text x="70" y="145" text-anchor="middle" font-size="11" fill="#656c75">F · Trước</text></svg>';
+  }
+  function ollFlow(parts, edgesOnly=false) {
+    const sequence=parts.flatMap(p=>split(p[1]));
+    let state=apply(solved(),inverse(sequence));
+    let html='<div class="oll-flow'+(parts.length>2?' oll-long':'')+'">'+ollDiagram(state,edgesOnly);
+    for(const [label, moves] of parts) {
+      state=apply(state,split(moves));
+      html+='<div class="oll-arrow"><code>'+esc(label)+'</code><span aria-hidden="true">→</span></div>'+ollDiagram(state,edgesOnly);
+    }
+    return html+'</div>';
+  }
+  function ollCase(name, description, parts, edgesOnly=false) {
+    return '<section><h3>'+name+'</h3><p>'+description+'</p>'+ollFlow(parts,edgesOnly)+'</section>';
+  }
+  function renderOLLArticle() {
+    const A=ollAlgorithms, line="F "+A.sexy+" F'", lshape="F "+A.inverse+" F'";
+    const caseLine=ollCase('Line · Đường ngang','Đặt hai cạnh vàng ở trái và phải. Chỉ nhìn cạnh, bỏ qua góc.',[["F [Sexy] F'",line]],true);
+    const caseL=ollCase('L-shape · Chữ L','Đặt hai cạnh vàng ở sau và trái như hình.',[["F [Inverse Sexy] F'",lshape]],true);
+    const caseDot=ollCase('Dot · Một chấm','Không có cạnh vàng nào hướng lên. Thực hiện từng cụm như hình, kể cả U2 để căn lại chữ L.',[["F [Sexy] F'",line],["U2","U2"],["F [Inverse Sexy] F'",lshape]],true);
+    const co=(name,desc,parts)=>ollCase(name,desc,parts);
+    const h="F "+Array(3).fill(A.sexy).join(" ")+" F'";
+    ollArticle.innerHTML='<small>BẢN NHÁP · v0.1</small><h1>2-look OLL</h1><p>Từ F2L đến mặt vàng hoàn chỉnh. Học theo movement và pattern, không học thuộc 57 công thức.</p>'
+      +'<nav aria-label="Mục lục OLL"><a href="#oll-eo">1. Tạo thập vàng</a><a href="#oll-co">2. Làm kín mặt vàng</a><a href="#oll-other">3. Các pattern còn lại</a><a href="#oll-quick">4. Tra cứu nhanh</a></nav>'
+      +'<h2>Trước khi bắt đầu</h2><p>Hoàn thành F2L, giữ trắng dưới, vàng trên. Chỉ định hướng sticker vàng; đúng vị trí là việc của PLL. Mọi hình nhìn từ trên xuống, mặt F ở dưới hình. Ô xám nghĩa là không cần quan tâm màu khác.</p>'
+      +ollFlow([['EO',line],['CO',A.sune]])
+      +'<h2 id="oll-eo">1. Edge Orientation</h2><p>Chỉ nhìn bốn cạnh, bỏ qua bốn góc. Nếu đã có chữ thập, chuyển thẳng sang CO.</p>'+caseLine+caseL+caseDot
+      +'<h2 id="oll-co">2. Corner Orientation</h2><p>Chữ thập vàng đã hoàn thành. Nhìn cả mặt trên và sticker vàng ở mặt bên. Nếu cả bốn góc vàng hướng lên, OLL hoàn thành.</p>'
+      +co('Sune · Một góc vàng','Đặt góc vàng hướng lên ở trước–trái. Sticker góc trước–phải hướng về F; góc sau–trái hướng về B; góc sau–phải hướng về R.',[[A.sune,A.sune]])
+      +co('Anti-Sune · Một góc vàng','Đặt góc vàng hướng lên ở sau–phải. Sticker trước–trái hướng về F; trước–phải hướng về R; sau–trái hướng về L.',[[A.anti,A.anti]])
+      +'<p>Sune và Anti-Sune là nghịch đảo của nhau. Đừng chọn công thức chỉ dựa vào số góc vàng; phải khớp cả hướng sticker bên hông.</p>'
+      +'<h2 id="oll-other">3. Không có đúng một góc vàng?</h2><p>Không cần học thêm movement mới. Khớp hình trước khi làm từng chuỗi. Vị trí viên có thể đổi, nhưng hướng vàng sẽ đúng.</p>'
+      +co('H · Double headlights','Hai sticker góc vàng hướng trước, hai hướng sau. Không có góc vàng nào hướng lên. Giữ hai cặp headlights đúng như hình.',[["F [Sexy × 3] F'",h]])
+      +co('Pi','Không có góc vàng; hai sticker hướng sau, hai sticker hướng trái/phải. Đặt đúng như hình đầu.',[['Sune',A.sune],['U','U'],['Sune',A.sune]])
+      +co('T · Chameleon','Hai góc vàng ở trước; hai sticker sau hướng ra hai bên.',[['Anti-Sune',A.anti],['U','U'],['Sune',A.sune]])
+      +co('L · Bowtie','Hai góc vàng nằm chéo nhau.',[['Anti-Sune',A.anti],['U2','U2'],['Sune',A.sune]])
+      +co('U · Headlights','Hai góc vàng ở trái; hai sticker vàng bên phải tạo headlights.',[['Anti-Sune',A.anti],["U'","U'"],['Sune',A.sune]])
+      +'<h2 id="oll-quick">4. Tra cứu nhanh</h2><table><thead><tr><th>Movement</th><th>Công thức</th></tr></thead><tbody>'
+      +[['Sexy',A.sexy],['Inverse Sexy',A.inverse],['Sune',A.sune],['Anti-Sune',A.anti]].map(([n,f])=>'<tr><td>'+n+'</td><td><code>'+esc(f)+'</code></td></tr>').join('')
+      +'</tbody></table><footer>Bản nháp cập nhật theo phản hồi thực hành. Hình minh họa tạo từ cube engine. Chưa kiểm thử trên Rubik vật lý.</footer>';
+    ollArticle.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',e=>{
+      e.preventDefault(); const target=ollArticle.querySelector(a.getAttribute('href'));
+      if(target)target.scrollIntoView({block:'start',behavior:'smooth'});
+    }));
+  }
+  function syncOLLArticle() {
+    if (!reader) return;
+    const enabled = method.id==='cfop' && ['yellow-cross','cfop-oll'].includes(current.id);
+    reader.classList.toggle('oll-reader',enabled);
+    ollArticle.hidden=!enabled;
+    if(enabled && !ollArticle.hasChildNodes())renderOLLArticle();
+  }
+
   function refreshReader() {
     if (!readerCrumb || !readerPager || !method) return;
     buildCrumb(readerCrumb, true);
+    syncOLLArticle();
     const mi = methods.indexOf(method);
     const before = el('button'), after = el('button');
     before.type = after.type = 'button';
