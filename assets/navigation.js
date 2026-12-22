@@ -346,6 +346,11 @@
     #boardNotes .lesson-article .oll-transition code{font:600 13px/1.5 ui-monospace,monospace;background:var(--soft);border-radius:5px;padding:3px 6px}
     @media(max-width:920px){#boardNotes .reader-floating-toc{right:6px;top:auto;bottom:22px;transform:none}#boardNotes .reader-toc-panel{top:auto;bottom:0;transform:none}#boardNotes .reader-toc-toggle{border:1px solid var(--line)}}
   `;
+  style.textContent += `
+    html body .practice-board .case-tabs {overflow-x:auto!important;overflow-y:hidden!important;flex:1 1 0!important;min-width:0!important;max-width:100%;touch-action:pan-x pan-y;user-select:none}
+    html body .practice-board .case-tabs button {flex:0 0 auto!important;max-width:none;white-space:nowrap}
+    html body .practice-board .case-tabs.is-dragging,html body .practice-board .case-tabs.is-dragging button {cursor:grabbing}
+  `;
   document.head.append(style);
 
   function navigateLesson(mi, si, stayInReader) {
@@ -862,6 +867,49 @@
     document.addEventListener('click', e => { if (!more.contains(e.target)) close(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
+    // Desktop mouse wheels move the case strip horizontally, just like a trackpad swipe.
+    cases.addEventListener('wheel',e=>{
+      if(e.ctrlKey||cases.scrollWidth<=cases.clientWidth+1)return;
+      if(Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;
+      const scale=e.deltaMode===1?16:e.deltaMode===2?cases.clientWidth:1;
+      const delta=e.deltaY*scale;
+      const max=cases.scrollWidth-cases.clientWidth;
+      if((delta>0&&cases.scrollLeft>=max-1)||(delta<0&&cases.scrollLeft<=0))return;
+      e.preventDefault();
+      cases.scrollLeft+=delta;
+    },{passive:false});
+    // Mouse drag is supported without intercepting clicks or native touch scrolling.
+    let dragCase=null, suppressCaseClick=false;
+    cases.addEventListener('pointerdown',e=>{
+      if(e.pointerType!=='mouse'||e.button!==0||cases.scrollWidth<=cases.clientWidth+1)return;
+      suppressCaseClick=false;
+      dragCase={id:e.pointerId,x:e.clientX,left:cases.scrollLeft,moved:false};
+    });
+    window.addEventListener('pointermove',e=>{
+      if(!dragCase||e.pointerId!==dragCase.id)return;
+      const dx=e.clientX-dragCase.x;
+      if(!dragCase.moved&&Math.abs(dx)<5)return;
+      dragCase.moved=true;
+      cases.classList.add('is-dragging');
+      cases.scrollLeft=dragCase.left-dx;
+      e.preventDefault();
+    },{passive:false});
+    function endCaseDrag(e){
+      if(!dragCase||e.pointerId!==dragCase.id)return;
+      suppressCaseClick=dragCase.moved;
+      dragCase=null;
+      cases.classList.remove('is-dragging');
+      setTimeout(()=>{suppressCaseClick=false},0);
+    }
+    window.addEventListener('pointerup',endCaseDrag);
+    window.addEventListener('pointercancel',endCaseDrag);
+    cases.addEventListener('click',e=>{if(suppressCaseClick){e.preventDefault();e.stopImmediatePropagation()}},true);
+    cases.addEventListener('focusin',e=>{
+      if(!e.target.matches('button'))return;
+      const strip=cases.getBoundingClientRect(),tab=e.target.getBoundingClientRect();
+      if(tab.left<strip.left)cases.scrollLeft+=tab.left-strip.left;
+      else if(tab.right>strip.right)cases.scrollLeft+=tab.right-strip.right;
+    });
     // One horizontally scrollable case strip at all viewport widths.
     function fit(){
       [...cases.children].forEach(t=>t.classList.remove('is-overflow'));
