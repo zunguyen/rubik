@@ -422,12 +422,12 @@
     const mi = methods.indexOf(method);
     const before = el('button'), after = el('button');
     before.type = after.type = 'button';
-    before.disabled = stepIndex <= 1;
+    before.disabled = stepIndex <= 0;
     if(current.id==='intro'){before.disabled=true;after.disabled=false;}
     after.disabled = stepIndex >= method.steps.length - 1;
     before.textContent = '← ' + (method.steps[stepIndex - 1]?.short || 'Bài trước');
     after.textContent = (method.steps[stepIndex + 1]?.short || 'Bài tiếp theo') + ' →';
-    before.addEventListener('click', () => navigateLesson(mi, stepIndex - 1, true));
+    before.addEventListener('click', () => stepIndex===1?openFoundation('pieces'):navigateLesson(mi, stepIndex - 1, true));
     after.addEventListener('click', () => navigateLesson(mi, stepIndex + 1, true));
     readerPager.replaceChildren(before, after);
   }
@@ -435,7 +435,7 @@
     if (!top) return;
     const crumb = top.querySelector('.lesson-crumb');
     top.querySelector('.lesson-view-switch')?.remove();
-    if(guide&&reader)top.append(makeViewSwitch(false));
+    if(guide&&reader&&crumb)crumb.parentElement.append(makeViewSwitch(false));
     sync();
     if (crumb) buildCrumb(crumb, false);
     refreshReader();
