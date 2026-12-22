@@ -242,9 +242,9 @@
     .reading-toggle svg {width:20px;height:20px}
     html body .practice-board .lesson-top {display:none!important}
     html body .practice-board .viewer {display:flex!important;flex-direction:column!important;gap:10px;position:static!important;overflow:visible!important;border:0!important;background:transparent!important;box-shadow:none!important}
-    html body .practice-board .viewer .stage {width:100%;position:relative!important;top:auto!important;min-height:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 12px 56px;overflow:visible}
-    html body .practice-board .stage #cube {height:clamp(220px,36vw,360px);width:100%}
-    html body .practice-board .stage-actions {position:absolute!important;bottom:14px!important;top:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%);display:flex;gap:8px}
+    html body .practice-board .viewer .stage {width:100%;position:relative!important;top:auto!important;min-height:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:8px 12px 12px;overflow:visible}
+    html body .practice-board .stage #cube {height:clamp(160px,calc(100dvh - 480px),290px);width:100%}
+    html body .practice-board .stage-actions {position:static!important;inset:auto!important;transform:none;display:flex;gap:8px}
     html body .practice-board .board-controls {width:100%;min-width:0;padding:16px 20px;background:var(--soft);border-radius:16px;border:0}
     html body .practice-board .case-toolbar {margin-bottom:10px;min-width:0}
     html body .practice-board .case-tabs {min-width:0}
@@ -268,9 +268,9 @@
       html body:not(.reading-mode) .shell .header{padding:16px 0 10px}
       html body:not(.reading-mode) .shell .shared-lesson-bar{margin:6px 0 10px}
       html body .practice-board .viewer{gap:8px}
-      html body .practice-board .viewer .stage{padding:8px 12px 46px}
+      html body .practice-board .viewer .stage{padding:8px 12px 12px}
       html body .practice-board .stage #cube{height:clamp(160px,calc(100dvh - 480px),290px)}
-      html body .practice-board .stage-actions{bottom:8px!important}
+      
       html body .practice-board .board-controls{padding:12px 16px}
       html body .practice-board .case-toolbar{margin-bottom:6px}
     }
@@ -280,6 +280,24 @@
       html body:not(.reading-mode) .shell .shared-lesson-bar{margin:4px 0 6px}
       html body .practice-board .board-controls{padding:8px 12px}
     }
+  `;
+  style.textContent += `
+
+    html body .practice-board .viewer .stage{aspect-ratio:auto;height:auto;max-width:none;gap:6px}
+    html body .practice-board .stage #cube{position:static;inset:auto;flex:none}
+    html body .practice-board .viewtools{position:static;inset:auto;justify-content:center;flex-wrap:wrap;padding:0;gap:4px}
+    html body .practice-board .viewtools button{min-height:30px;padding:0 10px;font-size:12px}
+    html body .practice-board .stage-actions button{width:34px;height:34px;min-height:34px;border-radius:50%}
+    html body .practice-board .case-toolbar{align-items:center;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:3px;gap:4px;margin-bottom:8px}
+    html body .practice-board .case-tabs{gap:3px;flex:1 1 auto}
+    html body .practice-board .case-tabs button,html body .tab-more-button,html body #chooseF2L{min-height:30px;padding:4px 10px;border-radius:7px;font-size:13px;line-height:20px;box-shadow:none}
+    html body .practice-board .case-tabs button.active,html body #chooseF2L{background:var(--paper);box-shadow:0 1px 3px #0001;color:var(--ink)}
+    html body .practice-board .case-tabs button.is-overflow{display:none}
+    html body .practice-board .board-controls #guidedControls:not(.hidden){display:block}
+    html body .practice-board .board-controls #lessonNavigation{padding:0;margin:8px 0 0}
+    html body:not(.reading-mode) .shell .header{height:56px}
+    html body .practice-board{padding-top:0}
+    @media(max-width:640px){html body .practice-board .stage #cube{height:clamp(150px,36svh,240px)}html body .practice-board .case-tabs button.is-overflow{display:inline-flex}}
   `;
   document.head.append(style);
 
