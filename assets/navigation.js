@@ -249,7 +249,7 @@
     html body .practice-board .case-toolbar {margin-bottom:10px;min-width:0}
     html body .practice-board .case-tabs {min-width:0}
     html body .practice-board #openGuide {display:none!important}
-    html body .reading-mode #practiceBoard {display:none!important}
+    html body.reading-mode #practiceBoard, html body #practiceBoard[hidden] {display:none!important}
     html body:has(#boardNotes[open]) {overflow:visible!important}
     html body #boardNotes[open] {display:block!important;position:static!important;inset:auto!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;background:transparent!important;margin:0!important}
     html body #boardNotes .guide-header {display:none!important}
@@ -652,6 +652,8 @@
   reader.removeAttribute('aria-modal');
   function setReadingLayout(reading){
     document.body.classList.toggle('reading-mode',reading);
+    board.hidden=reading;
+    board.inert=reading;
     readToggle.setAttribute('aria-label',reading?'Quay lại thực hành':'Đọc hướng dẫn');
     readToggle.title=reading?'Quay lại thực hành':'Đọc hướng dẫn';
     readToggle.setAttribute('aria-pressed',String(reading));
