@@ -354,6 +354,13 @@
   style.textContent += `
     #boardNotes .reader-floating-toc:has(.reader-toc-panel:not([hidden]))::before{content:'';position:absolute;right:100%;top:0;width:10px;height:100%}
   `;
+  style.textContent += `
+    /* Mask the scroll content, not its border or hit targets. */
+    html body .practice-board .case-tabs{--fade-left:0px;--fade-right:0px;mask-image:linear-gradient(to right,transparent 0px,#000 var(--fade-left),#000 calc(100% - var(--fade-right)),transparent 100%);-webkit-mask-image:linear-gradient(to right,transparent 0px,#000 var(--fade-left),#000 calc(100% - var(--fade-right)),transparent 100%)}
+    html body .practice-board .case-tabs.has-scroll-left{--fade-left:28px}
+    html body .practice-board .case-tabs.has-scroll-right{--fade-right:28px}
+    html body .practice-board .case-tabs:not(.has-scroll-left):not(.has-scroll-right){mask-image:none;-webkit-mask-image:none}
+  `;
   document.head.append(style);
 
   function navigateLesson(mi, si, stayInReader) {
@@ -929,6 +936,15 @@
       if(tab.left<strip.left)cases.scrollLeft+=tab.left-strip.left;
       else if(tab.right>strip.right)cases.scrollLeft+=tab.right-strip.right;
     });
+    // Indicate only the directions that still contain off-screen cases.
+    function updateCaseOverflow(){
+      const max=Math.max(0,cases.scrollWidth-cases.clientWidth);
+      const visible=cases.clientWidth>0;
+      cases.classList.toggle('has-scroll-left',visible&&cases.scrollLeft>2);
+      cases.classList.toggle('has-scroll-right',visible&&max-cases.scrollLeft>2);
+    }
+    cases.addEventListener('scroll',updateCaseOverflow,{passive:true});
+    if(typeof ResizeObserver!=='undefined')new ResizeObserver(updateCaseOverflow).observe(cases);
     // One horizontally scrollable case strip at all viewport widths.
     function fit(){
       [...cases.children].forEach(t=>t.classList.remove('is-overflow'));
@@ -940,6 +956,7 @@
         if(tab.left<strip.left)cases.scrollLeft+=tab.left-strip.left;
         else if(tab.right>strip.right)cases.scrollLeft+=tab.right-strip.right;
       }
+      updateCaseOverflow();
     }
     new MutationObserver(()=>requestAnimationFrame(fit)).observe(cases,{childList:true});
     window.addEventListener('resize',()=>requestAnimationFrame(fit));
