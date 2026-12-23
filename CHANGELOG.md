@@ -1,5 +1,9 @@
 # Rubik Interactive
 
+## v1.27.1 — Nút mục lục không còn che chữ
+
+- Ẩn nút mục lục nổi trên màn hình hẹp (từ 980px trở xuống), vì ở đó nó nằm đè lên bài.
+
 ## v1.27.0 — Viết lại toàn bộ bài theo một khuôn
 
 - Mọi bước dùng chung một khuôn: Chuẩn bị, một câu hỏi có hình để chọn tình huống, Làm như sau, Xong chưa.

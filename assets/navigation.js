@@ -344,7 +344,7 @@
     #boardNotes .reader-toc-entry[aria-current=location]{background:var(--soft);font-weight:650}
     #boardNotes .lesson-article .oll-flow-steps{display:grid;gap:12px;margin:18px 0}
     #boardNotes .lesson-article .oll-transition code{font:600 13px/1.5 ui-monospace,monospace;background:var(--soft);border-radius:5px;padding:3px 6px}
-    @media(max-width:980px){#boardNotes .reader-floating-toc{right:12px;top:auto;bottom:22px;transform:none}#boardNotes .reader-toc-panel{top:auto;bottom:0;transform:none}#boardNotes .reader-toc-toggle{border:1px solid var(--line)}}
+    @media(max-width:980px){#boardNotes .reader-floating-toc{display:none!important}#boardNotes .reader-toc-panel{top:auto;bottom:0;transform:none}#boardNotes .reader-toc-toggle{border:1px solid var(--line)}}
   `;
   style.textContent += `
     html body .practice-board .case-tabs {overflow-x:auto!important;overflow-y:hidden!important;flex:1 1 0!important;min-width:0!important;max-width:100%;touch-action:pan-x pan-y;user-select:none}
