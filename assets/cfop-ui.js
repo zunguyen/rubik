@@ -38,7 +38,7 @@ function cfopMatchMap(state) {
     const upper = [[first[0], 1, first[2]], [face[0], 1, face[2]], last];
     return `<div><strong>${label}</strong><div class="cfop-tiles">${upper.map(p => tile(state, p, face)).join('')}${tile(state, face, face)}</div></div>`;
   }).join('');
-  return `<div class="cfop-match"><div><strong>Mặt trên</strong><div class="cfop-tiles">${top}</div><small>Mép dưới của hình là mặt trước.</small></div>
+  return `<div class="cfop-match"><div><strong>Mặt trên</strong><div class="cfop-tiles">${top}</div><small>Mép dưới của hình là mặt trước (F).</small></div>
     <div><strong>Bốn mặt bên</strong><div class="cfop-side-rows">${sides}</div><small>Ô nằm dưới mỗi hàng là ô tâm của mặt đó.</small></div></div>`;
 }
 
@@ -75,11 +75,11 @@ function f2lGuideIntro(step, sample) {
       ? 'Viên góc sẽ trở lên ở góc trước trái. Để viên cạnh chờ ở mép trái, vì xoay F không làm nó di chuyển.'
       : 'Viên góc sẽ trở lên ở góc sau phải. Để viên cạnh chờ ở mép sau, vì xoay R′ không làm nó di chuyển.',
     different: sample.facing === 'right'
-      ? 'R đẩy viên góc ra sau và làm ô ở mặt trước của nó ngửa lên. Vì vậy viên cạnh cần chờ sẵn ở mép sau.'
-      : 'F′ đẩy viên góc sang trái và làm ô ở mặt phải của nó ngửa lên. Vì vậy viên cạnh cần chờ sẵn ở mép trái.',
+      ? 'R đẩy viên góc ra sau và làm ô ở mặt trước (F) của nó ngửa lên. Vì vậy viên cạnh cần chờ sẵn ở mép sau.'
+      : 'F′ đẩy viên góc sang trái và làm ô ở mặt phải (R) của nó ngửa lên. Vì vậy viên cạnh cần chờ sẵn ở mép trái.',
     up: 'Khi viên góc ở ngay trên viên cạnh, nhìn 2 ô xếp dọc ở mặt bên. Nếu cùng màu, xoay mặt vừa mở trở lại sẽ đưa cả hai lên cùng nhau.',
     prepare: 'Sau khi tách, ô trắng nhìn sang phải, 2 ô ngửa lên khác màu. Đây là tình huống dễ nhất: xoay R để đưa ô xanh lá của viên góc lên sát viên cạnh ở mép sau.',
-    left: 'L′ đẩy viên góc ra góc sau trái. Viên cạnh không nằm trên mặt trái nên đứng yên chờ.'
+    left: 'L′ đẩy viên góc ra góc sau trái. Viên cạnh không nằm trên mặt trái (L) nên đứng yên chờ.'
   };
   return `<section class="f2l-explain">
     <h3>Nhìn gì và cầm thế nào</h3>${sample.setup.split(/(?= Trong hình:| Khối của bạn)/).map(part=>`<p>${emphasizeCubeDirections(part.trim(), esc)}</p>`).join('')}<h3>${F2L_PATTERNS[sample.pattern].title}</h3>
@@ -106,10 +106,10 @@ function f2lPrinciples(step) {
     <p>Từ hình đầu, thử R hoặc thử U′. Cả hai đều đưa viên góc tới góc sau phải, nhưng ô trắng nhìn về hai hướng khác nhau.</p>
     <h3>Cạnh có hai màu</h3>
     ${row(edge, 'neutral', [["U'", 'Đỏ ở trên'], ["U' F", 'F · Đỏ sang phải'], ["U' F R", 'R · Xanh lá lên trên']])}
-    <p>Nếu chỉ xoay tầng trên, ô đỏ luôn ngửa lên. Muốn ô xanh lá ngửa lên, xoay F để đưa viên cạnh sang phải, rồi xoay R để đưa nó lên.</p>
+    <p>Nếu chỉ xoay tầng trên (U), ô đỏ luôn ngửa lên. Muốn ô xanh lá ngửa lên, xoay F để đưa viên cạnh sang phải, rồi xoay R để đưa nó lên.</p>
     <h3>Làm sao để hai ô xanh lá gặp nhau?</h3>
     ${row(pair, '', [['', 'Ban đầu'], ['U', 'U · Cả hai đi'], ['R', 'R · Góc đi']])}
-    <p>Ở hình đầu, cả hai viên nằm ở tầng trên nên U làm cả hai cùng đi. Viên cạnh không nằm trên mặt phải nên R chỉ làm viên góc đi.</p>
+    <p>Ở hình đầu, cả hai viên nằm ở tầng trên (U) nên U làm cả hai cùng đi. Viên cạnh không nằm trên mặt phải (R) nên R chỉ làm viên góc đi.</p>
   </details>`;
 }
 

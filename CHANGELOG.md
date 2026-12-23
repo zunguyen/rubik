@@ -1,5 +1,11 @@
 # Rubik Interactive
 
+## v1.24.3 — Ghi kèm ký hiệu cho mọi mặt
+
+- Phần hướng dẫn ghi mặt trước (F), mặt sau (B), mặt phải (R), mặt trái (L), tầng dưới (D) giống như tầng trên (U), ở lần nhắc đầu của mỗi đoạn.
+- Viết lại cách nhận ra tình huống theo thứ tự: tìm gì, đưa về đâu, rồi làm công thức. Áp dụng cho tầng giữa, dấu cộng vàng, khớp cạnh, khớp góc, OLL và PLL.
+- Sơ đồ đổi cạnh: chữ B không còn bị cắt, chữ F không bị mũi tên đè.
+
 ## v1.24.2 — Tiêu đề bài đọc gọn hơn
 
 - Tiêu đề bài đọc: 32px trên máy tính (trước là 43px), độ đậm 500, khoảng cách chữ -0.3px.

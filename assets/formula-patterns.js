@@ -23,7 +23,7 @@ const FORMULA_PATTERNS = {
       { moves: ["R", "U", "R'", "U'"], label: "Sexy Move", highlighted: true },
       { moves: ["F'"], label: "Đóng mặt trước" }
     ],
-    note: "Xoay F, làm Sexy Move (R U R′ U′), rồi xoay F′ để trả mặt trước về."
+    note: "Xoay F, làm Sexy Move (R U R′ U′), rồi xoay F′ để trả mặt trước (F) về."
   },
   "R U R' U R U2 R' U": {
     chunks: [

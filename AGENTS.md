@@ -19,6 +19,7 @@ The website is for people learning and playing with a physical Rubik, including 
 
 Applies to EVERY lesson, case, foundation explanation, practice cue, diagram and quick-reference entry in Beginner and CFOP, not just PLL. A learner holding a physical cube must be able to follow the instructions without relying on unstated knowledge or asking a follow-up question.
 
+- Write each case setup as actions in order: tìm gì → đưa về đâu → làm công thức. Describe what the learner does, not only what state the cube is in.
 - Explain the basis for every decision: what to observe, exactly where to look, what to compare it with, what the comparison means, and which action follows. Do not merely name the desired action.
 - Establish the reference frame before using relative directions: which face is up, how to determine front, right, left and back from observable cues, and whether to rotate the whole cube or turn a layer. Do not assume a particular center color is always front.
 - Define ambiguous words locally: correct, matched, opposite, adjacent, aligned, flipped, paired and similar terms must identify the pieces/stickers and comparison target. Explain what to ignore.
@@ -77,6 +78,8 @@ Canonical movement vocabulary includes Sexy Move (R U R' U'), Inverse Sexy (U R 
 PLL corner recognition: Headlights means the top-left and top-right side-facing stickers of one side face match. Ignore the top-middle edge sticker and the yellow top face. With one matching pair use the verified setup for T-perm; with none use the verified Y-perm setup. If all four side faces have matching pairs, align U to the fixed centers and skip corner permutation. Do not conflate this with yellow headlights in OLL.
 
 ## Terminology and glossary
+
+Face names carry their notation letter at the first mention in each paragraph: tầng trên (U), tầng dưới (D), mặt trước (F), mặt sau (B), mặt phải (R), mặt trái (L). Do not repeat the letter in the same paragraph, and leave it out of short labels and headings.
 
 Explain each unfamiliar technical term at its first meaningful use in a lesson, not only in a separate glossary. Keep the English term, expand acronyms, provide a short Vietnamese explanation, and identify what the learner must look at or do. For visual patterns, show the relevant stickers using a labeled diagram. For movements, show the exact notation and distinguish standard names from local mnemonics. Define Headlights as two matching corner stickers at the two ends of the top row on the same side face, like car headlights; distinguish yellow OLL headlights from side-color PLL headlights. Explain Orientation versus Permutation, sticker versus cubie, and setup versus U turns. Avoid assuming the learner already understands English pattern names.
 
