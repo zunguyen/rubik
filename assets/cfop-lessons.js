@@ -10,21 +10,21 @@ function createCfopMethod(beginnerSteps) {
   const cycleLeft = inverse(cycleRight).join(' ');
   const yellow = (id, label, setup, formula) => example(id, label, setup, [
     'Cầm mặt vàng ở trên. Nhìn từ trên xuống, đếm số ô góc có màu vàng. Không đếm ô tâm và 4 ô của dấu cộng.',
-    'Xoay tầng trên cho giống mô tả của tình huống. Khi đã giống, giữ nguyên cách cầm và làm đủ công thức một lượt.'
+    'Xoay tầng trên (U) cho giống mô tả của tình huống. Khi đã giống, giữ nguyên cách cầm và làm đủ công thức một lượt.'
   ], formula, 'Mặt trên đã vàng kín. Các mặt bên có thể còn lệch màu, bước 5 sẽ sửa.',
   'Nếu mặt trên đã vàng kín từ đầu, sang luôn bước 5.');
   const cornerSwap = (id, label, setup, formula) => example(id, label, setup, [
     'Cầm mặt vàng ở trên. Ở từng mặt bên, so 2 ô ở hai đầu hàng trên. Bỏ qua ô nằm giữa chúng.',
     'Cầm như mô tả của tình huống, rồi làm đủ công thức một lượt.',
-    'Xoay tầng trên đến khi 2 ô ở hai đầu hàng trên cùng màu với ô tâm, ở cả 4 mặt bên.'
+    'Xoay tầng trên (U) đến khi 2 ô ở hai đầu hàng trên cùng màu với ô tâm, ở cả 4 mặt bên.'
   ], formula, 'Bốn góc đã đúng chỗ. Nếu ô giữa hàng trên còn lệch màu, sang bước 6.',
-  'Nếu cả 4 mặt bên đều có 2 ô hai đầu cùng màu, không cần công thức. Chỉ xoay tầng trên cho khớp ô tâm rồi sang bước 6.');
+  'Nếu cả 4 mặt bên đều có 2 ô hai đầu cùng màu, không cần công thức. Chỉ xoay tầng trên (U) cho khớp ô tâm rồi sang bước 6.');
   const edgeSwap = (id, label, setup, formula, groups) => example(id, label, setup, [
-    'Nếu các góc chưa khớp ô tâm ở mặt bên, xoay tầng trên cho khớp trước. Sau đó không xoay riêng tầng trên nữa.',
+    'Nếu các góc chưa khớp ô tâm ở mặt bên, xoay tầng trên (U) cho khớp trước. Sau đó không xoay riêng tầng trên nữa.',
     'Ở mỗi mặt bên, so ô giữa hàng trên với ô tâm ngay bên dưới. Cùng màu nghĩa là viên cạnh đó đã đúng chỗ.',
     'Xoay cả khối cho đúng cách cầm của tình huống, rồi làm đủ công thức một lượt.'
   ], formula, 'Cả 6 mặt đều một màu. Bạn đã giải xong!',
-  'Nếu xoay tầng trên xong mà mọi ô đều khớp, bạn đã giải xong, không cần công thức.', groups);
+  'Nếu xoay tầng trên (U) xong mà mọi ô đều khớp, bạn đã giải xong, không cần công thức.', groups);
 
   return {
     id: 'cfop',
@@ -52,13 +52,13 @@ function createCfopMethod(beginnerSteps) {
         'Đã có dấu cộng vàng. Đếm số ô góc vàng ở mặt trên, rồi xem các ô vàng còn lại nhìn về đâu.',
         'Xoay bốn viên góc để cả mặt trên thành màu vàng.',
         'Cả 9 ô ở mặt trên đều vàng. Các mặt bên có thể vẫn lệch màu.', [
-          yellow('sune', '1 góc vàng · Sune', 'Mặt trên có đúng 1 ô góc vàng. Xoay tầng trên để ô đó nằm ở góc trước trái (gần bạn, bên tay trái). Nhìn góc trước phải: nếu ô vàng của nó nhìn về phía bạn, đây là tình huống của bạn. Nếu ô vàng nhìn sang phải, chọn Anti-Sune.', sune),
-          yellow('antisune', '1 góc vàng · Anti-Sune', 'Mặt trên có đúng 1 ô góc vàng. Xoay tầng trên để ô đó nằm ở góc sau phải (xa bạn, bên tay phải). Nhìn góc trước phải: nếu ô vàng của nó nhìn sang phải, đây là tình huống của bạn. Nếu không, chọn Sune.', antisune),
-          yellow('oll-h', '0 góc vàng · hai cặp đối diện', 'Mặt trên không có ô góc vàng nào. Có 2 mặt bên đối diện nhau, mỗi mặt có 2 ô vàng ở hai đầu hàng trên. Xoay tầng trên để 2 mặt đó nằm ở phía trước và phía sau.', "F R U R' U' R U R' U' R U R' U' F'"),
-          yellow('oll-pi', '0 góc vàng · một cặp bên', 'Mặt trên không có ô góc vàng nào. Chỉ 1 mặt bên có 2 ô vàng ở hai đầu hàng trên. Xoay tầng trên để mặt đó nằm bên trái. Hai góc bên phải lúc này có một ô vàng nhìn về phía bạn và một ô nhìn ra sau.', sune + " U' " + sune),
-          yellow('oll-u', '2 góc vàng · hai ô vàng nhìn về bạn', 'Mặt trên có 2 ô góc vàng nằm cạnh nhau. Xoay tầng trên để chúng nằm ở phía sau. Nhìn 2 góc phía trước: cả 2 ô vàng đều nhìn về phía bạn. Nếu chúng nhìn sang trái và sang phải, chọn tình huống hai ô vàng nhìn ra hai phía.', sune + ' U ' + antisune),
-          yellow('oll-diagonal', '2 góc vàng · nằm chéo nhau', 'Mặt trên có 2 ô góc vàng nằm chéo nhau. Xoay tầng trên để chúng nằm ở góc trước phải và góc sau trái. Nhìn góc trước trái: ô vàng của nó phải nhìn về phía bạn. Nếu nó nhìn sang trái, xoay U2.', sune + ' U2 ' + antisune),
-          yellow('oll-t', '2 góc vàng · hai ô vàng nhìn ra hai phía', 'Mặt trên có 2 ô góc vàng nằm cạnh nhau. Xoay tầng trên để chúng nằm bên phải. Nhìn 2 góc bên trái: một ô vàng nhìn về phía bạn, một ô nhìn ra sau. Nếu cả 2 ô cùng nhìn sang trái, chọn tình huống hai ô vàng nhìn về bạn.', sune + " U' " + antisune)
+          yellow('sune', '1 góc vàng · Sune', 'Mặt trên có đúng 1 ô góc vàng. Xoay tầng trên (U) để ô đó nằm ở góc trước trái (gần bạn, bên tay trái). Nhìn góc trước phải: nếu ô vàng của nó nhìn về phía bạn, đây là tình huống của bạn. Nếu ô vàng nhìn sang phải, chọn Anti-Sune.', sune),
+          yellow('antisune', '1 góc vàng · Anti-Sune', 'Mặt trên có đúng 1 ô góc vàng. Xoay tầng trên (U) để ô đó nằm ở góc sau phải (xa bạn, bên tay phải). Nhìn góc trước phải: nếu ô vàng của nó nhìn sang phải, đây là tình huống của bạn. Nếu không, chọn Sune.', antisune),
+          yellow('oll-h', '0 góc vàng · hai cặp đối diện', 'Mặt trên không có ô góc vàng nào. Có 2 mặt bên đối diện nhau, mỗi mặt có 2 ô vàng ở hai đầu hàng trên. Xoay tầng trên (U) để 2 mặt đó nằm ở phía trước và phía sau.', "F R U R' U' R U R' U' R U R' U' F'"),
+          yellow('oll-pi', '0 góc vàng · một cặp bên', 'Mặt trên không có ô góc vàng nào. Chỉ 1 mặt bên có 2 ô vàng ở hai đầu hàng trên. Xoay tầng trên (U) để mặt đó nằm bên trái. Hai góc bên phải lúc này có một ô vàng nhìn về phía bạn và một ô nhìn ra sau.', sune + " U' " + sune),
+          yellow('oll-u', '2 góc vàng · hai ô vàng nhìn về bạn', 'Mặt trên có 2 ô góc vàng nằm cạnh nhau. Xoay tầng trên (U) để chúng nằm ở phía sau. Nhìn 2 góc phía trước: cả 2 ô vàng đều nhìn về phía bạn. Nếu chúng nhìn sang trái và sang phải, chọn tình huống hai ô vàng nhìn ra hai phía.', sune + ' U ' + antisune),
+          yellow('oll-diagonal', '2 góc vàng · nằm chéo nhau', 'Mặt trên có 2 ô góc vàng nằm chéo nhau. Xoay tầng trên (U) để chúng nằm ở góc trước phải và góc sau trái. Nhìn góc trước trái: ô vàng của nó phải nhìn về phía bạn. Nếu nó nhìn sang trái, xoay U2.', sune + ' U2 ' + antisune),
+          yellow('oll-t', '2 góc vàng · hai ô vàng nhìn ra hai phía', 'Mặt trên có 2 ô góc vàng nằm cạnh nhau. Xoay tầng trên (U) để chúng nằm bên phải. Nhìn 2 góc bên trái: một ô vàng nhìn về phía bạn, một ô nhìn ra sau. Nếu cả 2 ô cùng nhìn sang trái, chọn tình huống hai ô vàng nhìn về bạn.', sune + " U' " + antisune)
         ]),
       lesson('cfop-pll-corners', 'Xếp bốn góc tầng trên', 'Xếp bốn góc về đúng mặt bên · PLL',
         'Mặt vàng đã kín. Ở mỗi mặt bên, so 2 ô ở hai đầu hàng trên xem có cùng màu không. Cặp cùng màu gọi là Headlights (đèn pha).',
@@ -124,7 +124,7 @@ function describeF2LStart(state, slot) {
   const cmp=ct&&et&&ct.c!=='W'?' Hai ô ngửa lên '+(ct.c===et.c?'cùng':'khác')+' màu.':'';
   return 'Cầm mặt trắng ở dưới, mặt vàng ở trên. Chọn một viên góc có màu trắng, rồi tìm viên cạnh có cùng 2 màu còn lại. Xoay cả khối để 2 ô tâm mang 2 màu đó nằm ở mặt trước và mặt '+side+'. Khe giữa chúng là chỗ cần lắp.'
     +' Trong hình: ô tâm trước màu xanh lá, ô tâm '+side+' màu '+names[colors[1]]+'. Viên góc ở '+pos(co.p,'góc')+', ô trắng '+dirs[co.tiles.find(t=>t.c==='W').n.join(',')]+'. Viên cạnh ở '+pos(ed.p,ed.p[1]===0?'khe':'mép')+', '+ed.tiles.map(t=>'ô '+names[t.c]+' '+dirs[t.n.join(',')]).join(', ')+'.'+cmp
-    +' Khối của bạn có thể khác màu: thay xanh lá bằng màu ô tâm trước, thay '+names[colors[1]]+' bằng màu ô tâm '+side+'.'+(co.p[1]===1||ed.p[1]===1?' Vị trí chưa giống thì xoay tầng trên. Xoay đủ một vòng vẫn không giống thì chọn tình huống khác.':'');
+    +' Khối của bạn có thể khác màu: thay xanh lá bằng màu ô tâm trước, thay '+names[colors[1]]+' bằng màu ô tâm '+side+'.'+(co.p[1]===1||ed.p[1]===1?' Vị trí chưa giống thì xoay tầng trên (U). Xoay đủ một vòng vẫn không giống thì chọn tình huống khác.':'');
 }
 
 function createF2LCases() {

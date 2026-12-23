@@ -2,7 +2,7 @@
 const LESSON_CUES = {
   notation: 'Cầm |mặt vàng ở trên|. |Mặt trước| là mặt nhìn về phía bạn.',
   daisy: 'Cầm |mặt vàng ở trên|. Tìm viên có |2 màu, một màu là trắng|.',
-  transfer: 'Nhìn một cánh hoa trắng. Xoay tầng trên đến khi |màu ở mặt bên| trùng |ô tâm ngay bên dưới|.',
+  transfer: 'Nhìn một cánh hoa trắng. Xoay tầng trên (U) đến khi |màu ở mặt bên| trùng |ô tâm ngay bên dưới|.',
   'corner-1': 'Cầm |mặt trắng ở dưới|. Đưa viên góc có ô trắng nhìn sang phải về |góc trên, gần bạn, bên tay phải|.',
   'corner-3': 'Cầm |mặt trắng ở dưới|. Đưa viên góc có ô trắng ngửa lên về |góc trên, gần bạn, bên tay phải|.',
   'corner-5': 'Cầm |mặt trắng ở dưới|. Đưa viên góc có ô trắng nhìn về phía bạn tới |góc trên, gần bạn, bên tay phải|.',
@@ -10,13 +10,13 @@ const LESSON_CUES = {
   left: 'Khớp màu ở mặt bên của viên cạnh với |ô tâm trước|. Nếu ô ngửa lên trùng |ô tâm bên trái|, đưa viên sang trái.',
   eject: 'Cầm |mặt trắng ở dưới|. Xoay cả khối để viên bị kẹt nằm giữa |mặt trước và mặt phải|.',
   dot: 'Nhìn |mặt trên|. Chỉ để ý 4 ô sát ô tâm vàng.',
-  L: 'Nhìn |mặt trên|. Xoay tầng trên để 2 ô vàng nằm ở |mép xa bạn và mép trái|.',
-  line: 'Nhìn |mặt trên|. Xoay tầng trên để vạch vàng nằm |ngang từ trái sang phải|.',
+  L: 'Nhìn |mặt trên|. Xoay tầng trên (U) để 2 ô vàng nằm ở |mép xa bạn và mép trái|.',
+  line: 'Nhìn |mặt trên|. Xoay tầng trên (U) để vạch vàng nằm |ngang từ trái sang phải|.',
   adjacent: 'Cầm |mặt vàng ở trên|. Xoay cả khối để 2 mặt đã khớp nằm ở |bên phải và phía sau|.',
   opposite: 'Cầm |mặt vàng ở trên|. Xoay cả khối để 2 mặt đã khớp nằm ở |phía trước và phía sau|.',
   one: 'Góc ✓ là góc có |đủ 3 màu của 3 ô tâm quanh nó|. |Xoay cả khối| để góc đó nằm ở |góc trên, gần bạn, bên tay phải|.',
   none: 'So |3 màu của mỗi góc với 3 ô tâm quanh nó|. Chưa góc nào đúng thì làm một lượt, rồi tìm góc ✓.',
-  finish: 'Xoay viên ở |góc trên, gần bạn, bên tay phải| đến khi ô vàng ngửa lên. Muốn đổi sang viên khác, |chỉ xoay tầng trên|.'
+  finish: 'Xoay viên ở |góc trên, gần bạn, bên tay phải| đến khi ô vàng ngửa lên. Muốn đổi sang viên khác, |chỉ xoay tầng trên (U)|.'
 };
 
 
@@ -29,7 +29,7 @@ const LESSON_GOALS = {
   'yellow-cross': ['Tạo dấu cộng vàng ở mặt trên.', 'Bốn ô sát ô tâm vàng đều là màu vàng. Bốn ô góc để bước sau.'],
   'yellow-edges': ['Đổi chỗ các viên cạnh vàng cho khớp màu các mặt bên.', 'Ở cả 4 mặt bên, ô giữa hàng trên cùng màu với ô tâm ngay dưới nó.'],
   'yellow-corners': ['Đưa 4 viên góc vàng về đúng chỗ. Bước 7 mới xoay ô vàng ngửa lên.', 'Mỗi viên góc có đủ 3 màu của 3 ô tâm quanh nó. Ô vàng có thể còn nhìn sang bên.'],
-  finish: ['Xoay từng viên góc để ô vàng ngửa lên.', 'Mặt trên vàng kín. Xoay tầng trên nếu cần để cả 6 mặt đều một màu.']
+  finish: ['Xoay từng viên góc để ô vàng ngửa lên.', 'Mặt trên vàng kín. Xoay tầng trên (U) nếu cần để cả 6 mặt đều một màu.']
 };
 
 function lessonGoalHTML(stepId, escapeHTML) {
@@ -49,7 +49,7 @@ function lessonCueHTML(caseId, escapeHTML) {
 }
 
 function emphasizeCubeDirections(text, escapeHTML) {
-  const directions = /(xoay cả khối|chỉ xoay tầng trên|xoay tầng trên|mặt vàng ở trên|mặt trắng ở dưới|(?:góc|khe) (?:trước|sau) (?:phải|trái)|ô tâm (?:trước|phải|trái|phía sau|bên (?:phải|trái))|mặt (?:trước|sau|phải|trái|trên|dưới))/gi;
+  const directions = /(xoay cả khối|(?:chỉ )?xoay tầng trên(?: \(U\))?|mặt vàng ở trên|mặt trắng ở dưới|(?:góc|khe) (?:trước|sau) (?:phải|trái)|ô tâm (?:trước|phải|trái|phía sau|bên (?:phải|trái))|mặt (?:trước|sau|phải|trái|trên|dưới))/gi;
   return text.split(directions).map((part, i) => i % 2
     ? `<strong>${escapeHTML(part)}</strong>`
     : escapeHTML(part)).join('');

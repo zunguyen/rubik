@@ -1,5 +1,9 @@
 # Rubik Interactive
 
+## v1.24.1 — Ghi kèm ký hiệu U
+
+- Phần hướng dẫn viết "xoay tầng trên (U)" ở lần nhắc đầu của mỗi đoạn, để vừa hiểu vừa quen ký hiệu.
+
 ## v1.24.0 — Viết lại hướng dẫn cho người mới
 
 - Dùng một bộ từ thống nhất: ô tâm, viên cạnh, viên góc, tầng trên, xoay cả khối, góc trước phải. Bỏ sticker, căn, khe đích, U–F–R trong phần hướng dẫn.
