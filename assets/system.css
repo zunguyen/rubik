@@ -93,7 +93,16 @@ html body .practice-board .viewer .stage {
   border-radius: 32px;
   background: var(--stage);
 }
-html body .practice-board .stage #cube { height: clamp(240px, 34vh, 360px); filter: drop-shadow(0 5px 6px rgb(0 0 0 / 7%)); }
+html body .practice-board .stage #cube { height: clamp(240px, 34vh, 360px); }
+/* The cube redraws every frame. A CSS filter on it can leave the previous frame on screen,
+   so the shadow is a static background and the SVG paints in its own clipped layer. */
+html body .practice-board .stage #cube {
+  filter: none;
+  overflow: hidden;
+  contain: paint;
+  transform: translateZ(0);
+  background: radial-gradient(ellipse 84px 20px at 50% 87%, rgb(0 0 0 / 13%), transparent 72%) no-repeat;
+}
 html body .practice-board .viewtools { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0; }
 html body .practice-board .viewtools button {
   min-height: 40px;

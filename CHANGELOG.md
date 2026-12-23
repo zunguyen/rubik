@@ -1,5 +1,10 @@
 # Rubik Interactive
 
+## v1.24.4 — Khối không còn chồng hình cũ
+
+- Bỏ bộ lọc đổ bóng trên khối SVG vì trình duyệt có thể để sót khung hình trước khi kéo xoay. Bóng giờ là nền tĩnh.
+- Kéo ra ngoài rồi thả tay: khối ngừng xoay theo chuột.
+
 ## v1.24.3 — Ghi kèm ký hiệu cho mọi mặt
 
 - Phần hướng dẫn ghi mặt trước (F), mặt sau (B), mặt phải (R), mặt trái (L), tầng dưới (D) giống như tầng trên (U), ở lần nhắc đầu của mỗi đoạn.

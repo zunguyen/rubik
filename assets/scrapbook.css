@@ -118,7 +118,6 @@ button.primary:not(:disabled):hover {
 .practice-board .board-controls { border: 0; }
 .practice-board .board-controls .direct-moves { background: transparent; }
 .practice-board .stage #cube {
-  filter: drop-shadow(0 14px 12px rgb(48 35 24 / 16%));
 }
 .practice-board .viewtools {
   flex-wrap: wrap;
