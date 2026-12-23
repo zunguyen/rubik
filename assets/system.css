@@ -633,3 +633,4 @@ html body .board-turns .board-chunk-name { position: absolute; left: 4px; bottom
 html body .board-turns:has(.has-name) { align-items: flex-start; }
 html body .board-turns:has(.has-name) .direct-move { height: auto; align-self: flex-start; }
 html body .board-turns:has(.has-name) .board-turn-divider { align-self: flex-start; margin-top: 8px; }
+html body #siteMenu .menu-home { display: flex; align-items: center; min-height: 44px; color: var(--ink); font-size: 14px; font-weight: 600; }

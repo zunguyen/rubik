@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="light" name="color-scheme"/><title>F2L và các bài chi tiết · Rubik</title><style>
+:root{--bg:#f7f8f9;--paper:#fff;--ink:#22262b;--muted:#656c75;--line:#e0e3e7;--soft:#f2f4f5;--accent:#215846;--accent-soft:#e9f3ee;--radius:12px;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:15px}*{box-sizing:border-box}body{margin:0;line-height:1.55}button,select,input{font:inherit}button,select{min-height:36px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}button:hover{background:var(--soft)}button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #389871;outline-offset:2px}button:disabled{opacity:.42;cursor:default}button.primary{background:var(--accent);border-color:var(--accent);color:white}button.primary:hover{background:#184637}button.quiet{background:transparent;border-color:transparent}a{color:var(--accent)}h1,h2,h3,p{margin:0}h1{font-size:25px;line-height:1.2;letter-spacing:-.7px;font-weight:650}h2{font-size:clamp(25px,4vw,34px);line-height:1.2;letter-spacing:-.9px;font-weight:650}h3{font-size:16px;font-weight:650;line-height:1.35}small,.caption{font-size:12px;color:var(--muted)}.eyebrow{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:650}.shell{max-width:1350px;margin:auto;padding:0 28px 44px}.header{display:flex;justify-content:space-between;align-items:center;padding:24px 0 19px;gap:16px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px}.logo{width:38px;height:38px;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;transform:rotate(-5deg);padding:4px;background:#262b2e;border-radius:7px}.logo i{background:#fafafa;border-radius:1px}.logo i:nth-child(2),.logo i:nth-child(4),.logo i:nth-child(5),.logo i:nth-child(6),.logo i:nth-child(8){background:#f5cc35}.mode{display:flex;gap:3px;background:#e9ecef;padding:3px;border-radius:9px}.mode button{border:0;min-height:32px;padding:4px 14px;background:transparent;font-size:13px}.mode button.active{background:#fff;box-shadow:0 1px 3px #00000012}.layout{display:grid;grid-template-columns:215px minmax(0,1fr);gap:26px;padding-top:24px}.sidebar{align-self:start;position:sticky;top:15px}.sidebar select{width:100%;margin:8px 0 16px;font-size:13px}.steps{display:flex;flex-direction:column;gap:3px}.step{width:100%;display:flex;align-items:center;text-align:left;gap:10px;border:1px solid transparent;background:transparent;min-height:48px;padding:8px 9px;font-size:13px}.step.active{background:#fff;border-color:var(--line);font-weight:650}.step .num{font-size:12px;display:grid;place-items:center;min-width:25px;height:25px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--muted);font-weight:600}.step.active .num{color:white;background:var(--accent);border-color:var(--accent)}.step span:last-child{line-height:1.35}.lesson-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:18px}.lesson-top p{color:var(--muted);margin-top:5px;font-size:14px;max-width:650px}.lesson-top .number{font-size:12px;color:var(--accent);font-weight:650;margin-bottom:5px}.lesson-top .en{font-weight:400;color:var(--muted);font-size:13px;display:block;margin-top:5px;letter-spacing:0}.case-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.case-tabs button{font-size:13px;min-height:35px;padding:6px 11px}.case-tabs button.active{background:var(--accent-soft);color:var(--accent);border-color:#c7dfd1;font-weight:600}.workarea{display:grid;grid-template-columns:minmax(0,1fr) minmax(325px,1.05fr);gap:16px;align-items:start}.card{border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);padding:18px}.guide{display:flex;flex-direction:column;gap:12px}.guide .card{padding:16px 18px}.guide .card>h3{margin-bottom:8px}.guide .card p{font-size:14px;color:#41474e}.guide .card ol{margin:7px 0 0;padding-left:21px;font-size:14px}.guide .card li+li{margin-top:7px}.note{border-left:3px solid #9aaea2;background:#f5f8f6;padding:10px 12px;color:#354b3e;border-radius:0 7px 7px 0;font-size:13px}.formula{font-size:22px;font-weight:650;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.02em;line-height:1.5;overflow-wrap:anywhere}.formula-sub{margin-top:5px;font-size:12px;color:var(--muted)}.viewer{position:sticky;top:14px;padding:0;overflow:hidden}.viewer-head{padding:13px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:8px}.viewer-head h3{font-size:14px}.viewer-head small{white-space:nowrap}.stage{position:relative;background:radial-gradient(ellipse at 50% 45%,#fff 0%,#f2f4f5 100%);min-height:230px}.stage canvas{display:block;width:100%;height:clamp(245px,29vw,365px);touch-action:none;cursor:grab}.stage canvas:active{cursor:grabbing}.viewtools{display:flex;gap:4px;position:absolute;top:8px;right:8px}.viewtools button{min-height:29px;font-size:11px;padding:4px 8px;background:#ffffffdf}.drag-hint{position:absolute;bottom:5px;left:0;right:0;text-align:center;font-size:11px;color:var(--muted);pointer-events:none}.legend{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:9px 10px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.legend span{display:flex;align-items:center;gap:4px}.dot{width:9px;height:9px;border-radius:2px;display:inline-block;border:1px solid #0002}.turn-card{padding:12px 15px;border-top:1px solid var(--line);display:grid;grid-template-columns:54px minmax(0,1fr);align-items:center;gap:12px;min-height:83px}.turn-symbol{display:grid;place-items:center;background:var(--soft);border-radius:9px;font-weight:650;font-size:24px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;min-height:54px;line-height:1.05;white-space:nowrap}.turn-card .turn-desc{font-size:15px;font-weight:600}.turn-card .turn-detail{font-size:12px;color:var(--muted)}.play-controls{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:6px;padding:0 15px 12px}.play-controls button{min-height:40px;font-weight:600;font-size:13px}.viewer-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 15px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.viewer-bottom button,.viewer-bottom select{min-height:30px;padding:4px 9px;font-size:12px}.move-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}.move{min-height:82px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:7px 3px;font-size:12px;line-height:1.2;white-space:normal}.move .mi{font-size:10px;color:var(--muted)}.move .key{font-size:20px;font-weight:650;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.move .dir{font-size:12px;text-align:center;color:#4b535a}.move.completed{background:#f0f5f2;border-color:#dae6df}.move.current{background:var(--accent-soft);border:1.5px solid #699780;color:var(--accent)}.move.current .key{color:var(--accent)}.move .arr{font-size:18px;line-height:1.1}.group-title{margin-top:13px;font-size:12px;color:var(--muted);font-weight:600}.footer{margin:22px 0 0;color:var(--muted);font-size:12px;line-height:1.55}.notation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.notation-card{border:1px solid var(--line);border-radius:9px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}.notation-card svg{max-width:62px;height:62px}.notation-card strong{font-size:20px;font-family:ui-monospace,monospace}.notation-card span{font-size:12px;color:var(--muted);line-height:1.3}.manual-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.manual-grid button{font-family:ui-monospace,monospace;font-size:18px;font-weight:600;min-height:43px}.manual-grid button span{display:block;font-family:inherit;font-size:10px;font-weight:400;color:var(--muted)}.manual-tools{display:flex;gap:7px;flex-wrap:wrap}.manual-tools button{font-size:13px}.pattern-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.pattern-item{flex:1;min-width:65px;text-align:center;font-size:11px;color:var(--muted)}.pattern{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:0 auto 4px;width:58px}.pattern i{aspect-ratio:1;background:#d9dee2;border-radius:2px}.pattern i.on{background:#f5cc35}.setup{display:flex;align-items:center;gap:12px;justify-content:center;margin:10px 0}.setup .net{display:grid;grid-template-columns:repeat(3,26px);gap:2px}.setup .net i{width:26px;height:26px;border:1px solid #0002;border-radius:3px}.net-label{text-align:center;font-size:11px;color:var(--muted);margin-top:4px}.setup .arr{font-size:24px;color:var(--muted)}.hidden{display:none!important}.notice{font-size:12px;color:var(--muted);margin-top:8px}.reference{margin-top:12px}.reference summary{font-weight:600;font-size:14px;cursor:pointer}.reference table{width:100%;font-size:12px;border-collapse:collapse;margin:10px 0}.reference td{padding:6px 3px;border-bottom:1px solid var(--line)}.reference td:first-child{font-weight:650;font-family:ui-monospace,monospace}.reference td:last-child{color:var(--muted)}.noscript{padding:20px;background:#fff5e3}.tag{font-size:11px;color:var(--accent);font-weight:600}.intro-pieces{display:flex;gap:8px;margin:10px 0}.intro-pieces>div{flex:1;border:1px solid var(--line);border-radius:8px;padding:9px;text-align:center;font-size:12px}.piece-icon{display:flex;justify-content:center;gap:2px;margin-bottom:6px}.piece-icon i{width:17px;height:17px;border-radius:2px;border:1px solid #0002}.status{color:var(--muted);font-size:12px}.steps-mobile-label{display:none}
+@media(max-width:1050px){.shell{padding:0 20px 35px}.layout{grid-template-columns:175px minmax(0,1fr);gap:18px}.workarea{grid-template-columns:minmax(0,1fr) minmax(300px,1fr)}.move-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:820px){.layout{display:block;padding-top:15px}.sidebar{position:static;margin-bottom:20px}.sidebar>.eyebrow,.sidebar>select{display:none}.steps{flex-direction:row;overflow:auto;padding:0 0 5px;scrollbar-width:thin;gap:5px}.step{min-width:max-content;width:auto;padding:5px 9px;min-height:38px;border-color:var(--line);background:white}.step .num{height:23px;min-width:23px}.workarea{grid-template-columns:minmax(0,1fr) minmax(290px,1fr)}.viewer{top:8px}.header{padding:16px 0 12px}.header h1{font-size:21px}}
+@media(max-width:640px){.shell{padding:0 12px 28px}.header{gap:8px}.brand{gap:7px}.logo{width:29px;height:29px;gap:1px;padding:3px}.header h1{font-size:17px;letter-spacing:-.3px}.brand .caption{font-size:10px}.mode button{font-size:12px;padding:4px 8px;min-height:29px}.sidebar{margin-bottom:13px}.step{font-size:12px}.lesson-top{margin-bottom:12px}.lesson-top h2{font-size:25px}.lesson-top p{font-size:13px}.lesson-top .number{font-size:11px}.case-tabs{gap:5px;margin-bottom:10px}.case-tabs button{font-size:12px;min-height:32px;padding:4px 9px}.workarea{display:flex;flex-direction:column;gap:10px}.guide{display:contents}.guide .card,.viewer{width:100%}.guide .setup-card{order:0}.viewer{order:1;position:static}.guide .algorithm-card{order:2}.guide .tips-card{order:3}.guide .notation-card-wrap{order:3}.stage canvas{height:250px}.viewer-head{padding:10px 12px}.card,.guide .card{padding:13px}.viewer{padding:0}.turn-card{padding:10px 12px;min-height:75px}.play-controls{padding:0 12px 10px}.viewer-bottom{padding:7px 12px}.move{min-height:82px}.guide .card p,.guide .card ol{font-size:13px}.guide .card li+li{margin-top:4px}.notation-grid{grid-template-columns:repeat(3,1fr)}.footer{margin-top:14px}.setup .net{grid-template-columns:repeat(3,23px)}.setup .net i{width:23px;height:23px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Lessons are drawn by script. Show one quiet line until they are; the slow-start link fades in only when loading takes long. */
+html:not(.rubik-ready) .shell{display:none!important}.rubik-ready .shell{display:block}.rubik-ready .app-loading{display:none}
+.app-loading{padding:40vh 24px 0;text-align:center;font-size:16px;line-height:1.6;color:var(--muted);animation:app-loading-in .01s .6s both}.app-loading p{margin:0 0 8px}.app-loading a{color:inherit}.app-loading-slow{animation:app-loading-in .2s 6s both}
+@keyframes app-loading-in{from{visibility:hidden}to{visibility:visible}}
+.stage #cube{display:block;width:100%;height:clamp(245px,29vw,365px);touch-action:none;cursor:grab;overflow:visible}.stage #cube:active{cursor:grabbing}
+.static-guide{max-width:720px;margin:0 auto;padding:22px 16px 48px;background:#f7f8f9;color:#22262b}.static-guide header{margin-bottom:16px}.static-guide h1{font-size:27px;line-height:1.2;margin:6px 0 12px}.static-guide p{font-size:14px;line-height:1.6;margin:10px 0}.static-nav{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 28px}.static-nav a{border:1px solid #e0e3e7;background:white;color:#215846;border-radius:8px;text-decoration:none;padding:6px 10px;font-size:13px}.read-step{scroll-margin-top:12px;margin:30px 0}.read-step h2{font-size:23px;margin:0 0 8px}.read-case{background:white;border:1px solid #e0e3e7;border-radius:12px;padding:14px;margin:12px 0}.read-case h3{font-size:17px;margin:0 0 10px}.read-case ol{font-size:14px;padding-left:21px}.read-case li+li{margin-top:7px}.read-cubes{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;background:#f6f7f8;border-radius:8px;padding:8px 0}.read-cubes figure{flex:1 1 120px;max-width:180px;margin:0;text-align:center}.read-cubes img{display:block;width:100%;height:auto}.read-cubes figcaption{font-size:12px;color:#656c75}.read-formula{font:600 18px/1.6 ui-monospace,monospace;background:#e9f3ee;color:#215846;border-radius:8px;padding:9px;overflow-wrap:anywhere;margin:12px 0}.read-moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:6px}.read-moves div{border:1px solid #e0e3e7;border-radius:7px;padding:7px;text-align:center}.read-moves b,.read-moves span{display:block}.read-moves span{font-size:12px;color:#656c75}.read-tip{color:#656c75}.fallback-link{font-size:12px;text-decoration:underline;color:#656c75;cursor:pointer}
+@media(max-width:640px){.stage #cube{height:250px}.read-cubes figure{max-width:48%}}
+
+/* v1.2: direct, touch-friendly animated notation beside the cube. */
+.direct-moves{padding:10px 12px;border-top:1px solid var(--line);background:#fff}
+.direct-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px;font-size:12px}
+.direct-head small,.direct-hint{font-size:11px;color:var(--muted)}
+.direct-hint{margin-top:6px;line-height:1.35}
+.direct-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:5px}
+.direct-move{display:flex;align-items:center;justify-content:center;gap:3px;flex-wrap:wrap;padding:5px 3px;min-height:42px;line-height:1.1;font:600 13px ui-monospace,monospace;position:relative;touch-action:manipulation}
+.direct-move small{position:absolute;top:3px;left:4px;font:9px system-ui;color:var(--muted)}
+.direct-move b{font-size:15px;margin-top:4px}.direct-move span{font-size:12px;color:var(--muted);margin-top:4px}
+.direct-move.completed{background:#f2f4f5;color:#636b71}.direct-move.current{background:var(--accent-soft);border-color:#83ad9d;color:var(--accent)}
+.direct-move.turning,.move.turning{background:#215846!important;color:white!important;opacity:1!important;border-color:#215846!important}.direct-move.turning span,.direct-move.turning small{color:#d6eee2}
+.direct-moves .manual-grid{margin:0;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.direct-moves .manual-grid button{padding:4px 2px;min-height:38px;font-size:14px}.direct-moves .manual-grid button span{display:none}
+.viewer{scroll-margin-top:8px}.viewer .stage{min-height:190px}.stage #cube{height:clamp(205px,25vw,295px)}
+@media(max-width:640px){.viewer{order:1}.stage #cube{height:210px}.direct-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.direct-move{min-height:39px}.direct-moves{padding:8px 10px}.viewer .legend{padding:5px 8px;font-size:10px;gap:6px}.turn-card{min-height:64px;padding:8px 10px}.turn-detail{font-size:12px}.viewer-head{padding:8px 10px}.viewer-bottom{padding:5px 10px}.play-controls{padding:0 10px 8px}.direct-moves .manual-grid button{min-height:38px}}
+.gif-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gif-grid details{border:1px solid var(--line);background:white;border-radius:8px;padding:8px;font-size:12px}.gif-grid summary{cursor:pointer}.gif-grid b{font:700 15px ui-monospace,monospace}.gif-grid img{display:block;width:100%;height:auto;margin-top:6px;border-radius:6px}
+/* v1.3: patterns rather than numbered, isolated turns */
+.pattern-formula{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:19px;line-height:1.6}
+.pattern-formula span{background:#edf4ef;border:1px solid #dbe9df;padding:3px 8px;border-radius:7px;white-space:nowrap}
+.pattern-formula i{font-style:normal;color:#9ba9a1;font-size:17px}
+.memory-tip{margin:10px 0 12px;padding:10px 12px;border-radius:8px;background:#f2f6f3;border:1px solid #dce6df;font-size:13px;color:#294c3d}
+.memory-tip strong{display:block;margin-bottom:3px}.memory-tip p{margin:3px 0!important;font-size:13px!important;color:#294c3d!important}.memory-tip .memory-small{font-size:11px!important;color:#68796e!important}
+.pattern-round{margin-top:9px}.pattern-round+.pattern-round{border-top:1px solid var(--line);padding-top:7px}
+.chunk-grid{display:flex;flex-wrap:wrap;gap:7px;align-items:stretch}.move-chunk{background:#f5f6f7;border:1px solid #e1e5e7;border-radius:9px;padding:5px;flex:1 1 auto;min-width:0;max-width:100%}.move-chunk:nth-child(2n){background:#eef4f0;border-color:#dce7df}.chunk-label{font-size:10px;color:#5d6861;font-weight:600;padding:0 3px 4px;line-height:1.2;min-height:16px}.chunk-buttons{display:flex;gap:4px}.chunk-buttons>.move,.chunk-buttons>.direct-move,.chunk-buttons>.read-turn{flex:1;min-width:0;background:white;border:1px solid #dde3df;border-radius:6px;text-align:center;min-height:62px;padding:6px 5px;display:flex;flex-direction:column;justify-content:center;gap:3px;align-items:center;line-height:1.2}.chunk-buttons>.direct-move{min-height:34px}.chunk-buttons>.move .key,.chunk-buttons>.read-turn b{font:650 18px ui-monospace,monospace;white-space:nowrap}.chunk-buttons>.direct-move .key{font:650 15px ui-monospace,monospace;white-space:nowrap}.chunk-buttons>.move .arr{font-size:16px}.chunk-buttons>.read-turn span,.chunk-buttons>.move .dir{font-size:11px;color:var(--muted)}.alignment-chunk{border-style:dashed}.direct-moves .chunk-grid{gap:4px}.direct-moves .move-chunk{padding:3px}.direct-moves .chunk-label{font-size:10px}.direct-moves .group-title{margin-top:5px}.direct-moves .pattern-round{margin-top:5px}.direct-moves .direct-move .arr{font-size:12px}.read-moves.pattern-list{display:block}.read-moves.pattern-list div{border:0;padding:0;text-align:initial}.read-moves.pattern-list .move-chunk{border:1px solid #e1e5e7;padding:5px;text-align:center}.read-moves.pattern-list .chunk-label{padding:0 3px 5px;text-align:left}.read-moves.pattern-list .read-turn{border:1px solid #dde3df;padding:5px;text-align:center}.read-moves.pattern-list .group-title{margin:6px 0}.read-moves.pattern-list .chunk-grid,.read-moves.pattern-list .chunk-buttons{display:flex}.read-moves.pattern-list .chunk-buttons{gap:4px}.read-moves.pattern-list .chunk-grid{gap:7px}
+@media(max-width:640px){.chunk-grid{gap:5px}.chunk-buttons>.move{min-height:60px;padding:5px 4px}.direct-moves .chunk-grid .move-chunk{flex:1 1 42%}.pattern-formula{font-size:17px}.chunk-buttons>.read-turn b{font-size:16px}}
+
+/* v1.4: explicit lesson focus, pattern-first controls */
+.focus-hint{padding:8px 12px;background:#f4f7f6;border-top:1px solid #e2e9e5;color:#365748;font-size:12px;line-height:1.45}.focus-map{margin:12px 0;padding:11px;border:1px solid #e1e5e7;background:#fbfcfc;border-radius:10px}.focus-title{display:flex;align-items:center;justify-content:space-between;font-size:13px}.focus-layout{display:flex;align-items:center;gap:10px;margin:10px 0}.focus-explain{flex:1;font-size:12px;line-height:1.5;color:#48535a}.slot-label{margin-top:5px;color:#155cb3;font-weight:600}.top-compass{display:grid;grid-template-columns:27px 105px 27px;grid-template-rows:20px 105px 20px;gap:3px;align-items:center;justify-items:center;flex:0 0 auto;font-size:10px;color:var(--muted)}.compass-back{grid-column:2;grid-row:1}.compass-front{grid-column:2;grid-row:3}.compass-left{grid-column:1;grid-row:2}.compass-right{grid-column:3;grid-row:2}.top-compass span:not(.top-tile span){white-space:nowrap}.top-compass>span>i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px;border:1px solid #0002}.top-grid{grid-column:2;grid-row:2;width:105px;height:105px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3px;padding:3px;background:#292d32;border-radius:5px}.top-tile{position:relative;border-radius:2px;background:var(--sticker);display:grid;place-items:center}.top-tile.ok{box-shadow:inset 0 0 0 2px #12664e}.top-tile.fix{box-shadow:inset 0 0 0 2px #a64818}.top-tile.target,.top-tile.neutral{box-shadow:inset 0 0 0 2px #155cb3}.top-tile span{display:grid;place-items:center;background:white;width:16px;height:16px;border:1px solid currentColor;font-size:11px;font-weight:700;border-radius:50%}.top-tile.ok span,.mark-text.ok{color:#12664e}.top-tile.fix span,.mark-text.fix{color:#a64818}.top-tile.target span,.top-tile.neutral span{color:#155cb3}.piece-compare{border-top:1px solid #e1e5e7;padding-top:5px}.compare-head,.compare-row{display:grid;grid-template-columns:minmax(75px,1fr) 73px 78px 16px;gap:3px;align-items:center;font-size:11px;padding:5px 0}.compare-head{font-size:10px;color:var(--muted)}.compare-row+.compare-row{border-top:1px solid #e8ebed}.swatches{display:flex;gap:3px}.swatches i{display:inline-block;width:16px;height:16px;border-radius:3px;border:1px solid #0003}.mark-text{font-size:14px;text-align:center}.focus-key{font-size:12px!important;margin:7px 0 0!important;color:#48535a;line-height:1.45!important}.pattern-path{padding:9px;border:1px solid #e1e5e7;border-radius:8px;margin:10px 0;background:#fbfcfc}.path-caption{font-size:11px;color:var(--muted);font-weight:600}.pattern-path .pattern-row{align-items:center;flex-wrap:nowrap;gap:3px}.pattern-path .pattern-item{min-width:0;flex:1}.pattern-path .pattern{width:43px}.pattern-path .pattern i.ignored{background:#eee;opacity:.5}.pattern-path .pattern-item small{display:block;font-size:10px}.pattern-path .pattern-item strong{display:block;font-size:12px;color:#353b40}.selected-pattern .pattern{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}.path-arrow{font-size:15px;color:#777}.read-cubes figure{max-width:220px}.read-cubes svg{display:block;width:100%;height:auto}.read-cubes figcaption{padding:0 5px 5px;font-weight:600}.direct-scroll{max-height:250px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:2px 1px 4px}.direct-moves .chunk-buttons>.direct-move{min-height:55px;line-height:1.2;padding:5px 3px}.direct-moves .direct-move .dir{display:block;font:10px/1.2 system-ui;color:#505c60;margin:0;text-align:center}.direct-move.turning .dir{color:#fff}.direct-moves .chunk-grid .move-chunk{flex:1 1 40%}.direct-moves .chunk-grid .alignment-chunk{flex:1 1 95%}.direct-moves .chunk-grid .move-chunk:has(.chunk-buttons>:only-child){flex:0 1 auto;min-width:25%}.direct-moves .pattern-round+.pattern-round{padding-top:8px}.direct-move.completed{background:#eef4ef}.direct-move.current{background:#e9f3ee;border-color:#4c9278}.direct-moves .direct-hint{font-size:10px}.viewer{position:static}.stage #cube{height:clamp(215px,29vw,300px)}
+@media(max-width:640px){.stage #cube{height:235px}.focus-layout{gap:8px}.focus-map{padding:8px}.compare-head,.compare-row{grid-template-columns:minmax(74px,1fr) 65px 70px 15px}.direct-scroll{max-height:235px}.direct-moves .chunk-buttons>.direct-move{min-height:58px}.focus-hint{font-size:11px;padding:7px 9px}.read-cubes figure{max-width:48%}.pattern-path .pattern{width:39px}}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"><link rel="stylesheet" href="assets/reference.css"><link rel="stylesheet" href="assets/workspace.css"><link rel="stylesheet" href="assets/scrapbook.css"><link rel="stylesheet" href="assets/playback-layout.css"><link rel="stylesheet" href="assets/navigation.css"><link rel="stylesheet" href="assets/system.css"></head><body><div class="app-loading" id="appLoading"><p>Đang mở bài học…</p><p class="app-loading-slow">Chờ lâu quá? <a href="guide.html">Mở bản chỉ có chữ và hình</a></p><noscript><p>Trình duyệt này đang tắt JavaScript nên khối không xoay được. <a href="guide.html">Mở bản chỉ có chữ và hình</a></p></noscript></div><div class="shell"><header class="header"><div class="brand"><div aria-hidden="true" class="logo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><h1>Rubik 3×3</h1><div class="caption">Rubik tương tác · v2.0.0</div></div></div><button class="menu-trigger" type="button" id="menuTrigger" aria-label="Mở menu" aria-haspopup="dialog" aria-controls="siteMenu"><i aria-hidden="true"></i></button>
+</header>
+<main id="main">
+<div class="practice-board" id="practiceBoard">
+  <div class="lesson-top" id="lessonTop"></div>
+  <div class="case-toolbar">
+    <div class="case-tabs" id="cases"></div>
+    <div class="f2l-picker-field">
+      <span id="f2lPickerLabel">Chọn theo hướng ô trắng</span>
+      <button type="button" id="chooseF2L" class="hidden" aria-haspopup="dialog" aria-controls="f2lExamples" aria-labelledby="f2lPickerLabel f2lPickerValue"><span id="f2lPickerValue"></span></button>
+    </div>
+  </div>
+  <section class="viewer card" id="viewer" aria-label="Bàn thực hành Rubik">
+<div class="stage"><svg aria-label="Khối Rubik ba chiều; kéo để thay đổi góc nhìn" height="280" id="cube" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 340 280" width="340" xmlns="http://www.w3.org/2000/svg"></svg><div class="viewtools"><button id="defaultView" title="Góc nhìn chuẩn">3D</button><button id="topView">Mặt trên</button><button id="frontView">Mặt trước</button><button id="backView">Mặt sau</button><button id="bottomView">Mặt dưới</button></div></div>
+    <div class="board-controls">
+      <div class="f2l-pair hidden" id="f2lPair"></div>
+      <div class="case-cue" id="caseCue">
+        <p class="focus-hint" id="focusHint"></p>
+        <button class="guide-trigger" type="button" id="openGuide" aria-haspopup="dialog">Đọc hướng dẫn đầy đủ</button>
+      </div>
+      <div class="cfop-checkpoints" id="cfopCheckpoints" role="group" aria-label="Xem các chặng ghép cặp"></div>
+      <div class="direct-moves" id="directMoves"></div>
+      <div class="direct-moves hidden" id="directManual"></div>
+      <div id="guidedControls">
+        <p class="turn-detail" id="turnDetail" aria-live="polite"></p>
+        <div class="play-controls">
+          <button id="prev" type="button">Lùi</button>
+          <button class="primary" id="next" type="button">Tiếp</button>
+          <button id="play" type="button">Tự chạy</button>
+          <button id="restart" type="button">Đặt lại</button>
+          <select aria-label="Tốc độ xoay" id="speed"><option value="0.6">0.6×</option><option selected value="1">1×</option><option value="1.7">1.7×</option></select>
+        </div>
+        <div class="viewer-bottom"><span id="counter"></span></div>
+      </div>
+      <div class="hidden" id="practiceControls">
+        <div class="status" id="practiceStatus" aria-live="polite"></div>
+        <div class="manual-tools practice-control-row"><button id="scramble">Xáo trộn</button><button id="undo">Hoàn tác</button><button id="resetCube">Về khối đã giải</button></div>
+      </div>
+    </div>
+  </section>
+</div>
+<dialog class="board-notes" id="f2lExamples" aria-labelledby="f2lExamplesTitle">
+  <div class="guide-header"><h2 id="f2lExamplesTitle">Ô trắng nằm ở mặt nào?</h2>
+    <form method="dialog"><button type="submit">Đóng</button></form>
+  </div>
+  <div class="guide-body">
+    <p class="f2l-orient">Cầm mặt trắng ở dưới. Xoay tầng trên (U) để đưa viên góc trắng tới <strong>phía trước, bên phải</strong> (gần bạn, bên tay phải), rồi xem ô trắng nằm ở mặt nào. Nếu một viên bị kẹt ở dưới, xoay cả khối để chỗ kẹt nằm ở phía trước, bên phải, rồi làm R U R′ để đẩy nó lên.</p>
+    <div id="f2lFacing" role="group" aria-label="Hướng ô trắng"></div>
+    <div id="f2lExampleList"></div>
+  </div>
+</dialog>
+<dialog class="board-notes" id="boardNotes" aria-labelledby="guideTitle">
+  <div class="guide-header">
+    <h2 id="guideTitle" tabindex="-1">Hướng dẫn bài này</h2>
+    <form method="dialog"><button type="submit">Đóng</button></form>
+  </div>
+  <div class="guide-body">
+    <div class="lesson-description" id="lessonDescription"></div>
+    <section class="guide" id="guide"></section>
+    <div class="legend" id="legend"></div>
+  </div>
+</dialog>
+<div id="lessonNavigation"></div><div class="footer">Nguồn công thức: <a href="https://ruwix.com/the-rubiks-cube/how-to-solve-the-rubiks-cube-beginners-method/" rel="noopener" target="_blank">Ruwix — Beginner’s Method</a> • <a href="https://jperm.net/3x3/cfop" rel="noopener" target="_blank">J Perm — CFOP</a></div></main></div>
+<dialog id="siteMenu" aria-labelledby="siteMenuTitle">
+  <div class="site-menu-header"><h2 id="siteMenuTitle">Menu</h2><form method="dialog"><button class="menu-close" type="submit" aria-label="Đóng menu"><i aria-hidden="true"></i></button></form></div>
+  <nav class="site-menu-content" aria-label="Điều hướng Rubik">
+    <a class="menu-home" href="index.html">Về bài học từng bước</a>
+    <button type="button" class="menu-reference" id="openReference" aria-haspopup="dialog" aria-labelledby="menuReferenceLabel" aria-describedby="menuReferenceDescription">
+      <strong id="menuReferenceLabel">Tra cứu nhanh</strong>
+      <span id="menuReferenceDescription">Công thức theo bước và ký hiệu xoay</span>
+      <span class="menu-reference-action" aria-hidden="true">Mở</span>
+    </button>
+    <h3>Chọn cách giải</h3>
+    <select id="method" aria-label="Chọn phương pháp"></select>
+    <div class="steps" id="steps"></div>
+  </nav>
+</dialog>
+<dialog id="referenceDialog" aria-labelledby="referenceTitle">
+  <div class="reference-header">
+    <div class="reference-heading">
+      <h2 id="referenceTitle" tabindex="-1">Tra cứu nhanh</h2>
+      <form method="dialog"><button type="submit">Đóng</button></form>
+    </div>
+    <div class="reference-tabs" role="group" aria-label="Nội dung tra cứu">
+      <button type="button" data-reference="formulas" aria-pressed="true">Công thức</button>
+      <button type="button" data-reference="notation" aria-pressed="false">Ký hiệu xoay</button>
+    </div>
+  </div>
+  <div id="referenceBody" class="reference-body"></div>
+</dialog>
+<script src="assets/playback-layout.js"></script><script src="assets/cube-core.js"></script>
+<script src="assets/reference.js"></script>
+<script src="assets/workspace.js"></script>
+<script src="assets/formula-patterns.js"></script>
+<script src="assets/lesson-cues.js"></script>
+<script src="assets/cfop-lessons.js"></script>
+<script src="assets/cfop-ui.js"></script>
+<script src="assets/lesson-data.js"></script>
+<script>
+/* ENGINE */
+
+/* NAV: one name per step (menu = page title) and one group per step. */
+const STEP_NAMES={
+ beginner:{intro:['Nền tảng','Hiểu khối Rubik'],'white-cross':['Tầng dưới','Thập trắng'],'white-corners':['Tầng dưới','Góc trắng'],middle:['Tầng giữa','Tầng giữa'],'yellow-cross':['Tầng trên','Thập vàng'],'yellow-edges':['Tầng trên','Khớp cạnh vàng'],'yellow-corners':['Tầng trên','Khớp góc vàng'],finish:['Tầng trên','Xoay góc vàng']},
+ cfop:{intro:['Nền tảng','Hiểu khối Rubik'],'white-cross':['Cross','Thập trắng'],f2l:['F2L','Ghép cặp F2L'],'yellow-cross':['OLL','Thập vàng'],'cfop-oll':['OLL','Mặt vàng'],'cfop-pll-corners':['PLL','Xếp góc tầng trên'],'cfop-pll-edges':['PLL','Xếp cạnh tầng trên']}
+};
+METHODS.forEach(m=>{m.steps=m.steps.map(s=>{const n=(STEP_NAMES[m.id]||{})[s.id];return n?{...s,stage:n[0],short:n[1],title:n[1]}:s;});m.shortName=m.id==='cfop'?'CFOP':'Cơ bản';});
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const moveInfo={U:['←','Trên sang trái','Xoay tầng trên sang trái khi nhìn từ trước.'],"U'":[ '→','Trên sang phải','Xoay tầng trên sang phải khi nhìn từ trước.'],D:['→','Dưới sang phải','Xoay tầng dưới sang phải khi nhìn từ trước.'],"D'":['←','Dưới sang trái','Xoay tầng dưới sang trái khi nhìn từ trước.'],R:['↑','Phải lên','Xoay cột ngoài cùng bên phải lên trên.'],"R'":[ '↓','Phải xuống','Xoay cột ngoài cùng bên phải xuống dưới.'],L:['↓','Trái xuống','Xoay cột ngoài cùng bên trái xuống dưới.'],"L'":[ '↑','Trái lên','Xoay cột ngoài cùng bên trái lên trên.'],F:['↻','Trước thuận','Xoay mặt trước theo chiều kim đồng hồ.'],"F'":['↺','Trước ngược','Xoay mặt trước ngược chiều kim đồng hồ.'],B:['↻','Sau thuận','Nhìn thẳng vào mặt sau: xoay theo chiều kim đồng hồ.'],"B'":['↺','Sau ngược','Nhìn thẳng vào mặt sau: xoay ngược chiều kim đồng hồ.']};
+const faceVN={U:'tầng trên',D:'tầng dưới',R:'mặt phải',L:'mặt trái',F:'mặt trước',B:'mặt sau'};
+function info(m){return m.includes('2')?['↔',faceVN[m[0]].replace(/^./,c=>c.toUpperCase())+' 180°','Xoay '+faceVN[m[0]]+' hai lần (180°), chiều nào cũng được.']:moveInfo[m];}
+function readStore(){try{return JSON.parse(localStorage.getItem('rubik-study-v1')||'{}')||{}}catch(e){return {}}}
+const store=readStore();let methodIndex=Math.max(0,METHODS.findIndex(m=>m.id===store.method)), method=METHODS[methodIndex],stepIndex=Math.max(0,method.steps.findIndex(s=>s.id===(store.step||'intro'))),caseIndex=0,mode='learn';
+let current=method.steps[stepIndex],activeCase=current.cases[0],cube=activeCase.start,index=0,history=[],playing=false,anim=null,frame=0,manualCube=solved(),generation=0,speed=1;
+function save(){try{localStorage.setItem('rubik-study-v1',JSON.stringify({method:method.id,step:current.id}))}catch(e){}}
+function readSeen(){try{return new Set(JSON.parse(localStorage.getItem('rubik-seen-v1')||'[]'))}catch(e){return new Set()}}
+function markSeen(){try{const s=readSeen();s.add(method.id+':'+current.id);localStorage.setItem('rubik-seen-v1',JSON.stringify([...s]))}catch(e){}}
+function renderNav(){const seen=readSeen();let last=null;$('steps').innerHTML=method.steps.map((s,i)=>{const on=i===stepIndex&&mode==='learn';const head=s.stage!==last?`<div class="step-group">${esc(s.stage||'')}</div>`:'';last=s.stage;const done=!on&&seen.has(method.id+':'+s.id);return `${head}<button class="step ${on?'active':''}${done?' seen':''}" data-step="${i}" ${on?'aria-current="step"':''}><span class="num">${i===0?'i':i}</span><span class="step-name">${esc(s.short)}</span>${done?'<span class="step-seen" aria-label="Đã xem">✓</span>':''}</button>`}).join('');$('steps').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  closeRubikMenu();
+  setMode('learn');
+  openStep(+b.dataset.step);
+  $('lessonTop').querySelector('h2').focus({ preventScroll: true });
+});}
+const notationShortcut = '<button class="quiet" type="button" id="openNotation" aria-haspopup="dialog">Xem ký hiệu xoay</button>';
+const openNotation = initializeRubikReference({
+  getContext: () => ({ steps: method.steps, stepId: mode === 'learn' ? current.id : null }),
+  openLesson: (lessonIndex, exampleIndex) => {
+    setMode('learn');
+    if (lessonIndex !== stepIndex) openStep(lessonIndex);
+    if (exampleIndex !== undefined) openCase(Number(exampleIndex));
+    $('lessonTop').scrollIntoView({ block: 'start' });
+  },
+  describeMove: info,
+  formatFormula: formula => formulaPatternHTML(formula, esc),
+  escapeHTML: esc
+});
+function net(colors,label){return `<div><div class="net">${colors.map(c=>`<i style="background:${COL[c]||'#d9dee2'}"></i>`).join('')}</div><div class="net-label">${label}</div></div>`;}
+function visual(){return `<div class="intro-pieces">${[['G','Viên tâm'],['GR','Viên cạnh'],['GRW','Viên góc']].map(([c,n])=>`<div><div class="piece-icon">${c.split('').map(x=>`<i style="background:${COL[x]}"></i>`).join('')}</div><strong>${n}</strong><div class="caption">${c.length} màu</div></div>`).join('')}</div>`;}
+
+function patternRounds(c){
+ const spec=FORMULA_PATTERNS[c.formula], base=split(c.formula), source=c.moves;
+ if(c.pairedAt !== undefined || (c.groups && c.id.startsWith('pll-'))){
+  return c.groups.map((group, i) => ({
+   label:group.label,
+   chunks:[{at:group.at, moves:source.slice(group.at,c.groups[i+1]?.at), label:group.label}],
+   pattern:false
+  }));
+ }
+ const out=[]; let at=0, number=0;
+ while(at<source.length){
+  const same=!!spec && base.every((m,j)=>source[at+j]===m);
+  if(same){
+   let offset=at;const chunks=spec.chunks.map(ch=>{const o={...ch,at:offset};offset+=ch.moves.length;return o;});
+   const semantic=c.groups?.find(g=>g.at===at)?.label;
+   number++;out.push({label:semantic||'',chunks,pattern:true});at+=base.length;
+  }else{
+   const semantic=c.groups?.find(g=>g.at===at)?.label;
+   const isAlignment=!!spec;out.push({label:semantic||(isAlignment?'Xoay cho đúng chỗ':' '),chunks:[{at,moves:[source[at]],label:isAlignment?'Xoay lại':'Xoay'}],pattern:false});at++;
+  }
+ }
+ if(out.length>1&&spec){let n=0;out.forEach(r=>{if(r.pattern&&!r.label)r.label='Lần '+(++n);else if(r.pattern)n++;});}
+ return out;
+}
+function patternNote(c) {
+ const spec = FORMULA_PATTERNS[c.formula];
+ return spec ? `<div class="memory-tip"><strong>Mẹo nhớ</strong><p>${esc(spec.note)}</p></div>` : '';
+}
+function groupedFormula(c) {
+ const style = FORMULA_PATTERNS[c.formula] ? ' pattern-formula' : '';
+ return `<div class="formula${style}">${formulaPatternHTML(c.formula, esc)}</div>`;
+}
+function renderPatternMoves(c,compact=false){return patternRounds(c).map(r=>`<section class="pattern-round">${r.label.trim()?`<div class="group-title">${esc(r.label)}</div>`:''}<div class="chunk-grid">${r.chunks.map((ch,j)=>`<div class="move-chunk ${r.pattern?'pattern-chunk':'alignment-chunk'}"><div class="chunk-label">${esc(ch.label)}</div><div class="chunk-buttons">${ch.moves.map((m,k)=>{const i=ch.at+k,d=info(m);return `<button type="button" class="${compact?'direct-move':'move'}" data-i="${i}" aria-label="${esc(m+' — '+d[2])}"><span class="key">${esc(m)} <span class="arr">${d[0]}</span></span><span class="dir">${esc(d[1])}</span></button>`}).join('')}</div></div>`).join('')}</div></section>`).join('');}
+/* Lesson focus model: stickers retain their actual colors; outlines identify physical pieces. */
+const COLORS_VN={Y:'Vàng',W:'Trắng',R:'Đỏ',O:'Cam',G:'Xanh lá',B:'Xanh dương'};
+
+Object.assign(MARKS, {
+ corner1: { color: '#155cb3', symbol: '1' },
+ corner2: { color: '#7548a0', symbol: '2' },
+ corner3: { color: '#9b5219', symbol: '3' }
+});
+const topEdgeNames=['Trước','Phải','Sau','Trái'];
+const pieceKey=(s,p)=>cubie(s,p).map(k=>k.c).sort().join('');
+function checkpoint(c,n){return n===0||n===c.moves.length||patternRounds(c).some(r=>{let a=r.chunks.at(-1);return a.at+a.moves.length===n;});}
+function focusFor(st,c,s,n){
+ const map=new Map(), add=(p,kind)=>map.set(p.join(','),kind), track=(key,kind)=>{let k=s.find(k=>pieceKey(s,k.p)===key);if(k)add(k.p,kind);};
+ const complete=n===c.moves.length, stable=checkpoint(c,n);
+ if(st.id==='f2l'){
+   const edge = 'GR';
+   track(edge+'W',complete?'ok':'target');
+   track(edge,complete?'ok':'neutral');
+ }
+ if(st.id==='cfop-oll')for(const p of topCorners)add(p,stable?(sticker(s,p,[0,1,0])==='Y'?'ok':'target'):'neutral');
+ if(st.id==='cfop-pll-corners')for(const p of topCorners)add(p,stable?(posCorrect(s,p)?'ok':'target'):'neutral');
+ if(st.id==='cfop-pll-edges')for(const p of topEdges)add(p,stable?(posCorrect(s,p)?'ok':'target'):'neutral');
+ if(st.id==='white-corners')track('GRW',complete?'ok':'target');
+ if(st.id==='middle'){
+   const key=c.id==='left'?'GO':c.id==='eject'?pieceKey(c.start,[1,0,1]):'GR';track(key,complete&&c.id!=='eject'?'ok':'target');
+ }
+ if(st.id==='white-cross'){
+   if(c.id==='daisy')track('RW',complete?'ok':'target');
+   else if(c.id.startsWith('cross-direct-'))track('GW',complete?'ok':'target');
+   else for(let p of [...topEdges,...bottomEdges])if(cubie(s,p).some(k=>k.c==='W'))add(p,p[1]===-1&&pieceSolved(s,p)?'ok':'target');
+ }
+ if(st.id==='yellow-cross')for(let p of topEdges)add(p,stable?(sticker(s,p,[0,1,0])==='Y'?'ok':'fix'):'neutral');
+ if(st.id==='yellow-edges')for(let p of topEdges)add(p,stable?(posCorrect(s,p)?'ok':'fix'):'neutral');
+ if (st.id === 'yellow-corners') {
+   const changes = c.id === 'one' ? topCorners.slice(1) : topCorners;
+   if (c.id === 'one' && !complete) track(pieceKey(c.start, topCorners[0]), 'ok');
+   if (complete) {
+     topCorners.filter(p => posCorrect(s, p)).forEach(p => add(p, 'ok'));
+   } else {
+     changes.forEach((p, i) => track(pieceKey(c.start, p), c.id === 'one' ? 'corner' + (i + 1) : 'neutral'));
+   }
+ }
+ if(st.id==='finish'){
+   if(complete)topCorners.forEach(p=>add(p,'ok'));
+   else if(n<8)track(pieceKey(c.start,[1,1,1]),'target');
+   else if(n<25)track(pieceKey(c.start,[1,1,-1]),'target');
+   else topCorners.forEach(p=>add(p,'neutral'));
+ }
+ return map;
+}
+function swatches(colors){return `<span class="swatches">${colors.map(c=>`<i style="background:${COL[c]}" title="${COLORS_VN[c]}" aria-label="${COLORS_VN[c]}"></i>`).join('')}</span>`;}
+function focusHelp(st,c,n,turning=Boolean(anim),running=playing){
+ if(st.id==='f2l'){
+   if(n===c.moves.length)return c.result;
+   return c.cues[n];
+ }
+ if(st.id.startsWith('cfop-'))return n===c.moves.length?c.result:c.setup;
+ if(c.id==='cross-goal')return c.setup;
+ if(st.id==='white-cross')return '★ Viên cạnh trắng cần đưa về đúng chỗ.';
+ if(st.id==='white-corners')return '★ Viên trắng, xanh lá, đỏ. Chỗ cần đến: tầng dưới (D), phía trước, bên phải.';
+ if(st.id==='middle')return c.id==='eject'?'★ Viên cạnh đang bị kẹt ở tầng giữa, phía trước, bên phải.':'★ Viên cạnh cần đưa vào tầng giữa.';
+ if(st.id==='yellow-cross')return '✓ Ô đã vàng · ! Ô chưa vàng. Bỏ qua các ô góc.';
+ if(st.id==='yellow-edges')return '✓ Cùng màu với ô tâm · ! Cần đổi chỗ. Bỏ qua các góc.';
+ if (st.id === 'yellow-corners') {
+   if (turning || running) return c.id === 'one' ? 'Làm hết 8 nước, góc ✓ về chỗ cũ và ba góc 1, 2, 3 đổi chỗ.' : 'Xem góc nào về đúng chỗ sau 8 nước.';
+   if (n === c.moves.length) return c.result;
+   return c.id === 'one' ? 'Góc ✓ sẽ trở về chỗ cũ sau đủ 8 nước.' : 'Làm hết 8 nước rồi tìm góc ✓.';
+ }
+ if(st.id==='finish')return n===c.moves.length?'✓ Cả bốn góc đã xoay đúng.':n>=25?'Xoay tầng trên (U) cho khớp màu là xong.':'★ Viên góc đang xoay. Nó luôn được xoay ở phía trước, bên phải.';
+ return 'Kéo khối để xem các mặt. Chạm vào từng ký hiệu để xoay.';
+}
+// Other steps already show their own diagram above; only the corner-twisting step needs this one.
+function topMap(st,c,s,n){
+ if(st.id!=='finish')return '';
+ return `<figure class="finish-top">${topDiagram(s,'yellow-corners',n<c.moves.length?[[1,1,1]]:[])}<figcaption>Nhìn từ trên xuống. Viền xanh là góc ở phía trước, bên phải, chỗ xoay từng viên.</figcaption></figure>`;
+}
+let focusText, detailText;
+const playText = reservePlaybackText($('play'), ['Tự chạy', 'Tạm dừng', 'Xem lại']);
+function playbackCue(n, turning, running) {
+ const intro = n === 0 && !turning && lessonCueHTML(activeCase.id, esc);
+ return intro || emphasizeCubeDirections(focusHelp(current, activeCase, n, turning, running), esc);
+}
+function reserveLessonText() {
+ const cues = new Set();
+ for (let n = 0; n <= activeCase.moves.length; n++) {
+   cues.add(playbackCue(n, false, false));
+   cues.add(playbackCue(n, true, true));
+   cues.add(playbackCue(n, false, true));
+ }
+ focusText = reservePlaybackText($('focusHint'), cues, true);
+ detailText = reservePlaybackText($('turnDetail'), [activeCase.result, ...activeCase.moves.map(move => info(move)[2])]);
+}
+function updateFocus(){const map=$('focusMap'),hint=$('focusHint');hint.classList.toggle('hidden',mode!=='learn');if(mode==='learn'){
+ const content=playbackCue(index, Boolean(anim), playing);
+ if (focusText.innerHTML !== content) focusText.innerHTML = content;
+ if(map && $('boardNotes').open)map.innerHTML=topMap(current,activeCase,cube,index);}}
+
+$('openGuide').onclick = () => {
+ const guide = $('boardNotes');
+ guide.showModal();
+ guide.scrollTop = 0;
+ if (playing || anim) {
+   stop();
+   draw();
+ }
+ updateUI();
+ $('guideTitle').focus({ preventScroll: true });
+};
+
+function moveTiles(){return renderPatternMoves(activeCase,false);}
+const compactF2L = window.matchMedia('(max-width: 1180px)');
+function layoutF2LControls() {
+ const direct = $('directMoves'), guided = $('guidedControls');
+ if (compactF2L.matches && mode === 'learn' && current.id === 'f2l') {
+   $('f2lPair').before($('cfopCheckpoints'), direct, guided);
+ } else {
+   $('caseCue').after($('cfopCheckpoints'));
+   $('cfopCheckpoints').after(direct);
+   $('directManual').after(guided);
+ }
+}
+compactF2L.addEventListener('change', layoutF2LControls);
+
+function renderDirectMoves(){
+ const rounds = patternRounds(activeCase);
+ const showRoundLabels = current.id === 'finish' || activeCase.pairedAt !== undefined || (activeCase.groups && current.id === 'cfop-pll-edges');
+ const base = activeCase.formula;
+ const showBase = /^(?:[URFDLB]['2]?(?: |$))+$/.test(base) && base !== activeCase.moves.join(' ');
+ layoutF2LControls();
+ $('directMoves').innerHTML = `
+   <div class="board-formula-heading"><strong>Công thức</strong>${showBase ? groupedFormula(activeCase) : ''}</div>
+   <div class="board-turns${showRoundLabels ? ' board-turns--spaced' : ''}" aria-label="Bấm một ký hiệu để xoay">
+     ${rounds.map(round => round.chunks.map(chunk => `
+       ${chunk.breakBefore ? '<span class="board-turn-divider" aria-hidden="true">·</span>' : ''}
+       <div class="board-turn-group${chunk.highlighted ? ' is-pattern' : ''}${!showRoundLabels && chunk.highlighted && chunk.moves.length > 1 ? ' has-name' : ''}" role="group" aria-label="${esc(showRoundLabels ? round.label : chunk.label)}">
+       ${showRoundLabels ? `<span class="board-round-label" aria-hidden="true">${esc(current.id !== 'finish' || round.pattern || chunk.at === activeCase.moves.length - 1 ? round.label : 'Đổi góc · chỉ xoay tầng trên (U)')}</span><div class="board-round-moves">` : ''}
+       ${chunk.moves.map((move, offset) => {
+       const i = chunk.at + offset;
+       const detail = info(move)[2];
+       const label = [round.label, move, detail].filter(Boolean).join(' · ');
+       return `<button type="button" class="direct-move" data-i="${i}" aria-label="${esc(label)}" title="${esc(detail)}">${esc(displayTurn(move))}</button>`;
+     }).join('')}
+       ${showRoundLabels ? '</div>' : chunk.highlighted && chunk.moves.length > 1 ? `<small class="board-chunk-name">${esc(chunk.label)}</small>` : ''}
+       </div>`).join('')).join('')}
+   </div>
+   <div class="board-turn-scroll" hidden>
+     <button type="button" data-scroll-turns="-1"><span aria-hidden="true">‹</span> Xem phần trước</button>
+     <button type="button" data-scroll-turns="1">Xem nước còn lại <span aria-hidden="true">›</span></button>
+   </div>`;
+ setupTurnScroll($('directMoves'));
+ $('directMoves').querySelectorAll('.direct-move').forEach(button => {
+   button.onclick = () => selectMove(Number(button.dataset.i));
+ });
+}
+const closeRubikMenu = setupRubikMenu();
+const f2lBoard = setupF2LBoard({
+  trigger: $('chooseF2L'), dialog: $('f2lExamples'), list: $('f2lExampleList'), pair: $('f2lPair'),
+  onChoose: openCase, escape: esc
+});
+function renderLesson(){ current=method.steps[stepIndex];activeCase=current.cases[caseIndex]||current.cases[0];$('lessonTop').innerHTML=`<div><div class="number lesson-crumb">${stepIndex===0?`${esc(method.shortName)} <span class="crumb-sep" aria-hidden="true">›</span> <span class="crumb-here">Nền tảng</span>`:`${esc(method.shortName)} <span class="crumb-sep" aria-hidden="true">›</span> ${esc(current.stage||'')} <span class="crumb-sep" aria-hidden="true">›</span> <span class="crumb-here">Bước ${stepIndex}/${method.steps.length-1}</span>`}</div><h2 tabindex="-1">${esc(current.title)}</h2>${current.overview ? `<p>${emphasizeCubeDirections(current.overview, esc)}</p>` : ''}</div>`;$('lessonDescription').innerHTML=current.id === 'f2l' ? f2lGuideIntro(current, activeCase) : current.id === 'cfop-pll-edges' ? edgeGuide(current, activeCase) : current.id !== 'intro' ? stepGuide(current, activeCase) : (current.desc || current.overview ? '' : lessonGoalHTML(current.goal || current.id, esc)) +
+  (current.principles ? `<section class="lesson-principles"><h3>Nguyên tắc làm thập trắng trực tiếp</h3>
+    <ol>${current.principles.map(rule => `<li>${emphasizeCubeDirections(rule, esc)}</li>`).join('')}</ol></section>` : '');
+$('practiceBoard').classList.toggle('goal-only', activeCase.moves.length === 0);
+$('cases').innerHTML=current.id!=='f2l'&&current.cases.length>1?current.cases.map((c,i)=>`<button data-case="${i}" class="${i===caseIndex?'active':''}" aria-pressed="${i===caseIndex}">${esc(c.label)}</button>`).join(''):'';$('cases').querySelectorAll('button').forEach(b=>b.onclick=()=>openCase(+b.dataset.case));$('openGuide').textContent = current.id === 'f2l' ? 'Vì sao xoay như vậy?' : 'Đọc hướng dẫn đầy đủ';
+$('guide').innerHTML=current.id !== 'f2l' ? '' : `
+  <article class="card tips-card"><h3>Khi nào xong F2L?</h3><p>${esc(current.goal[1])}</p>${f2lReadingLinks}</article>`;$('guide').querySelectorAll('.move').forEach(b=>b.onclick=()=>selectMove(+b.dataset.i,true));if ($('openNotation')) $('openNotation').onclick = openNotation;renderDirectMoves();$('lessonNavigation').innerHTML = (()=>{const n=method.steps.length,prev=method.steps[stepIndex-1],nextStep=method.steps[stepIndex+1];
+const other=METHODS.find(m=>m!==method);
+const nextBtn=nextStep?`<button type="button" class="primary lesson-next" data-lesson-target="${stepIndex+1}"><span class="lesson-end-label">Bài sau</span><span class="lesson-end-name">${esc(nextStep.short)}</span></button>`
+ :(method.id==='beginner'&&other?`<button type="button" class="primary lesson-next" data-switch-method="${METHODS.indexOf(other)}"><span class="lesson-end-label">Xong Cách 1</span><span class="lesson-end-name">Học tiếp ${esc(other.shortName)}</span></button>`
+ :`<button type="button" class="primary lesson-next" data-lesson-target="0"><span class="lesson-end-label">Xong cách này</span><span class="lesson-end-name">Về bài đầu</span></button>`);
+const prevBtn=prev?`<button type="button" class="lesson-prev" data-lesson-target="${stepIndex-1}"><span class="lesson-end-label">Bài trước</span><span class="lesson-end-name">${esc(prev.short)}</span></button>`:'<span class="lesson-prev-empty"></span>';
+const dots=method.steps.map((s,i)=>`<button type="button" class="lesson-dot${i===stepIndex?' is-current':''}" data-lesson-target="${i}" aria-label="${i===0?'Nền tảng':'Bước '+i}: ${esc(s.short)}"${i===stepIndex?' aria-current="step"':''}>${i===0?'i':i}</button>`).join('');
+return `<nav class="lesson-end" aria-label="Chuyển bài">${prevBtn}${nextBtn}</nav>`;})();
+$('lessonNavigation').querySelectorAll('[data-switch-method]').forEach(button=>{button.onclick=()=>{const sel=$('method');sel.value=button.dataset.switchMethod;sel.dispatchEvent(new Event('change'));};});
+$('lessonNavigation').querySelectorAll('[data-lesson-target]').forEach(button => {
+  button.onclick = () => {
+    openStep(Number(button.dataset.lessonTarget));
+    $('lessonTop').querySelector('h2').focus({ preventScroll: true });
+  };
+});
+$('cases').dataset.step = current.id;
+f2lBoard.render(current, activeCase);
+renderF2LCheckpoints($('cfopCheckpoints'), current, activeCase, jump);
+reserveLessonText();
+renderLegend(activeCase.displayColors);
+renderNav();
+}
+function stop(){generation++;playing=false;anim=null;if(frame)cancelAnimationFrame(frame);frame=0;}
+function openStep(i){stop();stepIndex=i;caseIndex=0;current=method.steps[i];markSeen();activeCase=current.cases[0];cube=activeCase.start;index=0;resetView();save();renderLesson();updateUI();draw();if($('boardNotes').open)$('boardNotes').close();window.scrollTo({top:0,behavior:'auto'});}
+function openCase(i){stop();caseIndex=i;activeCase=current.cases[i];cube=activeCase.start;index=0;resetView();renderLesson();updateUI();draw();}
+function updateUI(){
+ updateFocus();
+ if (mode !== 'learn') {
+   $('practiceStatus').textContent = (isSolved(cube) ? 'Khối đã giải · ' : '') + history.length + ' nước đã xoay';
+   $('undo').disabled = Boolean(anim) || !history.length;
+   $('directManual').querySelectorAll('button').forEach(button => button.disabled = Boolean(anim));
+   return;
+ }
+ $('turnDetail').classList.toggle('hidden', current.id === 'f2l');
+ const total = activeCase.moves.length;
+ for(const button of $('cfopCheckpoints').children){
+  button.setAttribute('aria-pressed',String(index===Number(button.dataset.turn)));
+ }
+ const move = activeCase.moves[index];
+ detailText.textContent = move ? info(move)[2] : activeCase.result;
+ $('counter').textContent = index + ' / ' + total + ' nước';
+ $('prev').disabled = Boolean(anim) || index === 0 || playing;
+ $('next').disabled = Boolean(anim) || index === total || playing;
+ $('play').disabled = Boolean(anim) && !playing;
+ playText.textContent = playing ? 'Tạm dừng' : move ? 'Tự chạy' : 'Xem lại';
+ document.querySelectorAll('.move[data-i],.direct-move[data-i]').forEach(button => {
+   const i = Number(button.dataset.i);
+   button.classList.toggle('completed', i < index);
+   button.classList.toggle('current', i === index);
+   button.classList.toggle('turning', Boolean(anim) && i === index);
+   button.disabled = Boolean(anim);
+   button.setAttribute('aria-current', i === index ? 'step' : 'false');
+ });
+ bringCurrentTurnIntoView($('directMoves').querySelector('.board-turns'), index);
+}
+function jump(n){stop();index=n;cube=apply(activeCase.start,activeCase.moves.slice(0,n));updateUI();draw();}
+function selectMove(i,showViewer=false){
+ if(anim||mode!=='learn'||i<0||i>=activeCase.moves.length)return;
+ stop();
+ // Selecting a token always demonstrates its real turn, even when replayed.
+ if(index!==i){cube=apply(activeCase.start,activeCase.moves.slice(0,i));index=i;}
+ updateUI();draw();
+ if(showViewer&&window.innerWidth<=640){$('viewer').scrollIntoView({block:'start',behavior:'auto'});}
+ animate(activeCase.moves[i],()=>{index=i+1;});
+}
+function animate(m,done){if(anim)return;const token=generation,d=params(m),start=performance.now(),duration=(Math.abs(d.angle)>1.7?850:640)/speed;anim={...d,progress:0};updateUI();function tick(now){if(token!==generation)return;let t=Math.min(1,(now-start)/duration);anim.progress=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;draw();if(t<1){frame=requestAnimationFrame(tick)}else{cube=turn(cube,m);anim=null;frame=0;done?.();draw();updateUI()}}frame=requestAnimationFrame(tick);}
+function forward(){if(anim||index>=activeCase.moves.length)return;animate(activeCase.moves[index],()=>{index++;if(playing){if(index>=activeCase.moves.length || index===activeCase.pairedAt || (activeCase.target && index===2)){playing=false}else{const g=generation;setTimeout(()=>{if(g===generation&&playing)forward()},240/speed)}}});}
+function back(){if(anim||index===0)return;animate(inv(activeCase.moves[index-1]),()=>index--);}
+function togglePlay(){if(playing){playing=false;updateUI();return;}if(index<activeCase.moves.length){playing=true;updateUI();forward();}}
+$('next').onclick=forward;$('prev').onclick=back;$('play').onclick=()=>{if(index===activeCase.moves.length)jump(0);togglePlay()};$('restart').onclick=()=>jump(0);$('speed').onchange=e=>speed=+e.target.value;
+function doManual(m){if(anim)return;animate(m,()=>{history.push(m);manualCube=cube});}
+function renderPractice(){ layoutF2LControls(); f2lBoard.render(); $('practiceBoard').classList.remove('goal-only'); $('cfopCheckpoints').replaceChildren(); $('lessonTop').innerHTML='<div><div class="number lesson-crumb">Công cụ</div><h2>Luyện tập tự do</h2></div>';$('lessonDescription').textContent='Thử ký hiệu, tự thực hành công thức hoặc xáo trộn và giải từ đầu.';$('cases').innerHTML='';$('guide').innerHTML=`<article class="card setup-card"><h3>Điều khiển khối Rubik</h3><p>Chạm một ký hiệu để xoay. Kéo khối chỉ để xem các mặt khác, không làm viên nào đổi chỗ.</p><div class="manual-grid">${['U','R','F','D','L','B'].flatMap(f=>[f,f+"'",f+'2']).map(m=>`<button data-manual="${esc(m)}">${esc(m)} ${info(m)[0]}<span>${esc(info(m)[1])}</span></button>`).join('')}</div>${notationShortcut}</article><article class="card tips-card"><h3>Gợi ý bài tập</h3><p>Trên khối đã giải, làm R U R' U' đủ 6 lần để thử xem công thức đưa khối về ban đầu như thế nào. Sau đó thử tự tạo dấu thập trắng.</p><div class="note" style="margin-top:10px">Sân tập không tự tìm công thức giải cho khối Rubik bị xáo trộn.</div></article>`;$('openNotation').onclick = openNotation;const manual=$('guide').querySelector('.manual-grid');$('directManual').innerHTML='<div class="direct-head"><strong>Chạm ký hiệu để xoay tự do</strong></div>';$('directManual').appendChild(manual);manual.querySelectorAll('[data-manual]').forEach(b=>b.onclick=()=>doManual(b.dataset.manual));$('lessonNavigation').innerHTML='';}
+function setMode(m){if(m===mode)return;stop();mode=m;$('guidedControls').classList.toggle('hidden',m!=='learn');$('directMoves').classList.toggle('hidden',m!=='learn');$('directManual').classList.toggle('hidden',m==='learn');$('practiceControls').classList.toggle('hidden',m==='learn');if($('boardNotes').open)$('boardNotes').close();resetView();if(m==='learn'){cube=apply(activeCase.start,activeCase.moves.slice(0,index));renderLesson();}else{cube=manualCube;renderPractice();}updateUI();draw();}
+$('undo').onclick=()=>{if(anim||!history.length)return;let m=history[history.length-1];animate(inv(m),()=>{history.pop();manualCube=cube})};$('resetCube').onclick=()=>{stop();cube=manualCube=solved();history=[];updateUI();draw()};$('scramble').onclick=()=>{stop();let list=[],faces=Object.keys(FACE);for(let i=0;i<24;i++){let f=faces.filter(f=>f!==(list.length?list[list.length-1][0]:undefined));list.push(f[Math.floor(Math.random()*f.length)]+['',"'",'2'][Math.floor(Math.random()*3)])}cube=manualCube=apply(solved(),list);history=[];updateUI();draw();};
+$('method').innerHTML=METHODS.map((m,i)=>`<option value="${i}">${esc(m.name)}</option>`).join('');$('method').value=String(methodIndex);$('method').onchange=e=>{
+  method=METHODS[+e.target.value];
+  setMode('learn');
+  openStep(method.start ? method.steps.findIndex(step=>step.id===method.start) : 1);
+};
+/* SVG renderer, independent of canvas dimensions and device pixel ratio. */
+const canvas=$('cube');let yaw=.64,pitch=.48,drag=null;
+function draw(){
+ const colors=mode==='learn'?activeCase.displayColors:undefined;
+ const shownCube=colors?cube.map(tile=>({...tile,c:colors[tile.c]||tile.c})):cube;
+ canvas.innerHTML=cubeMarkup(shownCube,yaw,pitch,anim,mode==='learn'?f2lBoard.markTargets(focusFor(current,activeCase,cube,index),index,activeCase):new Map(),mode==='learn'&&!anim&&index===0);
+}
+function resetView(){yaw=mode==='learn'&&activeCase.slot==='left'?-.64:.64;pitch=.48;draw()}
+$('defaultView').onclick=resetView;$('topView').onclick=()=>{yaw=0;pitch=1.555;draw()};$('frontView').onclick=()=>{yaw=0;pitch=0;draw()};$('backView').onclick=()=>{yaw=Math.PI;pitch=0;draw()};$('bottomView').onclick=()=>{yaw=0;pitch=-1.555;draw()};canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};if(canvas.setPointerCapture)try{canvas.setPointerCapture(e.pointerId)}catch(_){}});canvas.addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-drag.x)*.009;pitch=Math.max(-1.555,Math.min(1.555,pitch+(e.clientY-drag.y)*.009));drag={x:e.clientX,y:e.clientY};draw()});canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);canvas.addEventListener('lostpointercapture',()=>drag=null);
+function renderLegend(colors = {}) {
+ $('legend').innerHTML=[['U','Trên','Y'],['F','Trước','G'],['R','Phải','R'],['D','Dưới','W'],['L','Trái','O'],['B','Sau','B']].map(([f,n,c])=>`<span><i class="dot" style="background:${COL[colors[c] || c]}"></i>${f} ${n}</span>`).join('');
+}
+renderLesson();updateUI();draw();if(canvas.querySelector("polygon")){document.documentElement.classList.add("rubik-ready");}
+
+</script>
+<script src="assets/navigation.js"></script></body></html>
