@@ -1,5 +1,9 @@
 # Rubik Interactive
 
+## v1.28.3
+
+- Bỏ chữ "Công thức" ở đầu trang vì menu đã có mục này.
+
 ## v1.28.2
 
 - Trang Công thức gọn lại: mỗi công thức một thẻ, một dòng chia cụm, tên cụm ghi ngay bên dưới, có hình cách cầm. Bấm mở mới hiện khối xoay từng nước.

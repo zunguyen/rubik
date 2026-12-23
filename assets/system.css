@@ -623,10 +623,6 @@ html body .board-turns .board-round-moves { row-gap: 8px; }
   html body .board-turns .board-round-moves { column-gap: 8px; }
 }
 
-/* Always one tap away from the formulas to memorise. */
-html body .shell .header .header-formulas { display: inline-flex; align-items: center; min-height: 40px; margin-left: auto; padding: 0 12px; border-radius: 12px; font-size: 14px; font-weight: 500; color: var(--ink); text-decoration: none; }
-html body .shell .header .header-formulas:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-@media (hover: hover) { html body .shell .header .header-formulas:hover { background: var(--hover); } }
 html body #boardNotes .memorise-link { margin-top: 12px; }
 html body #boardNotes .memorise-link a { color: inherit; text-underline-offset: 3px; }
 html body #boardNotes .f2l-formula { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
