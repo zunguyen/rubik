@@ -393,10 +393,29 @@
   `;
   style.textContent += `
     html body #boardNotes .lesson-article .f2l-explain {padding:26px 0;border-top:1px solid var(--line)}
-    html body #boardNotes .lesson-article .f2l-explain:first-child {border-top:0;padding-top:0}
+    html body #boardNotes .lesson-article .f2l-explain:first-child {border-top:0;padding-top:18px}
     #boardNotes .f2l-explain p, #boardNotes .f2l-explain li {font-size:16px;line-height:1.7}
     #boardNotes .f2l-explain p {margin:0 0 12px}
     #boardNotes .f2l-explain ol {margin:0 0 12px;padding-left:24px}
+    #boardNotes .move-row {display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+    #boardNotes .move-row svg {width:132px;height:auto}
+    #boardNotes .move-row code, #boardNotes .f2l-formula code {font-weight:700;font-size:20px}
+    #boardNotes .move-row p {margin:2px 0 0}
+    #boardNotes .move-row--next {border-top:2px solid var(--ink)}
+    #boardNotes .f2l-start {display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin:8px 0 14px}
+    #boardNotes .f2l-start svg {width:200px;height:auto}
+    #boardNotes .f2l-start p {flex:1 1 200px;margin:0}
+    #boardNotes .f2l-formula {margin:18px 0!important;padding:14px 16px;border-radius:12px;background:var(--soft);line-height:2}
+    #boardNotes .f2l-find {display:flex;flex-wrap:wrap;gap:12px 24px;margin:8px 0 14px}
+    #boardNotes .f2l-find figure {margin:0;width:200px;text-align:center}
+    #boardNotes .f2l-find svg {width:180px;max-width:100%;height:auto}
+    #boardNotes .f2l-find figcaption {font-size:14px;line-height:1.45;color:var(--muted)}
+    #boardNotes .f2l-options--wide button {width:180px}
+    #boardNotes .f2l-options--wide svg {width:140px}
+    #boardNotes .same-colour {display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
+    #boardNotes .same-colour i {width:16px;height:16px;border-radius:4px}
+    #boardNotes .case-name {font-weight:600}
+    @media(max-width:420px){#boardNotes .f2l-find{display:grid;grid-template-columns:1fr 1fr;gap:10px}#boardNotes .f2l-find figure{width:auto}#boardNotes .move-row{grid-template-columns:112px minmax(0,1fr);gap:12px}#boardNotes .move-row svg{width:112px}}
     #boardNotes .f2l-turn-point {margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
     #boardNotes .f2l-strip {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin:14px 0 18px}
     #boardNotes .f2l-strip figure {margin:0;width:170px;text-align:center}
@@ -486,73 +505,9 @@
   }
 
   /* OLL working draft: diagrams are generated from the cube engine, not hand-drawn. */
-  const ollArticle = el('article', 'oll-article');
-  ollArticle.hidden = true;
-  if (reader) reader.querySelector('.guide-body').prepend(ollArticle);
   const ollAlgorithms = {
     sexy: "R U R' U'", inverse: "U R U' R'", sune: "R U R' U R U2 R'", anti: "R U2 R' U' R U' R'"
   };
-  const ollDiagram=(state,edgesOnly=false,rings=[])=>topDiagram(state,edgesOnly?'yellow-edges':'yellow-corners',rings);
-  const pllDiagram=(state,cornersOnly=false)=>topDiagram(state,cornersOnly?'side-corners':'side-edges');
-  // 3D samples: colour the pieces of this step and the six centres, grey out everything else.
-  function focusCube(state,n){
-    if(isSolved(state)||current.id==='intro')return state;
-    const keep=new Set(focusFor(current,activeCase,state,n).keys());
-    if(current.id==='white-cross')[...topEdges,...bottomEdges].forEach(p=>{if(cubie(state,p).some(k=>k.c==='W'))keep.add(p.join())});
-    if(current.id==='finish'||current.id==='yellow-corners')topCorners.forEach(p=>keep.add(p.join()));
-    return state.map(k=>keep.has(k.p.join())||k.p.filter(v=>v===0).length===2?k:{...k,c:'muted'});
-  }
-  // One-glance table: count yellow corners on top, then check one place.
-  const OLL_FINDER=[
-    ['Mặt trên không có góc vàng nào','Tìm mặt bên có 2 góc vàng. Có mấy mặt như vậy?',[['oll-h','2 mặt, đối diện nhau'],['oll-pi','Chỉ 1 mặt']]],
-    ['Mặt trên có 1 góc vàng','Xoay tầng trên (U) để đưa góc đó về gần bạn, bên trái. Rồi nhìn góc có viền: ô vàng nằm ở mặt nào?',[['sune','Ở mặt trước (F)'],['antisune','Ở mặt phải (R)']]],
-    ['Mặt trên có 2 góc vàng','Hai góc nằm chéo hay cạnh nhau? Nếu cạnh nhau, xoay tầng trên (U) để đưa cả hai ra phía sau, rồi nhìn 2 góc có viền.',[['oll-diagonal','Nằm chéo nhau'],['oll-u','Cạnh nhau, 2 ô vàng cùng ở mặt trước (F)'],['oll-t','Cạnh nhau, 1 ô vàng ở mặt trái (L), 1 ô ở mặt phải (R)']]]
-  ];
-  function ollFinder(cases){
-    return '<section class="oll-finder" id="ollFinder"><h2>Bạn đang ở tình huống nào?</h2><p>Mỗi viên góc có một ô vàng. Đếm xem mấy ô vàng nằm ở <strong>mặt trên (U)</strong>. Các ô vàng còn lại nằm ở <strong>mặt bên</strong>, trong hình là ô vẽ ngoài khung vuông.</p>'
-      +OLL_FINDER.map(([title,ask,items])=>'<div class="oll-finder-group"><h3>'+esc(title)+'</h3><p>'+esc(ask)+'</p><div class="oll-finder-grid">'+items.map(([id,text])=>{const c=cases.find(k=>k.id===id);return '<button type="button" data-find-case="'+id+'">'+ollDiagram(apply(c.start,c.spot.turn),false,c.spot.look)+'<span>'+esc(text)+'</span></button>'}).join('')+'</div></div>').join('')+'</section>';
-  }
-  // Render the same case records used by practice, not independent algorithms.
-  function renderOLLArticle(){
-    const edgesOnly=current.id==='yellow-cross';
-    const cases=current.cases;
-    function groupsFor(c){
-      return formulaChunks(c.moves.join(' ')).map(ch=>[ch.label,ch.moves.join(' ')]);
-    }
-    function caseFlow(c){
-      let state=c.start;
-      const groups=groupsFor(c);
-      let html='<div class="oll-flow-steps">';
-      for(const [i,[label,formula]] of groups.entries()){
-        const before=state;
-        state=apply(state,split(formula));
-        html+='<div class="oll-flow-step"><figure>'+ollDiagram(before,edgesOnly)+'<figcaption>'+(i===0?'Trước':'Sau cụm '+i)+'</figcaption></figure><div class="oll-transition"><strong>'+esc(label)+'</strong><code>'+esc(formula)+'</code><span aria-hidden="true">→</span></div><figure>'+ollDiagram(state,edgesOnly)+'<figcaption>'+(i===groups.length-1?'Kết quả':'Sau cụm '+(i+1))+'</figcaption></figure></div>';
-      }
-      return html+'</div>';
-    }
-    const back=edgesOnly?'':'<button type="button" class="quiet oll-back" data-find-back>Tìm tình huống khác</button>';
-    const titles=edgesOnly?'Tạo dấu cộng vàng':'Làm kín mặt vàng (OLL)';
-    ollArticle.innerHTML='<small>CFOP · Tầng cuối</small><h1>'+titles+'</h1><p>'+ (edgesOnly?'Cầm mặt vàng ở trên. Chỉ nhìn 4 ô sát ô tâm vàng, bỏ qua 4 ô góc.':'Đã có dấu cộng vàng. Giờ đưa ô vàng của cả 4 góc lên mặt trên (U). Các mặt bên chưa cần khớp màu.')+'</p><p>Các hình đều nhìn từ trên xuống, phía dưới hình là mặt trước (F), gần bạn. Chỉ nhìn các ô màu đậm, bỏ qua các ô mờ.</p>'
-      +(edgesOnly?'':ollFinder(cases)+'<h2>Cách làm từng tình huống</h2><p>Không cần nhớ cả 7 công thức. Sune và Anti-Sune là hai công thức gốc. Năm tình huống còn lại thì có bốn cái ghép từ hai công thức này. Chỉ tình huống 2 mặt bên có cặp vàng là công thức riêng.</p>')
-      +cases.map(c=>'<section data-reader-case="'+esc(c.id)+'"><h3>'+esc(c.label)+'</h3><p>'+esc(c.setup)+'</p>'+caseFlow(c)+'<p><strong>Công thức đầy đủ:</strong></p><div class="reader-formula">'+formulaPatternHTML(c.moves.join(' '),esc)+'</div><p><strong>Kiểm tra:</strong> '+esc(c.result)+'</p>'+back+'</section>').join('')
-      +'<p><strong>Khi nào bỏ qua?</strong> '+(edgesOnly?'Khi đã có sẵn dấu cộng vàng. Sang luôn bài Làm kín mặt vàng.':'Khi cả 9 ô ở mặt trên (U) đã vàng. Sang luôn bài Xếp góc tầng trên.')+'</p>';
-  }
-  ollArticle.addEventListener('click',e=>{
-    const find=e.target.closest('[data-find-case]');
-    if(find)chooseReaderCase(current.cases.findIndex(c=>c.id===find.dataset.findCase));
-    else if(e.target.closest('[data-find-back]'))scrollToReaderAnchor(ollArticle.querySelector('#ollFinder'));
-  });
-  let ollRenderedStep='';
-  function syncOLLArticle(){
-    if(!reader)return;
-    const enabled=method.id==='cfop'&&['yellow-cross','cfop-oll'].includes(current.id);
-    reader.classList.toggle('oll-reader',enabled);ollArticle.hidden=!enabled;
-    if(enabled){
-      if(ollRenderedStep!==current.id){renderOLLArticle();ollRenderedStep=current.id}
-      ollArticle.querySelectorAll('[data-reader-case]').forEach(section=>section.classList.toggle('selected-reader-case',section.dataset.readerCase===activeCase.id));
-      ollArticle.querySelectorAll('[data-find-case]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.findCase===activeCase.id)));
-    }
-  }
 
   /* Shared article presentation: keep the original guide nodes and their event handlers. */
   const lessonArticle = el('article','lesson-article');
@@ -566,45 +521,6 @@
     body.insertBefore(lessonArticle,readerPager);
   }
 
-  const pllRecognition=el('section','pll-recognition');
-  pllRecognition.hidden=true;
-  if(reader)lessonArticle.insertBefore(pllRecognition,examples);
-  function renderPLLRecognition(){
-    const enabled=current.id==='cfop-pll-corners';
-    pllRecognition.hidden=!enabled;
-    if(!enabled)return;
-    const faces=[
-      {name:'Trước (F)',axis:2,sign:1},
-      {name:'Phải (R)',axis:0,sign:1},
-      {name:'Sau (B)',axis:2,sign:-1},
-      {name:'Trái (L)',axis:0,sign:-1}
-    ];
-    function faceData(state,f){
-      const normal=[0,0,0];normal[f.axis]=f.sign;
-      const p=[0,1,0];p[f.axis]=f.sign;
-      const other=f.axis===2?0:2;
-      const order=f.axis===2?f.sign:-f.sign;
-      return [-order,0,order].map(n=>{const point=p.slice();point[other]=n;return sticker(state,point,normal)});
-    }
-    function faceStrip(state,f){
-      const row=faceData(state,f),same=row[0]===row[2];
-      let svg='<svg viewBox="0 0 110 110" role="img" aria-label="'+esc(f.name+': '+(same?'có Headlights':'không có Headlights'))+'">';
-      for(let i=0;i<9;i++){
-        const x=8+(i%3)*32,y=8+Math.floor(i/3)*32;
-        svg+='<rect x="'+x+'" y="'+y+'" width="29" height="29" rx="3" fill="'+(i===0||i===2?COL[row[i]]:'#dce1e5')+'"/>';
-        if(i===0||i===2)svg+='<rect x="'+(x-2)+'" y="'+(y-2)+'" width="33" height="33" rx="4" fill="none" stroke="#333" stroke-width="1.5"/>';
-      }
-      return '<figure>'+svg+'</svg><figcaption>'+esc(f.name)+'<br>'+(same?'✓ Cùng màu':'Khác màu')+'</figcaption></figure>';
-    }
-    const cases=[activeCase];
-    const matching=cases.map(c=>{
-      const count=faces.filter(f=>{const a=faceData(c.start,f);return a[0]===a[2]}).length;
-      const spec=FORMULA_PATTERNS[c.formula];
-      const chunks=spec?spec.chunks.map(ch=>'<div class="pll-chunk-item"><small>'+esc(ch.label)+'</small><code class="pll-chunk pll-'+ch.tone+'">'+esc(ch.moves.join(' '))+'</code></div>').join(''):'';
-      return '<h3>'+esc(c.label)+'</h3><div class="pll-face-grid">'+faces.map(f=>faceStrip(c.start,f)).join('')+'</div><p>'+esc(count===1?'Trong hình, mặt trái (L) có 2 ô cùng màu '+(COLORS_VN[faceData(c.start,faces[3])[0]]||'').toLowerCase()+'. Trên khối của bạn, tìm mặt có 2 ô cùng màu, đưa mặt đó về bên trái (L), rồi làm công thức:':'Không mặt nào có 2 ô cùng màu. Bạn không cần chọn cách cầm: giữ mặt vàng ở trên, rồi làm công thức:')+'</p><div class="pll-chunk-list">'+chunks+'</div>'+(spec?'<p>'+esc(spec.note)+'</p>':'');
-    }).join('');
-    pllRecognition.innerHTML='<h2>Tìm hai ô cùng màu</h2><p>Cầm mặt vàng ở trên, xem lần lượt 4 mặt bên. Ở mỗi mặt, nhìn 2 ô ở hai đầu hàng trên (2 ô có viền trong hình). Hai ô đó có cùng màu với nhau không?</p><p>Hai ô cùng màu như vậy gọi là <strong>Headlights</strong> (hai đèn pha).</p>'+matching+'<h3>Khi nào không cần công thức?</h3><p>Khi mặt bên nào cũng có 2 ô hai đầu cùng màu. Chỉ xoay tầng trên (U) đến khi chúng trùng màu ô tâm của mặt đó, rồi sang bước 6. Ô nằm giữa có thể vẫn lệch.</p>';
-  }
 
 
   const foundationContent=el('section','foundation-content');
@@ -613,8 +529,8 @@
     foundationContent.hidden=current.id!=='intro';
     if(foundationContent.hidden)return;
     const moves=[['Sexy Move',"R U R' U'"],['Inverse Sexy',"U R U' R'"],['Sune',"R U R' U R U2 R'"],['Anti-Sune',"R U2 R' U' R U' R'"],['Sledgehammer',"R' F R F'"]];
-    foundationContent.innerHTML='<section id="foundation-pieces"><h2>1. Hiểu khối Rubik</h2><p>Rubik 3×3 có ba loại viên. Đếm số màu trên viên là biết nó thuộc loại nào.</p>'+visual()+'<p><strong>Viên tâm (Center):</strong> 6 viên, mỗi viên 1 màu, nằm chính giữa mỗi mặt. Khi xoay các mặt, viên tâm không đổi chỗ. Vì vậy ô tâm màu gì thì cả mặt đó phải có màu ấy.</p><p><strong>Viên cạnh (Edge):</strong> 12 viên, mỗi viên 2 màu, nằm giữa hai viên góc. Ví dụ, viên xanh lá, đỏ phải nằm giữa mặt có ô tâm xanh lá và mặt có ô tâm đỏ.</p><p><strong>Viên góc (Corner):</strong> 8 viên, mỗi viên 3 màu. Ví dụ, viên trắng, xanh lá, đỏ phải nằm ở góc nơi ba mặt trắng, xanh lá và đỏ gặp nhau.</p><p><strong>Cách gọi vị trí:</strong> Mặt trước (F) là mặt quay về phía bạn. Góc trước phải là góc gần bạn, bên tay phải. Góc sau trái là góc xa bạn, bên tay trái. Khe là chỗ ở tầng giữa, nằm giữa hai ô tâm.</p><p><strong>Xoay cả khối</strong> là đổi cách cầm, không viên nào đổi chỗ so với các ô tâm. <strong>Xoay tầng trên (U)</strong> là chỉ xoay 9 viên trên cùng. Khi bài ghi (U), bạn xoay U, U′ hoặc U2 đều được, miễn là tới đúng chỗ.</p></section><section id="foundation-notation"><h2>2. Ký hiệu xoay</h2><p>Mỗi chữ cái là một mặt: U trên, D dưới, R phải, L trái, F trước, B sau.</p><p>Chỉ có chữ cái (R): xoay một phần tư vòng theo chiều kim đồng hồ, tính khi nhìn thẳng vào mặt đó. Thêm dấu nháy (R′): xoay ngược lại. Thêm số 2 (R2): xoay nửa vòng.</p><button type="button" class="quiet foundation-notation-link">Xem bảng ký hiệu đầy đủ</button></section><section id="foundation-movement"><h2>3. Các cụm nước hay gặp</h2><p>Công thức dài thường ghép từ vài cụm ngắn dưới đây. Mới bắt đầu, bạn chỉ cần quen Sexy Move. Thử trên khối đã giải: làm R U R′ U′ đủ 6 lượt, khối sẽ trở về như cũ.</p>'+moves.map(([label,formula])=>'<p><strong>'+esc(label)+'</strong> · <code>'+esc(formula)+'</code></p>').join('')+'</section>';
-    foundationContent.insertAdjacentHTML('beforeend',"<section id=\"foundation-glossary\"><h2>4. Thuật ngữ Rubik</h2><p>Không cần học thuộc phần này. Khi gặp một từ lạ trong bài hoặc trên mạng, quay lại đây để tra.</p><dl class=\"rubik-glossary\"><dt>Sticker</dt><dd>Một ô màu. Viên góc có 3 ô màu, viên cạnh có 2 ô màu.</dd><dt>Headlights (hai đèn pha)</dt><dd>2 ô cùng màu ở hai đầu hàng trên của một mặt bên, giống hai đèn pha ô tô. Bỏ qua ô nằm giữa chúng. Ở bước OLL, tìm 2 ô vàng. Ở bước PLL, 2 ô cùng màu nào cũng được.</dd><dt>Double Headlights</dt><dd>Có hai cặp Headlights cùng lúc. Ở tình huống OLL H, hai cặp vàng nằm ở hai mặt đối diện nhau.</dd><dt>Orientation (định hướng)</dt><dd>Ô màu của viên đang nằm ở mặt nào. Ví dụ, ô vàng đã nằm ở mặt trên (U), dù viên có thể chưa đúng chỗ.</dd><dt>Permutation (hoán vị)</dt><dd>Viên đang nằm ở chỗ nào. Ví dụ, viên đã nằm đúng chỗ, dù ô vàng có thể còn nằm ở mặt bên.</dd><dt>CFOP</dt><dd>Tên một cách giải, ghép từ 4 bước: Cross (dấu cộng trắng), F2L (hai tầng dưới), OLL (làm kín mặt vàng), PLL (xếp tầng trên (U) về đúng chỗ).</dd><dt>F2L — First Two Layers</dt><dd>Hai tầng đầu tiên. Ghép một viên góc với một viên cạnh thành cặp, rồi đưa cả cặp vào khe.</dd><dt>OLL — Orientation of the Last Layer</dt><dd>Xoay để mặt trên (U) vàng kín. Các mặt bên chưa cần khớp màu. EO là phần làm dấu cộng vàng, CO là phần làm 4 ô góc vàng.</dd><dt>PLL — Permutation of the Last Layer</dt><dd>Khi mặt vàng đã kín, đổi chỗ các viên tầng trên (U) để các mặt bên khớp màu.</dd><dt>Case / Pattern / Movement / Chunk</dt><dd>Case: tình huống bạn đang gặp. Pattern: hình giúp bạn nhận ra tình huống. Movement: một nước hoặc một chuỗi nước xoay. Chunk: vài nước đi liền nhau, nhớ thành một cụm.</dd><dt>Setup / AUF</dt><dd>Setup: xoay khối về đúng cách cầm trước khi làm công thức. AUF (Adjustment of U Face): xoay tầng trên (U) lần cuối cho khớp màu các mặt bên.</dd><dt>2-look</dt><dd>Chia một bước lớn thành hai bước nhỏ. Mỗi bước nhìn một lần, làm một công thức. Cách này ít công thức phải nhớ hơn.</dd></dl></section>");
+    foundationContent.innerHTML='<section id="foundation-pieces"><h2>1. Hiểu khối Rubik</h2><p>Rubik 3×3 có ba loại viên. Đếm số màu trên viên là biết nó thuộc loại nào.</p>'+visual()+'<p><strong>Viên tâm (Center):</strong> 6 viên, mỗi viên 1 màu, nằm chính giữa mỗi mặt. Khi xoay các mặt, viên tâm không đổi chỗ. Vì vậy ô tâm màu gì thì cả mặt đó phải có màu ấy.</p><p><strong>Viên cạnh (Edge):</strong> 12 viên, mỗi viên 2 màu, nằm giữa hai viên góc. Ví dụ, viên xanh lá, đỏ phải nằm giữa mặt có ô tâm xanh lá và mặt có ô tâm đỏ.</p><p><strong>Viên góc (Corner):</strong> 8 viên, mỗi viên 3 màu. Ví dụ, viên trắng, xanh lá, đỏ phải nằm ở góc nơi ba mặt trắng, xanh lá và đỏ gặp nhau.</p><p><strong>Cách gọi vị trí:</strong> Mặt trước (F) là mặt quay về phía bạn. Phía trước là gần bạn, phía sau là xa bạn. Góc ở phía trước, bên phải là góc gần bạn, bên tay phải. Mặt bên là 4 mặt xung quanh, không tính mặt trên và mặt dưới.</p><p><strong>Xoay cả khối</strong> là đổi cách cầm, không viên nào đổi chỗ so với các ô tâm. <strong>Xoay tầng trên (U)</strong> là chỉ xoay 9 viên trên cùng. Khi bài bảo xoay tầng trên đến khi khớp, bạn xoay U, U′ hoặc U2 đều được, miễn là tới đúng chỗ. Còn khi công thức ghi U thì phải xoay đúng U.</p></section><section id="foundation-notation"><h2>2. Ký hiệu xoay</h2><p>Mỗi chữ cái là một mặt: U trên, D dưới, R phải, L trái, F trước, B sau.</p><p>Chỉ có chữ cái (R): xoay một phần tư vòng theo chiều kim đồng hồ, tính khi nhìn thẳng vào mặt đó. Thêm dấu nháy (R′): xoay ngược lại. Thêm số 2 (R2): xoay nửa vòng.</p><p>Mỗi ký hiệu như vậy là một <strong>nước</strong>. R2 cũng tính là một nước.</p><button type="button" class="quiet foundation-notation-link">Xem bảng ký hiệu đầy đủ</button></section><section id="foundation-movement"><h2>3. Các cụm nước hay gặp</h2><p>Công thức dài thường ghép từ vài cụm ngắn dưới đây. Mới bắt đầu, bạn chỉ cần quen Sexy Move. Thử ngay trên khối của bạn, đang rối cũng được: làm R U R′ U′ đủ 6 lần, khối sẽ trở về y như lúc đầu.</p>'+moves.map(([label,formula])=>'<p><strong>'+esc(label)+'</strong> · <code>'+esc(formula)+'</code></p>').join('')+'</section>';
+    foundationContent.insertAdjacentHTML('beforeend',"<section id=\"foundation-glossary\"><h2>4. Thuật ngữ Rubik</h2><p>Không cần học thuộc phần này. Khi gặp một từ lạ trong bài hoặc trên mạng, quay lại đây để tra.</p><dl class=\"rubik-glossary\"><dt>Sticker</dt><dd>Một ô màu. Viên góc có 3 ô màu, viên cạnh có 2 ô màu.</dd><dt>Headlights (hai đèn pha)</dt><dd>2 ô cùng màu ở hai đầu hàng trên của một mặt bên, giống hai đèn pha ô tô. Bỏ qua ô nằm giữa chúng. Ở bước OLL, tìm 2 ô vàng. Ở bước PLL, 2 ô cùng màu nào cũng được.</dd><dt>Double Headlights</dt><dd>Có hai cặp Headlights cùng lúc. Ở tình huống OLL H, hai cặp vàng nằm ở hai mặt đối diện nhau.</dd><dt>Orientation (định hướng)</dt><dd>Ô màu của viên đang nằm ở mặt nào. Ví dụ, ô vàng đã nằm ở mặt trên (U), dù viên có thể chưa đúng chỗ.</dd><dt>Permutation (hoán vị)</dt><dd>Viên đang nằm ở chỗ nào. Ví dụ, viên đã nằm đúng chỗ, dù ô vàng có thể còn nằm ở mặt bên.</dd><dt>CFOP</dt><dd>Tên một cách giải, ghép từ 4 bước: Cross (dấu cộng trắng), F2L (hai tầng dưới), OLL (làm kín mặt vàng), PLL (xếp tầng trên (U) về đúng chỗ).</dd><dt>F2L — First Two Layers</dt><dd>Hai tầng đầu tiên. Ghép một viên góc với một viên cạnh thành cặp, rồi đưa cả cặp vào đúng chỗ ở hai tầng dưới.</dd><dt>OLL — Orientation of the Last Layer</dt><dd>Xoay để mặt trên (U) vàng kín. Các mặt bên chưa cần khớp màu. EO là phần làm dấu cộng vàng, CO là phần làm 4 ô góc vàng.</dd><dt>PLL — Permutation of the Last Layer</dt><dd>Khi mặt vàng đã kín, đổi chỗ các viên tầng trên (U) để các mặt bên khớp màu.</dd><dt>Case / Pattern / Movement / Chunk</dt><dd>Case: tình huống bạn đang gặp. Pattern: hình giúp bạn nhận ra tình huống. Movement: một nước hoặc một chuỗi nước xoay. Chunk: vài nước đi liền nhau, nhớ thành một cụm.</dd><dt>Setup / AUF</dt><dd>Setup: xoay khối về đúng cách cầm trước khi làm công thức. AUF (Adjustment of U Face): xoay tầng trên (U) lần cuối cho khớp màu các mặt bên.</dd><dt>2-look</dt><dd>Chia một bước lớn thành hai bước nhỏ. Mỗi bước nhìn một lần, làm một công thức. Cách này ít công thức phải nhớ hơn.</dd></dl></section>");
     foundationContent.querySelector('button').onclick=()=>{reader.close();openNotation()};
   }
   function makeViewSwitch(inReader){
@@ -629,76 +545,22 @@
 
 
 
-  const recognitionVisual=el('section','lesson-recognition-visual');
-  if(reader)lessonArticle.insertBefore(recognitionVisual,examples);
-  function renderRecognitionVisual(){
-    const eligible=['white-cross','white-corners','middle','yellow-edges','yellow-corners','finish','cfop-pll-edges'];
-    recognitionVisual.hidden=!eligible.includes(current.id);
-    if(recognitionVisual.hidden)return;
-    const c=activeCase;
-    if(current.id==='cfop-pll-edges'||current.id==='yellow-edges'){
-      const dirs=[['Sau','B',[0,1,-1],[0,0,-1]],['Phải','R',[1,1,0],[1,0,0]],['Trước','F',[0,1,1],[0,0,1]],['Trái','L',[-1,1,0],[-1,0,0]]];
-      const coords=[[125,25],[225,125],[125,225],[25,125]];
-      let svg='<svg viewBox="0 -12 250 280" role="img" aria-label="Mặt trên và chỗ mỗi viên cạnh cần đến"><defs><marker id="edgeArrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="currentColor"/></marker></defs><rect x="77" y="77" width="96" height="96" rx="6" fill="#f5cc35"/>';
-      dirs.forEach(([name,face,p,n],i)=>{
-        const color=sticker(c.start,p,n),center=FACE[face].color;
-        const target=dirs.findIndex(d=>FACE[d[1]].color===color);
-        const [x,y]=coords[i];
-        if(target>=0&&target!==i){const [tx,ty]=coords[target];svg+='<path d="M'+x+' '+y+' Q125 125 '+tx+' '+ty+'" stroke="currentColor" stroke-width="2" fill="none" marker-end="url(#edgeArrow)"/>'}
-        svg+='<rect x="'+(x-17)+'" y="'+(y-17)+'" width="34" height="34" rx="4" fill="'+COL[color]+'"/><rect x="'+(x-5)+'" y="'+(y+6)+'" width="10" height="10" rx="2" fill="'+COL[center]+'" stroke="#fff"/><text x="'+x+'" y="'+(face==='F'?y+32:y-22)+'" font-size="11" text-anchor="middle" fill="currentColor">'+face+'</text>';
-      });
-      const names={F:'trước',R:'phải',B:'sau',L:'trái'};
-      const colors={G:'xanh lá',R:'đỏ',B:'xanh dương',O:'cam',Y:'vàng',W:'trắng'};
-      const rows=dirs.map(([name,face,p,n])=>{
-        const col=sticker(c.start,p,n);
-        const target=dirs.find(d=>FACE[d[1]].color===col);
-        return '<tr><td>'+face+' · '+names[face]+'</td><td><span class="edge-swatch" style="background:'+COL[col]+'"></span> '+esc(colors[col])+'</td><td><span class="edge-swatch" style="background:'+COL[FACE[face].color]+'"></span> '+esc(colors[FACE[face].color])+'</td><td>'+ (target?.[1]===face?'Đã đúng chỗ': '→ '+esc(target?.[1]||'')+' · '+esc(names[target?.[1]]||''))+'</td></tr>';
-      }).join('');
-      const isCFOP=current.id==='cfop-pll-edges';
-      recognitionVisual.innerHTML='<h2>Nhìn gì và cầm thế nào</h2>'+(isCFOP?'<p>Nếu bốn góc chưa khớp ô tâm ở các mặt bên, xoay tầng trên (U) cho khớp trước.</p>':'')+'<p>'+emphasizeCubeDirections(c.setup,esc)+'</p><p>Hình dưới cho thấy mỗi viên cạnh cần đi đâu. Ô lớn là màu viên cạnh, ô nhỏ là màu ô tâm của mặt đó. Mũi tên chỉ tới mặt có ô tâm cùng màu với viên cạnh.</p><div class="edge-map">'+svg+'</svg></div><table class="edge-decision-table"><thead><tr><th>Mặt</th><th>Màu viên cạnh</th><th>Màu ô tâm</th><th>Cần đi đâu</th></tr></thead><tbody>'+rows+'</tbody></table><p>Màu trong hình chỉ là ví dụ. Mặt trước (F) của bạn không cần là xanh lá, chỉ cần so với ô tâm trên khối của bạn.</p>';
-    }else{
-      recognitionVisual.innerHTML='<h2>Nhìn gì và cầm thế nào</h2><p>'+emphasizeCubeDirections(c.setup||current.recognition||'',esc)+'</p>'+'<figure><svg viewBox="0 0 340 280" role="img" aria-label="Trạng thái mẫu trước khi xoay">'+cubeMarkup(focusCube(c.start,0),.64,.48)+'</svg><figcaption>So khối của bạn với hình này. Bỏ qua các ô xám.</figcaption></figure>';
-    }
-  }
-
+  // Lessons that write their whole article in lessonDescription.
+  const ownArticle=()=>current.id!=='intro';
   function refreshSharedArticle(){
     if(!reader) return;
-    const isOLL=method.id==='cfop'&&['yellow-cross','cfop-oll'].includes(current.id);
-    lessonArticle.hidden=isOLL;
-    const isFoundation=current.id==='intro';
+        const isFoundation=current.id==='intro';
     $('guide').hidden=isFoundation;
     $('lessonDescription').hidden=isFoundation;
     $('legend').hidden=isFoundation;
-    if(isOLL) return;
-    renderPLLRecognition();
     renderFoundation();
-    renderRecognitionVisual();
     articleHeader.replaceChildren(el('small',null,esc(method.shortName+' · '+(current.stage||'Bài học'))),el('h1',null,esc(current.title)));
-    if(current.overview||current.desc)articleHeader.append(el('p',null,esc(current.overview||current.desc)));
+    const intro=current.desc||current.goal?.[0];
+    if(intro)articleHeader.append(el('p',null,esc(intro)));
     examples.replaceChildren();
-    examples.hidden=isFoundation||current.id==='f2l'||!activeCase.moves.length;
-    if(!examples.hidden){
-      const before=activeCase.start;
-      const after=apply(before,activeCase.moves);
-      const renderCube=(state,label,n)=>{
-        if(method.id==='cfop'&&['cfop-pll-corners','cfop-pll-edges'].includes(current.id))return '<figure>'+pllDiagram(state,current.id==='cfop-pll-corners')+'<figcaption>'+esc(label)+'</figcaption></figure>';
-        const colors=activeCase.displayColors;
-        const shown=colors?state.map(tile=>({...tile,c:colors[tile.c]||tile.c})):focusCube(state,n);
-        return '<figure><svg viewBox="0 0 340 280" role="img" aria-label="'+esc(label)+'">'+cubeMarkup(shown,.64,.48)+'</svg><figcaption>'+esc(label)+'</figcaption></figure>';
-      };
-      if(method.id==='cfop'&&['cfop-pll-corners','cfop-pll-edges'].includes(current.id)){
-        const cornersOnly=current.id==='cfop-pll-corners';
-        let state=before;
-        const chunks=formulaChunks(activeCase.moves.join(' '));
-        const flow=chunks.map((ch,i)=>{
-          const prev=state;state=apply(state,ch.moves);
-          return '<div class="oll-flow-step"><figure>'+pllDiagram(prev,cornersOnly)+'<figcaption>'+(i===0?'Trước':'Sau cụm '+i)+'</figcaption></figure><div class="oll-transition"><strong>'+esc(ch.label)+'</strong><code>'+esc(ch.moves.join(' '))+'</code><span aria-hidden="true">→</span></div><figure>'+pllDiagram(state,cornersOnly)+'<figcaption>'+(i===chunks.length-1?'Kết quả':'Sau cụm '+(i+1))+'</figcaption></figure></div>';
-        }).join('');
-        examples.innerHTML='<h2>Ví dụ đang chọn: '+esc(activeCase.label)+'</h2><p>Hình nhìn từ trên xuống, phía dưới hình là mặt trước (F). Nhìn các ô màu ở mặt bên đổi chỗ sau mỗi cụm. Bỏ qua các ô mờ.</p><div class="oll-flow-steps">'+flow+'</div><div class="reader-formula">'+formulaPatternHTML(activeCase.moves.join(' '),esc)+'</div>';
-      }else examples.innerHTML='<h2>Ví dụ đang chọn: '+esc(activeCase.label)+'</h2><p>Khối trước và sau khi làm hết các nước bên dưới.</p><div class="example-flow">'+renderCube(before,'Trước',0)+'<span aria-hidden="true">→</span>'+renderCube(after,'Sau',activeCase.moves.length)+'</div><div class="example-formula"><code>'+formulaPatternHTML(activeCase.moves.join(' '),esc)+'</code></div>';
-    }
+    examples.hidden=true;
     articleToc.replaceChildren();
-    const sections=[...(current.id==='f2l'?$('lessonDescription').querySelectorAll('section'):[]),...(!foundationContent.hidden?foundationContent.children:[]),!pllRecognition.hidden?pllRecognition:null,!recognitionVisual.hidden?recognitionVisual:null,!examples.hidden?examples:null,...($('guide').hidden?[]:$('guide').children)].filter(Boolean);
+    const sections=[...(ownArticle()?$('lessonDescription').querySelectorAll('section'):[]),...(!foundationContent.hidden?foundationContent.children:[]),!examples.hidden?examples:null,...($('guide').hidden?[]:$('guide').children)].filter(Boolean);
     sections.forEach((section,i)=>{
       const heading=section.querySelector('h2,h3');
       if(!heading)return;
@@ -738,7 +600,7 @@
   });
   function jumpToCase(){
     if(!reader.open)return;
-    const target=current.id==='f2l'?$('lessonDescription').querySelector('#f2lResult'):ollArticle.hidden?(!pllRecognition.hidden?pllRecognition:!recognitionVisual.hidden?recognitionVisual:!examples.hidden?examples:articleHeader):ollArticle.querySelector('[data-reader-case="'+activeCase.id+'"]');
+    const target=ownArticle()?$('lessonDescription').querySelector('#f2lResult'):(!examples.hidden?examples:articleHeader);
     scrollToReaderAnchor(target||readerCases);
   }
   function chooseReaderCase(i){
@@ -749,7 +611,7 @@
   }
   function renderReaderCases(){
     const count=current.cases.length;
-    const hasFinder=['cfop-oll','f2l'].includes(current.id);
+    const hasFinder=current.id!=='intro';
     readerCases.hidden=casePager.hidden=count<2||hasFinder;
     readerCases.replaceChildren();casePager.replaceChildren();
     if(count<2||hasFinder)return;
@@ -761,7 +623,7 @@
     if(count<=8){
       const cards=el('div','reader-case-cards');
       current.cases.forEach((c,i)=>{
-        const isOLL=method.id==='cfop'&&['yellow-cross','cfop-oll'].includes(current.id);
+        const isOLL=method.id==='cfop'&&current.id==='cfop-oll';
         const isPLL=method.id==='cfop'&&['cfop-pll-corners','cfop-pll-edges'].includes(current.id);
         const diagram=isOLL?ollDiagram(c.start,current.id==='yellow-cross'):isPLL?pllDiagram(c.start,current.id==='cfop-pll-corners'):'<svg viewBox="0 0 340 280" aria-hidden="true">'+cubeMarkup(c.start,.64,.48)+'</svg>';
         const b=el('button','reader-case-card',diagram+'<span>'+esc(c.label)+'</span>');
@@ -815,7 +677,7 @@
   let tocFrame=0;
   window.addEventListener('scroll',()=>{if(!reader.open||tocFrame)return;tocFrame=requestAnimationFrame(()=>{tocFrame=0;updateTocActive()})},{passive:true});
   function renderFloatingToc(){
-    const sections=!ollArticle.hidden?[...ollArticle.querySelectorAll('[data-reader-case]')]:[...(!foundationContent.hidden?foundationContent.children:[]),!pllRecognition.hidden?pllRecognition:null,!recognitionVisual.hidden?recognitionVisual:null,!examples.hidden?examples:null,...($('guide').hidden?[]:$('guide').children)].filter(Boolean);
+    const sections=ownArticle()?[...$('lessonDescription').querySelectorAll('section')]:[...(!foundationContent.hidden?foundationContent.children:[]),!examples.hidden?examples:null,...($('guide').hidden?[]:$('guide').children)].filter(Boolean);
     tocToggle.replaceChildren();tocPanel.replaceChildren(el('strong',null,'Mục lục'));tocEntries=[];
     sections.forEach(section=>{
       const heading=section.querySelector('h2,h3');
@@ -832,13 +694,11 @@
   function refreshReader() {
     if (!readerCrumb || !readerPager || !method) return;
     buildCrumb(readerCrumb, true);
-    syncOLLArticle();
     refreshSharedArticle();
     renderReaderCases();
     reader.querySelectorAll('.reader-practice-action').forEach(n=>n.remove());
     const practiceAction=(i)=>{const b=el('button','reader-practice-action','Thực hành trường hợp này →');b.type='button';b.onclick=()=>{if(caseIndex!==i)openCase(i);reader.close();setReadingLayout(false);window.scrollTo({top:0,behavior:'instant'})};return b};
-    if(!ollArticle.hidden)ollArticle.querySelectorAll('[data-reader-case]').forEach((section,i)=>section.append(practiceAction(i)));
-    else if(current.id==='intro')foundationContent.querySelector('#foundation-movement')?.append(practiceAction(caseIndex));
+    if(current.id==='intro')foundationContent.querySelector('#foundation-movement')?.append(practiceAction(caseIndex));
     else if(!examples.hidden)examples.append(practiceAction(caseIndex));
     const mi = methods.indexOf(method);
     const before = el('button'), after = el('button');

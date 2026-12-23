@@ -1,5 +1,15 @@
 # Rubik Interactive
 
+## v1.27.0 — Viết lại toàn bộ bài theo một khuôn
+
+- Mọi bước dùng chung một khuôn: Chuẩn bị, một câu hỏi có hình để chọn tình huống, Làm như sau, Xong chưa.
+- Mỗi tình huống nói đủ: tìm mặt hay viên nào, đưa về đâu, so ô nào với ô nào, kết quả nghĩa là gì. Bước 6 CFOP không còn "một cạnh đúng, mặt trước cần sang phải".
+- F2L viết lại theo động tác tay, mỗi nước một hình.
+- Bước 7: cách phát hiện góc bị vặn lệch chuyển lên trước công thức, vì làm xong thì không nhận ra được nữa.
+- Mọi nhánh "chưa có", "không tìm thấy", "làm xong vẫn sai" đều chỉ rõ làm gì tiếp.
+- Bỏ phần giải thích trùng lặp ở trang Hiểu khối Rubik, OLL và PLL.
+- Quy tắc viết nội dung nằm ở đầu phần nội dung trong AGENTS.md. `tests/wording.cjs` kiểm tra thêm khuôn bài và tên tình huống.
+
 ## v1.26.0 — Viết lại bài F2L
 
 - Đủ 24 tình huống khi viên góc và viên cạnh cùng ở tầng trên. Trước đây chỉ có 12, thiếu cả trường hợp hai viên đã thành cặp.

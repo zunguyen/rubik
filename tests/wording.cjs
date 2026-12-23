@@ -12,6 +12,10 @@ const BANNED=[
  [/(?<!ô |viên |trung )(?<!\p{L})tâm(?!\p{L})/iu,'"tâm" → "ô tâm"'],
  [/[Cc]ăn (?:U|tầng|màu|cho)/,'"căn" → "xoay tầng trên (U) đến khi…"'],
  [/khe đích|hướng cầm|động tác/i,'use "khe", "cách cầm", "nước"'],
+ [/cạnh (?:đúng|lệch|sai)\b(?! chỗ)|cần sang (?:phải|trái)|cơ bản \d+(?! bước)/i,'name what is visible, not a verdict or a number'],
+ [/(?<![\p{L}])khe(?![\p{L}])/iu,'use "chỗ trống"'],
+ [/(?<![\p{L}])lượt(?![\p{L}])/iu,'use "lần" or "nước"'],
+ [/khớp hình|trùng ô tâm/i,'say which tile and which face'],
  [/\bcube\b/i,'"cube" → "khối"'],
  [/(?:trước|sau|trên|dưới)[–-](?:trước|phải|trái)/i,'"trước–phải" → "góc trước phải"']
 ];
@@ -52,5 +56,21 @@ const bad=new Function(source+`
  }
  return out;`)();
 failures.push(...bad);
+// Every step keeps the page shape.
+failures.push(...new Function(source+`
+ const out=[];
+ for(const m of METHODS)for(const st of m.steps){
+  if(st.id==='intro')continue;
+  const where=m.id+' '+st.id;
+  if(!st.desc&&!st.goal?.[0])out.push(where+': opening sentence missing');
+  if(!['f2l','cfop-pll-edges','white-cross','finish'].includes(st.id)&&!st.prep?.length)out.push(where+': "Chuẩn bị" missing');
+  if(st.cases.length>1&&!['f2l','cfop-pll-edges'].includes(st.id)&&!/[?]$/.test(st.ask||''))out.push(where+': question missing');
+  for(const c of st.cases){
+   if(!c.setup)out.push(where+' '+c.id+': start not described');
+   if(c.moves.length&&(!c.steps.length||!c.result||!c.tip))out.push(where+' '+c.id+': steps, result or "if it went wrong" missing');
+   if(c.label.split(' ').length<3)out.push(where+' '+c.id+': name "'+c.label+'" does not stand alone');
+  }
+ }
+ return out;`)());
 console.log({wordingChecked:checked,failures:failures.length});
 if(failures.length){console.log(failures.join('\n'));process.exitCode=1;}

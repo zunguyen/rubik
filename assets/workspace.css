@@ -479,13 +479,6 @@
 }
 .cfop-tile:nth-child(4):last-child { grid-column: 2; }
 
-.finish-troubleshoot {
-  margin-block-start: 1rem;
-  padding-block-start: .875rem;
-  border-block-start: 1px solid var(--line, #dedbd4);
-}
-.finish-troubleshoot h4 { margin: 0; font-size: 1rem; }
-.finish-troubleshoot p { margin: .5rem 0 0; }
 
 .practice-board .case-tabs[data-step="white-cross"],
 .practice-board .case-tabs[data-step="f2l"] { flex-wrap: wrap; }

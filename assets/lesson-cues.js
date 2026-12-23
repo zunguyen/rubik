@@ -15,7 +15,7 @@ const LESSON_CUES = {
   adjacent: 'Cầm |mặt vàng ở trên|. Xoay cả khối để 2 mặt đã khớp nằm ở |mặt phải (R) và mặt sau (B)|.',
   opposite: 'Cầm |mặt vàng ở trên|. Xoay cả khối để 2 mặt đã khớp nằm ở |mặt trước (F) và mặt sau (B)|.',
   one: 'Góc ✓ là góc có |đủ 3 màu của 3 ô tâm quanh nó|. |Xoay cả khối| để góc đó nằm ở |góc trên, gần bạn, bên tay phải|.',
-  none: 'So |3 màu của mỗi góc với 3 ô tâm quanh nó|. Chưa góc nào đúng thì làm một lượt, rồi tìm góc ✓.',
+  none: 'So |3 màu của mỗi góc với 3 ô tâm quanh nó|. Chưa góc nào đúng thì làm công thức một lần, rồi tìm góc ✓.',
   finish: 'Xoay viên ở |góc trên, gần bạn, bên tay phải| đến khi ô vàng lên mặt trên (U). Muốn đổi sang viên khác, |chỉ xoay tầng trên (U)|.'
 };
 
@@ -23,9 +23,9 @@ const LESSON_CUES = {
 // Goals describe the real cube. Case results describe only the example on screen.
 const LESSON_GOALS = {
   intro: ['Biết đâu là ô tâm, viên cạnh và viên góc.', 'Ô tâm nằm chính giữa mặt. Viên cạnh có 2 màu, viên góc có 3 màu.'],
-  'white-cross': ['Đưa 4 viên cạnh trắng xuống dưới để tạo dấu cộng trắng.', 'Có dấu cộng trắng ở mặt dưới (D). Màu ở mặt bên của cả 4 viên đều trùng ô tâm ngay trên chúng.'],
+  'white-cross': ['Đưa 4 viên cạnh trắng xuống dưới để tạo dấu cộng trắng.', 'Có dấu cộng trắng ở mặt dưới (D). Ở cả 4 mặt bên, ô ngay dưới ô tâm cùng màu với ô tâm đó.'],
   'white-corners': ['Lắp 4 viên góc trắng vào 4 góc của mặt trắng.', 'Mặt trắng kín. Hàng dưới cùng của mỗi mặt bên cùng màu với ô tâm.'],
-  middle: ['Lắp 4 viên cạnh không có màu vàng vào 4 khe ở tầng giữa.', 'Hai hàng dưới của mỗi mặt bên cùng màu với ô tâm.'],
+  middle: ['Lắp 4 viên cạnh không có màu vàng vào tầng giữa.', 'Hai hàng dưới của mỗi mặt bên cùng màu với ô tâm.'],
   'yellow-cross': ['Tạo dấu cộng vàng ở mặt trên (U).', 'Bốn ô sát ô tâm vàng đều là màu vàng. Bốn ô góc để bước sau.'],
   'yellow-edges': ['Đổi chỗ các viên cạnh vàng cho khớp màu các mặt bên.', 'Ở cả 4 mặt bên, ô giữa hàng trên cùng màu với ô tâm ngay dưới nó.'],
   'yellow-corners': ['Đưa 4 viên góc vàng về đúng chỗ. Bước 7 mới đưa ô vàng lên mặt trên (U).', 'Mỗi viên góc có đủ 3 màu của 3 ô tâm quanh nó. Ô vàng có thể còn nằm ở mặt bên.'],
@@ -49,7 +49,7 @@ function lessonCueHTML(caseId, escapeHTML) {
 }
 
 function emphasizeCubeDirections(text, escapeHTML) {
-  const directions = /(xoay cả khối|(?:chỉ )?xoay tầng trên(?: \(U\))?|mặt vàng ở trên|mặt trắng ở dưới|(?:góc|khe) (?:trước|sau) (?:phải|trái)|ô tâm (?:trước|phải|trái|phía sau|bên (?:phải|trái))|(?:mặt|tầng) (?:trước|sau|phải|trái|trên|dưới)(?: \([UDFBLR]\))?)/gi;
+  const directions = /(xoay cả khối|(?:chỉ )?xoay tầng trên(?: \(U\))?|mặt vàng ở trên|mặt trắng ở dưới|góc (?:trước|sau) (?:phải|trái)|ô tâm (?:trước|trái|phía sau|bên (?:phải|trái))|(?<!hai )(?:mặt|tầng) (?:trước|sau|phải|trái|trên|dưới)(?: \([UDFBLR]\))?)/gi;
   return text.split(directions).map((part, i) => i % 2
     ? `<strong>${escapeHTML(part)}</strong>`
     : escapeHTML(part)).join('');

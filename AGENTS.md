@@ -4,26 +4,67 @@
 
 This repository teaches Rubik 3×3 through interactive practice and readable explanations. The goal is understanding and transfer, not memorizing as many algorithms as possible. Apply these instructions to all changes in this repository. Preserve user-approved design decisions; do not redesign unrelated screens during a content or bug fix.
 
-## Wording and picture rules (approved December 23, 2026, enforced)
+## Content rules for every lesson (approved December 23, 2026, enforced)
 
-These are fixed. Do not invent new terms or a new diagram style; reuse these everywhere. `node tests/wording.cjs` fails the build when they are broken. To add a term, update this table and that test together.
+The learner is holding a scrambled cube, knows nothing, and must never have to guess. Read this section before writing or changing any lesson text. Think the instruction through in plain English first, then write it in the Vietnamese a friend would speak. Before shipping, read the rendered page from top to bottom as that learner, for every case.
 
+### 1. One page shape
+`stepGuide()` builds every step (F2L and the last PLL step have their own builder with the same shape). Do not add other sections.
+1. One or two sentences: what this step does.
+2. **Chuẩn bị**: how to hold the cube, what to look at, and when the step is already finished.
+3. **A question** about something visible, with one picture per answer. The answers cover every situation that can occur.
+4. **Làm như sau**: the case name, a picture of the start, where to hold it, the moves.
+5. **Xong chưa?**: a picture of the end, what must be true, and what to do if it is not.
+
+### 2. A situation is described with four facts, in this order
+1. **Which** face or piece to look for, by something visible ("mặt bên đã kín một màu"), never by a verdict ("cạnh đúng", "cạnh lệch").
+2. **Where to put it**: say the place ("đưa mặt đó ra phía sau (B)"). If a finished side is hidden from view, say so.
+3. **What to compare with what**: both tiles named, with the colour in the picture.
+4. **What the answer means**: each possible answer leads to one named case.
+
+Bad: "Một cạnh đúng · mặt trước cần sang phải". Which edge? Correct compared to what? Where is it now?
+Good: "Có 1 mặt bên đã kín một màu. Đưa mặt đó ra phía sau. Nhìn ô lạc màu ở mặt trước: nó cùng màu với mặt phải."
+
+Every "no" needs a way out. If a learner can answer "none", "not yet", or count a number the lesson does not list, the page says what to do next. "If it went wrong" ends with an action, never only with a cause. A check for a twisted corner comes before the formula, because afterwards the cube no longer shows it.
+
+### 3. Case names stand alone
+A name appears in tabs, pickers and quick reference without its page. It must say what the learner sees. When a sentence mentions a case name, put it in “…”. No numbers ("cơ bản 1"), no letters, no algorithm name on its own (add it after the description: "1 mặt có 2 ô cùng màu · T-perm").
+
+### 4. Sentences
+- Say what the hand does, then what the learner sees: "Đẩy cột phải lên. Góc chạy ra sau và dính vào viên cạnh."
+- One action per sentence. No sentence that only repeats the picture or the heading.
+- Every new word is explained where it first appears on that page.
+- "Đúng", "sai", "khớp" always say with what. "Trong hình" marks anything true only for the picture.
+- When a formula makes a mess in the middle, say it is normal and that it repairs itself.
+
+### 5. Words
 | Say | Never say |
 |---|---|
 | ô (one coloured tile), ô tâm | sticker, miếng, tâm alone, ô giữa for the centre |
-| viên góc, viên cạnh, viên tâm | cubie, or "góc/cạnh" where it could mean a place |
-| ô vàng nằm ở mặt trên (U), ở mặt trước (F), ở mặt bên | ngửa, úp, "ô nhìn về phía bạn", "hướng sang phải" |
-| góc vàng ở mặt trên: a corner whose yellow tile is on U | góc ngửa vàng |
-| góc trước phải (gần bạn, bên tay phải) | U–F–R, trước–phải |
-| xoay tầng trên (U) để…, xoay cả khối để… | căn, căn U, xoay cho khớp hình |
-| nước (one turn), lượt (one full formula), khe, cách cầm | động tác, khe đích, hướng cầm |
+| góc or viên góc, viên cạnh, viên tâm | cubie; "cạnh" alone for a piece |
+| ô vàng nằm ở mặt trên (U), ở mặt bên | ngửa, úp, "ô nhìn về phía bạn" |
+| phía trước, bên phải (gần bạn, bên tay phải) | U–F–R, trước–phải |
+| xoay tầng trên (U) để…, xoay cả khối để… | căn, xoay cho khớp hình |
+| nước (one turn), lần (one full formula), cách cầm | động tác, lượt, hướng cầm |
+| chỗ trống (where an F2L pair goes; explain it once on the page) | khe, khe đích |
+| mặt đã kín một màu; ô lạc màu (the one tile that does not match its side) | cạnh đúng, cạnh lệch |
 
-- Write each case as: tìm gì → đưa về đâu → nhìn ô nào ở mặt nào → làm công thức. A tile's place is always the name of the face it is on.
-- Pictures show only what the learner must look at. Colour those tiles, fade everything else, and outline a corner only when it separates two similar cases.
-- Every top view uses `topDiagram()` in assets/cube-core.js; a side tile is drawn as a full tile outside the square. Every 3D sample uses `focusCube()` (lessons) or `f2lDiagram()` (F2L). Do not write another drawing function. The interactive practice cube keeps its real colours.
-- When a step has more than four cases, open with a finder table that asks one question at a time (see `ollFinder`). Similar cases sit side by side, held the same way, so only the deciding tile differs. The finder replaces the case cards for that step.
+Faces carry their letter at the first mention in a paragraph: tầng trên (U), mặt trước (F), mặt phải (R).
 
-- F2L has exactly four basic cases (`F2L_BASICS`). The other 20 are rows in `F2L_REDUCTIONS`: moves that lead to a basic case, then that case. Always keep the empty slot at front right. Step sentences come from `f2lCues()`; never hand-write them. The test checks that all 24 positions exist and match their labels.
+### 6. Pictures
+- Show only what the learner must look at. Colour those tiles, grey or fade the rest. In the last step nearly every side is finished, so keep real colours there.
+- Pictures come from the case state through `stepPicture()`, `focusCube()`, `f2lDiagram()`, `edgeCube()` or `topDiagram()`. Do not write another drawing function.
+- Every mark in a picture (★, ✓, numbers) is explained next to it, or it is removed. A picture seen from the left says so.
+- Turn the picture so both things being compared are visible. When checking the white side, flip the cube.
+- Long sequences get one row per move or per round: picture after it, the moves, one short sentence.
+
+### 7. F2L data
+Four easy cases (`F2L_BASICS`) and 20 rows in `F2L_REDUCTIONS` that lead to them. The empty slot is always at front right. Move sentences come from `f2lCues()`; never hand-write them.
+
+### 8. Checks
+After a change to several lessons, have an independent reader go through every rendered page once as a first-time solver and once as an expert who simulates each claim. Fix every place where they had to guess.
+
+Run `node tests/lesson-quality.cjs` and `node tests/wording.cjs`. They fail on banned words, missing parts of the page shape, F2L positions that do not exist, and names that need guessing. A new rule goes into this section and into a test together. Where older sections below disagree with this one, this one wins.
 
 ## Highest priority: help a person solve the cube
 

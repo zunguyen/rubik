@@ -5,17 +5,17 @@ const FORMULA_PATTERNS = {
   },
   "U R U' R' U' F' U F": {
     chunks: [
-      { moves: ["U", "R", "U'", "R'"], label: "Dọn khe" },
+      { moves: ["U", "R", "U'", "R'"], label: "Mở chỗ trống" },
       { moves: ["U'", "F'", "U", "F"], label: "Lắp cạnh", breakBefore: true }
     ],
-    note: "Chia làm 2 cụm. U R U′ R′ mở khe. U′ F′ U F đưa viên cạnh vào."
+    note: "Chia làm 2 cụm. U R U′ R′ mở chỗ trống. U′ F′ U F đưa viên cạnh vào."
   },
   "U' L' U L U F U' F'": {
     chunks: [
-      { moves: ["U'", "L'", "U", "L"], label: "Dọn khe" },
+      { moves: ["U'", "L'", "U", "L"], label: "Mở chỗ trống" },
       { moves: ["U", "F", "U'", "F'"], label: "Lắp cạnh", breakBefore: true }
     ],
-    note: "Giống Đưa sang phải nhưng soi gương: R đổi thành L, F vẫn là F, và nước nào cũng xoay ngược chiều."
+    note: "Giống công thức của trường hợp “Giống mặt phải (R)”, nhưng đổi R thành L và nước nào cũng xoay ngược chiều."
   },
   "F R U R' U' F'": {
     chunks: [
@@ -149,7 +149,7 @@ Object.assign(FORMULA_PATTERNS, {
         "breakBefore": true
       }
     ],
-    "note": "Xoay F, rồi làm 4 cụm, mỗi cụm 4 nước. Sexy Move và Sledgehammer là tên quen thuộc của người chơi Rubik. Modified Sexy và Closing chunk chỉ là tên đặt cho dễ nhớ."
+    "note": "Xoay F, rồi làm 4 cụm: R U′ R′ U′ (Modified Sexy), R U R′ F′ (Closing chunk), R U R′ U′ (Sexy Move), R′ F R F′ (Sledgehammer). Tên cụm chỉ để dễ nhớ."
   }
 });
 

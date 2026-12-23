@@ -14,8 +14,8 @@ function initializeRubikReference({ getContext, openLesson, describeMove, format
         <p class="reference-recognition">${escapeHTML(info.rule)}</p>
         ${examples.map(example => `<div class="reference-f2l-case">
           <button class="reference-lesson" type="button" data-lesson="${index}" data-example="${step.cases.indexOf(example)}">${escapeHTML(example.label)}</button>
-          ${example.leadLength ? `<div><strong>Đưa về cơ bản ${example.basic}</strong> ${formula(example.moves.slice(0, example.leadLength))}</div>` : ''}
-          <div><strong>Lắp</strong> ${formula(example.moves.slice(example.leadLength))}</div>
+          ${example.leadLength ? `<div><strong>Xoay trước</strong> ${formula(example.moves.slice(0, example.leadLength))}</div>` : ''}
+          <div><strong>Ghép và thả</strong> ${formula(example.moves.slice(example.leadLength))}</div>
         </div>`).join('')}
       </section>`;
     }).join('');
