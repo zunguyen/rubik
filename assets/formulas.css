@@ -1,0 +1,36 @@
+/* Page "Công thức cần thuộc". Tokens, header and buttons come from sim.css. */
+.fm-shell { max-width: 640px; }
+.fm-shell main { font-size: 16px; line-height: 1.6; }
+.fm-shell h1 { margin-top: 12px; }
+.fm-shell p { margin: 0; }
+.fm-intro { margin-top: 8px !important; color: var(--muted); }
+.fm-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 12px; }
+.fm-jump a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; font-size: 14px; color: var(--ink); text-decoration: none; }
+.fm-hide { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 10px; min-height: 48px; background: var(--bg); border-bottom: 1px solid var(--line); cursor: pointer; }
+.fm-hide input { width: 20px; height: 20px; margin: 0; accent-color: var(--key); }
+.fm-card { padding: 32px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 48px; }
+.fm-card:last-child { border-bottom: 0; }
+.fm-card header p { font-size: 14px; color: var(--muted); }
+.fm-card h2 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 500; }
+.fm-card h3 { margin: 24px 0 6px; font-size: 16px; line-height: 24px; font-weight: 600; }
+.fm-holds { display: grid; gap: 12px; margin-top: 12px; }
+.fm-holds figure { display: grid; grid-template-columns: 124px 1fr; align-items: center; gap: 14px; margin: 0; }
+.fm-holds svg { display: block; width: 124px; }
+.fm-holds figcaption { font-size: 14px; line-height: 1.5; }
+.fm-formula { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 10px; }
+.fm-chunk { display: grid; gap: 4px; }
+.fm-chunk small { font-size: 14px; color: var(--muted); }
+.fm-chunk > span { display: flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 12px; background: #f1f1f1; }
+.fm-move { min-width: 40px; min-height: 44px; padding: 0 6px; border: 0; border-radius: 9px; background: none; color: var(--ink); font: 500 18px/1 var(--sans); cursor: pointer; }
+.fm-move:focus-visible, .fm-jump a:focus-visible, .fm-hide input:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+.fm-move.now { background: var(--key); color: #fff; }
+.covered .fm-move:not(.done) { color: transparent; background: #dcdcdc; }
+.covered .fm-chunk small, .covered .fm-memory { visibility: hidden; }
+.fm-memory { margin-top: 12px !important; }
+.fm-play { margin-top: 16px; padding: 12px; border: 1px solid var(--line); border-radius: 16px; text-align: center; }
+.fm-play svg { display: block; width: min(230px, 64vw); margin: 0 auto; }
+.fm-count { min-height: 24px; font-size: 14px; color: var(--muted); }
+.fm-play > div { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; margin-top: 8px; }
+.fm-play .btn { min-height: 48px; justify-content: center; touch-action: manipulation; }
+.fm-try { display: inline-flex; margin-top: 20px; text-decoration: none; }
+.fm-holds svg text { font-size: 16px; }

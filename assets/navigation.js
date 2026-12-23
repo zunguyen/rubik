@@ -60,7 +60,10 @@
   const practiceRow = el('button', 'nav-tool', '<strong>Tự luyện tập</strong><span>Khối 3D: kéo để xoay, xáo trộn, bấm giờ</span>');
   practiceRow.type = 'button';
   practiceRow.addEventListener('click', openPractice);
-  tools.append(practiceRow);
+  const formulasRow = el('button', 'nav-tool', '<strong>Công thức cần thuộc</strong><span>Sune, T-perm, U-perm, Anti-Sune. Che lại để tự nhớ</span>');
+  formulasRow.type = 'button';
+  formulasRow.addEventListener('click', () => { location.href = 'cong-thuc.html'; });
+  tools.append(formulasRow, practiceRow);
   if (reference) {
     reference.className = 'nav-tool';
     reference.replaceChildren(el('strong', null, 'Tra cứu nhanh'), el('span', null, 'Công thức theo bước và ký hiệu xoay'));

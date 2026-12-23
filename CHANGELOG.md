@@ -1,5 +1,11 @@
 # Rubik Interactive
 
+## v1.28.0 — Trang Công thức cần thuộc
+
+- Trang mới cong-thuc.html: Sune, T-perm, U-perm học trước; Anti-Sune, U-perm ngược học sau. Mỗi cái có hình cách cầm, công thức chia cụm và khối xoay từng nước.
+- Bật "Che công thức để tự nhớ": đoán nước tiếp theo rồi bấm Tiếp để xem đúng không.
+- Mở từ Menu, mục Công cụ.
+
 ## v1.27.3 — Mở trang nhanh, không còn hiện bản dự phòng
 
 - Bản chỉ có chữ và hình chuyển sang guide.html. Trang chính từ 2,2 MB còn khoảng 60 KB.
