@@ -4,19 +4,6 @@
 
 This repository teaches Rubik 3×3 through interactive practice and readable explanations. The goal is understanding and transfer, not memorizing as many algorithms as possible. Apply these instructions to all changes in this repository. Preserve user-approved design decisions; do not redesign unrelated screens during a content or bug fix.
 
-## The front page teaches; it is not a playground (December 24, 2026, wins over everything below)
-
-`index.html` + `assets/learn-data.js` + `assets/learn.js` + `assets/learn.css`. It must work for a child holding a scrambled cube.
-
-- One screen is one big picture, one short sentence, one thing to do. If it needs a long explanation, the picture is wrong. Fix the picture.
-- Go bottom to top: white cross, layer 1, layer 2, yellow cross, yellow face, corners, edges. One route only. No choice between methods before someone can solve the cube.
-- Never show a formula before the learner knows which situation they are in. Ask "which picture looks like your cube?" first.
-- A picture that talks about a piece rings that piece in pink and points an arrow at it. Two tiles that are compared are both ringed. Everything that does not matter is grey.
-- Turns are shown with an arrow on the cube and words for the hand ("Phải lên", "Trên qua trái"). Letters stay small.
-- After every sequence, ask what the cube looks like now. "Not yet" always leads somewhere.
-- `tests/learn.cjs` solves 400 scrambled cubes by following the screens literally, and fails on dead ends, unmarked pictures and long text. Keep it passing.
-- `chi-tiet.html` is the older app: F2L, every case, quick reference. It is for people who can already solve.
-
 ## Content rules for every lesson (approved December 23, 2026, enforced)
 
 The learner is holding a scrambled cube, knows nothing, and must never have to guess. Read this section before writing or changing any lesson text. Think the instruction through in plain English first, then write it in the Vietnamese a friend would speak. Before shipping, read the rendered page from top to bottom as that learner, for every case.
@@ -164,8 +151,8 @@ Keep the shared Thuật ngữ Rubik glossary under Nền tảng. Extend the exis
 
 Inspect current files and actual call sites before editing. Existing important locations:
 - cong-thuc.html, assets/formulas.js, assets/formulas.css: the formulas to memorise on one page, with a cover mode. Moves and start states are read from the lesson cases by id; never type a formula there.
-- guide.html: picture and text copy for browsers without JavaScript. Keep its lesson text in step with lesson-data.js. Never put it back inside a page people open first: it is about 2 MB and showed up on phones while the page loaded.
-- chi-tiet.html: the older application, state, lesson rendering, playback, practice navigation.
+- guide.html: picture and text copy for browsers without JavaScript. Keep its lesson text in step with lesson-data.js. Never put it back inside index.html: it is about 2 MB and showed up on phones while the page loaded.
+- index.html: main application, state, lesson rendering, playback, practice navigation.
 - assets/navigation.js: global menu, breadcrumbs, full-screen readers, shared article presentation and current OLL/PLL lesson enhancements.
 - assets/cfop-lessons.js: CFOP lesson data and cases.
 - assets/cube-core.js: canonical cube model, moves, sticker lookup and SVG rendering.

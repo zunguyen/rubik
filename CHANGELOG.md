@@ -1,14 +1,5 @@
 # Rubik Interactive
 
-## v2.0.0 — Trang đầu dạy từng bước bằng hình
-
-- Trang đầu mới: đi từ dưới lên qua 7 chặng. Mỗi màn hình một hình to, một câu ngắn, một việc.
-- Viên cần lấy được khoanh và có mũi tên chỉ vào. Hai ô cần so màu được khoanh cả hai. Phần không cần nhìn tô xám.
-- Nước xoay có mũi tên trên khối và chữ dễ hiểu ("Phải lên", "Trên qua trái"), hình tự lặp lại cho tới khi làm xong.
-- Sau mỗi lần xoay, trang hỏi khối đang giống hình nào rồi dẫn đi tiếp.
-- `tests/learn.cjs` làm theo đúng từng màn hình để giải 400 khối xáo ngẫu nhiên.
-- Bản cũ, có F2L và bài chi tiết, chuyển sang chi-tiet.html.
-
 ## v1.28.3
 
 - Bỏ chữ "Công thức" ở đầu trang vì menu đã có mục này.

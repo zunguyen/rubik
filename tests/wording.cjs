@@ -32,13 +32,13 @@ function scan(file,text){
   }
  });
 }
-for(const f of ['lesson-data','cfop-lessons','cfop-ui','lesson-cues','formula-patterns','reference','navigation','sim3d','formulas','learn','learn-data'].map(n=>`assets/${n}.js`))scan(f,read(f));
-const html=read('chi-tiet.html'),guide=read('guide.html');
-// The page must stay light: the picture-only copy lives in guide.html, never inside the pages people open first.
-if(html.length>150000)failures.push('chi-tiet.html is '+html.length+' characters; keep embedded pictures out of it');
+for(const f of ['lesson-data','cfop-lessons','cfop-ui','lesson-cues','formula-patterns','reference','navigation','sim3d','formulas'].map(n=>`assets/${n}.js`))scan(f,read(f));
+const html=read('index.html'),guide=read('guide.html');
+// The page must stay light: the picture-only copy lives in guide.html, never inside index.html.
+if(html.length>150000)failures.push('index.html is '+html.length+' characters; keep embedded pictures out of it');
 const start=guide.indexOf('id="staticGuide"'),end=guide.indexOf('</main>',start);
 scan('guide.html',guide.slice(start,end).replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/data:[^"]*/g,''));
-scan('index.html',read('index.html'));scan('chi-tiet.html',html.slice(html.indexOf('<body>')));scan('practice.html',read('practice.html'));scan('cong-thuc.html',read('cong-thuc.html'));
+scan('index.html',html.slice(html.indexOf('<body>')));scan('practice.html',read('practice.html'));scan('cong-thuc.html',read('cong-thuc.html'));
 
 // One diagram function only.
 const nav=read('assets/navigation.js');
