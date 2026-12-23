@@ -1,5 +1,12 @@
 # Rubik Interactive
 
+## v1.25.0 — Một bộ từ, một kiểu hình
+
+- OLL mở đầu bằng bảng "Bạn đang ở tình huống nào?": đếm góc vàng ở mặt trên, rồi nhìn đúng một chỗ. Bấm hình để tới công thức.
+- Gọi vị trí ô màu theo mặt nó đang nằm (mặt trên, mặt trước, mặt phải). Bỏ "ngửa", "úp", "nhìn về phía".
+- Hình chỉ tô màu phần cần nhìn, phần còn lại làm mờ. Mọi hình nhìn từ trên xuống dùng chung một hàm vẽ.
+- Quy định từ ngữ và hình nằm trong AGENTS.md, có `tests/wording.cjs` tự kiểm tra mỗi lần push.
+
 ## v1.24.4 — Khối không còn chồng hình cũ
 
 - Bỏ bộ lọc đổ bóng trên khối SVG vì trình duyệt có thể để sót khung hình trước khi kéo xoay. Bóng giờ là nền tĩnh.

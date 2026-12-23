@@ -4,6 +4,25 @@
 
 This repository teaches Rubik 3×3 through interactive practice and readable explanations. The goal is understanding and transfer, not memorizing as many algorithms as possible. Apply these instructions to all changes in this repository. Preserve user-approved design decisions; do not redesign unrelated screens during a content or bug fix.
 
+## Wording and picture rules (approved December 23, 2026, enforced)
+
+These are fixed. Do not invent new terms or a new diagram style; reuse these everywhere. `node tests/wording.cjs` fails the build when they are broken. To add a term, update this table and that test together.
+
+| Say | Never say |
+|---|---|
+| ô (one coloured tile), ô tâm | sticker, miếng, tâm alone, ô giữa for the centre |
+| viên góc, viên cạnh, viên tâm | cubie, or "góc/cạnh" where it could mean a place |
+| ô vàng nằm ở mặt trên (U), ở mặt trước (F), ở mặt bên | ngửa, úp, "ô nhìn về phía bạn", "hướng sang phải" |
+| góc vàng ở mặt trên: a corner whose yellow tile is on U | góc ngửa vàng |
+| góc trước phải (gần bạn, bên tay phải) | U–F–R, trước–phải |
+| xoay tầng trên (U) để…, xoay cả khối để… | căn, căn U, xoay cho khớp hình |
+| nước (one turn), lượt (one full formula), khe, cách cầm | động tác, khe đích, hướng cầm |
+
+- Write each case as: tìm gì → đưa về đâu → nhìn ô nào ở mặt nào → làm công thức. A tile's place is always the name of the face it is on.
+- Pictures show only what the learner must look at. Colour those tiles, fade everything else, and outline a corner only when it separates two similar cases.
+- Every top view uses `topDiagram()` in assets/cube-core.js; a side tile is drawn as a full tile outside the square. Every 3D sample uses `focusCube()` (lessons) or `f2lDiagram()` (F2L). Do not write another drawing function. The interactive practice cube keeps its real colours.
+- When a step has more than four cases, open with a finder table that asks one question at a time (see `ollFinder`). Similar cases sit side by side, held the same way, so only the deciding tile differs. The finder replaces the case cards for that step.
+
 ## Highest priority: help a person solve the cube
 
 The website is for people learning and playing with a physical Rubik, including beginners. Practical usefulness, friendly language and findability take precedence over demonstrating expertise, formal terminology, visual polish or rigid lesson templates.
@@ -150,4 +169,4 @@ User approved the supplied stacked Practice mockup and shared Read Mode on Decem
 
 ## Lesson QA gate
 - Authored lesson data lives in `assets/lesson-data.js` and `assets/cfop-lessons.js`. Practice reads the same cases; no copied formula or setup data.
-- Run `node tests/lesson-quality.cjs` before shipping. Test stage-specific goals and intermediate pairing, not just inverse-generated solutions. Random selection preserves documented orientation. Browser, animation and physical-cube checks remain mandatory manual acceptance.
+- Run `node tests/lesson-quality.cjs` and `node tests/wording.cjs` before shipping. Test stage-specific goals and intermediate pairing, not just inverse-generated solutions. Random selection preserves documented orientation. Browser, animation and physical-cube checks remain mandatory manual acceptance.

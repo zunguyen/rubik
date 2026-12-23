@@ -8,11 +8,12 @@ function createCfopMethod(beginnerSteps) {
   const antisune = "R U2 R' U' R U' R'";
   const cycleRight = "R U' R U R U R U' R' U' R2";
   const cycleLeft = inverse(cycleRight).join(' ');
-  const yellow = (id, label, setup, formula) => example(id, label, setup, [
-    'Cầm mặt vàng ở trên. Nhìn từ trên xuống, đếm số ô góc có màu vàng. Không đếm ô tâm và 4 ô của dấu cộng.',
-    'Xoay tầng trên (U) để đưa các ô vàng về đúng chỗ vừa nói. Rồi giữ nguyên cách cầm, làm đủ công thức một lượt.'
+  // spot: how to turn the start state into the recognition view, and which corners to outline there.
+  const yellow = (id, label, setup, formula, spot) => ({ ...example(id, label, setup, [
+    'Đếm số góc vàng ở mặt trên (U): 0, 1 hay 2. Không tính dấu cộng.',
+    'Xoay tầng trên cho giống hình, giữ nguyên cách cầm, rồi làm đủ công thức một lượt.'
   ], formula, 'Mặt trên (U) đã vàng kín. Các mặt bên có thể còn lệch màu, bước 5 sẽ sửa.',
-  'Nếu mặt trên (U) đã vàng kín từ đầu, sang luôn bước 5.');
+  'Nếu mặt trên (U) đã vàng kín từ đầu, sang luôn bước 5.'), spot });
   const cornerSwap = (id, label, setup, formula, actions) => example(id, label, setup, [
     ...actions,
     'Làm đủ công thức một lượt.',
@@ -46,21 +47,21 @@ function createCfopMethod(beginnerSteps) {
         ]
       },
       lesson('f2l', 'F2L · Ghép góc và cạnh', 'F2L · Ghép góc và cạnh',
-        'Tìm viên góc có màu trắng, rồi tìm viên cạnh có cùng 2 màu còn lại. Xem ô trắng nhìn về đâu, rồi so 2 ô ngửa lên.',
+        'Tìm viên góc có màu trắng, rồi tìm viên cạnh có cùng 2 màu còn lại. Xem ô trắng nằm ở mặt nào, rồi so 2 ô ở mặt trên (U).',
         'Ghép viên góc trắng với viên cạnh có cùng 2 màu còn lại, rồi đưa cả cặp vào khe giữa 2 ô tâm cùng màu.',
         'Hai hàng dưới của mỗi mặt bên cùng màu với ô tâm. Mặt trắng kín.', createF2LCases()),
       beginner('yellow-cross'),
       lesson('cfop-oll', 'Làm kín mặt vàng', 'Làm kín mặt vàng · 2-Look OLL',
-        'Đã có dấu cộng vàng. Đếm số ô góc vàng ở mặt trên (U), rồi xem các ô vàng còn lại nhìn về đâu.',
+        'Đã có dấu cộng vàng. Đếm số góc vàng ở mặt trên (U), rồi xem ô vàng của các góc còn lại nằm ở mặt bên nào.',
         'Xoay bốn viên góc để cả mặt trên (U) thành màu vàng.',
         'Cả 9 ô ở mặt trên (U) đều vàng. Các mặt bên có thể vẫn lệch màu.', [
-          yellow('sune', '1 góc vàng · Sune', 'Tìm ô góc vàng duy nhất ở mặt trên (U). Xoay tầng trên để đưa nó về góc trước trái (gần bạn, bên tay trái). Rồi nhìn góc trước phải: ô vàng nhìn về phía bạn thì làm công thức này, ô vàng nhìn sang phải thì chọn Anti-Sune.', sune),
-          yellow('antisune', '1 góc vàng · Anti-Sune', 'Tìm ô góc vàng duy nhất ở mặt trên (U). Xoay tầng trên để đưa nó về góc sau phải (xa bạn, bên tay phải). Rồi nhìn góc trước phải: ô vàng nhìn sang phải thì làm công thức này, ô vàng nhìn về phía bạn thì chọn Sune.', antisune),
-          yellow('oll-h', '0 góc vàng · hai cặp đối diện', 'Mặt trên (U) không có ô góc vàng nào. Tìm 2 mặt bên đối diện nhau, mỗi mặt có 2 ô vàng ở hai đầu hàng trên. Xoay tầng trên để đưa 2 cặp ô vàng đó về mặt trước (F) và mặt sau (B), rồi làm công thức.', "F R U R' U' R U R' U' R U R' U' F'"),
-          yellow('oll-pi', '0 góc vàng · một cặp bên', 'Mặt trên (U) không có ô góc vàng nào. Tìm mặt bên duy nhất có 2 ô vàng ở hai đầu hàng trên. Xoay tầng trên để đưa cặp ô vàng đó về mặt trái (L), rồi làm công thức. Nếu có tới 2 mặt như vậy, chọn hai cặp đối diện.', sune + " U' " + sune),
-          yellow('oll-u', '2 góc vàng · hai ô vàng nhìn về bạn', 'Tìm 2 ô góc vàng nằm cạnh nhau ở mặt trên (U). Xoay tầng trên để đưa chúng ra phía sau. Rồi nhìn 2 góc gần bạn: cả 2 ô vàng đều nhìn về phía bạn thì làm công thức này. Một ô nhìn sang trái, một ô nhìn sang phải thì chọn hai ô vàng nhìn ra hai phía.', sune + ' U ' + antisune),
-          yellow('oll-diagonal', '2 góc vàng · nằm chéo nhau', 'Tìm 2 ô góc vàng nằm chéo nhau ở mặt trên (U). Xoay tầng trên để đưa chúng về góc trước phải và góc sau trái. Rồi nhìn góc trước trái: ô vàng nhìn về phía bạn thì làm công thức. Ô vàng nhìn sang trái thì xoay U2 trước, rồi mới làm.', sune + ' U2 ' + antisune),
-          yellow('oll-t', '2 góc vàng · hai ô vàng nhìn ra hai phía', 'Tìm 2 ô góc vàng nằm cạnh nhau ở mặt trên (U). Xoay tầng trên để đưa chúng sang bên phải. Rồi nhìn 2 góc bên trái: một ô vàng nhìn về phía bạn, một ô nhìn ra sau thì làm công thức này. Cả 2 ô cùng nhìn sang trái thì chọn hai ô vàng nhìn về bạn.', sune + " U' " + antisune)
+          yellow('oll-h', '0 góc vàng · 2 mặt bên có cặp vàng', 'Mặt trên (U) không có góc vàng nào. Có 2 mặt bên đối diện nhau, mỗi mặt có 2 góc vàng. Xoay tầng trên để đưa 2 cặp góc vàng đó về mặt trước (F) và mặt sau (B), rồi làm công thức.', "F R U R' U' R U R' U' R U R' U' F'", { turn: '', look: [] }),
+          yellow('oll-pi', '0 góc vàng · 1 mặt bên có cặp vàng', 'Mặt trên (U) không có góc vàng nào. Chỉ 1 mặt bên có 2 góc vàng. Xoay tầng trên để đưa cặp góc vàng đó về mặt trái (L), rồi làm công thức.', sune + " U' " + sune, { turn: '', look: [] }),
+          yellow('sune', '1 góc vàng · Sune', 'Mặt trên (U) có 1 góc vàng. Xoay tầng trên để đưa nó về góc trước trái (gần bạn, bên tay trái). Nhìn góc trước phải: ô vàng nằm ở mặt trước (F) thì làm công thức này. Nằm ở mặt phải (R) thì chọn Anti-Sune.', sune, { turn: '', look: [[1, 1, 1]] }),
+          yellow('antisune', '1 góc vàng · Anti-Sune', 'Mặt trên (U) có 1 góc vàng. Xoay tầng trên để đưa nó về góc trước trái (gần bạn, bên tay trái). Nhìn góc trước phải: ô vàng nằm ở mặt phải (R) là đúng tình huống này. Xoay U2 cho giống hình dưới, rồi làm công thức.', antisune, { turn: 'U2', look: [[1, 1, 1]] }),
+          yellow('oll-diagonal', '2 góc vàng · nằm chéo nhau', 'Mặt trên (U) có 2 góc vàng nằm chéo nhau. Xoay tầng trên để đưa chúng về góc trước phải và góc sau trái. Nhìn góc trước trái: ô vàng nằm ở mặt trước (F) thì làm công thức. Nằm ở mặt trái (L) thì xoay U2 trước, rồi mới làm.', sune + ' U2 ' + antisune, { turn: '', look: [] }),
+          yellow('oll-u', '2 góc vàng · cạnh nhau, còn lại ở mặt trước', 'Mặt trên (U) có 2 góc vàng nằm cạnh nhau. Xoay tầng trên để đưa chúng ra phía sau. Nhìn 2 góc gần bạn: cả 2 ô vàng nằm ở mặt trước (F) thì làm công thức này.', sune + ' U ' + antisune, { turn: '', look: [[1, 1, 1], [-1, 1, 1]] }),
+          yellow('oll-t', '2 góc vàng · cạnh nhau, còn lại ở hai bên', 'Mặt trên (U) có 2 góc vàng nằm cạnh nhau. Xoay tầng trên để đưa chúng ra phía sau. Nhìn 2 góc gần bạn: 1 ô vàng nằm ở mặt trái (L), 1 ô nằm ở mặt phải (R) là đúng tình huống này. Xoay U cho giống hình dưới, rồi làm công thức.', sune + " U' " + antisune, { turn: "U'", look: [[1, 1, 1], [-1, 1, 1]] })
         ]),
       lesson('cfop-pll-corners', 'Xếp bốn góc tầng trên', 'Xếp bốn góc về đúng mặt bên · PLL',
         'Mặt vàng đã kín. Ở mỗi mặt bên, so 2 ô ở hai đầu hàng trên xem có cùng màu không. Cặp cùng màu gọi là Headlights (đèn pha).',
@@ -90,28 +91,28 @@ function createCfopMethod(beginnerSteps) {
 }
 
 const F2L_FACING = {
-  right: 'Sang phải',
-  front: 'Ra trước',
-  up: 'Ngửa lên',
+  right: 'Ở mặt phải',
+  front: 'Ở mặt trước',
+  up: 'Ở mặt trên',
   other: 'Thế khác'
 };
 
 const F2L_PATTERNS = {
   different: {
-    title: 'Hai ô ngửa lên khác màu',
-    rule: 'Nhìn ô ngửa lên của viên cạnh. Viên góc cũng có màu đó, nằm ở mặt bên. Đưa ô đó lên sát viên cạnh là ghép xong.'
+    title: 'Hai ô ở mặt trên khác màu',
+    rule: 'Nhìn ô ở mặt trên (U) của viên cạnh. Viên góc cũng có màu đó, nằm ở mặt bên. Đưa ô đó lên sát viên cạnh là ghép xong.'
   },
   same: {
-    title: 'Hai ô ngửa lên cùng màu',
+    title: 'Hai ô ở mặt trên cùng màu',
     rule: 'Đưa viên góc xuống dưới để giấu tạm. Dời viên cạnh tới sát chỗ viên góc sẽ trở lên, rồi đưa viên góc lên lại.'
   },
   up: {
-    title: 'Ô trắng ngửa lên',
+    title: 'Ô trắng ở mặt trên',
     rule: 'Nhìn màu ở mặt bên của viên cạnh, đưa nó tới ngay trên ô tâm cùng màu. Giấu viên cạnh xuống dưới, rồi đưa viên góc tới ngay trên nó.'
   },
   prepare: {
     title: 'Viên bị kẹt hoặc dính sai',
-    rule: 'Đưa hai viên lên tầng trên (U) và tách chúng ra. Rồi xem lại ô trắng và so 2 ô ngửa lên.'
+    rule: 'Đưa hai viên lên tầng trên (U) và tách chúng ra. Rồi xem lại ô trắng và so 2 ô ở mặt trên.'
   },
   left: {
     title: 'Khe ở bên trái',
@@ -122,13 +123,13 @@ const F2L_PATTERNS = {
 function describeF2LStart(state, slot) {
   const left=slot==='left', colors=left?['G','O']:['G','R'], side=left?'trái':'phải';
   const names={G:'xanh lá',R:'đỏ',O:'cam',B:'xanh dương',W:'trắng',Y:'vàng'};
-  const dirs={'0,1,0':'ngửa lên','0,-1,0':'úp xuống','1,0,0':'nhìn sang phải','-1,0,0':'nhìn sang trái','0,0,1':'nhìn về phía bạn','0,0,-1':'nhìn ra sau'};
+  const dirs={'0,1,0':'ở mặt trên','0,-1,0':'ở mặt dưới','1,0,0':'ở mặt phải','-1,0,0':'ở mặt trái','0,0,1':'ở mặt trước','0,0,-1':'ở mặt sau'};
   const layer=p=>p[1]===1?'tầng trên':p[1]===-1?'tầng dưới':'tầng giữa';
   const pos=(p,kind)=>[kind,p[2]===1?'trước':p[2]===-1?'sau':'',p[0]===1?'phải':p[0]===-1?'trái':''].filter(Boolean).join(' ')+' của '+layer(p);
   const points=[...new Map(state.map(k=>[k.p.join(','),k.p])).values()];
   const find=n=>points.map(p=>({p,tiles:cubie(state,p)})).find(x=>x.tiles.length===n&&colors.every(c=>x.tiles.some(t=>t.c===c))&&(n===2||x.tiles.some(t=>t.c==='W')));
   const co=find(3),ed=find(2),ct=co.tiles.find(t=>t.n[1]===1),et=ed.tiles.find(t=>t.n[1]===1);
-  const cmp=ct&&et&&ct.c!=='W'?' Hai ô ngửa lên '+(ct.c===et.c?'cùng':'khác')+' màu.':'';
+  const cmp=ct&&et&&ct.c!=='W'?' Hai ô ở mặt trên '+(ct.c===et.c?'cùng':'khác')+' màu.':'';
   return 'Cầm mặt trắng ở dưới, mặt vàng ở trên. Chọn một viên góc có màu trắng, rồi tìm viên cạnh có cùng 2 màu còn lại. Xoay cả khối để 2 ô tâm mang 2 màu đó nằm ở mặt trước (F) và mặt '+side+(left?' (L)':' (R)')+'. Khe giữa chúng là chỗ cần lắp.'
     +' Trong hình: ô tâm trước màu xanh lá, ô tâm '+side+' màu '+names[colors[1]]+'. Viên góc ở '+pos(co.p,'góc')+', ô trắng '+dirs[co.tiles.find(t=>t.c==='W').n.join(',')]+'. Viên cạnh ở '+pos(ed.p,ed.p[1]===0?'khe':'mép')+', '+ed.tiles.map(t=>'ô '+names[t.c]+' '+dirs[t.n.join(',')]).join(', ')+'.'+cmp
     +' Khối của bạn có thể khác màu: thay xanh lá bằng màu ô tâm trước, thay '+names[colors[1]]+' bằng màu ô tâm '+side+'.'+(co.p[1]===1||ed.p[1]===1?' Vị trí chưa giống thì xoay tầng trên (U). Xoay đủ một vòng vẫn không giống thì chọn tình huống khác.':'');
@@ -143,7 +144,7 @@ function createF2LCases() {
     const groups = [{ at: 0, label: options.first || 'Ghép' }];
     if (options.readyAt) groups.push({ at: options.readyAt, label: 'Ghép' });
     groups.push({ at: pairedAt, label: 'Lắp' });
-    const result = 'Cặp đã vào khe: ô trắng úp xuống, 2 màu bên trùng với ô tâm trước và ô tâm '+(left?'trái':'phải')+'. Dấu cộng trắng và các khe đã lắp vẫn nguyên.';
+    const result = 'Cặp đã vào khe: ô trắng nằm ở mặt dưới (D), 2 màu bên trùng với ô tâm trước và ô tâm '+(left?'trái':'phải')+'. Dấu cộng trắng và các khe đã lắp vẫn nguyên.';
     return {
       ...toCase(id, label, describeF2LStart(fromEnd(moves), left?'left':'right'), cues, moves, fromEnd(moves), result, 'Nếu kết quả bị sai, làm lại và dừng ở lúc vừa ghép xong. Hai viên phải nằm sát nhau, 2 màu chung liền nhau. Chưa được thì xem lại cách cầm.', moves, groups),
       facing, pattern, cues, pairedAt, slot: left ? 'left' : 'right',
@@ -157,25 +158,25 @@ function createF2LCases() {
   ];
   const frontFinish = [
     'Hai ô đỏ đã sát nhau ở mép trái. U′ đưa cả cặp ra trước.',
-    'F hạ cặp xuống, ô trắng quay về đáy.'
+    'F hạ cặp xuống, ô trắng về mặt dưới (D).'
   ];
   const insertRight = [
     'Hai ô xanh lá đã sát nhau trên đỉnh, dọc mép phải. U đưa cặp ra khỏi mặt phải (R).',
     'R mở chỗ cho cả cặp. Hai viên vẫn ở mép trước.',
     'U′ đưa cặp trở lại mặt phải (R).',
-    'R′ hạ cả cặp xuống. Ô trắng quay về đáy.'
+    'R′ hạ cả cặp xuống. Ô trắng về mặt dưới (D).'
   ];
   const insertFront = [
     'Hai ô đỏ kề nhau trên đỉnh, hai ô xanh lá kề nhau phía trước. U′ đưa cả cặp sang phải.',
     'F′ mở chỗ phía trước. Hai viên vẫn ở mép phải.',
     'U đưa cặp về mép trước.',
-    'F hạ cả cặp xuống. Ô trắng quay về đáy.'
+    'F hạ cả cặp xuống. Ô trắng về mặt dưới (D).'
   ];
 
   function sameRight(back) {
     return sample(back ? 'f2l-side-same-back' : 'f2l-side-same-left', 'right', 'same',
       back ? 'Cạnh ở sau' : 'Cạnh ở trái', back ? "U F' U2 F" : "U F' U' F", "U F' U2 F", [
-        'Hai ô ngửa lên đều đỏ. U đưa góc sang trước trái, để nước sau mặt trước (F) giấu nó đi.',
+        'Hai ô ở mặt trên (U) đều đỏ. U đưa góc sang trước trái, để nước sau mặt trước (F) giấu nó đi.',
         'F′ hạ góc xuống dưới bên trái. Cạnh ở ngoài mặt trước (F) nên đứng yên.',
         back ? 'Góc sẽ lên ở trước trái. Cạnh ở mép phải, cách mép trái nửa vòng. Xoay U2.'
              : 'Góc sẽ lên ở trước trái. Cạnh ở mép sau, đi một nấc sang trái bằng U′.',
@@ -190,7 +191,7 @@ function createF2LCases() {
   function sameFront(back) {
     return sample(back ? 'f2l-front-back' : 'f2l-front-left', 'front', 'same',
       back ? 'Cạnh ở sau' : 'Cạnh ở trái', back ? "U' R U R'" : "U' R U2 R'", "U' R U2 R'", [
-        'Hai ô ngửa lên đều xanh lá. U′ đưa góc ra sau phải, để nước sau mặt phải (R) giấu nó đi.',
+        'Hai ô ở mặt trên (U) đều xanh lá. U′ đưa góc ra sau phải, để nước sau mặt phải (R) giấu nó đi.',
         'R hạ góc xuống dưới ở sau phải. Cạnh nằm ngoài mặt phải (R) nên đứng yên.',
         back ? 'Góc sẽ lên ở sau phải. Cạnh ở mép trái, đi một nấc ra sau bằng U.'
              : 'Góc sẽ lên ở sau phải. Cạnh đang ở trước, cách mép sau nửa vòng. Xoay U2.',
@@ -202,16 +203,16 @@ function createF2LCases() {
       ], { first: 'Giấu góc', target: [0, 1, -1] });
   }
 
-  const liftGreen = 'Cạnh có ô xanh lá ngửa lên. R đưa ô xanh lá phía trước của góc lên sát nó. Cạnh ở sau đứng yên.';
-  const liftRed = 'Cạnh có ô đỏ ngửa lên. F′ đưa ô đỏ bên phải của góc lên sát nó. Cạnh ở trái đứng yên.';
+  const liftGreen = 'Cạnh có ô xanh lá ở mặt trên (U). R đưa ô xanh lá phía trước của góc lên sát nó. Cạnh ở sau đứng yên.';
+  const liftRed = 'Cạnh có ô đỏ ở mặt trên (U). F′ đưa ô đỏ bên phải của góc lên sát nó. Cạnh ở trái đứng yên.';
   const realign = [
     'Góc ở sau trái, cách chỗ trước phải nửa vòng. U2 đưa góc về ngay trên khe.',
     liftGreen, ...rightFinish
   ];
   const hideFront = [
-    'F′ hạ cạnh xuống bên trái. Ô xanh lá vẫn nhìn ra trước.',
+    'F′ hạ cạnh xuống bên trái. Ô xanh lá vẫn ở mặt trước.',
     'Cạnh ở trước trái, góc ở sau phải. Xoay U2 để góc đứng ngay trên cạnh.',
-    'Nhìn hai ô xanh lá xếp dọc ở mặt trước (F). F đưa cả hai lên cùng nhau, trắng quay sang phải.',
+    'Nhìn hai ô xanh lá xếp dọc ở mặt trước (F). F đưa cả hai lên cùng nhau, ô trắng chuyển sang mặt phải (R).',
     ...insertFront
   ];
 
@@ -236,14 +237,14 @@ function createF2LCases() {
       liftRed, ...frontFinish
     ], { first: 'Dời góc', readyAt: 5 }),
     sameFront(true), sameFront(false),
-    sample('f2l-up', 'up', 'up', 'Cạnh ở sau · xanh lá ngửa', "U R U2 R'", "U R U' R'", [
+    sample('f2l-up', 'up', 'up', 'Cạnh ở sau · xanh lá ở mặt trên', "U R U2 R'", "U R U' R'", [
       'Cạnh xanh lá, đỏ có ô đỏ ở bên hông. U đưa ô đỏ từ sau sang phải, ngay trên ô tâm đỏ.',
       'R cất cạnh ra sau ở tầng giữa. Góc trắng ở trái nên vẫn ở trên.',
       'Cạnh ở sau phải, góc ở trước trái. U2 đưa góc đến ngay trên cạnh.',
-      'Hai ô đỏ đã xếp dọc bên phải. R′ đưa cả hai lên cùng nhau, trắng quay ra trước.',
+      'Hai ô đỏ đã xếp dọc bên phải. R′ đưa cả hai lên cùng nhau, ô trắng chuyển ra mặt trước (F).',
       ...insertRight
     ], { first: 'Cất cạnh', target: [1, 1, -1] }),
-    sample('f2l-up-left', 'up', 'up', 'Cạnh ở trái · đỏ ngửa', "U' F' U2 F", "U' F' U F", [
+    sample('f2l-up-left', 'up', 'up', 'Cạnh ở trái · đỏ ở mặt trên', "U' F' U2 F", "U' F' U F", [
       'Cạnh có ô xanh lá ở bên hông. U′ đưa nó từ trái ra trước, ngay trên ô tâm xanh lá.',
       ...hideFront
     ], { first: 'Cất cạnh', target: [-1, 1, 1] }),
@@ -258,7 +259,7 @@ function createF2LCases() {
       ...realign
     ], { first: 'Lấy cạnh lên', readyAt: 4 }),
     sample('f2l-split', 'other', 'prepare', 'Hai viên sát nhau, lệch màu', "F' U F U2 R", "U R'", [
-      'Hai ô ngửa lên đều xanh lá, nhưng ở mặt trước (F) lại là trắng và đỏ nên chưa phải cặp đúng. F′ đưa cạnh xuống bên trái.',
+      'Hai ô ở mặt trên (U) đều xanh lá, nhưng ở mặt trước (F) lại là trắng và đỏ nên chưa phải cặp đúng. F′ đưa cạnh xuống bên trái.',
       'U đưa góc ra sau để tách hai viên.',
       'F trả cạnh lên mép trước. Góc vẫn ở phía sau.',
       ...realign

@@ -1,13 +1,13 @@
 // Each cue names the part to look at before copying the moves.
 const LESSON_CUES = {
-  notation: 'Cầm |mặt vàng ở trên|. |Mặt trước (F)| là mặt nhìn về phía bạn.',
+  notation: 'Cầm |mặt vàng ở trên|. |Mặt trước (F)| là mặt quay về phía bạn.',
   daisy: 'Cầm |mặt vàng ở trên|. Tìm viên có |2 màu, một màu là trắng|.',
   transfer: 'Nhìn một cánh hoa trắng. Xoay tầng trên (U) đến khi |màu ở mặt bên| trùng |ô tâm ngay bên dưới|.',
-  'corner-1': 'Cầm |mặt trắng ở dưới|. Đưa viên góc có ô trắng nhìn sang phải về |góc trên, gần bạn, bên tay phải|.',
-  'corner-3': 'Cầm |mặt trắng ở dưới|. Đưa viên góc có ô trắng ngửa lên về |góc trên, gần bạn, bên tay phải|.',
-  'corner-5': 'Cầm |mặt trắng ở dưới|. Đưa viên góc có ô trắng nhìn về phía bạn tới |góc trên, gần bạn, bên tay phải|.',
-  right: 'Khớp màu ở mặt bên của viên cạnh với |ô tâm trước|. Nếu ô ngửa lên trùng |ô tâm bên phải|, đưa viên sang phải.',
-  left: 'Khớp màu ở mặt bên của viên cạnh với |ô tâm trước|. Nếu ô ngửa lên trùng |ô tâm bên trái|, đưa viên sang trái.',
+  'corner-1': 'Cầm |mặt trắng ở dưới|. Đưa viên góc có ô trắng ở mặt phải (R) về |góc trên, gần bạn, bên tay phải|.',
+  'corner-3': 'Cầm |mặt trắng ở dưới|. Đưa viên góc có ô trắng ở mặt trên (U) về |góc trên, gần bạn, bên tay phải|.',
+  'corner-5': 'Cầm |mặt trắng ở dưới|. Đưa viên góc có ô trắng ở mặt trước (F) về |góc trên, gần bạn, bên tay phải|.',
+  right: 'Khớp màu ở mặt bên của viên cạnh với |ô tâm trước|. Nếu ô ở mặt trên (U) trùng |ô tâm bên phải|, đưa viên sang phải.',
+  left: 'Khớp màu ở mặt bên của viên cạnh với |ô tâm trước|. Nếu ô ở mặt trên (U) trùng |ô tâm bên trái|, đưa viên sang trái.',
   eject: 'Cầm |mặt trắng ở dưới|. Xoay cả khối để viên bị kẹt nằm giữa |mặt trước (F) và mặt phải (R)|.',
   dot: 'Nhìn |mặt trên (U)|. Chỉ để ý 4 ô sát ô tâm vàng.',
   L: 'Nhìn |mặt trên|. Xoay tầng trên (U) để 2 ô vàng nằm ở |mép xa bạn và mép trái|.',
@@ -16,7 +16,7 @@ const LESSON_CUES = {
   opposite: 'Cầm |mặt vàng ở trên|. Xoay cả khối để 2 mặt đã khớp nằm ở |mặt trước (F) và mặt sau (B)|.',
   one: 'Góc ✓ là góc có |đủ 3 màu của 3 ô tâm quanh nó|. |Xoay cả khối| để góc đó nằm ở |góc trên, gần bạn, bên tay phải|.',
   none: 'So |3 màu của mỗi góc với 3 ô tâm quanh nó|. Chưa góc nào đúng thì làm một lượt, rồi tìm góc ✓.',
-  finish: 'Xoay viên ở |góc trên, gần bạn, bên tay phải| đến khi ô vàng ngửa lên. Muốn đổi sang viên khác, |chỉ xoay tầng trên (U)|.'
+  finish: 'Xoay viên ở |góc trên, gần bạn, bên tay phải| đến khi ô vàng lên mặt trên (U). Muốn đổi sang viên khác, |chỉ xoay tầng trên (U)|.'
 };
 
 
@@ -28,8 +28,8 @@ const LESSON_GOALS = {
   middle: ['Lắp 4 viên cạnh không có màu vàng vào 4 khe ở tầng giữa.', 'Hai hàng dưới của mỗi mặt bên cùng màu với ô tâm.'],
   'yellow-cross': ['Tạo dấu cộng vàng ở mặt trên (U).', 'Bốn ô sát ô tâm vàng đều là màu vàng. Bốn ô góc để bước sau.'],
   'yellow-edges': ['Đổi chỗ các viên cạnh vàng cho khớp màu các mặt bên.', 'Ở cả 4 mặt bên, ô giữa hàng trên cùng màu với ô tâm ngay dưới nó.'],
-  'yellow-corners': ['Đưa 4 viên góc vàng về đúng chỗ. Bước 7 mới xoay ô vàng ngửa lên.', 'Mỗi viên góc có đủ 3 màu của 3 ô tâm quanh nó. Ô vàng có thể còn nhìn sang bên.'],
-  finish: ['Xoay từng viên góc để ô vàng ngửa lên.', 'Mặt trên vàng kín. Xoay tầng trên (U) nếu cần để cả 6 mặt đều một màu.']
+  'yellow-corners': ['Đưa 4 viên góc vàng về đúng chỗ. Bước 7 mới đưa ô vàng lên mặt trên (U).', 'Mỗi viên góc có đủ 3 màu của 3 ô tâm quanh nó. Ô vàng có thể còn nằm ở mặt bên.'],
+  finish: ['Xoay từng viên góc để ô vàng lên mặt trên (U).', 'Mặt trên vàng kín. Xoay tầng trên (U) nếu cần để cả 6 mặt đều một màu.']
 };
 
 function lessonGoalHTML(stepId, escapeHTML) {

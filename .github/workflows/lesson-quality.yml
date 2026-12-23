@@ -9,4 +9,5 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/lesson-quality.cjs
+      - run: node tests/wording.cjs
       - run: node --input-type=module --check < assets/sim3d.js

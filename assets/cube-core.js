@@ -1,5 +1,5 @@
 const FACE={U:{axis:1,sign:1,dir:-1,color:'Y',name:'Top'},D:{axis:1,sign:-1,dir:1,color:'W',name:'Bottom'},R:{axis:0,sign:1,dir:-1,color:'R',name:'Right'},L:{axis:0,sign:-1,dir:1,color:'O',name:'Left'},F:{axis:2,sign:1,dir:-1,color:'G',name:'Front'},B:{axis:2,sign:-1,dir:1,color:'B',name:'Back'}};
-const COL={muted:'#dce1e5',Y:'#f5cc35',W:'#fafafa',R:'#e84e49',O:'#f29442',G:'#35ae67',B:'#4286d7'};
+const COL={muted:'#aab2ba',Y:'#f5cc35',W:'#fafafa',R:'#e84e49',O:'#f29442',G:'#35ae67',B:'#4286d7'};
 const V=(axis,s)=>[0,1,2].map(a=>a===axis?s:0);
 function solved(){let s=[];for(const [f,d] of Object.entries(FACE)) for(let a=-1;a<=1;a++) for(let b=-1;b<=1;b++){const p=[0,0,0],axes=[0,1,2].filter(i=>i!==d.axis);p[d.axis]=d.sign;p[axes[0]]=a;p[axes[1]]=b;s.push({p,n:V(d.axis,d.sign),c:d.color});}return s;}
 const split=s=>Array.isArray(s)?s:s.trim().split(/\s+/).filter(Boolean);
@@ -26,3 +26,30 @@ function cubeMarkup(cube,yaw=.64,pitch=.48,anim=null,marks=new Map(),showFaceLab
  }
 }
 return out;}
+
+/* The only top-view diagram on the site. Colour just the pieces the learner must look at, fade the rest.
+   focus: 'yellow-edges' | 'yellow-corners' (where is the yellow tile?) | 'side-corners' | 'side-edges' (which side colour?).
+   rings: positions to outline when two cases differ only there. */
+function topDiagram(state,focus,rings=[]){
+ const corners=focus.endsWith('corners'),yellow=focus.startsWith('yellow'),at=v=>25+(v+1)*30;
+ const tile=(x,y,w,h,fill,opacity=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${fill}"${opacity<1?` opacity="${opacity}"`:''}/>`;
+ let out='',top='';
+ for(let z=-1;z<=1;z++)for(let x=-1;x<=1;x++){
+  const p=[x,1,z],X=at(x),Y=at(z)+2,isCorner=x!==0&&z!==0,isEdge=!isCorner&&(x!==0||z!==0),on=corners?isCorner:isEdge,up=sticker(state,p,[0,1,0]);
+  const center=x===0&&z===0;
+  if(yellow&&(on||(center&&!corners)))out+=tile(X,Y,27,27,up==='Y'?COL.Y:'#c3c9ce');
+  else out+=tile(X,Y,27,27,up==='Y'?COL.Y:'#c3c9ce',.18);
+  if(!on)continue;
+  let box=[X,Y,X+27,Y+27];
+  for(const n of [[x,0,0],[0,0,z]]){
+   if(!n[0]&&!n[2])continue;
+   const c=sticker(state,p,n);
+   if(yellow&&(c!=='Y'||!corners))continue;
+   const sx=n[0]?(n[0]>0?X+30:X-17):X,sy=n[2]?(n[2]>0?Y+30:Y-17):Y,w=n[0]?14:27,h=n[2]?14:27;
+   out+=tile(sx,sy,w,h,COL[c]);
+   box=[Math.min(box[0],sx),Math.min(box[1],sy),Math.max(box[2],sx+w),Math.max(box[3],sy+h)];
+  }
+  if(rings.some(r=>r.join()===p.join()))top+=`<rect x="${box[0]-2.5}" y="${box[1]-2.5}" width="${box[2]-box[0]+5}" height="${box[3]-box[1]+5}" rx="5" fill="none" stroke="#155cb3" stroke-width="2.4"/>`;
+ }
+ return `<svg viewBox="0 0 140 156" role="img" aria-label="Nhìn từ trên xuống, mặt trước ở phía dưới hình">${out}${top}<text x="70" y="151" text-anchor="middle" font-size="11" fill="#656c75">Trước (F)</text></svg>`;
+}

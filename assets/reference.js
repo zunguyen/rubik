@@ -30,7 +30,7 @@ function initializeRubikReference({ getContext, openLesson, describeMove, format
       body.innerHTML = `<div class="reference-notes">${moves.map(move => {
         const [direction, , detail] = describeMove(move);
         return `<div class="reference-row"><code>${escapeHTML(move)} ${direction}</code><span>${escapeHTML(detail)}</span></div>`;
-      }).join('')}</div><p class="reference-note">Mặt trước (F) là mặt nhìn về phía bạn. Trái, phải, lên, xuống đều tính từ chỗ bạn nhìn. Riêng F và B: tưởng tượng nhìn thẳng vào mặt đó rồi xoay theo chiều kim đồng hồ. Dấu nháy (') là xoay ngược lại, số 2 là xoay nửa vòng.</p>`;
+      }).join('')}</div><p class="reference-note">Mặt trước (F) là mặt quay về phía bạn. Trái, phải, lên, xuống đều tính từ chỗ bạn nhìn. Riêng F và B: tưởng tượng nhìn thẳng vào mặt đó rồi xoay theo chiều kim đồng hồ. Dấu nháy (') là xoay ngược lại, số 2 là xoay nửa vòng.</p>`;
     } else {
       body.innerHTML = steps.map((step, index) => {
         if (step.id === 'intro') return '';
