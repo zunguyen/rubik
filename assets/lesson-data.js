@@ -46,18 +46,12 @@ toCase('none','Không có góc đúng','So 3 màu của từng viên góc với 
 {id:'finish',stage:'Tầng cuối',short:'Làm kín mặt vàng',title:'Xoay góc cho mặt trên vàng kín',en:'Orient yellow corners',recognition:'Các viên góc đã đúng chỗ, nhưng có ô vàng còn nằm ở mặt bên.',desc:'Các viên góc đã đúng chỗ. Giờ xoay từng viên để ô vàng lên mặt trên (U).',cases:[
 toCase('finish','Giải góc cuối','Cầm mặt vàng ở trên. Tìm một viên góc có ô vàng chưa ở mặt trên (U). Xoay cả khối để viên đó nằm ở góc trước phải (gần bạn, bên tay phải). Từ lúc này đến khi xong, không đổi cách cầm.',['Lặp 4 nước R\' D\' R D đến khi ô vàng của viên đó lên mặt trên (U). Ô vàng đang nằm ở mặt phải (R) thì cần 2 lượt, nằm ở mặt trước (F) thì cần 4 lượt.','Chỉ xoay tầng trên (U) để đưa viên tiếp theo có ô vàng còn ở mặt bên về góc trước phải. Lặp lại 4 nước cho viên đó. Trong hình, xoay U rồi làm 4 lượt.','Khi cả 4 ô vàng đã ở mặt trên, xoay tầng trên (U) đến khi các mặt bên khớp màu.'],twistSequence,fromEnd(twistSequence),'Cả 6 mặt đều một màu. Bạn đã giải xong!','Giữa chừng, hai tầng dưới trông như bị xáo trộn. Cứ làm tiếp, đừng sửa. Mỗi lượt phải đủ 4 nước, kể cả D cuối.',twist,[{at:0,label:'Góc 1 · lượt 1/2'},{at:4,label:'Góc 1 · lượt 2/2'},{at:8,label:'Chỉ xoay tầng trên để đưa góc 2 tới'},{at:9,label:'Góc 2 · lượt 1/4'},{at:13,label:'Góc 2 · lượt 2/4'},{at:17,label:'Góc 2 · lượt 3/4'},{at:21,label:'Góc 2 · lượt 4/4'},{at:25,label:'Xoay tầng trên cho khớp màu'}])]}]}];
 METHODS.push(createCfopMethod(METHODS[0].steps));
-const extraF2L=[
- ['f2l-paired','Đã ghép · lắp bên phải',"U R U' R'",'right'],
- ['f2l-paired-left','Đã ghép · lắp bên trái',"U' L' U L",'left'],
- ['f2l-basic-right','Đã ghép · lắp trực tiếp bên phải',"R U' R'",'right'],
- ['f2l-basic-left','Đã ghép · lắp trực tiếp bên trái',"L' U L",'left']
-].map(([id,label,moves,slot])=>({...toCase(id,label,describeF2LStart(fromEnd(moves),slot),['Kiểm tra hai viên đã thành cặp: chúng nằm sát nhau, 2 màu chung nằm liền nhau trên cùng một mặt.','Giữ nguyên cách cầm, làm đủ công thức để mở khe, đưa cặp vào và đóng khe.'],moves,fromEnd(moves),'Cặp đã vào khe: ô trắng nằm ở mặt dưới (D), 2 màu bên trùng với ô tâm trước và ô tâm '+(slot==='left'?'trái':'phải')+'.','Nếu hai viên chưa thành cặp, chọn một tình huống trong nhóm cần ghép trước.',moves),slot,pairedAt:0}));
 function practiceGroups(){
  const cases=(m,id)=>METHODS[m].steps.find(s=>s.id===id).cases;
  const f=cases(1,'f2l');
  return [
- {id:'f2l-ready',title:'F2L · ghép hoặc lắp trực tiếp',cases:[...extraF2L,...f.filter(c=>c.pairedAt===1)]},
- {id:'f2l-setup',title:'F2L · cần ghép trước khi lắp',cases:f.filter(c=>c.pairedAt!==1)},
+ {id:'f2l-ready',title:'F2L · 4 tình huống cơ bản',cases:f.filter(c=>c.pattern==='basic')},
+ {id:'f2l-setup',title:'F2L · đưa về cơ bản rồi lắp',cases:f.filter(c=>c.pattern!=='basic')},
  {id:'beginner',title:'Cơ bản · tầng dưới và tầng giữa',cases:['white-cross','white-corners','middle'].flatMap(id=>cases(0,id))},
  {id:'yellow',title:'Tầng trên · cách cơ bản',cases:['yellow-cross','yellow-edges','yellow-corners','finish'].flatMap(id=>cases(0,id))},
  {id:'oll',title:'OLL · mặt vàng',cases:cases(1,'cfop-oll')},

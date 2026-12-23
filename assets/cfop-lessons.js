@@ -47,7 +47,7 @@ function createCfopMethod(beginnerSteps) {
         ]
       },
       lesson('f2l', 'F2L · Ghép góc và cạnh', 'F2L · Ghép góc và cạnh',
-        'Tìm viên góc có màu trắng, rồi tìm viên cạnh có cùng 2 màu còn lại. Xem ô trắng nằm ở mặt nào, rồi so 2 ô ở mặt trên (U).',
+        'Đưa viên góc trắng về góc trước phải. Xem ô trắng của nó nằm ở mặt nào, viên cạnh nằm ở mép nào, rồi chọn tình huống.',
         'Ghép viên góc trắng với viên cạnh có cùng 2 màu còn lại, rồi đưa cả cặp vào khe giữa 2 ô tâm cùng màu.',
         'Hai hàng dưới của mỗi mặt bên cùng màu với ô tâm. Mặt trắng kín.', createF2LCases()),
       beginner('yellow-cross'),
@@ -93,181 +93,120 @@ function createCfopMethod(beginnerSteps) {
 const F2L_FACING = {
   right: 'Ở mặt phải',
   front: 'Ở mặt trước',
-  up: 'Ở mặt trên',
-  other: 'Thế khác'
+  up: 'Ở mặt trên'
 };
+
+const F2L_EDGE = { front: 'Mép trước', right: 'Mép phải', back: 'Mép sau', left: 'Mép trái' };
+const F2L_CENTRE = { front: 'Ô tâm trước (F)', right: 'Ô tâm phải (R)' };
 
 const F2L_PATTERNS = {
-  different: {
-    title: 'Hai ô ở mặt trên khác màu',
-    rule: 'Nhìn ô ở mặt trên (U) của viên cạnh. Viên góc cũng có màu đó, nằm ở mặt bên. Đưa ô đó lên sát viên cạnh là ghép xong.'
-  },
-  same: {
-    title: 'Hai ô ở mặt trên cùng màu',
-    rule: 'Đưa viên góc xuống dưới để giấu tạm. Dời viên cạnh tới sát chỗ viên góc sẽ trở lên, rồi đưa viên góc lên lại.'
-  },
-  up: {
-    title: 'Ô trắng ở mặt trên',
-    rule: 'Nhìn màu ở mặt bên của viên cạnh, đưa nó tới ngay trên ô tâm cùng màu. Giấu viên cạnh xuống dưới, rồi đưa viên góc tới ngay trên nó.'
-  },
-  prepare: {
-    title: 'Viên bị kẹt hoặc dính sai',
-    rule: 'Đưa hai viên lên tầng trên (U) và tách chúng ra. Rồi xem lại ô trắng và so 2 ô ở mặt trên.'
-  },
-  left: {
-    title: 'Khe ở bên trái',
-    rule: 'Làm giống mẫu bên phải nhưng soi gương: dùng mặt trái (L) thay cho mặt phải (R).'
-  }
+  basic: { title: 'Bốn tình huống cơ bản', rule: 'Học bốn cái này trước. Mọi tình huống khác đều đưa về một trong bốn cái này.' },
+  right: { title: 'Ô trắng ở mặt phải', rule: 'Đưa về tình huống cơ bản trước, rồi lắp cặp vào khe.' },
+  front: { title: 'Ô trắng ở mặt trước', rule: 'Đưa về tình huống cơ bản trước, rồi lắp cặp vào khe.' },
+  up: { title: 'Ô trắng ở mặt trên', rule: 'Đưa về tình huống cơ bản trước, rồi lắp cặp vào khe.' }
 };
 
-function describeF2LStart(state, slot) {
-  const left=slot==='left', colors=left?['G','O']:['G','R'], side=left?'trái':'phải';
-  const names={G:'xanh lá',R:'đỏ',O:'cam',B:'xanh dương',W:'trắng',Y:'vàng'};
-  const dirs={'0,1,0':'ở mặt trên','0,-1,0':'ở mặt dưới','1,0,0':'ở mặt phải','-1,0,0':'ở mặt trái','0,0,1':'ở mặt trước','0,0,-1':'ở mặt sau'};
-  const layer=p=>p[1]===1?'tầng trên':p[1]===-1?'tầng dưới':'tầng giữa';
-  const pos=(p,kind)=>[kind,p[2]===1?'trước':p[2]===-1?'sau':'',p[0]===1?'phải':p[0]===-1?'trái':''].filter(Boolean).join(' ')+' của '+layer(p);
-  const points=[...new Map(state.map(k=>[k.p.join(','),k.p])).values()];
-  const find=n=>points.map(p=>({p,tiles:cubie(state,p)})).find(x=>x.tiles.length===n&&colors.every(c=>x.tiles.some(t=>t.c===c))&&(n===2||x.tiles.some(t=>t.c==='W')));
-  const co=find(3),ed=find(2),ct=co.tiles.find(t=>t.n[1]===1),et=ed.tiles.find(t=>t.n[1]===1);
-  const cmp=ct&&et&&ct.c!=='W'?' Hai ô ở mặt trên '+(ct.c===et.c?'cùng':'khác')+' màu.':'';
-  return 'Cầm mặt trắng ở dưới, mặt vàng ở trên. Chọn một viên góc có màu trắng, rồi tìm viên cạnh có cùng 2 màu còn lại. Xoay cả khối để 2 ô tâm mang 2 màu đó nằm ở mặt trước (F) và mặt '+side+(left?' (L)':' (R)')+'. Khe giữa chúng là chỗ cần lắp.'
-    +' Trong hình: ô tâm trước màu xanh lá, ô tâm '+side+' màu '+names[colors[1]]+'. Viên góc ở '+pos(co.p,'góc')+', ô trắng '+dirs[co.tiles.find(t=>t.c==='W').n.join(',')]+'. Viên cạnh ở '+pos(ed.p,ed.p[1]===0?'khe':'mép')+', '+ed.tiles.map(t=>'ô '+names[t.c]+' '+dirs[t.n.join(',')]).join(', ')+'.'+cmp
-    +' Khối của bạn có thể khác màu: thay xanh lá bằng màu ô tâm trước, thay '+names[colors[1]]+' bằng màu ô tâm '+side+'.'+(co.p[1]===1||ed.p[1]===1?' Vị trí chưa giống thì xoay tầng trên (U). Xoay đủ một vòng vẫn không giống thì chọn tình huống khác.':'');
+const F2L_BASICS = {
+  1: { moves: "R U R'", at: ['right', 'back', 'front'], title: 'Hai viên rời, ô trắng ở mặt phải' },
+  2: { moves: "F' U' F", at: ['front', 'left', 'right'], title: 'Hai viên rời, ô trắng ở mặt trước' },
+  3: { moves: "U R U' R'", at: ['front', 'right', 'front'], title: 'Đã thành cặp, ô trắng ở mặt trước' },
+  4: { moves: "U' F' U F", at: ['right', 'front', 'right'], title: 'Đã thành cặp, ô trắng ở mặt phải' }
+};
+
+// [white tile on, edge at, centre matched by the edge's top tile, basic case, moves that lead to it]
+const F2L_REDUCTIONS = [
+  ['right', 'front', 'front', 1, "U F' U2 F U'"],
+  ['right', 'right', 'front', 1, "U' R U' R' U"],
+  ['right', 'right', 'right', 2, "R U' R' U2"],
+  ['right', 'back', 'right', 4, "U F' U2 F U'"],
+  ['right', 'left', 'front', 1, "U' R U R' U"],
+  ['right', 'left', 'right', 4, "U F' U' F U'"],
+  ['front', 'front', 'front', 1, "F' U F U2"],
+  ['front', 'front', 'right', 2, "U F' U F U'"],
+  ['front', 'right', 'right', 2, "U' R U2 R' U"],
+  ['front', 'back', 'front', 3, "U' R U R' U"],
+  ['front', 'back', 'right', 2, "U F' U' F U'"],
+  ['front', 'left', 'front', 3, "U' R U2 R' U"],
+  ['up', 'front', 'front', 1, "R U R' F' U F"],
+  ['up', 'front', 'right', 2, "F' U2 F U"],
+  ['up', 'right', 'front', 1, "R U2 R' U'"],
+  ['up', 'right', 'right', 2, "F' U' F R U' R'"],
+  ['up', 'back', 'front', 3, "U R U2 R'"],
+  ['up', 'back', 'right', 2, "F' U F U2"],
+  ['up', 'left', 'front', 1, "R U' R' U2"],
+  ['up', 'left', 'right', 4, "U' F' U2 F"]
+];
+
+function f2lPieces(state) {
+  const points = [...new Map(state.map(k => [k.p.join(','), k.p])).values()];
+  const find = colors => points.map(p => ({ p, tiles: cubie(state, p) }))
+    .find(x => x.tiles.length === colors.length && colors.every(c => x.tiles.some(t => t.c === c)));
+  return { corner: find(['W', 'G', 'R']), edge: find(['G', 'R']) };
+}
+
+// Paired: side by side, and each shared colour lies on the same face.
+function f2lPaired(state) {
+  const { corner, edge } = f2lPieces(state);
+  const apart = corner.p.reduce((sum, v, i) => sum + Math.abs(v - edge.p[i]), 0);
+  return apart === 1 && ['G', 'R'].every(c =>
+    corner.tiles.find(t => t.c === c).n.join() === edge.tiles.find(t => t.c === c).n.join());
+}
+
+// One sentence per move, read from the cube itself so text and picture cannot disagree.
+function f2lCues(start, moves) {
+  const place = p => (p[2] === 1 ? 'trước' : p[2] === -1 ? 'sau' : '') + (p[0] && p[2] ? ' ' : '') + (p[0] === 1 ? 'phải' : p[0] === -1 ? 'trái' : '');
+  const where = { corner: p => 'góc ' + place(p), edge: p => 'mép ' + place(p) };
+  const name = { corner: 'viên góc', edge: 'viên cạnh' };
+  let state = start;
+  return moves.map((move, i) => {
+    const before = f2lPieces(state), wasPaired = f2lPaired(state);
+    state = apply(state, [move]);
+    const after = f2lPieces(state), paired = f2lPaired(state), turn = move.replace("'", '′');
+    const moved = ['corner', 'edge'].filter(k => before[k].p.join() !== after[k].p.join());
+    const down = moved.filter(k => before[k].p[1] === 1 && after[k].p[1] < 1);
+    const up = moved.filter(k => before[k].p[1] < 1 && after[k].p[1] === 1);
+    if (i === moves.length - 1) return `${turn} đưa cả cặp xuống khe. Xong khe này.`;
+    if (move[0] === 'U') {
+      if (moved.length === 2) return wasPaired ? `${turn} đưa cả cặp sang ${where.edge(after.edge.p)}.`
+        : `${turn} xoay cả hai viên: viên góc tới ${where.corner(after.corner.p)}, viên cạnh tới ${where.edge(after.edge.p)}.`;
+      if (moved.length === 1) {
+        const k = moved[0], other = k === 'corner' ? 'edge' : 'corner';
+        if (paired && !wasPaired) return `${turn} dời ${name[k]} tới ngay trên ${name[other]}, hai màu khớp. Đã thành cặp.`;
+        return `${turn} dời ${name[k]} tới ${where[k](after[k].p)}. ${name[other][0].toUpperCase() + name[other].slice(1)} đang ở dưới nên đứng yên.`;
+      }
+    }
+    if (paired && !wasPaired) return `${turn} đưa hai viên sát nhau, hai màu khớp. Đã thành cặp.`;
+    if (down.length === 1) return `${turn} giấu ${name[down[0]]} xuống dưới.`;
+    if (up.length === 1 && paired) return `${turn} đưa cả cặp lên tầng trên.`;
+    if (up.length === 1) return `${turn} đưa ${name[up[0]]} trở lên tầng trên.`;
+    const closes = moves.slice(0, i).filter(m => m[0] === move[0]).length % 2 === 1;
+    if (!moved.length && closes) return `${turn} trả ${move[0] === 'R' ? 'mặt phải (R)' : 'mặt trước (F)'} về chỗ cũ. Hai viên đứng yên.`;
+    if (!moved.length) return wasPaired ? `${turn} mở khe. Cặp vẫn đứng yên ở tầng trên.` : `${turn} mở khe. Hai viên đứng yên.`;
+    const k = moved[0];
+    return `${turn} đưa ${moved.map(x => name[x]).join(' và ')} tới ${where[k](after[k].p)}.`;
+  });
 }
 
 function createF2LCases() {
-  // Each cue describes the decision BEFORE a move. The split also controls autoplay.
-  function sample(id, facing, pattern, label, pair, insert, cues, options = {}) {
-    const moves = pair + ' ' + insert;
-    const pairedAt = split(pair).length;
-    const left = pattern === 'left';
-    const groups = [{ at: 0, label: options.first || 'Ghép' }];
-    if (options.readyAt) groups.push({ at: options.readyAt, label: 'Ghép' });
-    groups.push({ at: pairedAt, label: 'Lắp' });
-    const result = 'Cặp đã vào khe: ô trắng nằm ở mặt dưới (D), 2 màu bên trùng với ô tâm trước và ô tâm '+(left?'trái':'phải')+'. Dấu cộng trắng và các khe đã lắp vẫn nguyên.';
+  function build(facing, edge, centre, basic, prep) {
+    const base = split(F2L_BASICS[basic].moves), lead = split(prep), moves = [...lead, ...base];
+    const start = fromEnd(moves), cues = f2lCues(start, moves);
+    let state = start, pairedAt = f2lPaired(state) ? 0 : -1;
+    moves.forEach((m, i) => { state = apply(state, [m]); if (pairedAt < 0 && i >= lead.length && f2lPaired(state)) pairedAt = i + 1; });
+    if (pairedAt < 0 || (lead.length && basic > 2)) pairedAt = basic > 2 ? lead.length : pairedAt;
+    const side = { front: 'trước (F)', right: 'phải (R)', up: 'trên (U)' };
+    const setup = `Cầm mặt trắng ở dưới. Viên góc nằm ở góc trước phải, ngay trên khe, ô trắng ở mặt ${side[facing]}. Viên cạnh nằm ở ${F2L_EDGE[edge].toLowerCase()} của tầng trên, ô ở mặt trên của nó cùng màu với ô tâm ${centre === 'front' ? 'trước' : 'phải'}.`;
+    const label = lead.length ? `Cạnh ở ${F2L_EDGE[edge].toLowerCase()} · trùng ô tâm ${centre === 'front' ? 'trước' : 'phải'}` : `Cơ bản ${basic} · ${F2L_BASICS[basic].title}`;
+    const groups = lead.length ? [{ at: 0, label: 'Đưa về cơ bản ' + basic }, { at: lead.length, label: 'Lắp cặp' }] : [{ at: 0, label: 'Lắp cặp' }];
     return {
-      ...toCase(id, label, describeF2LStart(fromEnd(moves), left?'left':'right'), cues, moves, fromEnd(moves), result, 'Nếu kết quả bị sai, làm lại và dừng ở lúc vừa ghép xong. Hai viên phải nằm sát nhau, 2 màu chung liền nhau. Chưa được thì xem lại cách cầm.', moves, groups),
-      facing, pattern, cues, pairedAt, slot: left ? 'left' : 'right',
-      readyAt: options.readyAt, target: options.target
+      ...toCase(lead.length ? `f2l-${facing}-${edge}-${centre}` : 'f2l-basic-' + basic, label, setup, cues, moves, start,
+        'Cặp đã vào khe: ô trắng nằm ở mặt dưới (D), 2 màu bên trùng với ô tâm trước và ô tâm phải. Dấu cộng trắng và các khe khác vẫn nguyên.',
+        'Bị rối giữa chừng? Bấm từng ký hiệu ở phần thực hành và so với khối của bạn.', moves, groups),
+      facing, edge, centre, basic, leadLength: lead.length, pattern: lead.length ? facing : 'basic', cues, pairedAt, slot: 'right'
     };
   }
-
-  const rightFinish = [
-    'Hai ô xanh lá đã sát nhau ở mép sau. U đưa cả cặp từ mép sau sang mép phải.',
-    'R′ hạ cả cặp xuống khe giữa ô tâm xanh lá và ô tâm đỏ.'
-  ];
-  const frontFinish = [
-    'Hai ô đỏ đã sát nhau ở mép trái. U′ đưa cả cặp ra trước.',
-    'F hạ cặp xuống, ô trắng về mặt dưới (D).'
-  ];
-  const insertRight = [
-    'Hai ô xanh lá đã sát nhau trên đỉnh, dọc mép phải. U đưa cặp ra khỏi mặt phải (R).',
-    'R mở chỗ cho cả cặp. Hai viên vẫn ở mép trước.',
-    'U′ đưa cặp trở lại mặt phải (R).',
-    'R′ hạ cả cặp xuống. Ô trắng về mặt dưới (D).'
-  ];
-  const insertFront = [
-    'Hai ô đỏ kề nhau trên đỉnh, hai ô xanh lá kề nhau phía trước. U′ đưa cả cặp sang phải.',
-    'F′ mở chỗ phía trước. Hai viên vẫn ở mép phải.',
-    'U đưa cặp về mép trước.',
-    'F hạ cả cặp xuống. Ô trắng về mặt dưới (D).'
-  ];
-
-  function sameRight(back) {
-    return sample(back ? 'f2l-side-same-back' : 'f2l-side-same-left', 'right', 'same',
-      back ? 'Cạnh ở sau' : 'Cạnh ở trái', back ? "U F' U2 F" : "U F' U' F", "U F' U2 F", [
-        'Hai ô ở mặt trên (U) đều đỏ. U đưa góc sang trước trái, để nước sau mặt trước (F) giấu nó đi.',
-        'F′ hạ góc xuống dưới bên trái. Cạnh ở ngoài mặt trước (F) nên đứng yên.',
-        back ? 'Góc sẽ lên ở trước trái. Cạnh ở mép phải, cách mép trái nửa vòng. Xoay U2.'
-             : 'Góc sẽ lên ở trước trái. Cạnh ở mép sau, đi một nấc sang trái bằng U′.',
-        'F trả góc lên. Cạnh ở mép trái đứng yên để đón góc.',
-        'Hai ô đỏ kề nhau ở mép trái. U đẩy cả cặp ra phía sau.',
-        'F′ mở chỗ phía trước trong khi cặp ở phía sau.',
-        'U2 đưa cả cặp từ sau ra trước.',
-        'F hạ cặp xuống khe giữa ô tâm xanh lá và ô tâm đỏ.'
-      ], { first: 'Giấu góc', target: [-1, 1, 0] });
-  }
-
-  function sameFront(back) {
-    return sample(back ? 'f2l-front-back' : 'f2l-front-left', 'front', 'same',
-      back ? 'Cạnh ở sau' : 'Cạnh ở trái', back ? "U' R U R'" : "U' R U2 R'", "U' R U2 R'", [
-        'Hai ô ở mặt trên (U) đều xanh lá. U′ đưa góc ra sau phải, để nước sau mặt phải (R) giấu nó đi.',
-        'R hạ góc xuống dưới ở sau phải. Cạnh nằm ngoài mặt phải (R) nên đứng yên.',
-        back ? 'Góc sẽ lên ở sau phải. Cạnh ở mép trái, đi một nấc ra sau bằng U.'
-             : 'Góc sẽ lên ở sau phải. Cạnh đang ở trước, cách mép sau nửa vòng. Xoay U2.',
-        'R′ đưa góc lên sát cạnh. Cạnh ở mép sau đứng yên.',
-        'Hai ô xanh lá sát nhau ở mép sau. U′ đưa cả cặp sang trái.',
-        'R mở chỗ bên phải trong khi cặp ở bên trái.',
-        'U2 đưa cả cặp từ trái sang phải.',
-        'R′ hạ cặp xuống khe giữa ô tâm xanh lá và ô tâm đỏ.'
-      ], { first: 'Giấu góc', target: [0, 1, -1] });
-  }
-
-  const liftGreen = 'Cạnh có ô xanh lá ở mặt trên (U). R đưa ô xanh lá phía trước của góc lên sát nó. Cạnh ở sau đứng yên.';
-  const liftRed = 'Cạnh có ô đỏ ở mặt trên (U). F′ đưa ô đỏ bên phải của góc lên sát nó. Cạnh ở trái đứng yên.';
-  const realign = [
-    'Góc ở sau trái, cách chỗ trước phải nửa vòng. U2 đưa góc về ngay trên khe.',
-    liftGreen, ...rightFinish
-  ];
-  const hideFront = [
-    'F′ hạ cạnh xuống bên trái. Ô xanh lá vẫn ở mặt trước.',
-    'Cạnh ở trước trái, góc ở sau phải. Xoay U2 để góc đứng ngay trên cạnh.',
-    'Nhìn hai ô xanh lá xếp dọc ở mặt trước (F). F đưa cả hai lên cùng nhau, ô trắng chuyển sang mặt phải (R).',
-    ...insertFront
-  ];
-
   return [
-    sample('f2l-side', 'right', 'different', 'Cạnh ở sau', 'R', "U R'", [liftGreen, ...rightFinish]),
-    sample('f2l-side-different-left', 'right', 'different', 'Cạnh ở trái', "U' R U R' U R", "U R'", [
-      'R sẽ đưa góc ra sau, còn cạnh đang ở trái. U′ đưa góc ra sau để giấu nó trước.',
-      'R giấu góc xuống dưới. Cạnh ở mép trước nên vẫn ở trên.',
-      'U dời riêng cạnh từ trước sang trái. Khi đưa góc về, cạnh sẽ tới mép sau.',
-      'R′ đưa góc trở lên ở sau phải.',
-      'U đưa góc về trước phải, cạnh ra sau. Giờ chỉ cần một nước để ghép.',
-      liftGreen, ...rightFinish
-    ], { first: 'Dời cạnh', readyAt: 5 }),
-    sameRight(true), sameRight(false),
-    sample('f2l-front-direct', 'front', 'different', 'Cạnh ở trái', "F'", "U' F", [liftRed, ...frontFinish]),
-    sample('f2l-different', 'front', 'different', 'Cạnh ở sau', "U R U R' U2 F'", "U' F", [
-      'F′ sẽ đưa góc sang trái. Cạnh cần tới mép trái. U đưa cạnh từ sau sang phải để cất.',
-      'R cất cạnh xuống phía sau. Góc ở trái nên vẫn ở trên.',
-      'U đưa góc từ trước trái ra sau trái trong khi cạnh đứng yên.',
-      'R′ trả cạnh về mép phải.',
-      'U2 đưa cạnh từ phải sang trái và góc về trước phải.',
-      liftRed, ...frontFinish
-    ], { first: 'Dời góc', readyAt: 5 }),
-    sameFront(true), sameFront(false),
-    sample('f2l-up', 'up', 'up', 'Cạnh ở sau · xanh lá ở mặt trên', "U R U2 R'", "U R U' R'", [
-      'Cạnh xanh lá, đỏ có ô đỏ ở bên hông. U đưa ô đỏ từ sau sang phải, ngay trên ô tâm đỏ.',
-      'R cất cạnh ra sau ở tầng giữa. Góc trắng ở trái nên vẫn ở trên.',
-      'Cạnh ở sau phải, góc ở trước trái. U2 đưa góc đến ngay trên cạnh.',
-      'Hai ô đỏ đã xếp dọc bên phải. R′ đưa cả hai lên cùng nhau, ô trắng chuyển ra mặt trước (F).',
-      ...insertRight
-    ], { first: 'Cất cạnh', target: [1, 1, -1] }),
-    sample('f2l-up-left', 'up', 'up', 'Cạnh ở trái · đỏ ở mặt trên', "U' F' U2 F", "U' F' U F", [
-      'Cạnh có ô xanh lá ở bên hông. U′ đưa nó từ trái ra trước, ngay trên ô tâm xanh lá.',
-      ...hideFront
-    ], { first: 'Cất cạnh', target: [-1, 1, 1] }),
-    sample('f2l-front-turn', 'up', 'up', 'Góc ở sau · cạnh ở phải', "U F' U2 F", "U' F' U F", [
-      'Lần này cạnh ở phải. U đưa ô xanh lá ra trước, ngay trên ô tâm xanh lá.',
-      ...hideFront
-    ], { first: 'Cất cạnh', target: [-1, 1, 1] }),
-    sample('f2l-trapped', 'other', 'prepare', 'Cạnh ở tầng giữa', "R U R' U2 R", "U R'", [
-      'Cạnh nằm trong khe giữa ô tâm xanh lá và ô tâm đỏ. R nhấc nó lên mép phải.',
-      'U đưa cạnh ra trước để nó ở ngoài mặt phải (R).',
-      'R′ trả mặt phải (R) về chỗ cũ. Cạnh vẫn ở trên.',
-      ...realign
-    ], { first: 'Lấy cạnh lên', readyAt: 4 }),
-    sample('f2l-split', 'other', 'prepare', 'Hai viên sát nhau, lệch màu', "F' U F U2 R", "U R'", [
-      'Hai ô ở mặt trên (U) đều xanh lá, nhưng ở mặt trước (F) lại là trắng và đỏ nên chưa phải cặp đúng. F′ đưa cạnh xuống bên trái.',
-      'U đưa góc ra sau để tách hai viên.',
-      'F trả cạnh lên mép trước. Góc vẫn ở phía sau.',
-      ...realign
-    ], { first: 'Tách', readyAt: 4 }),
-    sample('f2l-basic-join-left', 'other', 'left', 'Trắng sang trái · cạnh sau', "L'", "U' L", [
-      'L′ đưa ô xanh lá ở trước lên cạnh ô xanh lá phía sau. Cạnh đứng yên.',
-      'U′ đưa cả cặp từ mép sau sang mép trái.',
-      'L hạ cặp xuống khe giữa ô tâm xanh lá và ô tâm cam.'
-    ])
+    ...Object.entries(F2L_BASICS).map(([n, b]) => build(...b.at, Number(n), '')),
+    ...F2L_REDUCTIONS.map(row => build(...row))
   ];
 }

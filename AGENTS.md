@@ -23,6 +23,8 @@ These are fixed. Do not invent new terms or a new diagram style; reuse these eve
 - Every top view uses `topDiagram()` in assets/cube-core.js; a side tile is drawn as a full tile outside the square. Every 3D sample uses `focusCube()` (lessons) or `f2lDiagram()` (F2L). Do not write another drawing function. The interactive practice cube keeps its real colours.
 - When a step has more than four cases, open with a finder table that asks one question at a time (see `ollFinder`). Similar cases sit side by side, held the same way, so only the deciding tile differs. The finder replaces the case cards for that step.
 
+- F2L has exactly four basic cases (`F2L_BASICS`). The other 20 are rows in `F2L_REDUCTIONS`: moves that lead to a basic case, then that case. Always keep the empty slot at front right. Step sentences come from `f2lCues()`; never hand-write them. The test checks that all 24 positions exist and match their labels.
+
 ## Highest priority: help a person solve the cube
 
 The website is for people learning and playing with a physical Rubik, including beginners. Practical usefulness, friendly language and findability take precedence over demonstrating expertise, formal terminology, visual polish or rigid lesson templates.

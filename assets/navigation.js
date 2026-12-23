@@ -391,6 +391,39 @@
     #boardNotes .oll-back {display:block;margin-top:10px;padding-inline:0}
     @media(max-width:420px){#boardNotes .oll-finder-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   `;
+  style.textContent += `
+    html body #boardNotes .lesson-article .f2l-explain {padding:26px 0;border-top:1px solid var(--line)}
+    html body #boardNotes .lesson-article .f2l-explain:first-child {border-top:0;padding-top:0}
+    #boardNotes .f2l-explain p, #boardNotes .f2l-explain li {font-size:16px;line-height:1.7}
+    #boardNotes .f2l-explain p {margin:0 0 12px}
+    #boardNotes .f2l-explain ol {margin:0 0 12px;padding-left:24px}
+    #boardNotes .f2l-turn-point {margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+    #boardNotes .f2l-strip {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin:14px 0 18px}
+    #boardNotes .f2l-strip figure {margin:0;width:170px;text-align:center}
+    #boardNotes .f2l-strip svg {width:100%;height:auto}
+    #boardNotes .f2l-strip figcaption {font-size:14px;color:var(--muted)}
+    #boardNotes .f2l-turns {display:grid;justify-items:center;gap:4px;font-size:16px}
+    #boardNotes .f2l-turns code {font-weight:700;white-space:nowrap}
+    #boardNotes .f2l-basic-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    #boardNotes .f2l-basic-grid button, #boardNotes .f2l-options button {display:grid;justify-items:center;align-content:start;gap:6px;min-width:0;padding:12px 8px;font-size:14px;line-height:1.4;font-weight:400;white-space:normal;text-align:center}
+    #boardNotes .f2l-basic-grid svg {width:128px;max-width:100%;height:auto}
+    #boardNotes .f2l-basic-grid code {font-weight:700;margin-top:auto}
+    #boardNotes .f2l-basic-grid strong {font-weight:600}
+    #boardNotes .f2l-question {border:0;margin:0 0 20px;padding:0;min-width:0}
+    #boardNotes .f2l-question legend {font-size:16px;font-weight:500;line-height:1.5;padding:0;margin:0 0 8px}
+    #boardNotes .f2l-options {display:flex;flex-wrap:wrap;gap:10px}
+    #boardNotes .f2l-options button {width:130px}
+    #boardNotes .f2l-options svg {width:88px;height:auto}
+    #boardNotes .f2l-explain button[aria-pressed=true], #boardNotes .oll-finder button[aria-pressed=true] {border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+    @media(max-width:560px){
+      #boardNotes .f2l-basic-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+      #boardNotes .f2l-strip {flex-direction:column}
+      #boardNotes .f2l-options {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+      #boardNotes .f2l-options:has(button:nth-child(4)), #boardNotes .f2l-options:not(:has(button:nth-child(3))) {grid-template-columns:repeat(2,minmax(0,1fr))}
+      #boardNotes .f2l-arrow {transform:rotate(90deg)}
+      #boardNotes .f2l-options button {width:auto}
+    }
+  `;
   document.head.append(style);
 
   function navigateLesson(mi, si, stayInReader) {
@@ -599,7 +632,7 @@
   const recognitionVisual=el('section','lesson-recognition-visual');
   if(reader)lessonArticle.insertBefore(recognitionVisual,examples);
   function renderRecognitionVisual(){
-    const eligible=['white-cross','white-corners','middle','yellow-edges','yellow-corners','finish','cfop-pll-edges','f2l'];
+    const eligible=['white-cross','white-corners','middle','yellow-edges','yellow-corners','finish','cfop-pll-edges'];
     recognitionVisual.hidden=!eligible.includes(current.id);
     if(recognitionVisual.hidden)return;
     const c=activeCase;
@@ -624,7 +657,7 @@
       const isCFOP=current.id==='cfop-pll-edges';
       recognitionVisual.innerHTML='<h2>Nhìn gì và cầm thế nào</h2>'+(isCFOP?'<p>Nếu bốn góc chưa khớp ô tâm ở các mặt bên, xoay tầng trên (U) cho khớp trước.</p>':'')+'<p>'+emphasizeCubeDirections(c.setup,esc)+'</p><p>Hình dưới cho thấy mỗi viên cạnh cần đi đâu. Ô lớn là màu viên cạnh, ô nhỏ là màu ô tâm của mặt đó. Mũi tên chỉ tới mặt có ô tâm cùng màu với viên cạnh.</p><div class="edge-map">'+svg+'</svg></div><table class="edge-decision-table"><thead><tr><th>Mặt</th><th>Màu viên cạnh</th><th>Màu ô tâm</th><th>Cần đi đâu</th></tr></thead><tbody>'+rows+'</tbody></table><p>Màu trong hình chỉ là ví dụ. Mặt trước (F) của bạn không cần là xanh lá, chỉ cần so với ô tâm trên khối của bạn.</p>';
     }else{
-      recognitionVisual.innerHTML=(current.id==='f2l'?'<h2>Hình mẫu</h2>':'<h2>Nhìn gì và cầm thế nào</h2><p>'+emphasizeCubeDirections(c.setup||current.recognition||'',esc)+'</p>')+'<figure><svg viewBox="0 0 340 280" role="img" aria-label="Trạng thái mẫu trước khi xoay">'+cubeMarkup(focusCube(c.start,0),.64,.48)+'</svg><figcaption>So khối của bạn với hình này. Bỏ qua các ô xám.</figcaption></figure>';
+      recognitionVisual.innerHTML='<h2>Nhìn gì và cầm thế nào</h2><p>'+emphasizeCubeDirections(c.setup||current.recognition||'',esc)+'</p>'+'<figure><svg viewBox="0 0 340 280" role="img" aria-label="Trạng thái mẫu trước khi xoay">'+cubeMarkup(focusCube(c.start,0),.64,.48)+'</svg><figcaption>So khối của bạn với hình này. Bỏ qua các ô xám.</figcaption></figure>';
     }
   }
 
@@ -643,7 +676,7 @@
     articleHeader.replaceChildren(el('small',null,esc(method.shortName+' · '+(current.stage||'Bài học'))),el('h1',null,esc(current.title)));
     if(current.overview||current.desc)articleHeader.append(el('p',null,esc(current.overview||current.desc)));
     examples.replaceChildren();
-    examples.hidden=isFoundation||!activeCase.moves.length;
+    examples.hidden=isFoundation||current.id==='f2l'||!activeCase.moves.length;
     if(!examples.hidden){
       const before=activeCase.start;
       const after=apply(before,activeCase.moves);
@@ -665,7 +698,7 @@
       }else examples.innerHTML='<h2>Ví dụ đang chọn: '+esc(activeCase.label)+'</h2><p>Khối trước và sau khi làm hết các nước bên dưới.</p><div class="example-flow">'+renderCube(before,'Trước',0)+'<span aria-hidden="true">→</span>'+renderCube(after,'Sau',activeCase.moves.length)+'</div><div class="example-formula"><code>'+formulaPatternHTML(activeCase.moves.join(' '),esc)+'</code></div>';
     }
     articleToc.replaceChildren();
-    const sections=[...(!foundationContent.hidden?foundationContent.children:[]),!pllRecognition.hidden?pllRecognition:null,!recognitionVisual.hidden?recognitionVisual:null,!examples.hidden?examples:null,...($('guide').hidden?[]:$('guide').children)].filter(Boolean);
+    const sections=[...(current.id==='f2l'?$('lessonDescription').querySelectorAll('section'):[]),...(!foundationContent.hidden?foundationContent.children:[]),!pllRecognition.hidden?pllRecognition:null,!recognitionVisual.hidden?recognitionVisual:null,!examples.hidden?examples:null,...($('guide').hidden?[]:$('guide').children)].filter(Boolean);
     sections.forEach((section,i)=>{
       const heading=section.querySelector('h2,h3');
       if(!heading)return;
@@ -691,9 +724,21 @@
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     target.scrollIntoView({block:'start',behavior:reduced?'instant':'smooth'});
   }
+  $('lessonDescription').addEventListener('click',e=>{
+    const pick=e.target.closest('[data-f2l-pick]'),go=e.target.closest('[data-f2l-go]');
+    if(pick){
+      const top=pick.getBoundingClientRect().top,question=pick.dataset.question;
+      if(+pick.dataset.f2lPick!==caseIndex)openCase(+pick.dataset.f2lPick);
+      refreshReader();
+      // Keep the question under the finger while the answer below changes.
+      const again=$('lessonDescription').querySelector('[data-question="'+question+'"][aria-pressed=true]');
+      if(again){window.scrollBy({top:again.getBoundingClientRect().top-top,behavior:'instant'});again.focus({preventScroll:true})}
+    }else if(go)chooseReaderCase(+go.dataset.f2lGo);
+    else if(e.target.closest('[data-f2l-practice]'))document.querySelector('.reading-toggle')?.click();
+  });
   function jumpToCase(){
     if(!reader.open)return;
-    const target=ollArticle.hidden?(!pllRecognition.hidden?pllRecognition:!recognitionVisual.hidden?recognitionVisual:!examples.hidden?examples:articleHeader):ollArticle.querySelector('[data-reader-case="'+activeCase.id+'"]');
+    const target=current.id==='f2l'?$('lessonDescription').querySelector('#f2lResult'):ollArticle.hidden?(!pllRecognition.hidden?pllRecognition:!recognitionVisual.hidden?recognitionVisual:!examples.hidden?examples:articleHeader):ollArticle.querySelector('[data-reader-case="'+activeCase.id+'"]');
     scrollToReaderAnchor(target||readerCases);
   }
   function chooseReaderCase(i){
@@ -704,13 +749,13 @@
   }
   function renderReaderCases(){
     const count=current.cases.length;
-    const hasFinder=current.id==='cfop-oll';
+    const hasFinder=['cfop-oll','f2l'].includes(current.id);
     readerCases.hidden=casePager.hidden=count<2||hasFinder;
     readerCases.replaceChildren();casePager.replaceChildren();
     if(count<2||hasFinder)return;
     const label=el('label',null,'Trường hợp · '+(caseIndex+1)+'/'+count);
     const picker=el('select');picker.id='readerCasePicker';label.htmlFor=picker.id;
-    current.cases.forEach((c,i)=>{const o=el('option');o.value=String(i);o.textContent=current.id==='f2l'?[c.facing==='other'?'':('Trắng '+(F2L_FACING[c.facing]||'').toLowerCase()),F2L_PATTERNS[c.pattern]?.title,c.label].filter(Boolean).join(' · '):c.label;picker.append(o)});
+    current.cases.forEach((c,i)=>{const o=el('option');o.value=String(i);o.textContent=c.label;picker.append(o)});
     picker.value=String(caseIndex);picker.onchange=()=>chooseReaderCase(Number(picker.value));
     readerCases.append(label,picker);
     if(count<=8){

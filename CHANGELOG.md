@@ -1,5 +1,13 @@
 # Rubik Interactive
 
+## v1.26.0 — Viết lại bài F2L
+
+- Đủ 24 tình huống khi viên góc và viên cạnh cùng ở tầng trên. Trước đây chỉ có 12, thiếu cả trường hợp hai viên đã thành cặp.
+- Bốn tình huống cơ bản đứng đầu. Các tình huống còn lại: đưa về một trong bốn cái đó, rồi lắp cặp.
+- Tìm tình huống bằng 3 câu hỏi có hình. Từng nước xoay có một câu giải thích, đọc thẳng từ trạng thái khối nên không lệch với hình.
+- Thêm cách xử lý viên bị kẹt trong khe.
+- Công thức dài trên điện thoại nhỏ không còn làm trang bị tràn ngang.
+
 ## v1.25.0 — Một bộ từ, một kiểu hình
 
 - OLL mở đầu bằng bảng "Bạn đang ở tình huống nào?": đếm góc vàng ở mặt trên, rồi nhìn đúng một chỗ. Bấm hình để tới công thức.
