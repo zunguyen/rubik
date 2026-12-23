@@ -1,5 +1,10 @@
 # Rubik Interactive
 
+## v1.27.3 — Mở trang nhanh, không còn hiện bản dự phòng
+
+- Bản chỉ có chữ và hình chuyển sang guide.html. Trang chính từ 2,2 MB còn khoảng 60 KB.
+- Trong lúc tải chỉ hiện "Đang mở bài học…". Chờ quá lâu mới có đường dẫn sang bản chỉ có chữ và hình.
+
 ## v1.27.2
 
 - Góc trắng: nói rõ phải làm gì sau khi đẩy góc sai lên tầng trên.

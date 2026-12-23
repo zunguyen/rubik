@@ -150,6 +150,7 @@ Keep the shared Thuật ngữ Rubik glossary under Nền tảng. Extend the exis
 ## Code ownership and implementation
 
 Inspect current files and actual call sites before editing. Existing important locations:
+- guide.html: picture and text copy for browsers without JavaScript. Keep its lesson text in step with lesson-data.js. Never put it back inside index.html: it is about 2 MB and showed up on phones while the page loaded.
 - index.html: main application, state, lesson rendering, playback, practice navigation.
 - assets/navigation.js: global menu, breadcrumbs, full-screen readers, shared article presentation and current OLL/PLL lesson enhancements.
 - assets/cfop-lessons.js: CFOP lesson data and cases.

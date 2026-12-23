@@ -33,10 +33,12 @@ function scan(file,text){
  });
 }
 for(const f of ['lesson-data','cfop-lessons','cfop-ui','lesson-cues','formula-patterns','reference','navigation','sim3d'].map(n=>`assets/${n}.js`))scan(f,read(f));
-const html=read('index.html');
-const start=html.indexOf('id="staticGuide"'),end=html.indexOf('</main>',start);
-scan('index.html (no-JS guide)',html.slice(start,end).replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/data:[^"]*/g,''));
-scan('index.html',html.slice(end));scan('practice.html',read('practice.html'));
+const html=read('index.html'),guide=read('guide.html');
+// The page must stay light: the picture-only copy lives in guide.html, never inside index.html.
+if(html.length>150000)failures.push('index.html is '+html.length+' characters; keep embedded pictures out of it');
+const start=guide.indexOf('id="staticGuide"'),end=guide.indexOf('</main>',start);
+scan('guide.html',guide.slice(start,end).replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/data:[^"]*/g,''));
+scan('index.html',html.slice(html.indexOf('<body>')));scan('practice.html',read('practice.html'));
 
 // One diagram function only.
 const nav=read('assets/navigation.js');
