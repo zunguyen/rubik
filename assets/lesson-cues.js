@@ -34,8 +34,8 @@ const LESSON_GOALS = {
 
 function lessonGoalHTML(stepId, escapeHTML) {
   const lines = Array.isArray(stepId) ? stepId : LESSON_GOALS[stepId];
-  return lines.map((line, i) =>
-    `<p><strong>${i ? 'Xong khi' : 'Mục tiêu'}.</strong> ${escapeHTML(line)}</p>`).join('');
+  // The case result already provides the completion check; avoid repeating it above the lesson.
+  return lines?.[0] ? `<p>${escapeHTML(lines[0])}</p>` : '';
 }
 
 const CUBE_FACE_LABELS = { U: 'Trên', D: 'Dưới', F: 'Trước', B: 'Sau', L: 'Trái', R: 'Phải' };
