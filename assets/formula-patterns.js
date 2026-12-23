@@ -1,21 +1,21 @@
 const FORMULA_PATTERNS = {
   "R U R' U'": {
     chunks: [{ moves: ["R", "U", "R'", "U'"], label: "Sexy Move", highlighted: true }],
-    note: "Phải trước. Đi R U, về R′ U′. Đây là Sexy Move, cụm «đi sao về vậy» dùng ở góc trắng."
+    note: "Đọc theo tay: phải lên, trên sang trái, phải xuống, trên sang phải. Cụm 4 nước này tên là Sexy Move và còn gặp lại nhiều lần."
   },
   "U R U' R' U' F' U F": {
     chunks: [
       { moves: ["U", "R", "U'", "R'"], label: "Dọn khe" },
       { moves: ["U'", "F'", "U", "F"], label: "Lắp cạnh", breakBefore: true }
     ],
-    note: "Trên trước để dọn khe. U R U′ R′ là cụm ngược của Sexy Move. Sau đó đi U′ F′, về U F để lắp cạnh."
+    note: "Chia làm 2 cụm. U R U′ R′ mở khe. U′ F′ U F đưa viên cạnh vào."
   },
   "U' L' U L U F U' F'": {
     chunks: [
       { moves: ["U'", "L'", "U", "L"], label: "Dọn khe" },
       { moves: ["U", "F", "U'", "F'"], label: "Lắp cạnh", breakBefore: true }
     ],
-    note: "Soi gương công thức sang phải. Đổi R thành L và đổi chiều từng nước. Giữ thứ tự dọn khe rồi lắp cạnh."
+    note: "Giống Đưa sang phải nhưng soi gương: R đổi thành L, F vẫn là F, và nước nào cũng xoay ngược chiều."
   },
   "F R U R' U' F'": {
     chunks: [
@@ -23,25 +23,25 @@ const FORMULA_PATTERNS = {
       { moves: ["R", "U", "R'", "U'"], label: "Sexy Move", highlighted: true },
       { moves: ["F'"], label: "Đóng mặt trước" }
     ],
-    note: "Mở F, làm Sexy Move đã học ở góc trắng, rồi đóng F′."
+    note: "Xoay F, làm Sexy Move (R U R′ U′), rồi xoay F′ để trả mặt trước về."
   },
   "R U R' U R U2 R' U": {
     chunks: [
       { moves: ["R", "U", "R'", "U"], label: "Cụm đầu · U sau R" },
       { moves: ["R", "U2", "R'", "U"], label: "Cụm sau · U2 sau R", breakBefore: true }
     ],
-    note: "Nhẩm R U R′ U hai lần. Ở cụm thứ hai, đổi U ngay sau R đầu tiên thành U2. Cả hai cụm vẫn kết bằng R′ U."
+    note: "Hai cụm gần giống nhau: R U R′ U, rồi R U2 R′ U. Chỉ khác nước thứ hai: lần đầu U, lần sau U2."
   },
   "U R U' L' U R' U' L": {
     chunks: [
       { moves: ["U", "R", "U'", "L'"], label: "Nửa đầu" },
       { moves: ["U", "R'", "U'", "L"], label: "Nửa sau", breakBefore: true }
     ],
-    note: "Nửa đầu U R U′ L′. Nửa sau giữ U và U′ ở đúng chỗ, đổi R thành R′ và L′ thành L."
+    note: "Chia làm 2 nửa: U R U′ L′, rồi U R′ U′ L. U và U′ giữ nguyên, R và L đổi chiều ở nửa sau."
   },
   "R' D' R D": {
     chunks: [{ moves: ["R'", "D'", "R", "D"], label: "Đi ngược, về thuận" }],
-    note: "Đi R′ D′, về R D. Lặp đủ bốn nước, kể cả D cuối, đến khi miếng vàng hướng lên."
+    note: "Đọc theo tay: phải xuống, dưới sang trái, phải lên, dưới sang phải. Luôn làm đủ 4 nước rồi mới nhìn ô vàng."
   }
 };
 
@@ -87,7 +87,7 @@ Object.assign(FORMULA_PATTERNS, {
         "breakBefore": true
       }
     ],
-    "note": "T-perm: Sexy Move đã quen → cụm giữa mới → cụm kết thúc. Closing chunk cũng xuất hiện trong Y-perm."
+    "note": "Chia làm 3 cụm. Cụm đầu là Sexy Move đã quen, chỉ cần học thêm 2 cụm sau. Cụm cuối (Closing chunk) còn dùng lại ở Y-perm."
   },
   "F R U' R' U' R U R' F' R U R' U' R' F R F'": {
     "chunks": [
@@ -149,7 +149,7 @@ Object.assign(FORMULA_PATTERNS, {
         "breakBefore": true
       }
     ],
-    "note": "Y-perm: mở F → Modified Sexy → Closing chunk → Sexy Move → Sledgehammer. Sledgehammer đi R′ F, về R F′. Modified Sexy và Closing chunk là tên gợi nhớ, không phải thuật ngữ chuẩn."
+    "note": "Xoay F, rồi làm 4 cụm, mỗi cụm 4 nước. Sexy Move và Sledgehammer là tên quen thuộc của người chơi Rubik. Modified Sexy và Closing chunk chỉ là tên đặt cho dễ nhớ."
   }
 });
 
@@ -163,7 +163,8 @@ const KNOWN_MOVEMENTS = [
  ["Sune","R U R' U R U2 R'","sune"],
  ["Inverse Sexy","U R U' R'","inverse"],
  ["Sexy Move","R U R' U'","sexy"],
- ["Sledgehammer","R' F R F'","sledge"]
+ ["Sledgehammer","R' F R F'","sledge"],
+ ["Cụm xoay góc","R' D' R D","twist"]
 ].map(([label,formula,tone])=>({label,moves:formula.split(' '),tone,highlighted:true}));
 function formulaChunks(formula) {
  const moves=String(formula||'').trim().split(/\s+/).filter(Boolean);

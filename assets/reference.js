@@ -30,13 +30,13 @@ function initializeRubikReference({ getContext, openLesson, describeMove, format
       body.innerHTML = `<div class="reference-notes">${moves.map(move => {
         const [direction, , detail] = describeMove(move);
         return `<div class="reference-row"><code>${escapeHTML(move)} ${direction}</code><span>${escapeHTML(detail)}</span></div>`;
-      }).join('')}</div><p class="reference-note">Các hướng trái, phải, lên, xuống tính từ mặt trước. Với F và B, nhìn thẳng vào mặt đang xoay. Dấu nháy (') là xoay ngược chiều, số 2 là xoay 180°.</p>`;
+      }).join('')}</div><p class="reference-note">Mặt trước là mặt nhìn về phía bạn. Trái, phải, lên, xuống đều tính từ chỗ bạn nhìn. Riêng F và B: tưởng tượng nhìn thẳng vào mặt đó rồi xoay theo chiều kim đồng hồ. Dấu nháy (') là xoay ngược lại, số 2 là xoay nửa vòng.</p>`;
     } else {
       body.innerHTML = steps.map((step, index) => {
         if (step.id === 'intro') return '';
         const formulas = [...new Map(step.cases.slice().reverse().map(example => [example.formula, example.label]))].reverse();
         const content = step.id === 'f2l' ? f2lGroups(step, index) : step.id === 'white-cross'
-          ? escapeHTML(step.referenceSummary || 'Tạo bông hoa quanh tâm vàng, căn màu rồi xoay mặt bên 180° để hạ xuống.')
+          ? escapeHTML(step.referenceSummary || 'Tạo bông hoa trắng quanh ô tâm vàng. Khớp màu từng cánh hoa với ô tâm bên dưới, rồi xoay nửa vòng mặt đó để đưa xuống.')
           : formulas.map(([formula, label]) => `<div>${formulas.length > 1 ? escapeHTML(label) + ' · ' : ''}<code class="pattern-formula">${formatFormula(formula)}</code></div>`).join('');
         const current = step.id === stepId;
         const stageHeading = step.stage && step.stage !== steps[index - 1]?.stage
@@ -48,7 +48,7 @@ function initializeRubikReference({ getContext, openLesson, describeMove, format
           </div>
           <div class="reference-formula">${content}</div>
         </div>`;
-      }).join('') + '<p class="reference-note">Chọn tên bước để xem cách nhận diện và hướng cầm trước khi áp dụng công thức.</p>';
+      }).join('') + '<p class="reference-note">Công thức chỉ đúng khi cầm đúng cách. Bấm tên bước để xem cách nhận ra tình huống và cách cầm.</p>';
     }
     dialog.scrollTop = 0;
   }

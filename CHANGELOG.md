@@ -1,5 +1,13 @@
 # Rubik Interactive
 
+## v1.24.0 — Viết lại hướng dẫn cho người mới
+
+- Dùng một bộ từ thống nhất: ô tâm, viên cạnh, viên góc, tầng trên, xoay cả khối, góc trước phải. Bỏ sticker, căn, khe đích, U–F–R trong phần hướng dẫn.
+- Mỗi tình huống nói rõ nhìn ô nào, so với ô nào, cầm thế nào, khi nào dừng và làm gì tiếp.
+- Bông hoa: thêm cách xử lý viên trắng ở đáy và viên có ô trắng nhìn ra mặt bên. Xoay góc vàng: cho biết trước cần 2 hay 4 lượt.
+- Cạnh bị kẹt: đổi trạng thái mẫu cho khớp mô tả (viên xanh lá, đỏ nằm đúng khe nhưng bị lật).
+- Bỏ đoạn mô tả và mục tiêu bị lặp trong bài đọc.
+
 ## v1.23.0
 
 - Tình huống F2L theo hướng ô trắng rồi so màu trên góc và cạnh. Bắt đầu từ hai viên rời nhau.
