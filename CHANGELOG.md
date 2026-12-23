@@ -1,5 +1,10 @@
 # Rubik Interactive
 
+## v1.27.2
+
+- Góc trắng: nói rõ phải làm gì sau khi đẩy góc sai lên tầng trên.
+- Tên trên tab trình duyệt không còn ghi số phiên bản cũ.
+
 ## v1.27.1 — Nút mục lục không còn che chữ
 
 - Ẩn nút mục lục nổi trên màn hình hẹp (từ 980px trở xuống), vì ở đó nó nằm đè lên bài.
