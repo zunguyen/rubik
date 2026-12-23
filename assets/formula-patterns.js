@@ -149,7 +149,7 @@ Object.assign(FORMULA_PATTERNS, {
         "breakBefore": true
       }
     ],
-    "note": "Xoay F, rồi làm 4 cụm: R U′ R′ U′ (Modified Sexy), R U R′ F′ (Closing chunk), R U R′ U′ (Sexy Move), R′ F R F′ (Sledgehammer). Hai cụm dễ lẫn: R U′ R′ U′ làm trước, R U R′ U′ làm sau."
+    "note": "Xoay F rồi làm 4 cụm có tên ở trên. Hai cụm dễ lẫn: R U′ R′ U′ làm trước, R U R′ U′ làm sau."
   }
 });
 
@@ -182,11 +182,11 @@ function formulaChunks(formula) {
  }
  return chunks;
 }
-function formulaPatternHTML(formula, escapeHTML) {
+function formulaPatternHTML(formula, escapeHTML, named = false) {
   const chunks = formulaChunks(formula);
   return chunks.map((chunk,i) => {
     const turns = chunk.moves.map(displayTurn).join(' ');
     return `${i ? '<i aria-hidden="true">·</i>' : ''}
-      <span class="formula-readable-chunk ${chunk.highlighted ? 'formula-pattern' : 'formula-plain'}${chunk.tone ? ' pll-chunk pll-'+chunk.tone : ''}">${escapeHTML(turns)}</span>`;
+      <span class="formula-readable-chunk ${chunk.highlighted ? 'formula-pattern' : 'formula-plain'}${chunk.tone ? ' pll-chunk pll-'+chunk.tone : ''}">${escapeHTML(turns)}${named && chunk.highlighted && chunk.moves.length > 1 ? `<small>${escapeHTML(chunk.label)}</small>` : ''}</span>`;
   }).join('');
 }

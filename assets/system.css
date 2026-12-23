@@ -629,3 +629,11 @@ html body .shell .header .header-formulas:focus-visible { outline: 2px solid var
 @media (hover: hover) { html body .shell .header .header-formulas:hover { background: var(--hover); } }
 html body #boardNotes .memorise-link { margin-top: 12px; }
 html body #boardNotes .memorise-link a { color: inherit; text-underline-offset: 3px; }
+html body #boardNotes .f2l-formula { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
+html body #boardNotes .formula-readable-chunk small { display: block; font: 400 14px/20px var(--sans); }
+/* Name of the block under its keys: Sexy Move, Inverse Sexy… */
+html body .board-turns .board-turn-group.has-name { position: relative; padding-bottom: 24px; }
+html body .board-turns .board-chunk-name { position: absolute; left: 4px; bottom: 0; font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; }
+html body .board-turns:has(.has-name) { align-items: flex-start; }
+html body .board-turns:has(.has-name) .direct-move { height: auto; align-self: flex-start; }
+html body .board-turns:has(.has-name) .board-turn-divider { align-self: flex-start; margin-top: 8px; }

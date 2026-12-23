@@ -1,5 +1,11 @@
 # Rubik Interactive
 
+## v1.28.2
+
+- Trang Công thức gọn lại: mỗi công thức một thẻ, một dòng chia cụm, tên cụm ghi ngay bên dưới, có hình cách cầm. Bấm mở mới hiện khối xoay từng nước.
+- Mỗi cụm có tên giữ một màu ở mọi công thức. Cuối trang có bảng tên các cụm.
+- Bài học cũng ghi tên cụm ngay dưới công thức.
+
 ## v1.28.1
 
 - Nút "Công thức" ở đầu mọi bài, mở thẳng trang Công thức cần thuộc. Bài Sune, Anti-Sune, T-perm, Y-perm, U-perm có đường dẫn tới đúng công thức đó.
