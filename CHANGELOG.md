@@ -1,5 +1,10 @@
 # Rubik Interactive
 
+## v1.24.2 — Tiêu đề bài đọc gọn hơn
+
+- Tiêu đề bài đọc: 32px trên máy tính (trước là 43px), độ đậm 500, khoảng cách chữ -0.3px.
+- Tiêu đề mục: 24px (trước lẫn lộn 26px và 34px), cùng độ đậm 500.
+
 ## v1.24.1 — Ghi kèm ký hiệu U
 
 - Phần hướng dẫn viết "xoay tầng trên (U)" ở lần nhắc đầu của mỗi đoạn, để vừa hiểu vừa quen ký hiệu.
