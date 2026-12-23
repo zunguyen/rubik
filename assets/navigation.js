@@ -557,8 +557,10 @@
     $('lessonDescription').hidden=isFoundation;
     $('legend').hidden=isFoundation;
     renderFoundation();
-    articleHeader.replaceChildren(el('small',null,esc(method.shortName+' · '+(current.stage||'Bài học'))),el('h1',null,esc(current.title)));
-    const intro=current.desc||current.goal?.[0];
+    const beginner=isBeginnerPage(method,current);
+    articleHeader.replaceChildren(el('small',null,esc(method.shortName+' · '+(beginner?'Bước '+stepIndex:current.stage||'Bài học'))),el('h1',null,esc(beginner?BEGINNER_TITLES[current.id]:current.title)));
+    // Cơ bản pages open with two pictures instead of a sentence.
+    const intro=beginner?'':current.desc||current.goal?.[0];
     if(intro)articleHeader.append(el('p',null,esc(intro)));
     examples.replaceChildren();
     examples.hidden=true;
@@ -599,11 +601,15 @@
       const again=$('lessonDescription').querySelector('[data-question="'+question+'"][aria-pressed=true]');
       if(again){window.scrollBy({top:again.getBoundingClientRect().top-top,behavior:'instant'});again.focus({preventScroll:true})}
     }else if(go)chooseReaderCase(+go.dataset.f2lGo);
-    else if(e.target.closest('[data-f2l-practice]'))document.querySelector('.reading-toggle')?.click();
+    else if(e.target.closest('[data-f2l-practice]')){
+      const wanted=e.target.closest('[data-f2l-practice]').dataset.f2lPractice;
+      if(wanted&&+wanted!==caseIndex)openCase(+wanted);
+      document.querySelector('.reading-toggle')?.click();
+    }
   });
   function jumpToCase(){
     if(!reader.open)return;
-    const target=ownArticle()?$('lessonDescription').querySelector('#f2lResult'):(!examples.hidden?examples:articleHeader);
+    const target=ownArticle()?$('lessonDescription').querySelector('#f2lResult,[data-lesson-case="'+caseIndex+'"]'):(!examples.hidden?examples:articleHeader);
     scrollToReaderAnchor(target||readerCases);
   }
   function chooseReaderCase(i){

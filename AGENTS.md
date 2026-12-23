@@ -9,7 +9,11 @@ This repository teaches Rubik 3×3 through interactive practice and readable exp
 The learner is holding a scrambled cube, knows nothing, and must never have to guess. Read this section before writing or changing any lesson text. Think the instruction through in plain English first, then write it in the Vietnamese a friend would speak. Before shipping, read the rendered page from top to bottom as that learner, for every case.
 
 ### 1. One page shape
-`stepGuide()` builds every step (F2L and the last PLL step have their own builder with the same shape). Do not add other sections.
+**Cơ bản (approved December 24, 2026):** the seven lessons live in `assets/beginner-lessons.js`. Shape: two pictures "Đang có / Cần có" → numbered steps (tìm gì, đưa về đâu, chia tình huống) → each situation with a picture before, a picture after and its formula → "Bị kẹt thì sao?" → one closing sentence. Few words; the picture carries the explanation. Do not explain why a formula works in the main text.
+- Before writing a lesson, read how at least two established tutorials teach that step (J Perm, Ruwix, University of Michigan cubing club, Sarah's Beginner Method) and follow the way they split the situations. Do not invent a new explanation. Then check every claim with the cube engine: tutorials also contain mistakes.
+- Show Zu the plan or a draft and wait for his yes before changing or publishing a lesson, the front page or the navigation.
+
+**CFOP:** `stepGuide()` builds every step (F2L and the last PLL step have their own builder with the same shape). Do not add other sections.
 1. One or two sentences: what this step does.
 2. **Chuẩn bị**: how to hold the cube, what to look at, and when the step is already finished.
 3. **A question** about something visible, with one picture per answer. The answers cover every situation that can occur.
@@ -53,7 +57,8 @@ Faces carry their letter at the first mention in a paragraph: tầng trên (U), 
 
 ### 6. Pictures
 - Show only what the learner must look at. Colour those tiles, grey or fade the rest. In the last step nearly every side is finished, so keep real colours there.
-- Pictures come from the case state through `stepPicture()`, `focusCube()`, `f2lDiagram()`, `edgeCube()` or `topDiagram()`. Do not write another drawing function.
+- A picture that refers to a piece rings that piece in pink. Two tiles being compared are both ringed. Never write "lấy viên này" without a ring.
+- Pictures come from the case state through `blPicture()` (Cơ bản), `stepPicture()`, `focusCube()`, `f2lDiagram()`, `edgeCube()` or `topDiagram()`. Do not write another drawing function.
 - Every mark in a picture (★, ✓, numbers) is explained next to it, or it is removed. A picture seen from the left says so.
 - Turn the picture so both things being compared are visible. When checking the white side, flip the cube.
 - Long sequences get one row per move or per round: picture after it, the moves, one short sentence.
@@ -64,7 +69,7 @@ Four easy cases (`F2L_BASICS`) and 20 rows in `F2L_REDUCTIONS` that lead to them
 ### 8. Checks
 After a change to several lessons, have an independent reader go through every rendered page once as a first-time solver and once as an expert who simulates each claim. Fix every place where they had to guess.
 
-Run `node tests/lesson-quality.cjs` and `node tests/wording.cjs`. They fail on banned words, missing parts of the page shape, F2L positions that do not exist, and names that need guessing. A new rule goes into this section and into a test together. Where older sections below disagree with this one, this one wins.
+Run `node tests/lesson-quality.cjs`, `node tests/wording.cjs` and `node tests/beginner-lessons.cjs` (every caption in Cơ bản against its cube). They fail on banned words, missing parts of the page shape, F2L positions that do not exist, and names that need guessing. A new rule goes into this section and into a test together. Where older sections below disagree with this one, this one wins.
 
 ## Highest priority: help a person solve the cube
 
@@ -154,6 +159,7 @@ Inspect current files and actual call sites before editing. Existing important l
 - guide.html: picture and text copy for browsers without JavaScript. Keep its lesson text in step with lesson-data.js. Never put it back inside index.html: it is about 2 MB and showed up on phones while the page loaded.
 - index.html: main application, state, lesson rendering, playback, practice navigation.
 - assets/navigation.js: global menu, breadcrumbs, full-screen readers, shared article presentation and current OLL/PLL lesson enhancements.
+- assets/beginner-lessons.js, assets/beginner-lessons.css: the seven Cơ bản lesson pages and their pictures.
 - assets/cfop-lessons.js: CFOP lesson data and cases.
 - assets/cube-core.js: canonical cube model, moves, sticker lookup and SVG rendering.
 - assets/formula-patterns.js: canonical formula chunks and mnemonic notes.

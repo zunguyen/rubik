@@ -32,7 +32,7 @@ function scan(file,text){
   }
  });
 }
-for(const f of ['lesson-data','cfop-lessons','cfop-ui','lesson-cues','formula-patterns','reference','navigation','sim3d','formulas'].map(n=>`assets/${n}.js`))scan(f,read(f));
+for(const f of ['lesson-data','cfop-lessons','cfop-ui','lesson-cues','formula-patterns','reference','navigation','sim3d','formulas','beginner-lessons'].map(n=>`assets/${n}.js`))scan(f,read(f));
 const html=read('index.html'),guide=read('guide.html');
 // The page must stay light: the picture-only copy lives in guide.html, never inside index.html.
 if(html.length>150000)failures.push('index.html is '+html.length+' characters; keep embedded pictures out of it');

@@ -1,5 +1,12 @@
 # Rubik Interactive
 
+## v1.29.0 — 7 bài Cơ bản viết lại theo một khuôn
+
+- Mỗi bài mở đầu bằng hai hình: đang có gì, cần có gì. Sau đó là từng số: tìm gì, đưa về đâu, giống tình huống nào, bị kẹt thì sao.
+- Hình nhắc tới viên nào thì khoanh viên đó. Hai ô cần so màu thì khoanh cả hai.
+- Tình huống nào cũng có hình trước, hình sau và đường dẫn "Xoay thử trên khối 3D".
+- Trang đầu, menu và các bài CFOP không đổi.
+
 ## v1.28.3
 
 - Bỏ chữ "Công thức" ở đầu trang vì menu đã có mục này.
