@@ -140,6 +140,11 @@ const PICTURE_NOTES = {
   'pll-diagonal': 'Dấu ★ là hai góc cần so ở mặt trước (F). Trong hình, một ô xanh lá, một ô xanh dương, không cùng màu.'
 };
 
+// Lessons whose formula also has a card on cong-thuc.html.
+const MEMORISE = ['sune', 'antisune', 'pll-adjacent', 'pll-diagonal', 'pll-ua', 'pll-ub'];
+const memoriseLink = sample => MEMORISE.includes(sample.id)
+  ? `<p class="memorise-link"><a href="cong-thuc.html#${sample.id}">Học thuộc công thức này</a></p>` : '';
+
 function stepPicture(step, sample, turn) {
   const state = apply(sample.start, sample.moves.slice(0, turn));
   if (step.id === 'yellow-cross') return topDiagram(state, 'yellow-edges');
@@ -188,7 +193,7 @@ function stepGuide(step, sample) {
       ${step.cases.length > 1 ? `<p class="case-name">${esc(sample.label)}</p>` : ''}
       <div class="f2l-start">${stepPicture(step, sample, 0)}<p>${text(sample.setup)}</p></div>${PICTURE_NOTES[sample.id] ? `<p class="picture-note">${text(PICTURE_NOTES[sample.id])}</p>` : ''}
       ${sample.steps.length > 1 ? `<ol>${sample.steps.map(line => `<li>${text(line)}</li>`).join('')}</ol>` : sample.steps.length ? `<p>${text(sample.steps[0])}</p>` : ''}
-      ${showFormula ? `<p class="f2l-formula">${formulaPatternHTML(sample.formula, esc)}</p>${note ? `<p><strong>Mẹo nhớ:</strong> ${esc(note)}</p>` : ''}` : ''}
+      ${showFormula ? `<p class="f2l-formula">${formulaPatternHTML(sample.formula, esc)}</p>${note ? `<p><strong>Mẹo nhớ:</strong> ${esc(note)}</p>` : ''}${memoriseLink(sample)}` : ''}
       ${rows ? `<h3>Khối sẽ thay đổi như sau</h3>${rows}` : ''}
       ${total ? '<button type="button" class="f2l-practice-action" data-f2l-practice>Thực hành trường hợp này →</button>' : ''}</section>
     ${total ? `<section class="f2l-explain"><h2>Xong chưa?</h2><div class="f2l-start">${stepPicture(step, sample, total)}<p>${text(sample.result)}</p></div>${sample.tip ? `<p>${text(sample.tip)}</p>` : ''}</section>` : ''}`;
@@ -231,7 +236,7 @@ function edgeGuide(step, sample) {
       <p class="case-name">${esc(sample.label)}</p>
       <div class="f2l-start">${edgeCube(sample)}<p>${text(sample.steps[1])}${sample.odd === 'L' ? ' Hình này nhìn từ bên trái, mặt trước là mặt xanh lá.' : ''}</p></div>
       ${repeats ? `<ol><li>Làm: ${part(0, 11)}</li><li>Xoay tầng trên một nước: ${part(11, 12)}</li><li>Làm lại y như lần 1: ${part(12, 23)}</li><li>Xoay tầng trên về lại: ${part(23, 24)}</li></ol>`
-        : `<p class="f2l-formula">${formulaPatternHTML(sample.moves.join(' '), esc)}</p><p>Mặt phía sau giữ nguyên. Ba ô lạc màu ở ba mặt còn lại đổi chỗ cho nhau.</p>`}
+        : `<p class="f2l-formula">${formulaPatternHTML(sample.moves.join(' '), esc)}</p><p>Mặt phía sau giữ nguyên. Ba ô lạc màu ở ba mặt còn lại đổi chỗ cho nhau.</p>${memoriseLink(sample)}`}
       <p>Giữa chừng hai tầng dưới bị lệch là bình thường, làm hết công thức thì chúng tự về lại.</p>
       ${repeats ? '' : '<p>Mới thuộc một trong hai công thức? Cứ làm nó hai lần liền, giữ nguyên cách cầm. Kết quả giống như làm công thức kia một lần.</p>'}
       <button type="button" class="f2l-practice-action" data-f2l-practice>Thực hành trường hợp này →</button></section>

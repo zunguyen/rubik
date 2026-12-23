@@ -1,5 +1,10 @@
 # Rubik Interactive
 
+## v1.28.1
+
+- Nút "Công thức" ở đầu mọi bài, mở thẳng trang Công thức cần thuộc. Bài Sune, Anti-Sune, T-perm, Y-perm, U-perm có đường dẫn tới đúng công thức đó.
+- Thêm Y-perm vào trang Công thức cần thuộc, chỉ rõ hai cụm dễ lẫn.
+
 ## v1.28.0 — Trang Công thức cần thuộc
 
 - Trang mới cong-thuc.html: Sune, T-perm, U-perm học trước; Anti-Sune, U-perm ngược học sau. Mỗi cái có hình cách cầm, công thức chia cụm và khối xoay từng nước.

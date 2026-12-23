@@ -149,7 +149,7 @@ Object.assign(FORMULA_PATTERNS, {
         "breakBefore": true
       }
     ],
-    "note": "Xoay F, rồi làm 4 cụm: R U′ R′ U′ (Modified Sexy), R U R′ F′ (Closing chunk), R U R′ U′ (Sexy Move), R′ F R F′ (Sledgehammer). Tên cụm chỉ để dễ nhớ."
+    "note": "Xoay F, rồi làm 4 cụm: R U′ R′ U′ (Modified Sexy), R U R′ F′ (Closing chunk), R U R′ U′ (Sexy Move), R′ F R F′ (Sledgehammer). Hai cụm dễ lẫn: R U′ R′ U′ làm trước, R U R′ U′ làm sau."
   }
 });
 

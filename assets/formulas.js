@@ -47,6 +47,13 @@
       setup: 'Cầm giống U-perm: mặt đã kín màu ở phía sau (B). Khác một chỗ: ô giữa hàng trên ở mặt trước (F) cùng màu với mặt trái (L).',
       memory: 'Là U-perm làm ngược từ cuối lên đầu, nên bắt đầu bằng R2.',
       after: 'Chưa thuộc cái này vẫn giải được: làm U-perm 2 lần liền là ra cùng kết quả.'
+    },
+    {
+      id: 'pll-diagonal', name: 'Y-perm', order: 'Học sau · 6', goal: 'Xếp 4 góc khi không mặt nào có 2 ô cùng màu',
+      holds: [['pll-diagonal', '', '2 góc có viền có 2 ô khác màu nhau ở mặt trước (F). Ba mặt bên còn lại cũng vậy']], focus: 'side-corners', rings: [[-1, 1, 1], [1, 1, 1]],
+      setup: 'Mặt trên đã vàng hết. Xem đủ 4 mặt bên: không mặt nào có 2 ô cùng màu ở hai đầu hàng trên. Cầm mặt nào ở phía trước cũng được.',
+      memory: 'Hai cụm dễ lẫn: R U′ R′ U′ làm trước, R U R′ U′ làm sau.',
+      after: 'Xoay tầng trên cho các góc khớp màu. Các cạnh có thể còn sai, làm tiếp U-perm. Chưa thuộc Y-perm thì làm T-perm 2 lần, giữa hai lần nhớ đưa mặt có 2 ô cùng màu sang trái.'
     }
   ];
 
