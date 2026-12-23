@@ -455,7 +455,8 @@
       select.dispatchEvent(new Event('change'));
     }
     if (typeof stepIndex !== 'undefined' && stepIndex !== si) openStep(si);
-    if (stayInReader && reader) {
+    // Cơ bản opens on the lesson itself; the 3D cube is one tap away.
+    if ((stayInReader || isBeginnerPage(method, current)) && reader) {
       if(playing||anim){stop();draw();updateUI();}
       if (!reader.open) reader.show();
       setReadingLayout(true);
@@ -773,6 +774,7 @@
   if (top) new MutationObserver(updateHeading).observe(top, { childList: true });
 
   updateHeading();
+  if(isBeginnerPage(method,current))openReading();
 
 
   // Accordion: shared foundation, then each method, without duplicate step lists.

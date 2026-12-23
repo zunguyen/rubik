@@ -1,5 +1,9 @@
 # Rubik Interactive
 
+## v1.29.1
+
+- Chọn bài Cơ bản là mở thẳng bài học. Khối 3D mở từ dòng "Xoay thử trên khối 3D" hoặc nút tròn màu vàng.
+
 ## v1.29.0 — 7 bài Cơ bản viết lại theo một khuôn
 
 - Mỗi bài mở đầu bằng hai hình: đang có gì, cần có gì. Sau đó là từng số: tìm gì, đưa về đâu, giống tình huống nào, bị kẹt thì sao.
