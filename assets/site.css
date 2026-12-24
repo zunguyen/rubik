@@ -17,15 +17,16 @@ h3 { margin: 0; font-size: 17px; line-height: 1.4; font-weight: 600; text-wrap: 
 .note { color: var(--muted); font-size: 16px; }
 
 /* ---- home ---- */
-.lead { max-width: 34em; }
 .go { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 18px; padding: 0 20px; border-radius: 12px; background: var(--key); color: #fff; font-weight: 500; text-decoration: none; }
-.home h2 { margin-top: 40px; }
+.tabs { display: flex; gap: 4px; margin-top: 24px; padding: 4px; border-radius: 12px; background: #efece2; }
+.tabs a { flex: 1 1 auto; display: grid; place-items: center; min-height: 44px; padding: 0 8px; border-radius: 9px; font-size: 16px; text-decoration: none; white-space: nowrap; }
+.tabs a[aria-selected=true] { background: #fff; font-weight: 600; box-shadow: 0 1px 2px rgb(0 0 0 / 12%); }
+#nhom > p { font-size: 16px; color: var(--muted); }
 .list { display: grid; margin: 12px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-.list a { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: center; min-height: 84px; padding: 10px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.list a { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: center; min-height: 76px; padding: 6px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
 .list svg { width: 64px; height: 68px; }
 .list b { display: block; line-height: 1.35; }
 .list span { display: block; color: var(--muted); font-size: 15px; line-height: 1.45; }
-.list em { font-style: normal; font-size: 14px; color: var(--muted); }
 
 /* ---- lesson ---- */
 .crumb { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -10px 0 6px; font-size: 15px; color: var(--muted); }
@@ -54,15 +55,21 @@ figure.no figcaption::before { content: '✗ '; color: #b3321f; font-weight: 600
 .demo { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 8px 14px; align-items: start; margin-top: 14px; }
 .demo-c { position: sticky; top: calc(var(--bar) + 12px); display: grid; justify-items: center; }
 .demo-c svg { width: 132px; height: auto; }
-.play { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 104px; min-height: 44px; margin-top: 2px; padding: 0 14px; border: 1px solid var(--key); border-radius: 12px; background: #fff; font-size: 15px; font-weight: 500; }
+.play { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 104px; min-height: 44px; margin-top: 2px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--accent); font-size: 16px; font-weight: 600; }
 .play i { width: 0; height: 0; border: solid transparent; border-width: 6px 0 6px 10px; border-left-color: currentColor; }
-.on > i, .play.on i { width: 10px; height: 10px; border: 0; background: currentColor; }
+.play.on i { width: 10px; height: 10px; border: 0; background: currentColor; }
 .demo-r { display: grid; gap: 2px; }
-.demo-r button { display: block; width: 100%; padding: 8px 10px; border: 0; border-radius: 10px; background: none; text-align: left; line-height: 1.5; }
-.demo-r b { display: block; font-variant-numeric: tabular-nums; }
-.demo-r span { display: block; font-size: 16px; }
+.demo-r button { display: block; width: 100%; padding: 6px; border: 0; border-radius: 10px; background: none; text-align: left; line-height: 1.5; }
+/* The formula is a button: the same yellow triangle as on every picture that turns. */
+.demo-r b { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 3px 12px 3px 5px; border: 1px solid #d8d4c6; border-radius: 18px; background: #fff; font-size: 16px; line-height: 1.35; }
+.demo-r span { display: block; margin-top: 4px; font-size: 16px; }
+.demo-r i, .cell > i { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); }
+.demo-r i::before, .cell > i::before { content: ''; border: solid transparent; border-width: 5px 0 5px 8px; border-left-color: var(--key); margin-left: 2px; }
+.demo-r .now b { border-color: var(--key); }
+.demo-r .now i, .cell.on > i { background: var(--key); }
+.demo-r .now i::before, .cell.on > i::before { width: 8px; height: 8px; margin: 0; border: 0; background: #fff; }
 .demo-r button.now { background: #fff6d6; }
-@media (hover: hover) { .demo-r button:not(.now):hover { background: var(--soft); } .play:hover { background: var(--soft); } }
+@media (hover: hover) { .demo-r button:not(.now):hover { background: var(--soft); } .play:hover { background: #ffdc66; } }
 
 /* formulas */
 .fm { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 18px; line-height: 1.5; font-weight: 600; }
@@ -110,10 +117,11 @@ figure .tap { width: 100%; max-width: 150px; margin: 0 auto; }
 .group h3 { font-size: 19px; }
 .group .note { margin-top: 14px; }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
-.cell { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px 10px; border: 1px solid var(--line); border-radius: 12px; background: none; }
+.cell { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px 10px; border: 1px solid var(--line); border-radius: 12px; background: none; }
 .cell svg { width: 104px; height: 112px; }
 .cell span { font-size: 15px; line-height: 1.6; }
-.cell b { padding: 2px 6px; border-radius: 6px; background: var(--accent); white-space: nowrap; }
+.cell > i { position: absolute; right: 8px; top: 86px; }
+.cell b { padding: 2px 6px; border-radius: 6px; background: #e1edff; color: #173f7a; white-space: nowrap; }
 .cell.on { border-color: var(--key); }
 
 /* letters pad */
@@ -181,4 +189,4 @@ figure .tap { width: 100%; max-width: 150px; margin: 0 auto; }
 .toc a { display: inline-flex; align-items: center; min-height: 40px; }
 .still .lesson { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
 .still h2 { font-size: 26px; } .still h3 { font-size: 21px; } .still h4 { margin: 0; font-size: 17px; line-height: 1.4; } .still .recall h3 { font-size: 17px; }
-.still .line { padding: 8px 0; } .still .card { overflow: hidden; }
+.still .line { padding: 8px 0; } .still .line b { min-height: 0; padding: 0; border: 0; } .still .card { overflow: hidden; }

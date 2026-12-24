@@ -104,11 +104,11 @@ Acceptance test: read each case as a beginner holding an unfamiliar scrambled cu
 
 - **Three pages, one header** (assets/header.css): Bài học (index.html), Công thức (cong-thuc.html), Luyện tập (practice.html). No menu, no breadcrumb dropdowns, no switch between a reading mode and a cube mode.
 - **index.html is an app with hash addresses** (assets/site.js): `#` is the list of lessons, `#oll` a lesson, `#oll/hai-goc-cheo` a card in it. Every jump is a real address, so Back returns to the place the reader left, and a link can point at a single card. Never scroll someone back to the top because they picked a case.
-- **Home:** the list of steps with a picture of the cube after each one. Someone who is stuck finds the first picture their cube does not match.
-- **Inside a lesson:** one slim bar with Hiểu bài, Tìm hình, Tự kiểm tra. It sits at the bottom edge on a phone (46px) and at the top on a wide screen. No large tabs, no floating table of contents.
+- **Home:** three tabs by how far the reader is: Làm quen, 7 bước cơ bản, Giải nhanh; one list at a time, so nobody scrolls past one group to reach another. The number of tabs stays three: another fast method (Roux, ZZ) becomes a row that opens inside Giải nhanh, and is only listed once its lessons exist. Each tab has an address (`#nhom/giai-nhanh`) and a lesson's back link opens its own tab. Every row has a picture of the cube after that step. Someone who is stuck finds the first picture their cube does not match.
+- **Inside a lesson:** one slim bar with Giải thích, Các trường hợp, Tự kiểm tra. A label names what is in that part, not what the reader should feel. It sits at the bottom edge on a phone (46px) and at the top on a wide screen. No large tabs, no floating table of contents.
 - **Moving cubes stay small and next to their sentences.** One label everywhere: Play, and Dừng while it runs. Tapping a sentence plays only that part. A card picture turns in place when tapped, then goes back to the case it shows. No cube on this page asks for dragging.
 - **Phone first:** check 360 and 390px before anything else. One column, text 16–17px, nothing below 14px, targets at least 44px, no sideways scroll. Reading column 680px.
-- Tokens are at the top of assets/site.css: white page, thin warm lines, yellow for "next" and for the last three moves of an F2L case, blue and green for the two clusters of a formula. Pink only rings the pieces being discussed.
+- Tokens are at the top of assets/site.css: white page, thin warm lines, yellow only for what can be tapped: a yellow round triangle means "tap and the cube turns", on pictures, on Play and on every formula beside a cube. Blue and green mark clusters inside a formula, blue also the last three moves of an F2L case. Pink only rings the pieces being discussed.
 - The 3D cube, playback and random cases belong to the practice page.
 
 ## Instructional contract

@@ -95,7 +95,7 @@
     const id = turner({ moves: rows.map(r => r[0]).join(' '), ...o });
     let n = 0;
     return `<div class="demo" data-demo="${id}"><div class="demo-c">${svg(frame(TURNERS[id]), 'Khối Rubik xoay theo lời bên cạnh')}<button type="button" class="play" data-turn="${id}"><i aria-hidden="true"></i><span>Play</span></button></div>
-      <div class="demo-r">${rows.map(([m, say, name]) => { const from = n; n += split(m).length; return `<button type="button" data-from="${from}" data-to="${n}"><b>${name || nice(m)}</b><span>${say}</span></button>`; }).join('')}</div></div>`;
+      <div class="demo-r">${rows.map(([m, say, name]) => { const from = n; n += split(m).length; return `<button type="button" data-from="${from}" data-to="${n}"><b><i aria-hidden="true"></i>${name || nice(m)}</b><span>${say}</span></button>`; }).join('')}</div></div>`;
   };
 
   /* ---- page parts ---- */
@@ -103,7 +103,8 @@
   const note = text => `<p class="note">${text}</p>`;
   const fig = (picture, text = '', kind = '') => `<figure${kind ? ` class="${kind}"` : ''}>${picture}${text ? `<figcaption>${text}</figcaption>` : ''}</figure>`;
   const figs = (...list) => `<div class="figs">${list.join('')}</div>`;
-  const part = (title, ...body) => `<section class="part"><h2>${title}</h2>${body.join('')}</section>`;
+  // title, or [address, title] when something links straight to this part
+  const part = (title, ...body) => { const [id, name] = Array.isArray(title) ? title : ['', title]; return `<section class="part"${id ? ` id="${id}"` : ''}><h2>${name}</h2>${body.join('')}</section>`; };
   const recall = (...list) => `<section class="part recall"><h2>Nhắc lại</h2>${list.map(([name, text]) => `<p><strong>${name}</strong> ${text}</p>`).join('')}</section>`;
   const aside = (picture, ...body) => `<div class="aside">${picture}<div>${body.join('')}</div></div>`;
   // One situation: what it looks like, how to hold it, what to turn, and why that works.

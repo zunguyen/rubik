@@ -23,6 +23,7 @@ for (const l of LESSONS) {
   cardsOf[l.id] = Object.fromEntries([...plain(html).matchAll(/<article class="card" id="([^"]+)">([\\s\\S]*?)<\\/article>/g)].map(m => [m[1], (m[2].match(/<p class="fm">([\\s\\S]*?)<\\/p>/) || ['', ''])[1].replace(/<[^>]+>/g, '').replaceAll('′', "'")]));
 }
 for (const l of LESSONS) for (const [, id, spot] of plain(l.body()).matchAll(/href="#([\\w-]*)(?:\\/([\\w-]+))?"/g)) need(ids[id] && (!spot || ids[id].includes(spot)), l.id + ': link #' + id + '/' + spot);
+for (const x of LESSONS[0].parts()) need(ids['lam-quen'].includes(x.id) && x.picture, 'home: Làm quen row ' + x.id);
 const F = (lesson, id) => { const m = cardsOf[lesson][id]; if (!m) throw new Error('no formula on card ' + lesson + '/' + id); return m; };
 
 /* ---- helpers that only do what the text says ---- */

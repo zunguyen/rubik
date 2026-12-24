@@ -21,33 +21,47 @@
   const goal = id => cube(GOALS[id], 'Khối khi xong bước này');
 
   /* ---- Làm quen ---- */
+  // The parts of the page. The home page lists them, so each one has its own address and picture.
+  const INTRO = [
+    ['o-tam', 'Ô tâm không bao giờ đổi chỗ'],
+    ['loai-vien', 'Viên cạnh có 2 màu, viên góc có 3 màu'],
+    ['tung-tang', 'Giải từng tầng, từ dưới lên'],
+    ['chu-cai', 'Mỗi chữ cái là một nước xoay'],
+    ['cum-bon-nuoc', 'Cụm bốn nước hay gặp nhất'],
+    ['vi-sao', 'Vì sao công thức không phá phần đã xong?'],
+    ['xoay-ca-khoi', 'Xoay tầng trên khác với xoay cả khối']
+  ];
   const lamQuen = {
     id: 'lam-quen', name: 'Làm quen với khối', short: 'Ba loại viên, cách đọc công thức',
+    parts: () => [
+      { state: show(S, is.centre) }, { state: show(S, at(P.topFront, P.corner)), ring: [P.topFront, P.corner] }, GOALS['tang-1'],
+      { state: S, labels: { U: 'U', F: 'F', R: 'R' } }, { state: run(S, SEXY) }, { state: run(S, 'R U') }, { state: run(S, 'y') }
+    ].map((picture, i) => ({ id: INTRO[i][0], name: INTRO[i][1], picture: cube(picture, '') })),
     body: () => p('Đọc xong trang này là bạn hiểu được mọi hình và mọi công thức ở các bài sau. Có khối trên tay thì vừa đọc vừa làm theo.')
-      + part('Ô tâm không bao giờ đổi chỗ', aside(cube({ state: show(S, is.centre) }),
+      + part(INTRO[0], aside(cube({ state: show(S, is.centre) }),
         p('Xoay kiểu gì thì ô chính giữa mỗi mặt vẫn nằm yên. Nó tên là <strong>ô tâm</strong>.'),
         p('Ô tâm màu gì thì lúc giải xong, cả mặt đó là màu đó. Màu vàng luôn nằm đối diện màu trắng.')))
-      + part('Viên cạnh có 2 màu, viên góc có 3 màu', figs(
+      + part(INTRO[1], figs(
         fig(cube({ state: show(S, at(P.topFront)), ring: [P.topFront] }), 'Viên cạnh'),
         fig(cube({ state: show(S, at(P.corner)), ring: [P.corner] }), 'Viên góc')),
         p('Mỗi viên chỉ có đúng một chỗ của nó. Viên góc vàng, xanh lá, đỏ phải nằm giữa ba mặt có ô tâm vàng, xanh lá, đỏ.'))
-      + part('Giải từng tầng, từ dưới lên', figs(
+      + part(INTRO[2], figs(
         fig(goal('tang-1'), 'Tầng 1'), fig(goal('tang-2'), 'Tầng 2'), fig(goal('xoay-goc'), 'Tầng 3')),
         p('Tầng 1 tự xếp cũng được. Từ tầng 2 trở lên, xoay tay nào cũng đụng vào phần đã xong. Vì vậy mới cần công thức: xoay một vòng mà phần đã xong vẫn về chỗ cũ.'))
-      + part('Mỗi chữ cái là một nước xoay',
+      + part(INTRO[3],
         p('Cầm khối trước mặt. R là mặt phải, L là mặt trái, U là tầng trên, D là tầng dưới, F là mặt trước, B là mặt sau. Bấm từng chữ để xem.'),
         '<div data-pad></div>',
         '<ul class="read"><li><b>R</b>Chỉ có chữ: xoay mặt đó theo chiều kim đồng hồ, tính khi bạn nhìn thẳng vào nó.</li><li><b>R′</b>Có dấu phẩy: xoay ngược lại.</li><li><b>R2</b>Có số 2: xoay 2 lần.</li></ul>',
         p('Ở các bài cơ bản, công thức mới nào cũng có lời đọc đi kèm, như “phải lên, trên qua trái”. Quên chữ thì đọc lời.'))
-      + part('Cụm bốn nước hay gặp nhất',
+      + part(INTRO[4],
         demo({ start: S, rows: [['R', 'Đẩy cột phải lên.'], ['U', 'Gạt tầng trên (U) qua trái.'], ["R'", 'Kéo cột phải xuống.'], ["U'", 'Gạt tầng trên về lại.']] }),
         p('Bạn sẽ gặp lại nó ở bước 2, 4 và 7. Dân chơi Rubik gọi nó là Sexy Move. Thử trên khối của bạn: làm liền 6 lần, khối trở về y như lúc đầu.'))
-      + part('Vì sao công thức không phá phần đã xong?',
+      + part(INTRO[5],
         p('Thử hai kiểu này. Cả hai đều xoay R và U, rồi trả lại.'),
         demo({ start: S, rows: [["R U", 'Làm hai việc: đẩy cột phải lên, gạt tầng trên.'], ["U' R'", 'Trả đúng thứ tự: việc nào làm sau thì trả trước. Khối y như cũ.']] }),
         demo({ start: S, follow: [], rows: [["R U", 'Cũng làm hai việc đó.'], ["R' U'", 'Lần này trả lệch thứ tự. Khối không về như cũ, nhưng chỉ 7 viên bị đổi, 13 viên kia nằm yên.']] }),
         p('Công thức nào cũng dựa trên ý này: xoay ra, làm một việc, rồi trả lại. Phần đã xong quay về chỗ, chỉ vài viên bạn cần là đổi.'))
-      + part('Xoay tầng trên khác với xoay cả khối', figs(
+      + part(INTRO[6], figs(
         fig(tap({ start: S, moves: 'U' }), 'Xoay tầng trên (U): 9 viên trên cùng chạy, bên dưới đứng yên.'),
         fig(tap({ start: S, moves: 'y' }), 'Xoay cả khối: chỉ đổi cách cầm, không viên nào đổi chỗ.')),
         p('Trong bài, “phía trước” là phía gần bạn, “phía sau” là phía xa bạn. “Mặt bên” là bốn mặt xung quanh.')),

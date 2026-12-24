@@ -48,7 +48,7 @@
   const pair = moves => { const s = from(moves); return { start: pairView(s), moves, follow: pairPlaces(s) }; };
   const cell = moves => {
     const list = split(moves), id = turner({ bold: 8, ...pair(moves) });
-    return `<button type="button" class="cell" data-turn="${id}" aria-label="Xem xoay ${nice(moves)}">${svg(frame(TURNERS[id]), '')}<span>${nice(list.slice(0, -3).join(' '))} <b>${nice(list.slice(-3).join(' '))}</b></span></button>`;
+    return `<button type="button" class="cell" data-turn="${id}" aria-label="Xem xoay ${nice(moves)}">${svg(frame(TURNERS[id]), '')}<i aria-hidden="true"></i><span>${nice(list.slice(0, -3).join(' '))} <b>${nice(list.slice(-3).join(' '))}</b></span></button>`;
   };
   const f2lRows = ms => {
     const single = ms.filter(m => m[0] === '1').map(m => m.slice(1));
@@ -71,7 +71,7 @@
       + find('<h2>Cặp của bạn đang nằm thế nào?</h2>', p('Có 41 kiểu, chia thành 6 nhóm. Bấm nhóm giống khối của bạn để tới đó.'),
         `<div class="pick wide">${F2L_SHEET.map(([id, name, list]) => `<a href="#f2l/${id}">${groupPic(list[0][1][0])}<span>${name}</span></a>`).join('')}</div>`,
         p('Có viên kẹt ở chỗ của cặp khác thì <a href="#f2l/cho-khac">nhấc nó lên trước</a>.'),
-        p('Hai hình cùng hàng là soi gương của nhau. Ba nước cuối tô vàng, cả 41 kiểu chỉ có bốn cách kết thúc. Bấm hình để xem nó xoay.'),
+        p('Hai hình cùng hàng là soi gương của nhau. Ba nước cuối tô xanh, cả 41 kiểu chỉ có bốn cách kết thúc. Bấm hình để xem nó xoay.'),
         F2L_SHEET.map(([id, name, list]) => `<div class="group" id="${id}"><h3>${name}</h3>${list.map(([why, ms]) => `<p class="note">${why}</p>${f2lRows(ms)}`).join('')}</div>`).join(''),
         `<div class="group" id="cho-khac"><h3>Một viên kẹt ở chỗ của cặp khác</h3>${p('Xoay cả khối cho chỗ đó ở phía trước, bên phải, rồi làm R U R′ để nhấc nó lên tầng trên. Sau đó xoay khối lại và tìm hình như bình thường.') + p('Viên đi chung với nó đang ở tầng trên (U) thì trước khi làm, xoay tầng trên cho viên đó sang bên trái. Không thì nó bị kéo xuống theo.')}</div>`)
       + done(p('Ở bốn mặt bên, hai hàng dưới cùng màu với ô tâm, mặt trắng kín.'), figs(fig(goal('f2l'), '', 'yes')),

@@ -1,5 +1,12 @@
 # Rubik Interactive
 
+## v2.2.0
+
+- Trang đầu có 3 tab: Làm quen, 7 bước cơ bản, Giải nhanh. Không phải lướt qua cả danh sách mới tới CFOP.
+- Công thức nằm cạnh khối giờ là nút có tam giác vàng. Thấy tam giác vàng là bấm vào thì khối xoay.
+- Ba nước cuối ở bảng F2L đổi sang màu xanh, để màu vàng chỉ dành cho thứ bấm được.
+- Thanh trong bài đổi tên: Giải thích, Các trường hợp, Tự kiểm tra.
+
 ## v2.1.0 — Viết lại toàn bộ: đọc trước, xoay sau
 
 - Trang chủ là danh sách bài có hình khối sau mỗi bước. Đang làm dở thì bấm vào hình đầu tiên mà khối chưa giống.
