@@ -53,11 +53,11 @@
     return cubeMarkup(state, yaw, pitch, anim) + out;
   }
   /* ---- the last layer as it looks in the hand: what this step is about in full colour, what is finished pale, the rest grey ---- */
-  const paint = (s, full, pale = () => false) => s.map(k => is.centre(k) && k.p[1] < 1 || full(k) ? k : { ...k, c: pale(k) ? 'pale' : 'muted' });
+  const paint = (s, full, pale = () => false) => s.map(k => full(k) ? k : { ...k, c: pale(k) ? 'pale' : 'muted' });
   const onTop = k => k.p[1] === 1, LAST = {
     cross: s => paint(s, k => onTop(k) && k.n[1] === 1 && k.c === 'Y' && !is.corner(k)),
     yellowCorners: s => paint(s, k => onTop(k) && k.c === 'Y' && is.corner(k), k => onTop(k) && k.c === 'Y'),
-    cornerSides: s => paint(s, k => onTop(k) && is.corner(k) && k.n[1] !== 1, k => onTop(k) && k.n[1] === 1)
+    cornerSides: s => paint(s, k => is.centre(k) && k.p[1] < 1 || onTop(k) && is.corner(k) && k.n[1] !== 1, k => onTop(k) && k.n[1] === 1)
   };
   // Pictures of the last layer look down a little more. Seen from the left only when the left side is what counts.
   const HIGH = [.65, .55], FROM_LEFT = [-.65, .55];
@@ -132,5 +132,8 @@
   const start = (stepId, id) => METHODS.flatMap(m => m.steps).find(s => s.id === stepId && s.cases.some(c => c.id === id)).cases.find(c => c.id === id).start;
   const caseMoves = id => METHODS.flatMap(m => m.steps).flatMap(s => s.cases).find(c => c.id === id).moves.join(' ');
 
-  globalThis.Kit = { P, PINK, same3, is, at, show, whole, step, run, inside, svg, cube, WORDS, nice, words, formula, TURNERS, turner, frame, tap, demo, p, note, fig, figs, part, recall, aside, card, strip, sides, LAST, LAMPS, HIGH, FROM_LEFT, find, done, start, caseMoves };
+  // A lesson as one plain page. Lessons with a board (assets/board.js) list their cases as cards here.
+  const still = l => l.board ? `<section class="part"><h2>Mục tiêu</h2>${aside(l.board.picture(), p(l.board.goal))}</section>${find('<h2>Các trường hợp</h2>', l.board.groups.flatMap(g => g.items).map(c => card({ id: c.id, title: c.title, hold: c.text, moves: c.blocks, why: c.why, pic: cube({ state: c.start, view: c.view, same: c.same }, '') })).join(''))}${l.body()}` : l.body();
+
+  globalThis.Kit = { still, P, PINK, same3, is, at, show, whole, step, run, inside, svg, cube, WORDS, nice, words, formula, TURNERS, turner, frame, tap, demo, p, note, fig, figs, part, recall, aside, card, strip, sides, LAST, LAMPS, HIGH, FROM_LEFT, find, done, start, caseMoves };
 })();

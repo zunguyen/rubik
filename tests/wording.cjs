@@ -32,7 +32,7 @@ function scan(file,text){
   }
  });
 }
-for(const f of ['lesson-data','cfop-lessons','formula-patterns','lesson-kit','lessons-basic','lessons-cfop','site','sim3d','formulas'].map(n=>`assets/${n}.js`))scan(f,read(f));
+for(const f of ['lesson-data','cfop-lessons','formula-patterns','lesson-kit','lessons-basic','lessons-cfop','board','site','sim3d','formulas'].map(n=>`assets/${n}.js`))scan(f,read(f));
 const guide=read('guide.html');
 scan('guide.html',guide.slice(guide.indexOf('<body')).replace(/<svg[\s\S]*?<\/svg>/g,''));
 for(const f of ['index.html','practice.html','cong-thuc.html'])scan(f,read(f).slice(read(f).indexOf('<body')));

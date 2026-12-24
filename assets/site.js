@@ -117,10 +117,10 @@
   const GROUPS = [
     { id: 'lam-quen', name: 'Làm quen', note: 'Đọc một lần trước khi vào 7 bước. Đã biết các chữ R, U, F nghĩa là gì thì bỏ qua.', rows: () => byId('lam-quen').parts().map(x => ({ ...x, id: 'lam-quen/' + x.id })) },
     { id: 'co-ban', name: '7 bước cơ bản', note: 'Đang làm dở? Bấm vào hình đầu tiên mà khối của bạn chưa giống.', rows: () => STEPS.map(l => ({ ...l, picture: picture(l.id) })) },
-    { id: 'giai-nhanh', name: 'Giải nhanh', note: 'Cách CFOP, học khi bạn đã tự giải được khối. Vẫn làm dấu cộng trắng ở bước 1, bốn bài này thay các bước còn lại.', rows: () => CFOP.map(l => ({ ...l, picture: picture(l.id) })) }
+    { id: 'giai-nhanh', name: 'Giải nhanh', note: 'Cách CFOP, học khi bạn đã tự giải được khối. Bấm vào hình đầu tiên mà khối của bạn chưa giống.', rows: () => [{ ...byId('dau-cong-trang'), short: 'Giống bước 1 của cách cơ bản' }, ...CFOP].map(l => ({ ...l, picture: picture(l.id) })) }
   ];
   const groupOf = l => GROUPS.find(g => g.id === (!l || l.id === 'lam-quen' ? 'lam-quen' : l.group ? 'giai-nhanh' : 'co-ban'));
-  const panel = g => `<p>${g.note}</p><ol class="list">${g.rows().map((x, i) => `<li><a href="#${x.id}">${x.picture}<div><b>${g.id === 'co-ban' ? i + 1 + '. ' : ''}${x.name}</b>${x.short ? `<span>${x.short}</span>` : ''}</div></a></li>`).join('')}</ol>`;
+  const panel = g => `<p>${g.note}</p><ol class="list">${g.rows().map((x, i) => `<li><a href="#${x.id}">${x.picture}<div><b>${g.id === 'lam-quen' ? '' : i + 1 + '. '}${x.name}</b>${x.short ? `<span>${x.short}</span>` : ''}</div></a></li>`).join('')}</ol>`;
   const tabs = g => GROUPS.map(x => `<a role="tab" href="#nhom/${x.id}" aria-selected="${x === g}">${x.name}</a>`).join('');
   function home(spot) {
     const last = byId(memory.get()), g = GROUPS.find(x => x.id === spot) || groupOf(last);
@@ -129,39 +129,60 @@
       ${last ? `<a class="go" href="#${last.id}">Học tiếp: ${last.name}</a>` : '<a class="go" href="#lam-quen">Bắt đầu học</a>'}
       <div class="tabs" role="tablist" aria-label="Chọn phần muốn học">${tabs(g)}</div><div id="nhom" role="tabpanel">${panel(g)}</div></div>`;
   }
-  const place = l => l.step ? `Bước ${l.step} trong ${STEPS.length}` : l.group ? `CFOP, bài ${CFOP.indexOf(l) + 1} trong ${CFOP.length}` : '';
+  // Where the reader is, and a way to anywhere else: which group, then which lesson. The phone opens its own picker.
+  const PATHS = [{ name: 'Làm quen', list: [byId('lam-quen')] }, { name: '7 bước cơ bản', list: STEPS }, { name: 'CFOP', list: [byId('dau-cong-trang'), ...CFOP] }];
+  const pathOf = l => PATHS.find(x => x === PATHS[2] ? CFOP.includes(l) : x.list.includes(l)), title = x => x.crumb || x.name;
+  const pick = (label, now, options) => `<label class="sel"><span aria-hidden="true">${now}</span><select aria-label="${label}">${options}</select></label>`;
+  const option = (value, name, on) => `<option value="${value}"${on ? ' selected' : ''}>${name}</option>`;
+  function crumb(l) {
+    const path = pathOf(l), first = x => x === PATHS[2] ? 'f2l' : x.list[0].id;
+    return `<nav class="crumb" aria-label="Chọn bài">${pick('Chọn phần', path.name, PATHS.map(x => option(x === path ? l.id : first(x), x.name, x === path)).join(''))}${path.list.length > 1 ? `<i aria-hidden="true"></i>${pick('Chọn bài', `${path.list.indexOf(l) + 1}. ${title(l)}`, path.list.map((x, k) => option(x.id, `${k + 1}. ${title(x)}`, x === l)).join(''))}` : ''}</nav>`;
+  }
+  const menu = document.getElementById('menu');
+  function fillMenu(l) {
+    const path = l && pathOf(l);
+    menu.querySelector('.menu-p').innerHTML = PATHS.map(x => x.list.length === 1 ? `<a href="#${x.list[0].id}"${x === path ? ' aria-current="page"' : ''}>${x.name}</a>`
+      : `<details name="nhom"${x === path ? ' open' : ''}><summary>${x.name}</summary><ol>${x.list.map((y, k) => `<li><a href="#${y.id}"${y === l && x === path ? ' aria-current="page"' : ''}>${k + 1}. ${title(y)}</a></li>`).join('')}</ol></details>`).join('')
+      + '<a href="cong-thuc.html">Công thức</a><a href="practice.html">Luyện tập</a>';
+  }
   function lesson(l) {
     const next = LESSONS.filter(x => x.group === l.group)[LESSONS.filter(x => x.group === l.group).indexOf(l) + 1];
-    return `<div class="crumb"><a href="#nhom/${groupOf(l).id}">‹ ${groupOf(l).name}</a><span>${place(l)}</span></div><h1 id="hieu">${l.name}</h1>${l.body()}
+    return `${crumb(l)}<h1 id="hieu">${l.name}</h1>${l.board ? `${Board.html(l.board)}<div class="theory" id="ly-thuyet"><h2 class="big">Lý thuyết</h2>` : ''}${l.body()}
       <section class="part" id="kiem-tra"><h2>Tự kiểm tra</h2><p>${l.quiz.ask} Nghĩ xong rồi hãy xem đáp án.</p>
         <div class="quiz"><div class="quiz-p"></div><div class="quiz-k"><button type="button" class="btn main" data-q="show">Xem đáp án</button>${l.quiz.items.length > 1 || l.quiz.items[0].spin ? `<button type="button" class="btn" data-q="next">${l.quiz.items[0].big ? 'Chữ khác' : 'Hình khác'}</button>` : ''}</div></div>
         <div class="quiz-a" aria-live="polite"></div>
-        ${l.practice ? `<a class="btn" href="practice.html?case=${l.practice}">Tập trên khối 3D</a>` : ''}</section>
+        ${l.practice ? `<a class="btn" href="practice.html?case=${l.practice}">Tập trên khối 3D</a>` : ''}</section>${l.board ? '</div>' : ''}
       ${next ? `<a class="next" href="#${next.id}">${picture(next.id)}<div><small>Học tiếp</small><b>${next.name}</b></div></a>` : l.id === 'xoay-goc' ? '<a class="next" href="#f2l">' + picture('f2l') + '<div><small>Muốn giải nhanh hơn</small><b>Học CFOP, bắt đầu từ F2L</b></div></a>' : '<a class="next" href="practice.html">' + picture('pll-canh') + '<div><small>Học hết rồi</small><b>Xáo khối và luyện tập</b></div></a>'}`;
   }
 
   /* ---- moving around: Back always returns to where the reader was ---- */
-  let current = null;
+  let current = null, board = null;
   const parse = () => { const [id, spot] = decodeURIComponent(location.hash.slice(1)).split('/'); return { id: byId(id) ? id : '', spot }; };
   const smooth = () => calm.matches ? 'auto' : 'smooth';
   function open({ y = null, jump = false } = {}) {
     const { id, spot } = parse(), fresh = id !== current;
     if (fresh) {
-      stop(false); TURNERS.length = 0; current = id;
+      stop(false); board?.stop(); board = null; TURNERS.length = 0; current = id;
       const l = byId(id);
       app.innerHTML = l ? lesson(l) : home(spot);
       document.title = (l ? l.name + ' · ' : '') + 'Học giải khối Rubik 3×3';
-      document.body.classList.toggle('in-lesson', !!l);
-      bar.hidden = !l;
+      // A lesson with a board follows the wireframe: no bar, the tabs of the board do that job.
+      document.body.classList.toggle('in-lesson', !!l && !l.board);
+      document.body.classList.toggle('paper', !!l?.board);
+      bar.hidden = !l || !!l.board;
+      fillMenu(l);
       if (l) {
         memory.set(id);
         bar.innerHTML = [['hieu', 'Giải thích'], ['tim', 'Các trường hợp'], ['kiem-tra', 'Tự kiểm tra']].filter(([a]) => document.getElementById(a)).map(([a, name]) => `<a href="#${id}/${a}">${name}</a>`).join('');
         app.querySelectorAll('[data-pad]').forEach(pad);
         quiz(app.querySelector('#kiem-tra'), l.quiz);
+        if (l.board) board = Board.mount(app, l.board, x => { history.replaceState({ y: scrollY }, '', `#${id}/${x}`); });
       }
       if (jump) app.focus({ preventScroll: true });
     }
-    const target = current && spot && document.getElementById(spot);
+    menu.open = false;
+    if (board) board.show(spot);
+    const target = current && spot && document.getElementById(board?.has(spot) ? 'tim' : spot);
     if (y !== null) scrollTo(0, y);
     else if (!target || spot === 'hieu') scrollTo({ top: 0, behavior: fresh ? 'auto' : smooth() });
     else {
@@ -182,16 +203,24 @@
       document.getElementById('nhom').innerHTML = panel(g);
       return app.querySelectorAll('.tabs a').forEach(a => a.setAttribute('aria-selected', a === tab));
     }
-    if (link && !event.metaKey && !event.ctrlKey && !event.shiftKey && link.origin === location.origin && link.pathname === location.pathname && link.hash !== undefined && (link.getAttribute('href')[0] === '#' || link.closest('.top'))) {
+    if (link && !event.metaKey && !event.ctrlKey && !event.shiftKey && link.origin === location.origin && link.pathname === location.pathname && link.hash !== undefined && (link.getAttribute('href')[0] === '#' || link.closest('.top-brand'))) {
       event.preventDefault();
       keep(); history.pushState(null, '', link.hash || location.pathname);
       return open({ jump: true });
     }
+    if (menu.open && !menu.contains(event.target)) menu.open = false;
     const line = event.target.closest('.demo-r button'), button = event.target.closest('[data-turn]');
     if (line?.classList.contains('now')) return stop();
     if (line) { const box = line.closest('.demo'); return play(box.querySelector('.play'), TURNERS[box.dataset.demo], +line.dataset.from, +line.dataset.to); }
     if (button) { if (playing?.button === button && button.classList.contains('on')) stop(); else { stop(); play(button, TURNERS[button.dataset.turn]); } }
   });
+
+  app.addEventListener('change', event => {
+    if (!event.target.matches('.sel select')) return;
+    keep(); history.pushState(null, '', '#' + event.target.value);
+    open({ jump: true });
+  });
+  addEventListener('keydown', event => { if (event.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
 
   // Which part of the lesson is on screen.
   function where() {

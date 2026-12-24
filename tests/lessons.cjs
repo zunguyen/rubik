@@ -11,19 +11,22 @@ const plain = html => html.replace(/<svg[\\s\\S]*?<\\/svg>/g, '');
 const cardsOf = {}, ids = {}, practice = practiceGroups().flatMap(g => g.cases.map(c => c.id));
 for (const l of LESSONS) {
   Kit.TURNERS.length = 0;
-  const html = l.body(), quiz = l.quiz.items.map(i => i.pic ? i.pic(0) + i.answer : i.big + i.answer).join('');
+  const html = Kit.still(l), quiz = l.quiz.items.map(i => i.pic ? i.pic(0) + i.answer : i.big + i.answer).join('');
   need(!/undefined|NaN|\\[object/.test(html + quiz), l.id + ': broken picture or text');
   ids[l.id] = [...plain(html).matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
   need(new Set(ids[l.id]).size === ids[l.id].length, l.id + ': repeated id');
   need(!l.practice || practice.includes(l.practice), l.id + ': practice case ' + l.practice);
   need(l.quiz.items.length > 0, l.id + ': no self check');
   need(LESSON_GOALS[l.id], l.id + ': no picture for the list');
-  if (l.id !== 'lam-quen') need(/Nhắc lại/.test(html) && /id="tim"/.test(html) && /Xong chưa\\?/.test(html), l.id + ': recall, find or done part missing');
+  if (l.board) for (const c of l.board.groups.flatMap(g => g.items)) need(c.text && c.start.length === 54 && split(c.moves).length, l.id + ': case ' + c.id);
+  if (l.id !== 'lam-quen') need(/Nhắc lại/.test(html) && /id="tim"/.test(html) && (l.id === 'cfop-cong-vang' || /Xong chưa\\?/.test(html)), l.id + ': recall, find or done part missing');
   need(/Vì sao/.test(html) || l.id === 'dau-cong-trang', l.id + ': no reason given');
   cardsOf[l.id] = Object.fromEntries([...plain(html).matchAll(/<article class="card" id="([^"]+)"[^>]*>([\\s\\S]*?)<\\/article>/g)].map(m => [m[1], (m[2].match(/<p class="fm">([\\s\\S]*?)<\\/p>/) || ['', ''])[1].replace(/<[^>]+>/g, '').replaceAll('′', "'")]));
 }
-for (const l of LESSONS) for (const [, id, spot] of plain(l.body()).matchAll(/href="#([\\w-]*)(?:\\/([\\w-]+))?"/g)) need(ids[id] && (!spot || ids[id].includes(spot)), l.id + ': link #' + id + '/' + spot);
+for (const l of LESSONS) for (const [, id, spot] of plain(Kit.still(l)).matchAll(/href="#([\\w-]*)(?:\\/([\\w-]+))?"/g)) need(ids[id] && (!spot || ids[id].includes(spot)), l.id + ': link #' + id + '/' + spot);
 for (const x of LESSONS[0].parts()) need(ids['lam-quen'].includes(x.id) && x.picture, 'home: Làm quen row ' + x.id);
+// The keys on the board and the formula on the plain page are the same moves.
+for (const c of CFOP_LESSONS.find(l => l.id === 'oll').board.groups.flatMap(g => g.items)) need(split(c.moves).join(' ') === split(cardsOf.oll[c.id]).join(' '), 'board: ' + c.id);
 const F = (lesson, id) => { const m = cardsOf[lesson][id]; if (!m) throw new Error('no formula on card ' + lesson + '/' + id); return m; };
 
 /* ---- helpers that only do what the text says ---- */
@@ -175,7 +178,7 @@ function f2l(s) {
   if (![0, 1, 2, 3].every(i => pairDone(Kit.whole(s, i)))) throw new Error('F2L: a finished pair was disturbed');
   return s;
 }
-need(/R U R′ để nhấc nó lên/.test(plain(CFOP_LESSONS[0].body())) && /viên đó sang bên trái/.test(plain(CFOP_LESSONS[0].body())), 'F2L: what to do with a piece in another place');
+need(/R U R′ để nhấc nó lên/.test(plain(Kit.still(CFOP_LESSONS[0]))) && /viên đó sang bên trái/.test(plain(Kit.still(CFOP_LESSONS[0]))), 'F2L: what to do with a piece in another place');
 
 /* ---- OLL and PLL ---- */
 const D6 = { '0,1,0': 'U', '1,0,0': 'R', '-1,0,0': 'L', '0,0,1': 'F', '0,0,-1': 'B' }, code = s => topCorners.map(p => D6[cubie(s, p).find(k => k.c === 'Y').n.join()]).join('');
@@ -240,7 +243,7 @@ for (const h of [A, B]) need(lowerSolved(apply(S, h)) && !places.filter(p => p[1
 /* ---- random cubes, both ways ---- */
 const N = Number(process.env.CUBES) || 600, run = (name, steps) => { let good = 0; for (let i = 0; i < N; i++) { try { if (finished(steps.reduce((s, f) => f(s), scramble()))) good++; } catch (e) { failures.push(name + ': ' + e.message); if (failures.length > 8) break; } } need(good === N, name + ': solved ' + good + '/' + N); return good + '/' + N; };
 const basic = run('7 steps', [whiteCross, layerOne, layerTwo, yellowCross('dau-cong-vang', ['duong-thang', 'chu-l', 'cham-giua']), yellowEdges, yellowCorners, lastCorners]);
-const cfop = run('CFOP', [whiteCross, f2l, yellowCross('oll', ['cong-thang', 'cong-l', 'cong-cham']), oll, pllCorners, pllEdges]);
+const cfop = run('CFOP', [whiteCross, f2l, yellowCross('cfop-cong-vang', ['cong-thang', 'cong-l', 'cong-cham']), oll, pllCorners, pllEdges]);
 for (const [l, list] of Object.entries(cardsOf)) for (const [id, moves] of Object.entries(list)) if (moves) need(seen[id] || seen['oll ' + id] || id === 'vuong-canh-hoa', 'card never used: ' + l + '/' + id);
 return { lessons: LESSONS.length, basic, cfop, f2lGroups: Object.fromEntries(Object.entries(seen).filter(([k]) => k.startsWith('f2l'))), failures: [...new Set(failures)] };
 `)(process);

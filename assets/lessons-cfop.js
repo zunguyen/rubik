@@ -6,6 +6,7 @@
   const GOALS = globalThis.LESSON_GOALS;
   Object.assign(GOALS, {
     f2l: { state: show(S, k => is.centre(k) || k.p[1] < 1) },
+    'cfop-cong-vang': GOALS['dau-cong-vang'],
     oll: { state: show(S, k => k.p[1] < 1 || k.n[1] === 1) },
     'pll-goc': { state: show(S, k => k.p[1] < 1 || k.n[1] === 1 || is.corner(k)) },
     'pll-canh': { state: S }
@@ -86,43 +87,41 @@
   const look = lamps => ({ same: LAMPS[lamps?.[0]] || [], view: lamps?.[0] === 'L' ? FROM_LEFT : HIGH });
   const face = (s, lamps) => cube({ state: LAST.yellowCorners(s), ...look(lamps) }, '');
   const OLL = [
-    { id: 'mot-goc-truoc', n: 1, title: '1 góc vàng, góc bên phải có ô vàng ở mặt trước', hold: 'Để góc vàng ở phía trước, bên trái.', moves: [a], steps: [['Sune', SUNE]], why: 'Góc vàng nằm đúng chỗ Sune chừa ra. Ba góc kia được xoay lên cùng lúc.' },
-    { id: 'mot-goc-phai', n: 1, title: '1 góc vàng, góc bên phải có ô vàng ở mặt phải', hold: 'Xoay U2 để góc vàng ra phía sau, bên phải.', moves: ['U2', b], steps: [['U2', 'U2'], ['Sune ngược', BACK]], why: 'Sune ngược chừa góc ở phía sau, bên phải, nên phải đưa góc vàng về đó trước.' },
-    { id: 'hai-goc-den-pha', n: 2, lamps: 'F', title: '2 góc vàng cạnh nhau, có hai đèn pha', hold: 'Để hai đèn pha ở mặt trước (F).', moves: [a, 'U', b], steps: [['Sune', SUNE], ['U', 'U'], ['Sune ngược', BACK]], why: 'Sune đầu đổi nó thành kiểu 1 góc vàng. Xoay U đưa góc vàng về chỗ Sune ngược chừa ra.' },
-    { id: 'hai-goc-khong-den', n: 2, turn: "U'", title: '2 góc vàng cạnh nhau, không có đèn pha', hold: 'Để hai góc vàng ở bên phải.', moves: [a, "U'", b], steps: [['Sune', SUNE], ['U′', "U'"], ['Sune ngược', BACK]], why: 'Cũng ra kiểu 1 góc vàng sau Sune đầu, chỉ khác chỗ nên xoay U′.' },
-    { id: 'hai-goc-cheo', n: 2, title: '2 góc vàng nằm chéo nhau', hold: 'Để một góc vàng ở phía trước, bên phải. Góc ở phía trước, bên trái phải có ô vàng ở mặt trước (F), không phải thì xoay U2.', moves: [a, 'U2', b], steps: [['Sune', SUNE], ['U2', 'U2'], ['Sune ngược', BACK]], why: 'Sune đầu ra kiểu 1 góc vàng nằm ở đối diện, nên xoay U2.' },
-    { id: 'khong-goc-mot-den', n: 0, lamps: 'L', title: 'Không góc vàng, 1 mặt có hai đèn pha', hold: 'Để hai đèn pha ở mặt trái (L). Hình nhìn từ bên trái.', moves: [a, "U'", a], steps: [['Sune', SUNE], ['U′', "U'"], ['Sune', SUNE]], why: 'Sau Sune đầu, nó thành đúng kiểu làm Sune được. Làm thêm lần nữa là xong.' },
-    { id: 'khong-goc-hai-den', n: 0, lamps: 'FB', title: 'Không góc vàng, 2 mặt đều có hai đèn pha', hold: 'Để hai mặt có đèn pha ở phía trước (F) và phía sau (B).', moves: [b, b], steps: [['Sune ngược', BACK], ['Sune ngược', BACK]], why: 'Sune ngược lần đầu ra kiểu 1 góc vàng nằm sẵn đúng chỗ, nên làm liền lần hai. Hai nước R′ và R ở giữa triệt tiêu nhau, bỏ qua cả hai cũng được.' }
+    { id: 'mot-goc-truoc', n: 1, title: '1 góc vàng, góc bên phải có ô vàng ở mặt trước', text: 'Để góc vàng ở phía trước, bên trái. Nhìn góc bên phải: ô vàng của nó nằm ở mặt trước (F).', moves: [a], steps: [['Sune', SUNE]], why: 'Góc vàng nằm đúng chỗ Sune chừa ra. Ba góc kia được xoay lên cùng lúc.' },
+    { id: 'mot-goc-phai', n: 1, title: '1 góc vàng, góc bên phải có ô vàng ở mặt phải', text: 'Để góc vàng ở phía trước, bên trái. Nhìn góc bên phải: ô vàng của nó nằm ở mặt phải (R). Nước U2 đầu tiên đưa góc vàng ra phía sau, bên phải.', moves: ['U2', b], steps: [['U2', 'U2'], ['Sune ngược', BACK]], why: 'Sune ngược chừa góc ở phía sau, bên phải, nên phải đưa góc vàng về đó trước.' },
+    { id: 'hai-goc-den-pha', n: 2, lamps: 'F', title: '2 góc vàng cạnh nhau, có hai đèn pha', text: 'Hai góc vàng nằm cạnh nhau, và một mặt bên có hai đèn pha, tức là hai ô vàng ở hai đầu hàng trên. Để hai đèn pha ở mặt trước (F).', moves: [a, 'U', b], steps: [['Sune', SUNE], ['U', 'U'], ['Sune ngược', BACK]], why: 'Sune đầu đổi nó thành kiểu 1 góc vàng. Xoay U đưa góc vàng về chỗ Sune ngược chừa ra.' },
+    { id: 'hai-goc-khong-den', n: 2, turn: "U'", title: '2 góc vàng cạnh nhau, không có đèn pha', text: 'Hai góc vàng nằm cạnh nhau, không mặt nào có hai đèn pha. Để hai góc vàng ở bên phải.', moves: [a, "U'", b], steps: [['Sune', SUNE], ['U′', "U'"], ['Sune ngược', BACK]], why: 'Cũng ra kiểu 1 góc vàng sau Sune đầu, chỉ khác chỗ nên xoay U′.' },
+    { id: 'hai-goc-cheo', n: 2, title: '2 góc vàng nằm chéo nhau', text: 'Hai góc vàng nằm chéo nhau. Để một góc vàng ở phía trước, bên phải, và ô vàng của góc bên trái ở mặt trước (F). Chưa giống hình thì xoay U2.', moves: [a, 'U2', b], steps: [['Sune', SUNE], ['U2', 'U2'], ['Sune ngược', BACK]], why: 'Sune đầu ra kiểu 1 góc vàng nằm ở đối diện, nên xoay U2.' },
+    { id: 'khong-goc-mot-den', n: 0, lamps: 'L', title: 'Không góc vàng, 1 mặt có hai đèn pha', text: 'Chỉ một mặt bên có hai đèn pha, tức là hai ô vàng ở hai đầu hàng trên. Để mặt đó ở bên trái (L). Hình nhìn từ bên trái.', moves: [a, "U'", a], steps: [['Sune', SUNE], ['U′', "U'"], ['Sune', SUNE]], why: 'Sau Sune đầu, nó thành đúng kiểu làm Sune được. Làm thêm lần nữa là xong.' },
+    { id: 'khong-goc-hai-den', n: 0, lamps: 'FB', title: 'Không góc vàng, 2 mặt đều có hai đèn pha', text: 'Hai mặt bên đối diện nhau đều có hai đèn pha. Để hai mặt đó ở phía trước (F) và phía sau (B).', moves: [b, b], steps: [['Sune ngược', BACK], ['Sune ngược', BACK]], why: 'Sune ngược lần đầu ra kiểu 1 góc vàng nằm sẵn đúng chỗ, nên làm liền lần hai. Hai nước R′ và R ở giữa triệt tiêu nhau, bỏ qua cả hai cũng được.' }
   ].map(c => { const s = from(c.steps.map(x => x[1]).join(' ')); return { ...c, start: s, seen: c.turn ? apply(s, c.turn) : s }; });
+  const boardItems = n => OLL.filter(c => c.n === n).map(c => ({ ...c, blocks: c.moves, moves: c.steps.map(x => x[1]).join(' '), start: LAST.yellowCorners(c.start), ...look(c.lamps) }));
+  const congVang = {
+    id: 'cfop-cong-vang', name: 'Dấu cộng vàng', short: 'Nhắc lại bước 4: F, Sexy Move, F′', group: 'cfop',
+    board: { goal: 'Bạn đã xong hai tầng dưới bằng F2L. Bài này làm hiện dấu cộng vàng ở mặt trên. Chỉ nhìn 4 ô nằm sát ô tâm vàng, các ô vẽ xám thì vàng hay không cũng kệ.', picture: () => cube(GOALS['dau-cong-vang'], 'Khối khi xong bài này'), groups: YELLOW_CROSS.groups },
+    body: () => recall(['Cụm R U R′ U′,', 'còn gọi là Sexy Move: phải lên, trên qua trái, phải xuống, trên qua phải.'], ['Xoay ra rồi trả lại.', 'F xoay mặt trước, F′ trả nó về.'])
+      + part('Mở mặt trước, làm, rồi đóng lại',
+        demo({ start: show(YELLOW_CROSS.start, YELLOW_CROSS.keep), rows: [['F', 'Mở mặt trước (F).'], ["R U R' U'", 'Làm Sexy Move.'], ["F'", 'Đóng mặt trước. Hai tầng dưới y như cũ.']] }),
+        p('Muốn biết vì sao phải có F ở đầu thì xem <a href="#dau-cong-vang">bước 4 của cách cơ bản</a>.')),
+    quiz: { ask: 'Để hình này thế nào, rồi làm mấy lần?', items: YELLOW_CROSS.quiz },
+    practice: 'line'
+  };
   const twoLayers = k => k.p[1] < 1 || k.c === 'Y';
-  const ollPick = n => `<div class="pick solid">${OLL.filter(c => c.n === n).map(c => `<a href="#oll/${c.id}" aria-label="${c.title}">${face(c.seen, c.lamps)}</a>`).join('')}</div>`;
   const spins = ['', 'U', 'U2', "U'"];
   const oll = {
-    id: 'oll', name: 'OLL: làm kín mặt vàng', short: 'Dấu cộng vàng trước, rồi 4 góc', group: 'cfop',
-    body: () => p('Bạn đã xong hai tầng dưới. OLL làm cho mặt trên vàng kín, chia thành 2 phần: làm dấu cộng vàng trước, rồi xoay 4 góc.')
-      + figs(fig(goal('f2l'), 'Đang có'), fig(cube(GOALS['dau-cong-vang'], ''), 'Xong phần 1'), fig(goal('oll'), 'Xong phần 2'))
-      + recall(['Cụm R U R′ U′:', 'phải lên, trên qua trái, phải xuống, trên qua phải.'], ['Viên góc có 3 ô màu.', 'Góc ở tầng trên có đúng 1 ô vàng. Ô đó nằm ở mặt trên, hoặc nằm ở một mặt bên.'], ['Cặp ở phía trước, bên phải', 'là góc và viên cạnh bạn đã lắp ở bài F2L. Cụm Sune ở phần 2 mượn cặp này.'])
-      + part(['phan-1', 'Phần 1: làm dấu cộng vàng'], p('Mở mặt trước (F), làm cụm bốn nước, rồi đóng lại (F′). Đã có sẵn dấu cộng thì qua thẳng <a href="#oll/phan-2">phần 2</a>.'),
-        demo({ start: show(YELLOW_CROSS.start, YELLOW_CROSS.keep), rows: [['F', 'Mở mặt trước.'], ["R U R' U'", 'Làm cụm bốn nước, còn gọi là Sexy Move.'], ["F'", 'Đóng mặt trước. Hai tầng dưới y như cũ.']] }),
-        p('Chỉ nhìn 4 ô nằm sát ô tâm vàng. Xoay tầng trên (U) cho giống một hình dưới đây, giữ nguyên cách cầm rồi làm.'),
-        YELLOW_CROSS.cards(['cong-thang', 'cong-l', 'cong-cham']),
-        p('Muốn biết vì sao phải có F ở đầu thì xem <a href="#dau-cong-vang">bài Dấu cộng vàng</a>.'))
-      + part(['phan-2', 'Phần 2: xoay 4 góc'], p('Dấu cộng có rồi, còn 4 góc quanh nó. Từ đây, bài bảo đưa góc nào về đâu thì chỉ xoay tầng trên (U), hai tầng dưới đứng yên.'))
-      + part('Cách đọc hình trong bài', aside(face(OLL[0].start), p('Hình vẽ khối đúng như bạn đang cầm. Chỉ nhìn ô vàng của 4 góc. Dấu cộng vẽ nhạt và hai tầng dưới vẽ xám, vì chúng xong rồi.'), p('Ô vàng nào nằm ở phía sau thì hình không thấy. Không sao, phần thấy được đã đủ để phân biệt 7 kiểu.')))
+    id: 'oll', name: 'OLL: làm kín mặt vàng', crumb: 'Làm kín mặt vàng', short: '7 kiểu, chỉ dùng Sune và Sune ngược', group: 'cfop',
+    board: { goal: 'Sau khi đã có dấu cộng vàng, bước tiếp theo là làm cho cả mặt trên vàng kín. Đếm số góc vàng ở mặt trên, rồi chọn trường hợp bên dưới.', picture: () => cube(GOALS.oll, 'Khối khi xong bài này'),
+      groups: [{ name: '1 góc vàng', items: boardItems(1) }, { name: '2 góc vàng', items: boardItems(2) }, { name: 'Không có góc vàng', items: boardItems(0) }] },
+    body: () => recall(['Viên góc có 3 ô màu.', 'Góc ở tầng trên có đúng 1 ô vàng. Ô đó nằm ở mặt trên, hoặc nằm ở một mặt bên.'], ['Cặp ở phía trước, bên phải', 'là góc và viên cạnh bạn đã lắp ở bài F2L. Cụm Sune mượn cặp này.'])
       + part('Cái mới: cụm Sune', p('Học từ cách cơ bản lên thì bạn đã dùng nó ở bước 5. Lần này nhìn xem nó làm gì với các góc.'),
         demo({ start: show(OLL[0].start, twoLayers), follow: [P.slot, P.home], view: [.65, .55], rows: [["R U R'", 'Cặp viền hồng lên tầng trên.'], ['U', 'Cặp đi theo tầng trên.'], ["R U2 R'", 'Đủ một vòng thì cặp về chỗ cũ. Ba góc đã được xoay cho ô vàng lên trên.']] }),
         p('Sune xoay 3 góc và chừa lại góc ở phía trước, bên trái. Góc đó có đi chỗ khác, nhưng ô vàng của nó vẫn ở mặt trên. Vì vậy lúc nào cũng phải hỏi: góc nào đang vàng, nó có nằm ở chỗ được chừa không?'))
       + part('Làm ngược lại thành cụm thứ hai', Kit.formula([b]),
         p('Đọc Sune từ cuối về đầu, nước nào cũng xoay ngược chiều, là ra cụm này. Nó xoay 3 góc theo chiều ngược lại và chừa góc ở phía sau, bên phải. Dân chơi gọi là Anti Sune.'), p('Cả 7 kiểu trong bài chỉ dùng hai cụm này.'))
       + part('Cái mới: hai đèn pha', aside(face(OLL[2].start, 'F'), p('Hai ô vàng nằm ở hai đầu hàng trên của cùng một mặt bên, trông như hai đèn trước của ô tô.'), p('Có những kiểu mà mặt trên giống hệt nhau. Có đèn pha hay không là cách phân biệt chúng.')))
-      + find('<h2>Khối của bạn giống hình nào?</h2>', p('Chưa có dấu cộng vàng thì làm <a href="#oll/phan-1">phần 1</a> trước. Có rồi thì đếm góc vàng ở mặt trên, và bấm hình giống khối của bạn.'),
-        Kit.note('Có 1 góc vàng: để nó gần bạn, bên trái, rồi nhìn góc bên phải.'), ollPick(1),
-        Kit.note('Có 2 góc vàng: nằm cạnh nhau thì để ở phía sau, rồi xem có đèn pha không.'), ollPick(2),
-        Kit.note('Không có góc vàng: đếm số mặt có đèn pha.'), ollPick(0),
-        Kit.note('Đếm ra 3 thì đếm lại. Vẫn là 3 tức là có một viên góc bị vặn lệch, phải vặn lại bằng tay.'),
-        OLL.map(c => card({ ...c, pic: tap({ start: LAST.yellowCorners(c.start), moves: c.steps.map(x => x[1]).join(' '), ...look(c.lamps) }) })).join(''))
-      + done(p('Mặt trên vàng kín là xong. Mặt bên còn lệch màu là bình thường, hai bài sau mới xếp chỗ đó.'), figs(fig(goal('oll'), '', 'yes'))),
-    quiz: { ask: 'Hình này có thể bị xoay lệch. Bạn để nó thế nào, rồi làm gì?', items: OLL.map(c => ({ pic: n => face(apply(c.start, spins[n])), spin: 4, moves: c.id === 'mot-goc-phai' ? [b] : c.moves, answer: c.id === 'mot-goc-phai' ? 'Để góc vàng ở phía sau, bên phải.' : c.hold.replace(' Hình nhìn từ bên trái.', '') })).concat(YELLOW_CROSS.quiz) },
+      + done(p('Mặt trên vàng kín là xong. Mặt bên còn lệch màu là bình thường, hai bài sau mới xếp chỗ đó.'), figs(fig(goal('oll'), '', 'yes')),
+        p('<strong>Đếm được đúng 3 góc vàng?</strong> Có một viên góc bị vặn lệch, phải vặn lại bằng tay.')),
+    quiz: { ask: 'Hình này có thể bị xoay lệch. Bạn để nó thế nào, rồi làm gì?', items: OLL.map(c => ({ pic: n => face(apply(c.start, spins[n])), spin: 4, moves: c.moves, answer: c.text })) },
     practice: 'sune'
   };
 
@@ -190,5 +189,5 @@
 
   globalThis.F2L_CASES = F2L_CASES;
   globalThis.OLL_CASES = OLL;
-  globalThis.CFOP_LESSONS = [f2l, oll, pllGoc, pllCanh];
+  globalThis.CFOP_LESSONS = [f2l, congVang, oll, pllGoc, pllCanh];
 })();

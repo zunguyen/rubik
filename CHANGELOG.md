@@ -1,5 +1,12 @@
 # Rubik Interactive
 
+## v2.4.0
+
+- Bài OLL theo thiết kế mới (Wireframe 1): chọn 1 góc vàng, 2 góc vàng hoặc không có góc vàng, rồi xem từng trường hợp với khối to và công thức bấm từng nước.
+- Dấu cộng vàng là một bài riêng trong CFOP, nhắc lại bước 4 của cách cơ bản.
+- Đầu mỗi bài có breadcrumb để đổi phần và đổi bài tại chỗ. Menu ba gạch liệt kê hết các bài.
+- Hình tầng trên: dấu cộng vàng nhạt hơn, các màu khác đều xám.
+
 ## v2.3.0
 
 - Bài OLL có thêm phần 1: làm dấu cộng vàng bằng F, cụm R U R′ U′, F′. Trước đó bài nhảy thẳng vào 4 góc.

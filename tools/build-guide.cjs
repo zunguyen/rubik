@@ -17,7 +17,7 @@ function build() {
       .replace(/ Bấm hình để xem nó xoay\\./g, '').replace(/ Bấm từng chữ để xem\\./g, '')
       .replace(/ id="([^"]+)"/g, ' id="' + id + '-$1"').replace(/href="#([\\w-]+)\\/([\\w-]+)"/g, 'href="#$1-$2"')
       .replace(/<(\\/?)h3/g, '<$1h4').replace(/<(\\/?)h2/g, '<$1h3');
-    return LESSONS.map(l => '<section class="lesson" id="' + l.id + '"><h2>' + (l.step ? 'Bước ' + l.step + '. ' : '') + l.name + '</h2>' + still(l.body(), l.id) + '<p><a href="#muc-luc">Về mục lục</a></p></section>').join('\\n').replace(/^/, '<ol class="toc" id="muc-luc">' + LESSONS.map(l => '<li><a href="#' + l.id + '">' + (l.step ? 'Bước ' + l.step + ': ' : '') + l.name + '</a></li>').join('') + '</ol>\\n');
+    return LESSONS.map(l => '<section class="lesson" id="' + l.id + '"><h2>' + (l.step ? 'Bước ' + l.step + '. ' : '') + l.name + '</h2>' + still(Kit.still(l), l.id) + '<p><a href="#muc-luc">Về mục lục</a></p></section>').join('\\n').replace(/^/, '<ol class="toc" id="muc-luc">' + LESSONS.map(l => '<li><a href="#' + l.id + '">' + (l.step ? 'Bước ' + l.step + ': ' : '') + l.name + '</a></li>').join('') + '</ol>\\n');
   `)();
   return `<!DOCTYPE html>
 <html lang="vi">

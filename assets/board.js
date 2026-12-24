@@ -1,0 +1,88 @@
+/* One case at a time: tabs for the groups, a cube to play with, and the formula as keys (Figma: General UI › Rubik › Wireframe - 1).
+   The data comes from the lesson. Kit.still() prints the same cases as plain cards for guide.html and the tests. */
+(() => {
+  const { inside, nice } = Kit;
+  const icon = d => `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d.map(x => `<path d="${x}"/>`).join('')}</svg>`;
+  const ICON = {
+    play: icon(['M6 3l14 9-14 9z']), pause: icon(['M9 5v14', 'M15 5v14']),
+    again: icon(['m17 2 4 4-4 4', 'M3 11v-1a4 4 0 0 1 4-4h14', 'm7 22-4-4 4-4', 'M21 13v1a4 4 0 0 1-4 4H3']),
+    look: icon(['M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2', 'm15.194 13.707 3.814 1.86-1.86 3.814', 'M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4']),
+    prev: icon(['m15 18-6-6 6-6']), next: icon(['m9 18 6-6-6-6'])
+  };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)'), ease = u => u * u * (3 - 2 * u), wait = ms => new Promise(ok => setTimeout(ok, ms));
+  const html = board => `<section class="goal"><div><h2>Mục tiêu</h2><p>${board.goal}</p></div>${board.picture()}</section>
+    <section id="tim"><h2 class="big">Các trường hợp</h2>
+      <div class="seg" role="tablist" aria-label="Các trường hợp">${board.groups.map((g, i) => `<button type="button" role="tab" data-g="${i}">${g.name}</button>`).join('')}</div>
+      <div class="board"><div class="stage"><svg class="cube" viewBox="54 16 232 248" role="img" aria-label="Khối Rubik, kéo ngang để đổi góc nhìn"></svg>
+          <div class="ctl"><button type="button" data-do="play" aria-label="Chạy công thức">${ICON.play}</button><button type="button" data-do="again" aria-label="Về đầu">${ICON.again}</button><button type="button" data-do="look" aria-label="Về góc nhìn ban đầu">${ICON.look}</button></div></div>
+        <div class="info"><div class="info-t"><h3></h3><nav aria-label="Trường hợp khác trong nhóm"><button type="button" data-do="prev" aria-label="Trường hợp trước">${ICON.prev}</button><button type="button" data-do="next" aria-label="Trường hợp sau">${ICON.next}</button></nav></div><p class="say"></p>
+          <h3>Công thức</h3><div class="keys"></div><p class="because"></p></div></div></section>`;
+
+  function mount(app, board, changed) {
+    const box = app.querySelector('.board'), svg = box.querySelector('svg.cube'), tabs = [...app.querySelectorAll('[data-g]')], keys = box.querySelector('.keys');
+    const act = name => box.querySelector(`[data-do="${name}"]`);
+    let g = 0, i = 0, c, list, states, at = 0, view, run = 0, busy = false;
+    const paint = anim => { svg.innerHTML = inside({ state: states[at], view, same: at || anim ? [] : c.same, anim, bold: 5 }); };
+    const sync = () => {
+      [...keys.children].forEach((k, n) => { k.classList.toggle('due', n === at); k.classList.toggle('done', n < at); });
+      act('play').innerHTML = busy ? ICON.pause : ICON.play;
+      act('play').setAttribute('aria-label', busy ? 'Dừng' : 'Chạy công thức');
+    };
+    const halt = () => { run++; busy = false; };
+    function step(id) {
+      const { axis, sign, angle } = params(list[at]), began = performance.now(), ms = list[at].includes('2') ? 620 : 420;
+      return new Promise(ok => {
+        const draw = time => {
+          if (id !== run) return ok(false);
+          const u = calm.matches ? 1 : Math.min(1, Math.max(0, time - began) / ms);
+          if (u === 1) { at++; paint(); sync(); return ok(true); }
+          paint({ axis, sign, angle, progress: ease(u) });
+          requestAnimationFrame(draw);
+        };
+        requestAnimationFrame(draw);
+      });
+    }
+    async function to(target) {
+      halt();
+      const id = run;
+      if (target < at) { at = target; paint(); return sync(); }
+      busy = true; sync();
+      while (at < target) { if (!await step(id)) return; if (at < target) await wait(calm.matches ? 400 : 90); if (id !== run) return; }
+      busy = false; sync();
+    }
+    function show(group, item) {
+      halt();
+      g = group; i = item; c = board.groups[g].items[i]; list = split(c.moves); at = 0; view = [...c.view];
+      states = list.reduce((all, m) => [...all, turn(all.at(-1), m)], [c.start]);
+      const n = board.groups[g].items.length;
+      tabs.forEach((t, k) => t.setAttribute('aria-selected', k === g));
+      box.querySelector('h3').textContent = n > 1 ? `Trường hợp ${i + 1} trong ${n}` : board.groups[g].name;
+      box.querySelector('.info-t nav').hidden = n < 2;
+      act('prev').disabled = i === 0; act('next').disabled = i === n - 1;
+      box.querySelector('.say').textContent = c.text;
+      box.querySelector('.because').innerHTML = c.why ? `<strong>Vì sao?</strong> ${c.why}` : '';
+      keys.innerHTML = list.map((m, k) => `<button type="button" data-k="${k}" aria-label="Xoay tới nước ${k + 1}: ${nice(m)}">${nice(m)}</button>`).join('');
+      paint(); sync();
+    }
+    const move = (group, item) => { show(group, item); changed(c.id); };
+    app.addEventListener('click', event => {
+      const tab = event.target.closest('[data-g]'), key = event.target.closest('[data-k]'), name = event.target.closest('[data-do]')?.dataset.do;
+      if (tab) return move(+tab.dataset.g, 0);
+      if (key) return to(+key.dataset.k + 1);
+      if (name === 'prev') return move(g, i - 1);
+      if (name === 'next') return move(g, i + 1);
+      if (name === 'play') { if (busy) { halt(); paint(); return sync(); } if (at === list.length) at = 0; return to(list.length); }
+      if (name === 'again') return to(0);
+      if (name === 'look') { view = [...c.view]; if (!busy) paint(); }
+    });
+    // Dragging sideways turns the view; dragging up or down with a finger still scrolls the page.
+    let grab = null;
+    svg.addEventListener('pointerdown', e => { grab = { x: e.clientX, y: e.clientY, view: [...view] }; svg.setPointerCapture(e.pointerId); });
+    svg.addEventListener('pointermove', e => { if (!grab) return; view = [grab.view[0] - (e.clientX - grab.x) * .011, Math.max(-1.2, Math.min(1.2, grab.view[1] + (e.pointerType === 'mouse' ? (e.clientY - grab.y) * .009 : 0)))]; if (!busy) paint(); });
+    ['pointerup', 'pointercancel'].forEach(n => svg.addEventListener(n, () => { grab = null; }));
+    const find = id => { for (const [a, x] of board.groups.entries()) { const b = x.items.findIndex(y => y.id === id); if (b >= 0) return [a, b]; } return null; };
+    show(0, 0);
+    return { has: id => !!find(id), show: id => show(...(find(id) || [0, 0])), stop: halt };
+  }
+  globalThis.Board = { html, mount };
+})();

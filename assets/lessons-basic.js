@@ -271,7 +271,13 @@
     practice: 'finish'
   };
 
-  globalThis.YELLOW_CROSS = { cards: crossCards, quiz: crossQuiz, moves: CROSS, start: line0, keep: crossView };
+  // The CFOP lesson shows the same three cases on a board.
+  const crossItem = (id, title, state, moves, text, why = '') => ({ id, title, text, moves, blocks: crossBlocks, why, start: LAST.cross(state), view: HIGH, same: [] });
+  globalThis.YELLOW_CROSS = { quiz: crossQuiz, moves: CROSS, start: line0, keep: crossView, groups: [
+    { name: 'Đường thẳng', items: [crossItem('cong-thang', 'Đường thẳng', line0, CROSS, 'Để đường thẳng nằm ngang. Làm 1 lần.')] },
+    { name: 'Chữ L', items: [crossItem('cong-l', 'Chữ L', el0, `${CROSS} ${CROSS}`, 'Để chữ L nằm phía sau, bên trái. Làm 2 lần liền, giữ nguyên cách cầm.', 'Lần 1 đổi chữ L thành đường thẳng nằm ngang sẵn, nên làm tiếp luôn được.')] },
+    { name: 'Chỉ có chấm giữa', items: [crossItem('cong-cham', 'Chỉ có chấm giữa', dot0, `${CROSS} U2 ${CROSS} ${CROSS}`, 'Cầm sao cũng được. Làm 1 lần để ra chữ L, xoay U2 đưa chữ L về phía sau, bên trái, rồi làm 2 lần nữa.')] }
+  ] };
   globalThis.LESSON_GOALS = GOALS;
   globalThis.BASIC_LESSONS = [lamQuen, dauCongTrang, tang1, tang2, dauCongVang, khopCanh, duaGoc, xoayGoc];
 })();

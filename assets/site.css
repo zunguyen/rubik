@@ -8,7 +8,7 @@ a { color: inherit; }
 strong, b { font-weight: 600; }
 svg { display: block; }
 :focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
-main { max-width: 680px; margin: 0 auto; padding: 20px 16px 56px; outline: 0; }
+main { max-width: 728px; margin: 0 auto; padding: 4px 16px 56px; outline: 0; }
 main p { margin: 10px 0 0; text-wrap: pretty; }
 h1 { margin: 0; font-size: 28px; line-height: 1.25; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
 h2 { margin: 0; font-size: 21px; line-height: 1.35; font-weight: 600; text-wrap: balance; }
@@ -29,8 +29,14 @@ h3 { margin: 0; font-size: 17px; line-height: 1.4; font-weight: 600; text-wrap: 
 .list span { display: block; color: var(--muted); font-size: 15px; line-height: 1.45; }
 
 /* ---- lesson ---- */
-.crumb { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -10px 0 6px; font-size: 15px; color: var(--muted); }
-.crumb a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.crumb { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
+.crumb > i { width: 4px; height: 4px; border-radius: 50%; background: #b9b5a8; }
+.sel { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; color: #737373; }
+.crumb .sel:last-child { color: #202020; }
+.sel::after { content: ''; width: 6px; height: 6px; margin-top: -4px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.sel select { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
+.sel:focus-within { outline: 2px solid var(--key); outline-offset: 2px; border-radius: 6px; }
+@media (hover: hover) { .sel:hover { color: var(--ink); } }
 .part { margin-top: 36px; scroll-margin-top: calc(var(--bar) + 16px); }
 .recall { padding: 14px 16px 16px; border-radius: 14px; background: var(--soft); }
 .recall h2 { font-size: 17px; }
@@ -167,7 +173,7 @@ figure .tap { width: 100%; max-width: 150px; margin: 0 auto; }
 .in-lesson main { padding-bottom: 96px; }
 
 @media (min-width: 700px) {
-  main { padding-top: 32px; }
+  main { padding-top: 12px; }
   h1 { font-size: 34px; }
   .list a { grid-template-columns: 76px minmax(0, 1fr); }
   .list svg { width: 76px; height: 82px; }

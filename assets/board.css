@@ -1,0 +1,68 @@
+/* Wireframe - 1 (Figma: General UI › Rubik). Sizes, radii and greys are the ones in the frame. */
+.paper { background: #f9f9f9; }
+.paper h1 { font-size: 32px; line-height: 40px; letter-spacing: -1px; }
+.goal { display: grid; grid-template-columns: minmax(0, 358px) 1fr; gap: 24px; align-items: start; margin-top: 24px; }
+.goal > div { padding-top: 24px; }
+.goal h2, .info h3 { font-size: 16px; line-height: 20px; }
+.goal p { margin-top: 8px; font-size: 14px; line-height: 20px; }
+.paper .crumb { margin: 13px 0 38px; } .paper .sel { font-size: 14px; }
+.goal .cube { width: 183px; height: 192px; margin: 0 auto; filter: drop-shadow(0 8px 12px rgb(35 37 41 / 10%)); }
+.big { margin-top: 17px; font-size: 24px; line-height: 32px; letter-spacing: -1px; }
+#tim .big { scroll-margin-top: 16px; }
+.seg { display: flex; gap: 8px; margin-top: 17px; padding: 2px; border: 1px solid #e8e8e8; border-radius: 8px; background: #ededed; overflow-x: auto; scrollbar-width: none; }
+.seg::-webkit-scrollbar { display: none; }
+.seg button { flex: none; min-height: 32px; padding: 0 11px; border: 1px solid transparent; border-radius: 6px; background: none; font-size: 14px; line-height: 20px; color: #202020; white-space: nowrap; }
+.seg [aria-selected=true] { border-color: #e8e8e8; background: #fff; }
+.board { display: grid; grid-template-columns: 258px minmax(0, 390px); gap: 48px; align-items: start; min-height: 330px; margin-top: 27px; }
+.stage { height: 260px; padding: 20px 0 8px; border: 1px solid #e8e8e8; border-radius: 16px; background: #fff; text-align: center; }
+.stage .cube { width: 176px; height: 188px; margin: 0 auto 2px; touch-action: pan-y; cursor: grab; }
+.stage .cube:active { cursor: grabbing; }
+.ctl { display: flex; justify-content: center; gap: 8px; }
+.ctl button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid #e8e8e8; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 5%); }
+.info-t { display: flex; justify-content: space-between; align-items: center; min-height: 28px; }
+.info-t nav { display: flex; } .info-t nav[hidden] { display: none; }
+.info-t button { position: relative; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: none; }
+.info-t button::after { content: ''; position: absolute; inset: -8px 0; }
+.info-t button:disabled { opacity: .25; cursor: default; }
+.info .say { margin: 8px 0 32px; font-size: 14px; line-height: 20px; }
+.keys { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.keys button { width: 56px; height: 40px; padding: 0; border: 1px solid #e8e8e8; border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 5%); font-size: 14px; font-weight: 500; }
+.keys .done { color: #a3a3a3; }
+.keys .due { border-color: #111; background: #111; color: #fff; }
+.because { margin-top: 20px; font-size: 14px; line-height: 20px; color: #66645e; }
+.because strong { color: #202020; }
+@media (hover: hover) { .ctl button:hover, .keys button:not(.due):hover, .info-t button:not(:disabled):hover { background: #f1f1f1; } }
+.theory { margin-top: 56px; padding-top: 32px; border-top: 1px solid #e8e8e8; }
+.theory .big { margin-top: 0; }
+.theory .recall { background: #fff; border: 1px solid #e8e8e8; }
+
+/* phone: the two columns become one, and everything a case needs stays on one screen */
+@media (max-width: 699px) {
+  .paper h1 { font-size: 28px; line-height: 36px; }
+  .goal { grid-template-columns: minmax(0, 1fr) 118px; gap: 16px; margin-top: 14px; } .goal > div { padding: 0; } .goal p { font-size: 16px; line-height: 24px; }
+  .paper .crumb { margin: 0 0 8px; } .paper .sel { font-size: 15px; }
+  .goal .cube { width: 118px; height: 126px; }
+  .seg { margin-top: 12px; } .seg button { min-height: 40px; font-size: 15px; }
+  .board { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 12px; }
+  .stage { height: 278px; } .stage .cube { width: 196px; height: 206px; }
+  .info-t button { width: 40px; height: 36px; }
+  .info .say { min-height: 72px; margin-bottom: 14px; font-size: 16px; line-height: 24px; }
+  .keys { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; } .keys button { width: auto; height: 44px; font-size: 16px; }
+  .because { font-size: 15px; line-height: 22px; }
+}
+
+/* header with one menu button */
+.bare { background: none; border: 0; }
+.bare > div { max-width: 728px; height: 71px; padding: 0 16px; }
+.bare .top-brand { font-size: 24px; font-weight: 700; color: #000; }
+.menu { position: relative; }
+.menu summary { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; border-radius: 10px; list-style: none; cursor: pointer; }
+.menu summary::-webkit-details-marker { display: none; }
+.top .menu-p { display: block; position: absolute; z-index: 9; top: 46px; right: -8px; width: min(326px, calc(100vw - 16px)); max-height: calc(100vh - 90px); overflow-y: auto; margin: 0; padding: 16px 24px; border: 1px solid #e8e8e8; border-radius: 24px; background: #fff; box-shadow: 0 4px 16px rgb(0 0 0 / 10%); font-size: 15px; }
+.menu-p > * + * { border-top: 1px solid #e8e8e8; }
+.top .menu-p a, .menu-p details summary { display: flex; align-items: center; justify-content: space-between; width: auto; min-height: 44px; margin: 0; padding: 0; color: #202020; text-decoration: none; }
+.top .menu-p > a, .menu-p details summary { font-weight: 600; }
+.menu-p details summary::after { content: ''; width: 7px; height: 7px; margin-right: 4px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); }
+.menu-p details[open] summary::after { transform: rotate(45deg); }
+.menu-p ol { margin: 0 0 10px; padding: 0; list-style: none; } .top .menu-p ol a { min-height: 40px; padding-left: 4px; }
+.top .menu-p [aria-current] { font-weight: 600; } .menu-p ol [aria-current]::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #111; }
