@@ -176,14 +176,14 @@
       const l = byId(id);
       app.innerHTML = l ? lesson(l) : id ? book(spot) : home(spot);
       document.title = (l ? l.name + ' · ' : id ? 'Công thức · ' : '') + 'Học giải khối Rubik 3×3';
-      // A lesson with a board follows the wireframe: no bar, the tabs of the board do that job.
+      // On a wide screen a lesson with a board follows the wireframe and has no bar. On a phone the bar picks the part, the tabs pick the case.
       document.body.classList.toggle('in-lesson', !!l && !l.board);
       document.body.classList.toggle('paper', !!l?.board);
-      bar.hidden = !l || !!l.board;
+      bar.hidden = !l;
       fillMenu(l);
       if (l) {
         memory.set(id);
-        bar.innerHTML = [['hieu', 'Cách làm'], ['tim', 'Các trường hợp'], ['ly-do', 'Vì sao']].filter(([a]) => document.getElementById(a)).map(([a, name]) => `<a href="#${id}/${a}">${name}</a>`).join('');
+        bar.innerHTML = [['hieu', l.board ? 'Mục tiêu' : 'Cách làm'], ['tim', 'Các trường hợp'], ['ly-do', 'Vì sao']].filter(([a]) => document.getElementById(a)).map(([a, name]) => `<a href="#${id}/${a}">${name}</a>`).join('');
         app.querySelectorAll('[data-pad]').forEach(pad);
         if (bar.children.length < 2) bar.hidden = true;
         if (l.board) board = Board.mount(app, l.board, x => { history.replaceState({ y: scrollY }, '', `#${id}/${x}`); });

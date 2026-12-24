@@ -85,7 +85,7 @@
       const items = board.groups[g].items, secs = [...new Set(items.map(x => x.sec))];
       panel.innerHTML = `<p>${board.pick}</p>${secs.map(sec => `<h3>${sec}</h3><div class="drop-g">${items.map((x, n) => x.sec === sec ? `<button type="button" data-i="${n}"${n === i ? ' aria-current="true"' : ''} aria-label="Trường hợp ${n + 1}. ${x.text}">${small(x)}<span>${n + 1}</span></button>` : '').join('')}</div>`).join('')}${board.foot ? `<p>${board.foot}</p>` : ''}`;
       panel.scrollTop = 0;
-      const over = panel.getBoundingClientRect().bottom + 12 - innerHeight, room = pin.getBoundingClientRect().top;
+      const over = panel.getBoundingClientRect().bottom + 12 - innerHeight + (document.getElementById('bar')?.offsetHeight || 0), room = pin.getBoundingClientRect().top;
       if (over > 0 && room > 0) scrollBy({ top: Math.min(over, room), behavior: calm.matches ? 'auto' : 'smooth' });
     }
     app.onclick = event => { if (drop && !panel.hidden && !event.target.closest('.pin')) pick(false); };

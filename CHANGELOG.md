@@ -1,5 +1,9 @@
 # Rubik Interactive
 
+## v2.6.1
+
+- Trên điện thoại, F2L, Dấu cộng vàng và OLL có thêm thanh dưới: Mục tiêu, Các trường hợp, Vì sao. Tab ở trên chọn trường hợp, thanh dưới chọn phần của bài.
+
 ## v2.6.0
 
 - F2L dùng cùng kiểu với OLL: bốn tab theo chỗ của hai viên, bấm xuống là danh sách hình chia nhóm, chọn hình thì khối và công thức hiện ra. Mỗi kiểu có câu mô tả riêng.

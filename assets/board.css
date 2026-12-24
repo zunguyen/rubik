@@ -50,7 +50,9 @@
 .theory > .part:first-child { margin-top: 0; }
 
 /* phone: the two columns become one, and everything a case needs stays on one screen */
+@media (min-width: 700px) { .paper .bar { display: none; } }
 @media (max-width: 699px) {
+  .paper main { padding-bottom: 96px; } .paper .bar { background: #f9f9f9; }
   .paper h1 { font-size: 28px; line-height: 36px; }
   .goal { grid-template-columns: minmax(0, 1fr) 118px; gap: 16px; margin-top: 14px; } .goal > div { padding: 0; } .goal p { font-size: 16px; line-height: 24px; }
   .paper .crumb { margin: 0 0 8px; } .paper .sel { font-size: 15px; }
@@ -60,11 +62,11 @@
   .pin::before { content: ''; position: absolute; right: 0; bottom: 100%; left: 0; height: 60px; background: inherit; }
   #tim { scroll-margin-top: -36px; } #tim .big { position: relative; z-index: 3; }
   .prep p { font-size: 16px; line-height: 24px; }
-  .drop-p { max-height: calc(100vh - 134px); max-height: calc(100svh - 134px); padding: 12px; } .drop-g { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .drop-p { max-height: calc(100vh - 182px); max-height: calc(100svh - 182px); padding: 12px; } .drop-g { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .seg { gap: 2px; margin: 0; } .seg button { flex: 1 1 auto; min-height: 40px; padding: 0 6px; font-size: 15px; }
   /* Tabs, cube, words and the longest formula (15 turns) fit the 664px that Safari leaves on a 390px iPhone. Shorter phones get a smaller cube. */
   .board { grid-template-columns: minmax(0, 1fr); gap: 10px; min-height: 0; margin-top: 0; }
-  .stage { position: relative; height: clamp(168px, calc(100vh - 440px), 216px); height: clamp(168px, calc(100svh - 440px), 216px); padding: 7px 0; }
+  .stage { position: relative; height: clamp(150px, calc(100vh - 448px), 216px); height: clamp(150px, calc(100svh - 448px), 216px); padding: 7px 0; }
   .stage .cube { width: auto; height: 100%; aspect-ratio: 232 / 248; margin: 0 auto; }
   .ctl { position: absolute; top: 50%; right: 12px; flex-direction: column; transform: translateY(-50%); } .ctl button { width: 44px; height: 44px; }
   .info-t { min-height: 36px; } .info-t button { width: 44px; height: 36px; }
