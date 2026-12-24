@@ -12,10 +12,10 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), ease = u => u * u * (3 - 2 * u), wait = ms => new Promise(ok => setTimeout(ok, ms));
   const html = board => `<section class="goal"><div><h2>Mục tiêu</h2><p>${board.goal}</p></div>${board.picture()}</section>
     <section id="tim"><h2 class="big">Các trường hợp</h2>
-      <div class="seg" role="tablist" aria-label="Các trường hợp">${board.groups.map((g, i) => `<button type="button" role="tab" data-g="${i}">${g.name}</button>`).join('')}</div>
+      <div class="pin"><div class="seg" role="tablist" aria-label="Các trường hợp">${board.groups.map((g, i) => `<button type="button" role="tab" data-g="${i}">${g.name}</button>`).join('')}</div></div>
       <div class="board"><div class="stage"><svg class="cube" viewBox="54 16 232 248" role="img" aria-label="Khối Rubik, kéo ngang để đổi góc nhìn"></svg>
           <div class="ctl"><button type="button" data-do="play" aria-label="Chạy công thức">${ICON.play}</button><button type="button" data-do="again" aria-label="Về đầu">${ICON.again}</button><button type="button" data-do="look" aria-label="Về góc nhìn ban đầu">${ICON.look}</button></div></div>
-        <div class="info"><div class="info-t"><h3></h3><nav aria-label="Trường hợp khác trong nhóm"><button type="button" data-do="prev" aria-label="Trường hợp trước">${ICON.prev}</button><button type="button" data-do="next" aria-label="Trường hợp sau">${ICON.next}</button></nav></div><p class="say"></p>
+        <div class="info"><div class="info-t"><h3 aria-live="polite"></h3><nav aria-label="Trường hợp khác trong nhóm"><button type="button" data-do="prev" aria-label="Trường hợp trước">${ICON.prev}</button><button type="button" data-do="next" aria-label="Trường hợp sau">${ICON.next}</button></nav></div><p class="say"></p>
           <h3>Công thức</h3><div class="keys"></div><p class="because"></p></div></div></section>`;
 
   function mount(app, board, changed) {
@@ -64,7 +64,14 @@
       keys.innerHTML = list.map((m, k) => `<button type="button" data-k="${k}" aria-label="Xoay tới nước ${k + 1}: ${nice(m)}">${nice(m)}</button>`).join('');
       paint(); sync();
     }
-    const move = (group, item) => { show(group, item); changed(c.id); };
+    // On a phone the tabs stay at the top. If the cube has slipped under them, bring it back so the new case is seen whole.
+    const pin = app.querySelector('.pin');
+    const reveal = () => {
+      if (getComputedStyle(pin).position !== 'sticky') return;
+      const gap = box.getBoundingClientRect().top - pin.getBoundingClientRect().bottom;
+      if (gap < 0) scrollBy({ top: gap, behavior: calm.matches ? 'auto' : 'smooth' });
+    };
+    const move = (group, item) => { show(group, item); reveal(); changed(c.id); };
     app.addEventListener('click', event => {
       const tab = event.target.closest('[data-g]'), key = event.target.closest('[data-k]'), name = event.target.closest('[data-do]')?.dataset.do;
       if (tab) return move(+tab.dataset.g, 0);

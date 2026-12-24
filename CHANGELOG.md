@@ -1,5 +1,10 @@
 # Rubik Interactive
 
+## v2.4.1
+
+- Trên điện thoại, hàng tab các trường hợp ghim ở đầu màn hình khi lướt, và cả ba tab hiện đủ chữ.
+- Khối, mô tả và công thức dài nhất nằm gọn trong một màn hình. Ba nút điều khiển chuyển sang bên phải khối.
+
 ## v2.4.0
 
 - Bài OLL theo thiết kế mới (Wireframe 1): chọn 1 góc vàng, 2 góc vàng hoặc không có góc vàng, rồi xem từng trường hợp với khối to và công thức bấm từng nước.
