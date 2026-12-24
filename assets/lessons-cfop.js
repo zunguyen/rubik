@@ -78,10 +78,10 @@
   const f2l = {
     sheet, id: 'f2l', name: 'F2L: ghép cặp', short: 'Lắp tầng 1 và tầng 2 cùng lúc', group: 'cfop',
     board: {
-      goal: 'Bắt đầu khi đã có dấu cộng trắng, cầm mặt trắng ở dưới. F2L ghép một góc trắng với một viên cạnh thành cặp, rồi thả cả hai xuống một lần. Làm 4 lần là xong hai tầng dưới.',
+      goal: 'Có dấu cộng trắng rồi, cầm mặt trắng ở dưới. Ghép một góc trắng với một viên cạnh thành cặp, thả xuống cùng lúc. Đủ 4 cặp là xong hai tầng dưới.',
       picture: () => cube({ state: show(S, k => is.centre(k) || k.p[1] < 1), ring: [P.home, P.slot] }, 'Hai tầng dưới đã xong, một cặp được viền hồng'),
       before: () => part('Tìm một cặp', aside(cube({ state: pair(hard).start, ring: pair(hard).follow, bold: 6 }, 'Góc trắng và viên cạnh đi chung với nó'),
-        p('Tìm một góc trắng ở tầng trên (U). Viên cạnh có đúng hai màu còn lại của góc đó là viên đi chung với nó.')), p('Xoay cả khối cho hai mặt có hai màu đó ở phía trước và bên phải. Chỗ nằm giữa hai mặt này là chỗ của cặp, gọi là <strong>chỗ trống</strong>, dù đang có viên khác nằm tạm ở đó.'), p('Xoay tầng trên đưa góc về ngay trên chỗ trống, rồi chọn hình bên dưới.')),
+        p('Tìm một góc trắng ở tầng trên (U), như góc trắng, xanh lá, đỏ trong hình. Viên cạnh xanh lá, đỏ là viên đi chung với nó.')), p('Xoay cả khối cho hai mặt có hai màu đó ở phía trước và bên phải. Giữa hai mặt là <strong>chỗ trống</strong>, nơi cặp sẽ vào.'), p('Xoay tầng trên đưa góc về ngay trên chỗ trống, rồi chọn hình bên dưới.')),
       pick: 'Chọn hình giống khối của bạn.',
       foot: '<a href="#f2l/cho-khac">Có viên kẹt ở chỗ của cặp khác?</a>',
       groups: [f2lTab('Cả hai ở trên', 'de', 'trang-mat-ben', 'trang-tren'), f2lTab('Góc kẹt', 'goc-duoi'), f2lTab('Cạnh kẹt', 'canh-duoi'), f2lTab('Kẹt cả hai', 'hai-vien-duoi')]
@@ -112,7 +112,7 @@
   const boardItems = n => OLL.filter(c => c.n === n).map(c => ({ ...c, moves: c.steps.map(x => x[1]).join(' '), start: LAST.yellowCorners(c.start), ...look(c.lamps) }));
   const congVang = {
     id: 'cfop-cong-vang', name: 'Dấu cộng vàng', short: 'Nhắc lại bước 4: F, Sexy Move, F′', group: 'cfop',
-    board: { goal: 'Bạn đã xong hai tầng dưới bằng F2L. Bài này làm hiện dấu cộng vàng ở mặt trên. Chỉ nhìn 4 ô nằm sát ô tâm vàng, các ô vẽ xám thì vàng hay không cũng kệ.', picture: () => cube(GOALS['dau-cong-vang'], 'Khối khi xong bài này'), groups: YELLOW_CROSS.groups },
+    board: { goal: 'Hai tầng dưới xong rồi, giờ làm dấu cộng vàng ở mặt trên. Chỉ nhìn 4 ô sát ô tâm vàng, ô xám thì bỏ qua.', picture: () => cube(GOALS['dau-cong-vang'], 'Khối khi xong bài này'), groups: YELLOW_CROSS.groups },
     body: () => part(['ly-do', 'Vì sao phải có F ở đầu?'],
         demo({ start: show(YELLOW_CROSS.start, YELLOW_CROSS.keep), rows: [['F', 'Mở mặt trước (F).'], ["R U R' U'", 'Làm cụm bốn nước, còn gọi là Sexy Move.'], ["F'", 'Đóng mặt trước. Hai tầng dưới y như cũ.']] }),
         p('Phần giải thích đầy đủ nằm ở <a href="#dau-cong-vang">bước 4 của cách cơ bản</a>.'))
@@ -120,7 +120,7 @@
   const twoLayers = k => k.p[1] < 1 || k.c === 'Y';
   const oll = {
     id: 'oll', name: 'OLL: làm kín mặt vàng', crumb: 'Làm kín mặt vàng', short: '7 kiểu, chỉ dùng Sune và Anti-Sune', group: 'cfop',
-    board: { goal: 'Sau khi đã có dấu cộng vàng, bước tiếp theo là làm cho cả mặt trên vàng kín. Đếm số góc vàng ở mặt trên, rồi chọn trường hợp bên dưới.', picture: () => cube(GOALS.oll, 'Khối khi xong bài này'),
+    board: { goal: 'Có dấu cộng vàng rồi, giờ làm kín cả mặt trên. Đếm xem mặt trên có mấy góc vàng, rồi chọn bên dưới.', picture: () => cube(GOALS.oll, 'Khối khi xong bài này'),
       groups: [{ name: '1 góc vàng', items: boardItems(1) }, { name: '2 góc vàng', items: boardItems(2) }, { name: 'Không có góc vàng', items: boardItems(0) }] },
     body: () => done(p('Mặt trên vàng kín là xong. Mặt bên còn lệch màu là bình thường, hai bài sau mới xếp chỗ đó.'), figs(fig(goal('oll'), '', 'yes')),
         p('<strong>Đếm được đúng 3 góc vàng?</strong> Có một viên góc bị vặn lệch, phải vặn lại bằng tay.'))
@@ -140,13 +140,13 @@
   const pllGoc = {
     id: 'pll-goc', name: 'PLL 1: xếp góc', short: 'Đổi chỗ 4 góc ở tầng trên', group: 'cfop',
     board: {
-      goal: 'Mặt vàng đã kín, chỉ còn mặt bên lộn xộn. PLL đổi chỗ các viên ở tầng trên mà không làm hỏng mặt vàng. Bài này xếp 4 góc, bài sau xếp 4 viên cạnh.', picture: () => goal('pll-goc'),
-      how: 'Xoay cả khối xem đủ bốn mặt bên, chỉ nhìn 2 ô ở hai đầu hàng trên. Cả 4 mặt đều có hai đèn pha thì các góc đã đúng, xoay tầng trên (U) cho khớp ô tâm rồi qua bài sau.',
+      goal: 'Mặt vàng đã kín. Bài này đưa 4 góc ở tầng trên về đúng chỗ, bài sau tới 4 viên cạnh.', picture: () => goal('pll-goc'),
+      how: 'Mấy mặt có hai đèn pha? Đủ cả 4 mặt thì xoay tầng trên (U) cho khớp ô tâm rồi qua bài sau.',
       groups: [
         { name: '1 mặt có đèn pha', items: [{ id: 'mot-den-pha', title: '1 mặt có hai đèn pha: T-perm', text: 'Cầm cho mặt đó ở bên trái (L). Làm 1 lần. Hình nhìn từ bên trái.', moves: T, start: LAST.cornerSides(tS), ...look('L'), raw: tS, flat: (x, first) => sc(x, first ? 'L' : ''), why: 'T-perm đổi chỗ hai góc bên phải. Hai góc bên trái đã đúng với nhau nên phải để ở chỗ không bị đụng tới.' }] },
         { name: 'Không có đèn pha', items: [{ id: 'khong-den-pha', title: 'Không mặt nào có đèn pha: Y-perm', text: 'Cầm sao cũng được, miễn mặt vàng ở trên. Chưa thuộc thì làm T-perm một lần, rồi xem mục 1 mặt có đèn pha.', moves: Y, start: LAST.cornerSides(yS), view: HIGH, raw: yS, flat: x => sc(x), why: 'Y-perm đổi chỗ hai góc nằm chéo nhau.' }] }],
-      before: () => part('Cách đọc hình trong bài', figs(fig(c3(tS, 'L'), 'Khối trên tay bạn, nhìn từ bên trái'), fig(sc(tS, 'L'), 'Cùng khối đó, nhìn từ trên')),
-        p('Cầm khối thì chỉ thấy hai mặt bên một lúc. Hình nhìn từ trên cho thấy đủ bốn mặt: mỗi vạch là màu của một góc ở mặt bên đó.'), p('Hai ô cùng màu ở hai đầu hàng trên của một mặt bên gọi là <strong>hai đèn pha</strong>. Trong hình, mặt trái có hai đèn pha màu cam. Ô vẽ xám thì bài này chưa cần tới.'))
+      before: () => part('Tìm hai đèn pha', figs(fig(c3(tS, 'L'), 'Khối trên tay bạn, nhìn từ bên trái'), fig(sc(tS, 'L'), 'Cùng khối đó, nhìn từ trên')),
+        p('Cầm mặt vàng ở trên. Nhìn hàng trên của từng mặt bên: hai ô ở hai đầu cùng màu là <strong>hai đèn pha</strong>, như hai ô cam trong hình.'), p('Xoay cả khối, tìm đủ bốn mặt.'))
     },
     body: () => done(p('Xoay tầng trên (U) tới khi ở cả bốn mặt bên, 2 ô ở hai đầu hàng trên cùng màu với ô tâm. Ô ở giữa hàng trên còn sai là bình thường.'), figs(fig(goal('pll-goc'), '', 'yes')))
       + part(['ly-do', 'Vì sao công thức dài vậy?'],
@@ -167,8 +167,8 @@
   const pllCanh = {
     id: 'pll-canh', name: 'PLL 2: xếp cạnh', short: 'Bước cuối của CFOP', group: 'cfop',
     board: {
-      goal: 'Các góc đã khớp. Mỗi mặt bên chỉ còn nhiều nhất một ô sai, nằm ở giữa hàng trên. Xếp xong bốn viên cạnh này là giải xong khối.', picture: () => goal('pll-canh'),
-      how: 'Có mặt bên nào đã kín một màu chưa? Trước khi nhìn, xoay tầng trên (U) cho các góc khớp ô tâm ở cả bốn mặt.',
+      goal: 'Các góc đã đúng. Xếp nốt 4 viên cạnh ở tầng trên là giải xong khối.', picture: () => goal('pll-canh'),
+      how: 'Có mặt bên nào đã kín một màu chưa?',
       groups: [
         { name: '1 mặt đã khớp', items: [
           { id: 'u-phai', short: 'Phía trước giống mặt phải', title: '1 mặt đã khớp, ô ở phía trước giống mặt phải', text: 'Cầm cho mặt đã khớp ở phía sau (B). Ô giữa hàng trên của mặt trước (F) cùng màu với mặt phải (R). Làm 1 lần.', moves: UPERM, start: uaS, ...goes.phai, raw: uaS, flat: edges4 },
@@ -176,8 +176,8 @@
         { name: 'Chưa mặt nào khớp', items: [
           { id: 'doi-dien-nhau', short: 'Phía trước giống mặt sau', title: 'Chưa mặt nào khớp, ô ở phía trước giống mặt sau', text: 'Ô giữa hàng trên của mặt trước (F) cùng màu với mặt sau (B). Cầm sao cũng được.', moves: `${UPERM} U ${UPERM} U'`, start: hS, ...goes.sau, raw: hS, flat: edges4, why: 'Bốn viên đổi chỗ qua lại từng đôi. Làm một lần, xoay U cho lệch đi một mặt, làm lần nữa rồi xoay U′ trả các góc về.' },
           { id: 'canh-ben-nhau', short: 'Phía trước giống mặt phải', title: 'Chưa mặt nào khớp, ô ở phía trước giống mặt phải', text: 'Ô viền hồng giống mặt phải (R). Giống mặt trái thì xoay cả khối, đưa mặt đó ra trước.', moves: `${UPERM} U' ${UPERM} U`, start: zS, ...goes.phai, raw: zS, flat: edges4, why: 'Giống trường hợp 1, chỉ khác chiều xoay tầng trên ở giữa hai lần.' }] }],
-      before: () => part('Cách đọc hình trong bài', figs(fig(e3(uaS, 'phai'), 'Khối trên tay bạn'), fig(sd(uaS, [P.topFront]), 'Cùng khối đó, nhìn từ trên')),
-        p('Ô ở phía trước màu đỏ, giống ô tâm của mặt phải. Vậy viên đó phải sang mặt phải.'), p('Hình nhìn từ trên cho thấy đủ bốn mặt: vạch ngắn là viên cạnh, vạch dài là ô tâm. Mặt sau có hai vạch cùng màu, tức là đã khớp.'))
+      before: () => part('Xem viên cạnh phải đi đâu', figs(fig(e3(uaS, 'phai'), 'Khối trên tay bạn'), fig(sd(uaS, [P.topFront]), 'Cùng khối đó, nhìn từ trên')),
+        p('Xoay tầng trên (U) cho bốn góc khớp ô tâm. Rồi nhìn ô giữa hàng trên của mặt trước: trong hình nó màu đỏ, giống mặt phải, nên phải sang mặt phải.'))
     },
     body: () => done(p('Cả 6 mặt đều một màu. Bạn vừa giải xong bằng CFOP.'), figs(fig(goal('pll-canh'), '', 'yes')), p('Vẫn còn ô sai? Xoay tầng trên (U) cho các góc khớp ô tâm rồi nhìn lại từ đầu.'))
       + part(['ly-do', 'Vì sao chỉ cần thuộc một công thức?'],

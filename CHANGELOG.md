@@ -1,5 +1,9 @@
 # Rubik Interactive
 
+## v2.8.1
+
+- Viết lại ngắn hơn phần mục tiêu và phần hướng dẫn trước các trường hợp ở mọi bài. Đoạn nào cũng nói thẳng phải cầm sao, tìm gì.
+
 ## v2.8.0
 
 - Phím công thức chia theo cụm có tên: Sexy Move, Sune, Anti-Sune, Sledgehammer, U-perm… Mỗi cụm một màu, giống nhau ở mọi bài. Trang Công thức có thêm mục Các cụm có tên.
