@@ -55,7 +55,8 @@
   /* ---- the last layer as it looks in the hand: what this step is about in full colour, what is finished pale, the rest grey ---- */
   const paint = (s, full, pale = () => false) => s.map(k => full(k) ? k : { ...k, c: pale(k) ? 'pale' : 'muted' });
   const onTop = k => k.p[1] === 1, LAST = {
-    cross: s => paint(s, k => onTop(k) && k.n[1] === 1 && k.c === 'Y' && !is.corner(k)),
+    // The yellow tiles still on a side are drawn too: they are the ones that come up when the formula is done.
+    cross: s => paint(s, k => onTop(k) && k.c === 'Y' && !is.corner(k)),
     yellowCorners: s => paint(s, k => onTop(k) && k.c === 'Y' && is.corner(k), k => onTop(k) && k.c === 'Y'),
     cornerSides: s => paint(s, k => is.centre(k) && k.p[1] < 1 || onTop(k) && is.corner(k) && k.n[1] !== 1, k => onTop(k) && k.n[1] === 1)
   };
@@ -72,6 +73,7 @@
     U: 'trên qua trái', "U'": 'trên qua phải', U2: 'trên 2 lần', D: 'đáy qua phải', "D'": 'đáy qua trái', D2: 'đáy 2 lần',
     F: 'trước ↻', "F'": 'trước ↺', F2: 'trước 2 lần', B: 'sau ↻', "B'": 'sau ↺', B2: 'sau 2 lần'
   };
+  const times = (moves, n = 1) => Array(n).fill(moves).join(' ');
   const nice = moves => split(moves).join(' ').replaceAll("'", '′');
   const words = moves => split(moves).map(m => WORDS[m]).join(', ');
   /* A formula is a string, or blocks: [['R U R\' U\'', 'a'], 'U', …]. The letter picks the colour of the block. */
@@ -134,9 +136,9 @@
   // A lesson as one plain page. Lessons with a board (assets/board.js) list their cases as cards here.
   const still = l => {
     if (!l.board) return l.body();
-    const cases = l.sheet ? l.sheet() : l.board.groups.flatMap(g => g.items).map(c => card({ id: c.id, title: c.title, hold: c.text, moves: c.blocks, why: c.why, pic: cube({ state: c.start, view: c.view, same: c.same }, '') })).join('');
-    return `<section class="part"><h2>Mục tiêu</h2>${aside(l.board.picture(), p(l.board.goal))}</section>${l.board.before ? `<section class="part">${l.board.before()}</section>` : ''}${find('<h2>Các trường hợp</h2>', cases)}${l.body()}`;
+    const cases = l.sheet ? l.sheet() : l.board.groups.flatMap(g => g.items).map(c => card({ id: c.id, title: c.title, hold: c.text, moves: c.blocks || c.moves, spoken: c.spoken, why: c.why, pic: cube({ state: c.start, view: c.view, same: c.same, ring: c.follow }, ''), extra: c.flat ? sides(c.flat(c.raw, true), 'Cùng khối đó, nhìn từ trên.') : '' })).join('');
+    return `<section class="part"><h2>Mục tiêu</h2>${aside(l.board.picture(), p(l.board.goal))}</section>${l.board.before?.() || ''}${find('<h2>Các trường hợp</h2>', l.board.how ? p(l.board.how) : '', cases)}${l.body()}`;
   };
 
-  globalThis.Kit = { still, P, PINK, same3, is, at, show, whole, step, run, inside, svg, cube, WORDS, nice, words, formula, TURNERS, turner, frame, tap, demo, p, note, fig, figs, part, aside, card, strip, sides, LAST, LAMPS, HIGH, FROM_LEFT, find, done, start, caseMoves };
+  globalThis.Kit = { still, times, P, PINK, same3, is, at, show, whole, step, run, inside, svg, cube, WORDS, nice, words, formula, TURNERS, turner, frame, tap, demo, p, note, fig, figs, part, aside, card, strip, sides, LAST, LAMPS, HIGH, FROM_LEFT, find, done, start, caseMoves };
 })();

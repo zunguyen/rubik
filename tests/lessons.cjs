@@ -28,7 +28,11 @@ for (const x of LESSONS[0].parts()) need(ids['lam-quen'].includes(x.id) && x.pic
 // The board and the sheet hold the same 41 cases, and no two pictures are described with the same words.
 { const f = CFOP_LESSONS[0].board.groups.flatMap(g => g.items); need(f.length === 41 && f.every(c => F2L_CASES.some(x => x.moves === c.moves)) && new Set(f.map(c => c.moves)).size === 41 && new Set(f.map(c => c.text)).size === 41 && new Set(f.map(c => c.id)).size === 41, 'F2L board: 41 cases with their own words, got ' + new Set(f.map(c => c.text)).size); }
 // The keys on the board and the formula on the plain page are the same moves.
-for (const c of CFOP_LESSONS.find(l => l.id === 'oll').board.groups.flatMap(g => g.items)) need(split(c.moves).join(' ') === split(cardsOf.oll[c.id]).join(' '), 'board: ' + c.id);
+for (const l of LESSONS) if (l.board && !l.sheet) for (const c of l.board.groups.flatMap(g => g.items)) { const keys = split(c.moves).join(' '), all = split(Kit.times(c.moves, c.times)).join(' '), text = split(cardsOf[l.id][c.id]).join(' '); need(text === keys || text === all || /^(cham-giua|cong-cham)$/.test(c.id) && keys.startsWith(text), 'board: ' + l.id + '/' + c.id); }
+// After the last key the picture itself shows the yellow cross.
+for (const g of YELLOW_CROSS.groups) for (const c of g.items) { const end = apply(c.start, Kit.times(c.moves, c.times)); need(end.filter(k => k.n[1] === 1 && k.p[1] === 1 && k.c === 'Y').length === 5, 'yellow cross: the picture does not end with a cross, ' + c.id); }
+// Every lesson except Làm quen is a board, so all of them open with the same layout.
+need(LESSONS.every(l => l.id === 'lam-quen' || l.board && l.board.goal && l.board.picture), 'a lesson without a board');
 const F = (lesson, id) => { const m = cardsOf[lesson][id]; if (!m) throw new Error('no formula on card ' + lesson + '/' + id); return m; };
 
 /* ---- helpers that only do what the text says ---- */

@@ -1,7 +1,7 @@
 /* One case at a time: tabs for the groups, a cube to play with, and the formula as keys (Figma: General UI › Rubik › Wireframe - 1).
    The data comes from the lesson. Kit.still() prints the same cases as plain cards for guide.html and the tests. */
 (() => {
-  const { inside, nice } = Kit;
+  const { inside, nice, words, times } = Kit;
   const icon = d => `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d.map(x => `<path d="${x}"/>`).join('')}</svg>`;
   const ICON = {
     play: icon(['M6 3l14 9-14 9z']), pause: icon(['M9 5v14', 'M15 5v14']),
@@ -11,33 +11,42 @@
   };
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), ease = u => u * u * (3 - 2 * u), wait = ms => new Promise(ok => setTimeout(ok, ms));
   const html = board => `<section class="goal"><div><h2>Mục tiêu</h2><p>${board.goal}</p></div>${board.picture()}</section>
-    ${board.before ? `<section class="prep">${board.before()}</section>` : ''}
-    <section id="tim"><h2 class="big">Các trường hợp</h2>
-      <div class="pin"><div class="seg" role="tablist" aria-label="Các trường hợp">${board.groups.map((g, i) => `<button type="button" role="tab" data-g="${i}">${g.name}</button>`).join('')}</div>${board.pick ? `
+    ${board.before ? `<div class="prep">${board.before()}</div>` : ''}
+    <section id="tim"><h2 class="big">Các trường hợp</h2>${board.how ? `<p class="how">${board.how}</p>` : ''}
+      <i id="tab-truong-hop"></i><div class="pin"><div class="seg" role="tablist" aria-label="Các trường hợp">${board.groups.map((g, i) => `<button type="button" role="tab" data-g="${i}">${g.name}</button>`).join('')}</div>${board.pick ? `
         <div class="drop"><button type="button" class="drop-b" aria-expanded="false" aria-controls="chon-hinh"><i aria-hidden="true"></i><span></span></button><div class="drop-p" id="chon-hinh" hidden></div></div>` : ''}</div>
-      <div class="board"><div class="stage"><svg class="cube" viewBox="54 16 232 248" role="img" aria-label="Khối Rubik, kéo ngang để đổi góc nhìn"></svg>
+      <div class="board"><div class="stage"><svg class="cube" viewBox="54 16 232 248" role="img" aria-label="Khối Rubik, kéo ngang để đổi góc nhìn"></svg><div class="top-view" hidden></div>
           <div class="ctl"><button type="button" data-do="play" aria-label="Chạy công thức">${ICON.play}</button><button type="button" data-do="again" aria-label="Về đầu">${ICON.again}</button><button type="button" data-do="look" aria-label="Về góc nhìn ban đầu">${ICON.look}</button></div></div>
         <div class="info"><div class="info-t"><h3 aria-live="polite"></h3><nav aria-label="Trường hợp khác trong nhóm"><button type="button" data-do="prev" aria-label="Trường hợp trước">${ICON.prev}</button><button type="button" data-do="next" aria-label="Trường hợp sau">${ICON.next}</button></nav></div><p class="say"></p>
-          <h3>Công thức</h3><div class="keys"></div><p class="because"></p></div></div></section>`;
+          <h3 class="fm-t">Công thức<span></span></h3><div class="keys"></div><p class="wd"></p><p class="because"></p></div></div></section>`;
 
   function mount(app, board, changed) {
     const root = app.querySelector('#tim'), drop = root.querySelector('.drop-b'), panel = root.querySelector('.drop-p'), small = (c, label = '') => Kit.cube({ state: c.start, ring: c.follow, view: c.view, bold: 8 }, label);
     const box = app.querySelector('.board'), svg = box.querySelector('svg.cube'), tabs = [...app.querySelectorAll('[data-g]')], keys = box.querySelector('.keys');
     const act = name => box.querySelector(`[data-do="${name}"]`);
-    let g = 0, i = 0, c, list, states, ids = [], at = 0, view, run = 0, busy = false;
+    const flat = box.querySelector('.top-view');
+    let g = 0, i = 0, c, list, states, ids = [], raw = null, size = 0, at = 0, view, run = 0, busy = false;
     const paint = anim => { svg.innerHTML = inside({ state: states[at], view, ring: ids.map(k => states[at][k].p), same: at || anim ? [] : c.same, anim, bold: 5 }); };
+    // A formula done several times shows its keys once; the line above them counts the rounds.
+    const round = () => Math.min(Math.floor(at / size), c.times - 1);
     const sync = () => {
-      [...keys.children].forEach((k, n) => { k.classList.toggle('due', n === at); k.classList.toggle('done', n < at); });
+      const now = at - round() * size;
+      [...keys.children].forEach((k, n) => { k.classList.toggle('due', n === now); k.classList.toggle('done', n < now); });
+      box.querySelector('.fm-t span').textContent = c.times < 2 ? '' : at ? `lần ${round() + 1} trong ${c.times}` : `làm ${c.times} lần`;
+      if (raw) flat.innerHTML = c.flat(raw[at], !at);
       act('play').innerHTML = busy ? ICON.pause : ICON.play;
       act('play').setAttribute('aria-label', busy ? 'Dừng' : 'Chạy công thức');
     };
     const halt = () => { run++; busy = false; };
+    // Some cases start seen from below and end seen from above.
+    const look = n => c.endView ? c.view.map((v, k) => v + (c.endView[k] - v) * n / list.length) : [...c.view];
     function step(id) {
       const { axis, sign, angle } = params(list[at]), began = performance.now(), ms = list[at].includes('2') ? 620 : 420;
       return new Promise(ok => {
         const draw = time => {
           if (id !== run) return ok(false);
           const u = calm.matches ? 1 : Math.min(1, Math.max(0, time - began) / ms);
+          if (c.endView) view = look(at + ease(u));
           if (u === 1) { at++; paint(); sync(); return ok(true); }
           paint({ axis, sign, angle, progress: ease(u) });
           requestAnimationFrame(draw);
@@ -48,25 +57,28 @@
     async function to(target) {
       halt();
       const id = run;
-      if (target < at) { at = target; paint(); return sync(); }
+      if (target < at) { at = target; if (c.endView) view = look(at); paint(); return sync(); }
       busy = true; sync();
       while (at < target) { if (!await step(id)) return; if (at < target) await wait(calm.matches ? 400 : 90); if (id !== run) return; }
       busy = false; sync();
     }
     function show(group, item) {
       halt();
-      g = group; i = item; c = board.groups[g].items[i]; list = split(c.moves); at = 0; view = [...c.view];
-      states = list.reduce((all, m) => [...all, turn(all.at(-1), m)], [c.start]);
+      g = group; i = item; c = { ...board.groups[g].items[i] }; c.times ||= 1; c.view ||= [.65, .48]; c.same ||= []; size = split(c.moves).length; list = split(times(c.moves, c.times)); at = 0; view = [...c.view];
+      const follow = from => list.reduce((all, m) => [...all, turn(all.at(-1), m)], [from]);
+      states = follow(c.start); raw = c.flat ? follow(c.raw) : null; flat.hidden = !raw;
       ids = (c.follow || []).map(p => c.start.findIndex(k => Kit.same3(k.p, p)));
       const n = board.groups[g].items.length;
       tabs.forEach((t, k) => t.setAttribute('aria-selected', k === g));
-      box.querySelector('h3').textContent = n > 1 ? `Trường hợp ${i + 1} trong ${n}` : board.groups[g].name;
+      box.querySelector('h3').textContent = n > 1 ? `Trường hợp ${i + 1} trong ${n}` : c.title;
       box.querySelector('.info-t nav').hidden = n < 2;
       act('prev').disabled = i === 0; act('next').disabled = i === n - 1;
       box.querySelector('.say').textContent = c.text;
       box.querySelector('.because').innerHTML = c.why ? `<strong>${c.say || 'Vì sao?'}</strong> ${c.why}` : '';
       if (drop) { drop.firstElementChild.innerHTML = small(c); drop.querySelector('span').textContent = c.sec; drop.setAttribute('aria-label', `${c.sec}. Đổi hình khác`); }
-      keys.innerHTML = list.map((m, k) => `<button type="button" data-k="${k}"${k >= list.length - c.end ? ' class="end"' : ''} aria-label="Xoay tới nước ${k + 1}: ${nice(m)}">${nice(m)}</button>`).join('');
+      keys.classList.toggle('many', size > 18);
+      box.querySelector('.wd').textContent = c.spoken ? words(c.moves) : '';
+      keys.innerHTML = list.slice(0, size).map((m, k) => `<button type="button" data-k="${k}"${k >= size - c.end ? ' class="end"' : ''} aria-label="Xoay tới nước ${k + 1}: ${nice(m)}">${nice(m)}</button>`).join('');
       paint(); sync();
     }
     // On a phone the tabs stay at the top. If the cube has slipped under them, bring it back so the new case is seen whole.
@@ -98,12 +110,12 @@
       const tab = event.target.closest('[data-g]'), key = event.target.closest('[data-k]'), name = event.target.closest('[data-do]')?.dataset.do;
       if (tab && drop) { const same = +tab.dataset.g === g; if (!same) { show(+tab.dataset.g, 0); changed(c.id); } return pick(!same || panel.hidden); }
       if (tab) return move(+tab.dataset.g, 0);
-      if (key) return to(+key.dataset.k + 1);
+      if (key) return to(round() * size + +key.dataset.k + 1);
       if (name === 'prev') return move(g, i - 1);
       if (name === 'next') return move(g, i + 1);
       if (name === 'play') { if (busy) { halt(); paint(); return sync(); } if (at === list.length) at = 0; return to(list.length); }
       if (name === 'again') return to(0);
-      if (name === 'look') { view = [...c.view]; if (!busy) paint(); }
+      if (name === 'look') { view = look(at); if (!busy) paint(); }
     });
     // Dragging sideways turns the view; dragging up or down with a finger still scrolls the page.
     let grab = null;
@@ -112,7 +124,9 @@
     ['pointerup', 'pointercancel'].forEach(n => svg.addEventListener(n, () => { grab = null; }));
     const find = id => { for (const [a, x] of board.groups.entries()) { const b = x.items.findIndex(y => y.id === id || y.group === id); if (b >= 0) return [a, b]; } return null; };
     show(0, 0);
-    return { has: id => !!find(id), show: id => show(...(find(id) || [0, 0])), stop: halt };
+    // Where an address lands: a case under its tabs, the section itself at its heading when there is something to read first.
+    const place = id => id === 'tim' && board.how || getComputedStyle(pin).position !== 'sticky' ? root : root.querySelector('#tab-truong-hop');
+    return { place, has: id => !!find(id), show: id => show(...(find(id) || [0, 0])), stop: halt };
   }
   globalThis.Board = { html, mount };
 })();

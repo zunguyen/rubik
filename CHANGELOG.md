@@ -1,5 +1,13 @@
 # Rubik Interactive
 
+## v2.7.0
+
+- Mọi bài có trường hợp dùng chung một khung: Mục tiêu, tab các trường hợp, khối, công thức dạng phím, Vì sao ở cuối. 7 bước cơ bản, PLL 1 và PLL 2 chuyển sang khung này.
+- Công thức phải lặp chỉ hiện phím một lần, lúc chạy có đếm lần 2 trong 3.
+- PLL và Khớp cạnh vàng có hình nhỏ nhìn từ trên ở góc khối, đổi theo từng nước.
+- Trang chủ và trang Công thức dùng cùng nền, tab và cỡ chữ với các bài.
+- Sửa lỗi: bài Dấu cộng vàng chạy xong công thức mà hình không hiện đủ dấu cộng.
+
 ## v2.6.1
 
 - Trên điện thoại, F2L, Dấu cộng vàng và OLL có thêm thanh dưới: Mục tiêu, Các trường hợp, Vì sao. Tab ở trên chọn trường hợp, thanh dưới chọn phần của bài.

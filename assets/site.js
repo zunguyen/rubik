@@ -141,17 +141,8 @@
   const BOOK = [{ id: 'co-ban', path: PATHS[1] }, { id: 'cfop', path: PATHS[2] }];
   const bookOf = spot => BOOK.find(b => b.id === spot) || BOOK.find(b => b.path.list.includes(byId(spot)));
   const row = (pic, name, hold, moves) => `<div class="fr">${pic}<div><b>${name}</b>${hold ? `<p>${hold}</p>` : ''}${moves}</div></div>`;
-  function formulas(l) {
-    let html;
-    if (l.sheet) html = l.sheet();
-    else if (l.board) html = l.board.groups.flatMap(g => g.items).map(c => row(Kit.tap(c), c.title, c.text, formula(c.blocks))).join('');
-    else {
-      const page = document.createElement('div');
-      page.innerHTML = l.body();
-      html = [...page.querySelectorAll('.card')].filter(c => c.querySelector('.fm')).map(c => row(c.querySelector('.tap, svg')?.outerHTML || '', c.querySelector('h3').innerHTML, c.querySelector('.card-b p:not(.fm)')?.innerHTML, c.querySelector('.fm').outerHTML)).join('');
-    }
-    return `${html}<a class="why-link" href="#${l.id}">Vì sao làm vậy? Mở bài ${title(l)}</a>`;
-  }
+  const formulas = l => (l.sheet ? l.sheet() : l.board.groups.flatMap(g => g.items).map(c => row(Kit.tap({ ...c, moves: Kit.times(c.moves, c.times) }), c.title, c.text, formula(c.blocks || c.moves))).join(''))
+    + `<a class="why-link" href="#${l.id}">Vì sao làm vậy? Mở bài ${title(l)}</a>`;
   const chapters = (b, spot) => b.path.list.map((l, k) => `<details class="book" data-l="${l.id}"${l.id === spot ? ' open' : ''}><summary>${picture(l.id)}<b>${k + 1}. ${title(l)}</b></summary><div>${l.id === spot ? formulas(l) : ''}</div></details>`).join('');
   function book(spot) {
     const b = bookOf(spot) || bookOf(memory.get()) || BOOK[0];
@@ -176,14 +167,12 @@
       const l = byId(id);
       app.innerHTML = l ? lesson(l) : id ? book(spot) : home(spot);
       document.title = (l ? l.name + ' · ' : id ? 'Công thức · ' : '') + 'Học giải khối Rubik 3×3';
-      // On a wide screen a lesson with a board follows the wireframe and has no bar. On a phone the bar picks the part, the tabs pick the case.
-      document.body.classList.toggle('in-lesson', !!l && !l.board);
-      document.body.classList.toggle('paper', !!l?.board);
+      // On a phone the bar picks the part and the tabs pick the case. A wide screen follows the wireframe and has no bar.
       bar.hidden = !l;
       fillMenu(l);
       if (l) {
         memory.set(id);
-        bar.innerHTML = [['hieu', l.board ? 'Mục tiêu' : 'Cách làm'], ['tim', 'Các trường hợp'], ['ly-do', 'Vì sao']].filter(([a]) => document.getElementById(a)).map(([a, name]) => `<a href="#${id}/${a}">${name}</a>`).join('');
+        bar.innerHTML = [['hieu', 'Mục tiêu'], ['tim', 'Các trường hợp'], ['ly-do', 'Vì sao']].filter(([a]) => document.getElementById(a)).map(([a, name]) => `<a href="#${id}/${a}">${name}</a>`).join('');
         app.querySelectorAll('[data-pad]').forEach(pad);
         if (bar.children.length < 2) bar.hidden = true;
         if (l.board) board = Board.mount(app, l.board, x => { history.replaceState({ y: scrollY }, '', `#${id}/${x}`); });
@@ -193,7 +182,7 @@
     menu.open = false;
     // An address that is not a case (the reason below, for example) leaves the case on the board alone.
     if (board && (!spot || board.has(spot))) board.show(spot);
-    const target = current && spot && (app.querySelector(`.book[data-l="${spot}"]`) || document.getElementById(board?.has(spot) ? 'tim' : spot));
+    const target = current && spot && (app.querySelector(`.book[data-l="${spot}"]`) || (board && (spot === 'tim' || board.has(spot)) ? board.place(spot) : document.getElementById(spot)));
     if (y !== null) scrollTo(0, y);
     else if (!target || spot === 'hieu') scrollTo({ top: 0, behavior: fresh ? 'auto' : smooth() });
     else {

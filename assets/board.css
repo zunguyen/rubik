@@ -1,10 +1,14 @@
 /* Wireframe - 1 (Figma: General UI › Rubik). Sizes, radii and greys are the ones in the frame. */
 .paper { background: #f9f9f9; }
+/* One size for everything that is read. */
+.paper .part p, .paper .part li, .goal p, .how, .info .say { font-size: 16px; line-height: 24px; }
+.paper .part > h2 { font-size: 24px; line-height: 32px; letter-spacing: -1px; }
+.paper .cell, .paper .play, .paper .demo-r b { box-shadow: 0 1px 2px rgb(0 0 0 / 5%); } .paper .cell { background: #fff; }
 .paper h1 { font-size: 32px; line-height: 40px; letter-spacing: -1px; }
 .goal { display: grid; grid-template-columns: minmax(0, 358px) 1fr; gap: 24px; align-items: start; margin-top: 24px; }
 .goal > div { padding-top: 24px; }
 .goal h2, .info h3 { font-size: 16px; line-height: 20px; }
-.goal p { margin-top: 8px; font-size: 14px; line-height: 20px; }
+.goal p { margin-top: 8px; }
 .paper .crumb { margin: 13px 0 38px; } .paper .sel { font-size: 14px; }
 .goal .cube { width: 183px; height: 192px; margin: 0 auto; filter: drop-shadow(0 8px 12px rgb(35 37 41 / 10%)); }
 .big { margin-top: 17px; font-size: 24px; line-height: 32px; letter-spacing: -1px; }
@@ -14,9 +18,11 @@
 .seg button { flex: none; min-height: 32px; padding: 0 11px; border: 1px solid transparent; border-radius: 6px; background: none; font-size: 14px; line-height: 20px; color: #202020; white-space: nowrap; }
 .seg [aria-selected=true] { border-color: #e8e8e8; background: #fff; }
 .board { display: grid; grid-template-columns: 258px minmax(0, 390px); gap: 48px; align-items: start; min-height: 330px; margin-top: 27px; }
-.stage { height: 260px; padding: 20px 0 8px; border: 1px solid #e8e8e8; border-radius: 16px; background: #fff; text-align: center; }
+.stage { position: relative; height: 260px; padding: 20px 0 8px; border: 1px solid #e8e8e8; border-radius: 16px; background: #fff; text-align: center; }
 .stage .cube { width: 176px; height: 188px; margin: 0 auto 2px; touch-action: pan-y; cursor: grab; }
 .stage .cube:active { cursor: grabbing; }
+.top-view { position: absolute; top: 10px; left: 10px; width: 62px; } .top-view[hidden] { display: none; } .top-view svg { width: 100%; height: auto; }
+@media (min-width: 700px) { .top-view { left: 8px; width: 56px; } .stage:has(.top-view:not([hidden])) .cube { margin: 0 8px 2px auto; } .stage:has(.top-view:not([hidden])) .ctl { position: relative; } }
 .ctl { display: flex; justify-content: center; gap: 8px; }
 .ctl button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid #e8e8e8; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 5%); }
 .info-t { display: flex; justify-content: space-between; align-items: center; min-height: 28px; }
@@ -24,16 +30,18 @@
 .info-t button { position: relative; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: none; }
 .info-t button::after { content: ''; position: absolute; inset: -8px 0; }
 .info-t button:disabled { opacity: .25; cursor: default; }
-.info .say { margin: 8px 0 32px; font-size: 14px; line-height: 20px; }
+.info .say { margin: 8px 0 24px; }
 .keys { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .keys button { width: 56px; height: 40px; padding: 0; border: 1px solid #e8e8e8; border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 5%); font-size: 14px; font-weight: 500; }
 .keys .done { color: #a3a3a3; }
 .keys .due { border-color: #111; background: #111; color: #fff; }
 .keys .end:not(.due):not(.done) { border-color: #c9dcfb; background: #eef4ff; color: #173f7a; }
-.because { margin-top: 20px; font-size: 14px; line-height: 20px; color: #66645e; }
+.fm-t span { margin-left: 8px; font-weight: 400; font-size: 15px; color: #66645e; }
+.info .wd { margin-top: 10px; font-size: 15px; line-height: 22px; } .info .wd:empty { display: none; }
+.because { margin-top: 20px; font-size: 15px; line-height: 22px; color: #66645e; }
 .because strong { color: #202020; }
 @media (hover: hover) { .ctl button:hover, .keys button:not(.due):hover, .info-t button:not(:disabled):hover { background: #f1f1f1; } }
-.prep { margin-top: 24px; } .prep .aside { margin-top: 12px; } .prep p { margin-top: 8px; font-size: 14px; line-height: 20px; }
+.how { margin-top: 8px; } .prep + #tim > .big { margin-top: 36px; }
 /* the list of pictures that drops down from the tabs */
 .drop { position: relative; margin-top: 8px; }
 .drop-b { display: flex; align-items: center; gap: 10px; width: 100%; height: 48px; padding: 0 14px 0 8px; border: 1px solid #e8e8e8; border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 5%); font-size: 15px; font-weight: 500; text-align: left; }
@@ -50,29 +58,28 @@
 .theory > .part:first-child { margin-top: 0; }
 
 /* phone: the two columns become one, and everything a case needs stays on one screen */
-@media (min-width: 700px) { .paper .bar { display: none; } }
 @media (max-width: 699px) {
-  .paper main { padding-bottom: 96px; } .paper .bar { background: #f9f9f9; }
+  .paper main { padding-bottom: 96px; }
   .paper h1 { font-size: 28px; line-height: 36px; }
-  .goal { grid-template-columns: minmax(0, 1fr) 118px; gap: 16px; margin-top: 14px; } .goal > div { padding: 0; } .goal p { font-size: 16px; line-height: 24px; }
+  .goal { grid-template-columns: minmax(0, 1fr) 118px; gap: 16px; margin-top: 14px; } .goal > div { padding: 0; }
   .paper .crumb { margin: 0 0 8px; } .paper .sel { font-size: 15px; }
   .goal .cube { width: 118px; height: 126px; }
   /* The tabs stay at the top while the cases are on screen. The patch above them covers what scrolls behind the clock on an iPhone. */
-  .pin { position: sticky; z-index: 2; top: 0; margin: 4px -16px 0; padding: 8px 16px; background: #f9f9f9; }
+  .pin { position: sticky; z-index: 2; top: 0; margin: 0 -16px; padding: 8px 16px; background: #f9f9f9; }
   .pin::before { content: ''; position: absolute; right: 0; bottom: 100%; left: 0; height: 60px; background: inherit; }
-  #tim { scroll-margin-top: -36px; } #tim .big { position: relative; z-index: 3; }
-  .prep p { font-size: 16px; line-height: 24px; }
+  #tab-truong-hop { display: block; } #tim > .big, .how { position: relative; z-index: 3; } #tim { scroll-margin-top: 12px; }
   .drop-p { max-height: calc(100vh - 182px); max-height: calc(100svh - 182px); padding: 12px; } .drop-g { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .seg { gap: 2px; margin: 0; } .seg button { flex: 1 1 auto; min-height: 40px; padding: 0 6px; font-size: 15px; }
   /* Tabs, cube, words and the longest formula (15 turns) fit the 664px that Safari leaves on a 390px iPhone. Shorter phones get a smaller cube. */
   .board { grid-template-columns: minmax(0, 1fr); gap: 10px; min-height: 0; margin-top: 0; }
-  .stage { position: relative; height: clamp(150px, calc(100vh - 448px), 216px); height: clamp(150px, calc(100svh - 448px), 216px); padding: 7px 0; }
+  .stage { height: clamp(150px, calc(100vh - 448px), 216px); height: clamp(150px, calc(100svh - 448px), 216px); padding: 7px 0; }
   .stage .cube { width: auto; height: 100%; aspect-ratio: 232 / 248; margin: 0 auto; }
   .ctl { position: absolute; top: 50%; right: 12px; flex-direction: column; transform: translateY(-50%); } .ctl button { width: 44px; height: 44px; }
   .info-t { min-height: 36px; } .info-t button { width: 44px; height: 36px; }
-  .info .say { margin: 0 0 12px; font-size: 16px; line-height: 24px; }
-  .keys { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 8px; } .keys button { width: auto; height: 44px; font-size: 16px; }
-  .because { margin-top: 14px; font-size: 15px; line-height: 22px; }
+  .info .say { margin: 0 0 12px; }
+  .keys { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 8px; } .keys button { width: auto; height: 44px; font-size: 16px; } .keys.many button { height: 40px; }
+  .top-view { width: 66px; }
+  .because { margin-top: 14px; }
 }
 @media (max-width: 389px) { .seg button { padding: 0 4px; font-size: 14px; } }
 
