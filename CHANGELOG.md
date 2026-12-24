@@ -1,5 +1,9 @@
 # Rubik Interactive
 
+## v2.8.2
+
+- Bài OLL gọi góc có ô vàng nằm ở mặt trên là góc ngửa, và nói rõ ô vàng của góc kế bên nằm ở mặt nào.
+
 ## v2.8.1
 
 - Viết lại ngắn hơn phần mục tiêu và phần hướng dẫn trước các trường hợp ở mọi bài. Đoạn nào cũng nói thẳng phải cầm sao, tìm gì.

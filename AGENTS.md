@@ -46,7 +46,7 @@ A name appears in tabs, pickers and quick reference without its page. It must sa
 |---|---|
 | ô (one coloured tile), ô tâm | sticker, miếng, tâm alone, ô giữa for the centre |
 | góc or viên góc, viên cạnh, viên tâm | cubie; "cạnh" alone for a piece |
-| ô vàng nằm ở mặt trên (U), ở mặt bên | ngửa, úp, "ô nhìn về phía bạn" |
+| ô vàng nằm ở mặt trên (U), ở mặt bên | úp, "ô nhìn về phía bạn"; ngửa only in "góc ngửa" (OLL) |
 | phía trước, bên phải (gần bạn, bên tay phải) | U–F–R, trước–phải |
 | xoay tầng trên (U) để…, xoay cả khối để… | căn, xoay cho khớp hình |
 | nước (one turn), lần (one full formula), cách cầm | động tác, lượt, hướng cầm |
@@ -165,3 +165,5 @@ Prefer shared parts and data over per-lesson exceptions. Keep scope small; prese
 ## Lesson QA gate
 - Authored lesson data lives in `assets/lesson-data.js` and `assets/cfop-lessons.js`. Practice reads the same cases; no copied formula or setup data.
 - Run `node tests/lesson-quality.cjs`, `node tests/wording.cjs` and `node tests/lessons.cjs` before shipping. Test stage-specific goals and intermediate pairing, not just inverse-generated solutions. Random selection preserves documented orientation. Browser, animation and physical-cube checks remain mandatory manual acceptance.
+
+**Góc ngửa** (Zu, December 24, 2026): in OLL, a corner whose yellow tile faces up. The lesson explains it in its first lines. Do not call it "góc vàng": every corner of the top layer has a yellow tile, so the reader cannot tell which one is meant.

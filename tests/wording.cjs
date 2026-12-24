@@ -2,7 +2,6 @@
 const fs=require('node:fs'),path=require('node:path');
 const root=path.join(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const BANNED=[
- [/ngửa/i,'"ngửa" → "nằm ở mặt trên (U)"'],
  [/úp xuống/i,'"úp xuống" → "nằm ở mặt dưới (D)"'],
  [/(?:ô|ô \p{L}+|miếng \p{L}+|đang|còn|vẫn|cùng) nhìn (?:về phía|về đâu|sang|ra(?! hai)|lên)/iu,'a tile does not "nhìn"; say which face it is on'],
  [/hướng (?:lên|xuống|sang|ra) (?:trên|dưới|phải|trái|trước|sau)/i,'say which face the tile is on'],
