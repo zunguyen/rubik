@@ -87,7 +87,7 @@
   .ctl { position: absolute; top: 50%; right: 12px; flex-direction: column; transform: translateY(-50%); } .ctl button { width: 44px; height: 44px; }
   .info-t { margin-top: 8px; }
   .info .say { margin: 4px 0 12px; } .info .info-t[hidden] + .say { margin-top: 0; }
-  .keys { margin-top: 6px; } .keys button { height: 44px; font-size: 16px; } .keys.many button { height: 40px; }
+  .keys { margin-top: 6px; } .keys button { height: 44px; font-size: 16px; } .keys.many { row-gap: 6px; } .keys.many button { height: 40px; }
   .top-view { width: 66px; }
   .because { margin-top: 14px; }
 }

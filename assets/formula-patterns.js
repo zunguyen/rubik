@@ -6,7 +6,7 @@
 const KNOWN_MOVEMENTS = [
   ['Anti-Sune', "R U2 R' U' R U' R'", 'anti', [[4], [3]]],
   ['Sune', "R U R' U R U2 R'", 'sune', [[4], [3]]],
-  ['U-perm', "R U' R U R U R U' R' U' R2", 'uperm', [[4, 'U-perm: U′ rồi U'], [4, 'U rồi U′'], [3, 'về']]],
+  ['U-perm', "R U' R U R U R U' R' U' R2", 'uperm', [[4, 'U-perm: U′ rồi U'], [4, 'U rồi U′'], [3]]],
   ['Inverse Sexy', "U R U' R'", 'inverse'],
   ['Sexy Move', "R U R' U'", 'sexy'],
   ['Sledgehammer', "R' F R F'", 'sledge'],
