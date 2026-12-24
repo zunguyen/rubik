@@ -6,32 +6,31 @@
   const ICON = {
     play: icon(['M6 3l14 9-14 9z']), pause: icon(['M9 5v14', 'M15 5v14']),
     again: icon(['m17 2 4 4-4 4', 'M3 11v-1a4 4 0 0 1 4-4h14', 'm7 22-4-4 4-4', 'M21 13v1a4 4 0 0 1-4 4H3']),
-    look: icon(['M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2', 'm15.194 13.707 3.814 1.86-1.86 3.814', 'M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4']),
-    prev: icon(['m15 18-6-6 6-6']), next: icon(['m9 18 6-6-6-6'])
+    look: icon(['M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2', 'm15.194 13.707 3.814 1.86-1.86 3.814', 'M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4'])
   };
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), ease = u => u * u * (3 - 2 * u), wait = ms => new Promise(ok => setTimeout(ok, ms));
   const html = board => `<section class="goal"><div><h2>Mục tiêu</h2><p>${board.goal}</p></div>${board.picture()}</section>
     ${board.before ? `<div class="prep">${board.before()}</div>` : ''}
     <section id="tim"><h2 class="big">Các trường hợp</h2>${board.how ? `<p class="how">${board.how}</p>` : ''}
       <i id="tab-truong-hop"></i><div class="pin"><div class="seg" role="tablist" aria-label="Các trường hợp">${board.groups.map((g, i) => `<button type="button" role="tab" data-g="${i}">${g.name}</button>`).join('')}</div>${board.pick ? `
-        <div class="drop"><button type="button" class="drop-b" aria-expanded="false" aria-controls="chon-hinh"><i aria-hidden="true"></i><span></span></button><div class="drop-p" id="chon-hinh" hidden></div></div>` : ''}</div>
+        <div class="drop"><button type="button" class="drop-b" aria-expanded="false" aria-controls="chon-hinh"><i aria-hidden="true"></i><span></span></button><div class="drop-p" id="chon-hinh" hidden></div></div>` : '<div class="pics" role="group" aria-label="Các trường hợp trong nhóm" hidden></div>'}</div>
       <div class="board"><div class="stage"><svg class="cube" viewBox="54 16 232 248" role="img" aria-label="Khối Rubik, kéo ngang để đổi góc nhìn"></svg><div class="top-view" hidden></div>
           <div class="ctl"><button type="button" data-do="play" aria-label="Chạy công thức">${ICON.play}</button><button type="button" data-do="again" aria-label="Về đầu">${ICON.again}</button><button type="button" data-do="look" aria-label="Về góc nhìn ban đầu">${ICON.look}</button></div></div>
-        <div class="info"><div class="info-t"><h3 aria-live="polite"></h3><nav aria-label="Trường hợp khác trong nhóm"><button type="button" data-do="prev" aria-label="Trường hợp trước">${ICON.prev}</button><button type="button" data-do="next" aria-label="Trường hợp sau">${ICON.next}</button></nav></div><p class="say"></p>
+        <div class="info"><h3 class="info-t" aria-live="polite"></h3><p class="say"></p>
           <h3 class="fm-t">Công thức<span></span></h3><div class="keys"></div><p class="wd"></p><p class="because"></p></div></div></section>`;
 
   function mount(app, board, changed) {
     const root = app.querySelector('#tim'), drop = root.querySelector('.drop-b'), panel = root.querySelector('.drop-p'), small = (c, label = '') => Kit.cube({ state: c.start, ring: c.follow, view: c.view, bold: 8 }, label);
     const box = app.querySelector('.board'), svg = box.querySelector('svg.cube'), tabs = [...app.querySelectorAll('[data-g]')], keys = box.querySelector('.keys');
     const act = name => box.querySelector(`[data-do="${name}"]`);
-    const flat = box.querySelector('.top-view');
+    const flat = box.querySelector('.top-view'), pics = root.querySelector('.pics');
     let g = 0, i = 0, c, list, states, ids = [], raw = null, size = 0, at = 0, view, run = 0, busy = false;
     const paint = anim => { svg.innerHTML = inside({ state: states[at], view, ring: ids.map(k => states[at][k].p), same: at || anim ? [] : c.same, anim, bold: 5 }); };
     // A formula done several times shows its keys once; the line above them counts the rounds.
     const round = () => Math.min(Math.floor(at / size), c.times - 1);
     const sync = () => {
       const now = at - round() * size;
-      [...keys.children].forEach((k, n) => { k.classList.toggle('due', n === now); k.classList.toggle('done', n < now); });
+      keys.querySelectorAll('button').forEach((k, n) => { k.classList.toggle('due', n === now); k.classList.toggle('done', n < now); });
       box.querySelector('.fm-t span').textContent = c.times < 2 ? '' : at ? `lần ${round() + 1} trong ${c.times}` : `làm ${c.times} lần`;
       if (raw) flat.innerHTML = c.flat(raw[at], !at);
       act('play').innerHTML = busy ? ICON.pause : ICON.play;
@@ -70,19 +69,30 @@
       ids = (c.follow || []).map(p => c.start.findIndex(k => Kit.same3(k.p, p)));
       const n = board.groups[g].items.length;
       tabs.forEach((t, k) => t.setAttribute('aria-selected', k === g));
-      box.querySelector('h3').textContent = n > 1 ? `Trường hợp ${i + 1} trong ${n}` : c.title;
-      box.querySelector('.info-t nav').hidden = n < 2;
-      act('prev').disabled = i === 0; act('next').disabled = i === n - 1;
+      // A tab with one case shows its title here. With more, the chosen picture above is the title.
+      box.querySelector('.info-t').textContent = c.title; box.querySelector('.info-t').hidden = n > 1;
+      // Two or three cases stand side by side with their pictures, so none of them can be missed.
+      if (pics) {
+        pics.hidden = n < 2; box.classList.toggle('with-pics', n > 1);
+        if (pics.dataset.g !== String(g)) { pics.dataset.g = g; pics.innerHTML = n < 2 ? '' : board.groups[g].items.map((x, k) => `<button type="button" data-i="${k}">${small(x)}<span>${x.short}</span></button>`).join(''); }
+        [...pics.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+      }
       box.querySelector('.say').textContent = c.text;
       box.querySelector('.because').innerHTML = c.why ? `<strong>${c.say || 'Vì sao?'}</strong> ${c.why}` : '';
-      if (drop) { drop.firstElementChild.innerHTML = small(c); drop.querySelector('span').textContent = c.sec; drop.setAttribute('aria-label', `${c.sec}. Đổi hình khác`); }
-      keys.classList.toggle('many', size > 18);
+      if (drop) { drop.firstElementChild.innerHTML = small(c); drop.querySelector('span').innerHTML = `${c.sec} <small>kiểu ${i + 1} trong ${n}</small>`; drop.setAttribute('aria-label', `${c.sec}, kiểu ${i + 1} trong ${n}. Đổi hình khác`); }
       box.querySelector('.wd').textContent = c.spoken ? words(c.moves) : '';
-      keys.innerHTML = list.slice(0, size).map((m, k) => `<button type="button" data-k="${k}"${k >= size - c.end ? ' class="end"' : ''} aria-label="Xoay tới nước ${k + 1}: ${nice(m)}">${nice(m)}</button>`).join('');
+// Eight keys fill a row. A cluster stays together and carries its name; one longer than a row goes on in the next.
+      let k = 0;
+      const key = m => `<button type="button" data-k="${k}" aria-label="Xoay tới nước ${++k}: ${nice(m)}">${nice(m)}</button>`;
+      const blocks = formulaChunks(c.moves, !!c.end).flatMap(x => { const rows = []; for (let n = 0; n < x.moves.length; n += 8) rows.push({ ...x, moves: x.moves.slice(n, n + 8), label: n ? '' : x.label }); return rows; });
+      keys.innerHTML = blocks.map(x => `${x.row ? '<i></i>' : ''}<div class="blk${x.tone ? ' k-' + x.tone : ''}" style="--n:${x.moves.length}"${x.label ? ` role="group" aria-label="${x.label}"` : ''}>${x.label ? `<small>${x.label}</small>` : ''}${x.moves.map(key).join('')}</div>`).join('');
+      keys.classList.toggle('many', size > 13);
       paint(); sync();
     }
     // On a phone the tabs stay at the top. If the cube has slipped under them, bring it back so the new case is seen whole.
     const pin = app.querySelector('.pin');
+    // The patch above the tabs is there only while they are pinned. Before that it would cover the text above.
+    new IntersectionObserver(([e]) => pin.classList.toggle('pinned', !e.isIntersecting && e.boundingClientRect.top < 0), { rootMargin: '0px 0px 100000px' }).observe(root.querySelector('#tab-truong-hop'));
     const reveal = () => {
       if (getComputedStyle(pin).position !== 'sticky') return;
       const gap = box.getBoundingClientRect().top - pin.getBoundingClientRect().bottom;
@@ -106,13 +116,11 @@
     root.addEventListener('click', event => {
       const small = event.target.closest('[data-i]');
       if (event.target.closest('.drop-b')) return pick(panel.hidden);
-      if (small) { pick(false); drop.focus({ preventScroll: true }); return move(g, +small.dataset.i); }
+      if (small) { if (drop) { pick(false); drop.focus({ preventScroll: true }); } return move(g, +small.dataset.i); }
       const tab = event.target.closest('[data-g]'), key = event.target.closest('[data-k]'), name = event.target.closest('[data-do]')?.dataset.do;
       if (tab && drop) { const same = +tab.dataset.g === g; if (!same) { show(+tab.dataset.g, 0); changed(c.id); } return pick(!same || panel.hidden); }
       if (tab) return move(+tab.dataset.g, 0);
       if (key) return to(round() * size + +key.dataset.k + 1);
-      if (name === 'prev') return move(g, i - 1);
-      if (name === 'next') return move(g, i + 1);
       if (name === 'play') { if (busy) { halt(); paint(); return sync(); } if (at === list.length) at = 0; return to(list.length); }
       if (name === 'again') return to(0);
       if (name === 'look') { view = look(at); if (!busy) paint(); }

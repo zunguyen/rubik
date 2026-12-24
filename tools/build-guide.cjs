@@ -3,7 +3,7 @@
 const fs = require('node:fs'), path = require('node:path');
 const root = path.join(__dirname, '..'), read = f => fs.readFileSync(path.join(root, 'assets', f), 'utf8');
 function build() {
-  const source = ['cube-core.js', 'cfop-lessons.js', 'lesson-data.js', 'lesson-kit.js', 'lessons-basic.js', 'lessons-cfop.js'].map(read).join('\n');
+  const source = ['cube-core.js', 'cfop-lessons.js', 'lesson-data.js', 'formula-patterns.js', 'lesson-kit.js', 'lessons-basic.js', 'lessons-cfop.js'].map(read).join('\n');
   const body = new Function(source + `
     const LESSONS = [...BASIC_LESSONS, ...CFOP_LESSONS];
     const letters = '<ul class="read">' + ['R', "R'", 'L', "L'", 'U', "U'", 'D', "D'", 'F', "F'", 'B', "B'"].map(m => '<li><b>' + Kit.nice(m) + '</b>' + Kit.words(m) + '</li>').join('') + '</ul>';

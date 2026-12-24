@@ -1,7 +1,7 @@
 // Follows the lessons on random cubes. The formulas are read from the rendered cards, so a wrong card fails here.
 const fs = require('node:fs'), path = require('node:path');
 const read = f => fs.readFileSync(path.join(__dirname, '..', 'assets', f), 'utf8');
-const source = ['cube-core.js', 'cfop-lessons.js', 'lesson-data.js', 'lesson-kit.js', 'lessons-basic.js', 'lessons-cfop.js'].map(read).join('\n');
+const source = ['cube-core.js', 'cfop-lessons.js', 'lesson-data.js', 'formula-patterns.js', 'lesson-kit.js', 'lessons-basic.js', 'lessons-cfop.js'].map(read).join('\n');
 const result = new Function('process', source + `
 const failures = [], need = (ok, what) => { if (!ok) failures.push(what); };
 const LESSONS = [...BASIC_LESSONS, ...CFOP_LESSONS], { P } = Kit, SEXY = "R U R' U'";
@@ -29,8 +29,15 @@ for (const x of LESSONS[0].parts()) need(ids['lam-quen'].includes(x.id) && x.pic
 { const f = CFOP_LESSONS[0].board.groups.flatMap(g => g.items); need(f.length === 41 && f.every(c => F2L_CASES.some(x => x.moves === c.moves)) && new Set(f.map(c => c.moves)).size === 41 && new Set(f.map(c => c.text)).size === 41 && new Set(f.map(c => c.id)).size === 41, 'F2L board: 41 cases with their own words, got ' + new Set(f.map(c => c.text)).size); }
 // The keys on the board and the formula on the plain page are the same moves.
 for (const l of LESSONS) if (l.board && !l.sheet) for (const c of l.board.groups.flatMap(g => g.items)) { const keys = split(c.moves).join(' '), all = split(Kit.times(c.moves, c.times)).join(' '), text = split(cardsOf[l.id][c.id]).join(' '); need(text === keys || text === all || /^(cham-giua|cong-cham)$/.test(c.id) && keys.startsWith(text), 'board: ' + l.id + '/' + c.id); }
+// Clusters put together are the formula again, and a name always has the same colour.
+{ const tone = {}, all = [...LESSONS.filter(l => l.board).flatMap(l => l.board.groups.flatMap(g => g.items).map(c => [c.moves, !!c.end])), ...F2L_CASES.map(c => [c.moves, true])];
+  for (const [m, pairs] of all) { const cs = formulaChunks(m, pairs); need(cs.flatMap(c => c.moves).join(' ') === split(m).join(' '), 'clusters do not add up: ' + m); for (const c of cs) if (c.label) { need(!tone[c.label] || tone[c.label] === c.tone, 'two colours for ' + c.label); tone[c.label] = c.tone; } }
+  for (const n of ['Sexy Move', 'Sune', 'Anti-Sune', 'Sledgehammer', 'U-perm']) need(tone[n], 'cluster not shown in any lesson: ' + n);
+  need(new Set(KNOWN_MOVEMENTS.map(c => c.tone)).size === KNOWN_MOVEMENTS.length, 'two known clusters share a colour'); }
 // After the last key the picture itself shows the yellow cross.
 for (const g of YELLOW_CROSS.groups) for (const c of g.items) { const end = apply(c.start, Kit.times(c.moves, c.times)); need(end.filter(k => k.n[1] === 1 && k.p[1] === 1 && k.c === 'Y').length === 5, 'yellow cross: the picture does not end with a cross, ' + c.id); }
+// Cases that stand side by side need a few words each, and no two alike.
+for (const l of LESSONS) if (l.board && !l.board.pick) for (const g of l.board.groups) if (g.items.length > 1) need(g.items.length < 4 && g.items.every(c => c.short && c.short.length < 28) && new Set(g.items.map(c => c.short)).size === g.items.length, 'side by side: ' + l.id + ' ' + g.name);
 // Every lesson except Làm quen is a board, so all of them open with the same layout.
 need(LESSONS.every(l => l.id === 'lam-quen' || l.board && l.board.goal && l.board.picture), 'a lesson without a board');
 const F = (lesson, id) => { const m = cardsOf[lesson][id]; if (!m) throw new Error('no formula on card ' + lesson + '/' + id); return m; };

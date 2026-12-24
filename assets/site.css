@@ -41,6 +41,8 @@ h3 { margin: 0; font-size: 17px; line-height: 1.4; font-weight: 600; text-wrap: 
 .fr { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
 .fr > svg, .fr .tap { width: 96px; height: auto; }
 .fr b { display: block; line-height: 1.4; } .fr p { margin-top: 4px; font-size: 16px; } .fr .fm { margin-top: 8px; }
+.sw { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: 40px; margin: 0 auto; } .sw i { height: 18px; border: 1px solid var(--kl); border-radius: 5px; background: var(--k); }
+.cl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); } .cl:first-of-type { margin-top: 10px; } .cl p { margin: 0; font-size: 15px; } .cl .fm { font-size: 17px; }
 .why-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 16px; }
 
 /* ---- lesson ---- */
@@ -90,11 +92,24 @@ figure.no figcaption::before { content: '✗ '; color: #b3321f; font-weight: 600
 @media (hover: hover) { .demo-r button:not(.now):hover { background: var(--soft); } .play:hover { background: #ffdc66; } }
 
 /* formulas */
-.fm { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 18px; line-height: 1.5; font-weight: 600; }
-.ch { white-space: normal; }
-.ch-a, .ch-b { padding: 2px 8px; border-radius: 8px; }
-.ch-a { background: #e1edff; color: #173f7a; }
-.ch-b { background: #dcf1e4; color: #155236; }
+.fm { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px; font-size: 18px; line-height: 1.5; font-weight: 600; }
+.ch { padding: 2px 0; }
+.ch[class*=k-] { padding: 2px 8px; border-radius: 8px; background: var(--k); color: var(--ki); }
+.ch[data-n]::before { content: attr(data-n); display: block; font-size: 14px; line-height: 18px; font-weight: 500; }
+/* One cluster, one colour, everywhere. The names are in assets/formula-patterns.js. */
+.k-sexy { --k: #dceee4; --ki: #205c3b; --kl: #b9dcc8; }
+.k-inverse { --k: #dfe8fa; --ki: #264e91; --kl: #bfd0f2; }
+.k-modified { --k: #eadff5; --ki: #69458f; --kl: #d3bfe8; }
+.k-closing { --k: #fbe9ce; --ki: #7d4f13; --kl: #f0d2a3; }
+.k-sledge { --k: #f6dce1; --ki: #9b344e; --kl: #eab9c3; }
+.k-sune { --k: #d3eef6; --ki: #0b5570; --kl: #a5d9e8; }
+.k-anti { --k: #ffdecb; --ki: #97400f; --kl: #f9bd9a; }
+.k-uperm { --k: #e3e3fb; --ki: #413d99; --kl: #c5c4f3; }
+.k-twist { --k: #ece4da; --ki: #644a2b; --kl: #d6c7b4; }
+.k-in { --k: #e6f0cf; --ki: #46600f; --kl: #cbdd9f; }
+.k-middle, .k-half { --k: #e7ebf0; --ki: #3b4a5c; --kl: #cbd4de; }
+.k-half2 { --k: #f1ecdc; --ki: #5c5230; --kl: #ddd3b4; }
+.demo-r b[class*=k-] { border-color: var(--kl); background: var(--k); color: var(--ki); } .demo-r em { font-style: normal; font-weight: 500; font-size: 14px; }
 .wd { font-size: 15px; color: var(--muted); }
 
 /* one situation */
@@ -147,7 +162,7 @@ figure .tap { width: 100%; max-width: 150px; margin: 0 auto; }
 .cell svg { width: 104px; height: 112px; }
 .cell span { font-size: 15px; line-height: 1.6; }
 .cell > i { position: absolute; right: 8px; top: 86px; }
-.cell b { padding: 2px 6px; border-radius: 6px; background: #e1edff; color: #173f7a; white-space: nowrap; }
+.cell b { padding: 2px 6px; border-radius: 6px; background: #e6f0cf; color: #46600f; white-space: nowrap; }
 .cell.on { border-color: var(--key); }
 
 /* letters pad */

@@ -141,9 +141,17 @@
   const BOOK = [{ id: 'co-ban', path: PATHS[1] }, { id: 'cfop', path: PATHS[2] }];
   const bookOf = spot => BOOK.find(b => b.id === spot) || BOOK.find(b => b.path.list.includes(byId(spot)));
   const row = (pic, name, hold, moves) => `<div class="fr">${pic}<div><b>${name}</b>${hold ? `<p>${hold}</p>` : ''}${moves}</div></div>`;
-  const formulas = l => (l.sheet ? l.sheet() : l.board.groups.flatMap(g => g.items).map(c => row(Kit.tap({ ...c, moves: Kit.times(c.moves, c.times) }), c.title, c.text, formula(c.blocks || c.moves))).join(''))
+  const formulas = l => (l.sheet ? l.sheet() : l.board.groups.flatMap(g => g.items).map(c => row(Kit.tap({ ...c, moves: Kit.times(c.moves, c.times) }), c.title, c.text, formula(c.print || c.moves))).join(''))
     + `<a class="why-link" href="#${l.id}">Vì sao làm vậy? Mở bài ${title(l)}</a>`;
-  const chapters = (b, spot) => b.path.list.map((l, k) => `<details class="book" data-l="${l.id}"${l.id === spot ? ' open' : ''}><summary>${picture(l.id)}<b>${k + 1}. ${title(l)}</b></summary><div>${l.id === spot ? formulas(l) : ''}</div></details>`).join('');
+  // The named clusters, and the lessons of this way of solving that use them. Counted from the lessons, not typed.
+  function clusters(b) {
+    const used = new Map();
+    for (const l of b.path.list) if (l.board) for (const c of l.board.groups.flatMap(g => g.items)) for (const x of formulaChunks(c.moves, !!c.end)) if (x.label && x.moves[0][0] !== 'L') { const k = used.get(x.label) || used.set(x.label, { ...x, lessons: new Set() }).get(x.label); k.lessons.add(l); }
+    const known = [...used.values()].filter(x => !/^(half2?|middle|inverse)$/.test(x.tone) && x.label !== 'Lắp cạnh');
+    return '<p class="note">Thuộc các cụm này thì công thức dài chỉ còn là vài cụm ghép lại. Cụm nào màu nấy, bài nào cũng vậy.</p>'
+      + known.map(x => `<div class="cl"><p class="fm"><span class="ch k-${x.tone}" data-n="${x.label}">${x.tone === 'in' ? 'R U R′ và 3 kiểu khác' : Kit.nice(x.moves.join(' '))}</span></p><p>${[...x.lessons].map(l => `<a href="#${l.id}">${title(l)}</a>`).join(', ')}</p></div>`).join('');
+  }
+  const chapters = (b, spot) => `<details class="book" data-l="cum"${spot === 'cum' ? ' open' : ''}><summary><span class="sw" aria-hidden="true"><i class="k-sexy"></i><i class="k-sune"></i><i class="k-anti"></i><i class="k-uperm"></i></span><b>Các cụm có tên</b></summary><div>${spot === 'cum' ? clusters(b) : ''}</div></details>` + b.path.list.map((l, k) => `<details class="book" data-l="${l.id}"${l.id === spot ? ' open' : ''}><summary>${picture(l.id)}<b>${k + 1}. ${title(l)}</b></summary><div>${l.id === spot ? formulas(l) : ''}</div></details>`).join('');
   function book(spot) {
     const b = bookOf(spot) || bookOf(memory.get()) || BOOK[0];
     return `<div class="home"><h1>Công thức</h1><p>Xếp theo bài. Bấm tên bài để xem công thức, bấm hình để xem khối xoay.</p>
@@ -152,7 +160,7 @@
   app.addEventListener('toggle', event => {
     const box = event.target;
     if (!box.matches?.('.book') || !box.open) return;
-    if (!box.lastElementChild.innerHTML) box.lastElementChild.innerHTML = formulas(byId(box.dataset.l));
+    if (!box.lastElementChild.innerHTML) box.lastElementChild.innerHTML = box.dataset.l === 'cum' ? clusters(BOOK.find(b => app.querySelector('.tabs [aria-selected=true]').hash.endsWith('/' + b.id))) : formulas(byId(box.dataset.l));
     history.replaceState({ y: scrollY }, '', '#cong-thuc/' + box.dataset.l);
   }, true);
 

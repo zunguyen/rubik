@@ -26,7 +26,7 @@
     ['loai-vien', 'Viên cạnh có 2 màu, viên góc có 3 màu'],
     ['tung-tang', 'Giải từng tầng, từ dưới lên'],
     ['chu-cai', 'Mỗi chữ cái là một nước xoay'],
-    ['cum-bon-nuoc', 'Cụm bốn nước hay gặp nhất'],
+    ['cum-bon-nuoc', 'Sexy Move: cụm bốn nước hay gặp nhất'],
     ['vi-sao', 'Vì sao công thức không phá phần đã xong?'],
     ['xoay-ca-khoi', 'Xoay tầng trên khác với xoay cả khối']
   ];
@@ -54,7 +54,8 @@
         p('Ở các bài cơ bản, công thức mới nào cũng có lời đọc đi kèm, như “phải lên, trên qua trái”. Quên chữ thì đọc lời.'))
       + part(INTRO[4],
         demo({ start: S, rows: [['R', 'Đẩy cột phải lên.'], ['U', 'Gạt tầng trên (U) qua trái.'], ["R'", 'Kéo cột phải xuống.'], ["U'", 'Gạt tầng trên về lại.']] }),
-        p('Bạn sẽ gặp lại nó ở bước 2 và bước 4. Dân chơi Rubik gọi nó là Sexy Move. Thử trên khối của bạn: làm liền 6 lần, khối trở về y như lúc đầu.'))
+        p('Dân chơi Rubik gọi bốn nước này là <strong>Sexy Move</strong>. Bạn sẽ gặp lại nó ở bước 2 và bước 4. Thử trên khối của bạn: làm liền 6 lần, khối trở về y như lúc đầu.')
+          + p('Công thức dài thì cứ chia thành cụm mà nhớ. Cụm nào có tên thì có màu riêng, thấy ở bài nào cũng đúng màu đó.'))
       + part(INTRO[5],
         p('Thử hai kiểu này. Cả hai đều xoay R và U, rồi trả lại.'),
         demo({ start: S, rows: [["R U", 'Làm hai việc: đẩy cột phải lên, gạt tầng trên.'], ["U' R'", 'Trả đúng thứ tự: việc nào làm sau thì trả trước. Khối y như cũ.']] }),
@@ -71,14 +72,14 @@
   const petals = s => show(s, k => is.centre(k) || is.edge(k) && k.p[1] === 1);
   const only = (s, ...places) => show(s, k => is.centre(k) || at(...places)(k));
   const FIND_EDGE = [
-    { id: 'giua-truoc', title: 'Ở tầng giữa, ô trắng ở mặt trước (F)', s: apply(S, 'R'), at: P.slot, m: 'R', why: 'Viên này nằm trong cột phải, nên đẩy cột phải là nó đi lên theo.' },
-    { id: 'giua-phai', title: 'Ở tầng giữa, ô trắng ở mặt phải (R)', s: apply(S, "F'"), at: P.slot, m: "F'", why: 'Lần này phải dùng mặt trước. Đẩy cột phải thì ô trắng lên tới nơi lại nằm ở mặt bên.' },
-    { id: 'day', title: 'Ở tầng dưới, ô trắng nằm ở đáy', s: S, at: P.bottomFront, m: 'F2', hold: 'Để viên đó ở phía trước. Hình bắt đầu nhìn từ dưới lên cho bạn thấy ô trắng.', view: BELOW, endView: [.65, .48], why: 'Xoay nửa vòng thì viên đi thẳng từ đáy lên đỉnh, ô trắng cũng từ mặt dưới lên mặt trên.' },
+    { id: 'giua-truoc', short: 'Trắng ở mặt trước', title: 'Ở tầng giữa, ô trắng ở mặt trước (F)', s: apply(S, 'R'), at: P.slot, m: 'R', why: 'Viên này nằm trong cột phải, nên đẩy cột phải là nó đi lên theo.' },
+    { id: 'giua-phai', short: 'Trắng ở mặt phải', title: 'Ở tầng giữa, ô trắng ở mặt phải (R)', s: apply(S, "F'"), at: P.slot, m: "F'", why: 'Lần này phải dùng mặt trước. Đẩy cột phải thì ô trắng lên tới nơi lại nằm ở mặt bên.' },
+    { id: 'day', short: 'Trắng ở đáy', title: 'Ở tầng dưới, ô trắng nằm ở đáy', s: S, at: P.bottomFront, m: 'F2', hold: 'Để viên đó ở phía trước. Hình bắt đầu nhìn từ dưới lên cho bạn thấy ô trắng.', view: BELOW, endView: [.65, .48], why: 'Xoay nửa vòng thì viên đi thẳng từ đáy lên đỉnh, ô trắng cũng từ mặt dưới lên mặt trên.' },
     { id: 'tren-truoc', title: 'Ở tầng trên, ô trắng ở mặt trước (F)', s: apply(S, "R F'"), at: P.topFront, m: 'F R', why: 'F đưa nó xuống tầng giữa, thành trường hợp đầu tiên. Rồi R đưa nó lên.' },
-    { id: 'duoi-truoc', title: 'Ở tầng dưới, ô trắng ở mặt trước (F)', s: apply(S, 'R F'), at: P.bottomFront, m: "F' R", why: 'F′ đưa nó lên tầng giữa, cũng thành trường hợp đầu tiên.' }
+    { id: 'duoi-truoc', short: 'Trắng ở mặt trước', title: 'Ở tầng dưới, ô trắng ở mặt trước (F)', s: apply(S, 'R F'), at: P.bottomFront, m: "F' R", why: 'F′ đưa nó lên tầng giữa, cũng thành trường hợp đầu tiên.' }
   ];
   const busy = apply(S, 'R B2 U');
-  const edgeItem = id => { const c = FIND_EDGE.find(x => x.id === id); return { id, title: c.title, text: `Viên cạnh ${c.title[0].toLowerCase()}${c.title.slice(1)}.${c.hold ? ' ' + c.hold : ''}`, moves: c.m, spoken: true, start: only(c.s, c.at), follow: [c.at], view: c.view, endView: c.endView, why: c.why }; };
+  const edgeItem = id => { const c = FIND_EDGE.find(x => x.id === id); return { id, title: c.title, short: c.short, text: `Viên cạnh ${c.title[0].toLowerCase()}${c.title.slice(1)}.${c.hold ? ' ' + c.hold : ''}`, moves: c.m, spoken: true, start: only(c.s, c.at), follow: [c.at], view: c.view, endView: c.endView, why: c.why }; };
   const dauCongTrang = {
     id: 'dau-cong-trang', step: 1, name: 'Dấu cộng trắng', short: 'Làm bông hoa trước, rồi thành dấu cộng',
     board: {
@@ -112,15 +113,15 @@
     id: 'tang-1', step: 2, name: 'Tầng 1', short: 'Lắp 4 viên góc trắng',
     board: {
       goal: 'Bước này lắp 4 viên góc trắng vào cạnh dấu cộng, giống viên viền hồng. Xong là tầng 1 hoàn chỉnh. Từ giờ cầm mặt trắng ở dưới.', picture: () => cube({ state: show(S, k => is.centre(k) || k.p[1] === -1), ring: [P.home] }, 'Tầng 1 đã xong'),
-      how: 'Góc đã nằm ở phía trước, bên phải của tầng trên (U). Ô trắng của nó ở mặt nào? Làm hết 4 nước rồi mới dừng lại nhìn. Quên đếm thì cứ lặp tới khi góc vào đúng màu.',
-      groups: [...CORNERS.map(c => ({ name: c.tab, items: [{ id: c.id, title: c.title, text: `Làm ${c.n} lần.`, moves: SEXY, times: c.n, blocks: [[SEXY, 'a']], spoken: true, start: cornerView(c.s, P.corner), follow: [P.corner] }] })),
-        { name: 'Góc kẹt', items: [{ id: 'goc-ket', title: 'Tầng trên hết góc trắng mà tầng 1 chưa xong', text: 'Có góc trắng đang kẹt ở tầng dưới (D), sai chỗ hoặc sai màu. Để nó ở phía trước, bên phải, làm cụm này 1 lần.', moves: SEXY, blocks: [[SEXY, 'a']], spoken: true, start: cornerView(stuckCorner, P.home), follow: [P.home], why: 'Cụm này đưa góc ở dưới lên trên. Góc lên rồi thì bạn lắp lại như bình thường.' }] }],
+      how: 'Góc đã nằm ở phía trước, bên phải của tầng trên (U). Ô trắng của nó ở mặt nào? Bước này chỉ dùng Sexy Move. Làm hết 4 nước rồi mới dừng lại nhìn. Quên đếm thì cứ lặp tới khi góc vào đúng màu.',
+      groups: [...CORNERS.map(c => ({ name: c.tab, items: [{ id: c.id, title: c.title, text: `Làm ${c.n} lần.`, moves: SEXY, times: c.n, spoken: true, start: cornerView(c.s, P.corner), follow: [P.corner] }] })),
+        { name: 'Góc kẹt', items: [{ id: 'goc-ket', title: 'Tầng trên hết góc trắng mà tầng 1 chưa xong', text: 'Có góc trắng đang kẹt ở tầng dưới (D), sai chỗ hoặc sai màu. Để nó ở phía trước, bên phải, làm Sexy Move 1 lần.', moves: SEXY, spoken: true, start: cornerView(stuckCorner, P.home), follow: [P.home], why: 'Cụm này đưa góc ở dưới lên trên. Góc lên rồi thì bạn lắp lại như bình thường.' }] }],
       before: () => part('Đưa góc tới ngay trên chỗ của nó',
         p('Tìm ở tầng trên (U) một viên góc có màu trắng. Góc trong hình còn xanh lá và đỏ, vậy chỗ của nó nằm giữa mặt xanh lá và mặt đỏ. Xoay cả khối cho hai mặt đó ở phía trước và bên phải.'),
         demo({ start: cornerView(apply(c1, "U'"), P.cornerBack), follow: [P.cornerBack], rows: [['U', 'Gạt tầng trên cho góc tới phía trước, bên phải. Chỗ của nó ở ngay bên dưới.']] }))
     },
     body: () => done(p('Mặt dưới trắng kín. Ở bốn mặt bên, nguyên hàng dưới cùng màu với ô tâm.'), figs(fig(goal('tang-1'), 'Nhìn từ trên', 'yes'), fig(cube({ ...GOALS['tang-1'], view: BELOW }), 'Nhìn từ dưới lên', 'yes')))
-      + part(['ly-do', 'Vì sao lặp hoài mà được?'], p('Mỗi lần làm cụm này, viên góc chạy giữa tầng trên và tầng dưới, vừa chạy vừa xoay. Sau 1, 3 hoặc 5 lần nó nằm ở dưới, và một trong ba lần đó là đúng màu. Các viên khác của tầng 1 thì lần nào cũng nằm yên.'))
+      + part(['ly-do', 'Vì sao lặp hoài mà được?'], p('Mỗi lần làm Sexy Move, viên góc chạy giữa tầng trên và tầng dưới, vừa chạy vừa xoay. Sau 1, 3 hoặc 5 lần nó nằm ở dưới, và một trong ba lần đó là đúng màu. Các viên khác của tầng 1 thì lần nào cũng nằm yên.'))
   };
 
   /* ---- 3. Tầng 2 ---- */
@@ -132,9 +133,9 @@
       goal: 'Tầng 2 chỉ thiếu 4 viên cạnh nằm giữa các mặt bên, giống viên viền hồng. Tầng 2 không có màu vàng, nên bốn viên đó cũng không có vàng.', picture: () => cube({ state: show(S, k => is.centre(k) || k.p[1] < 1), ring: [P.slot] }, 'Hai tầng dưới đã xong'),
       how: 'Viên cạnh đang ở phía trước, đã khớp màu. Ô ở mặt trên (U) của nó giống mặt nào?',
       groups: [
-        { name: 'Mặt phải (R)', items: [{ id: 'giong-phai', title: 'Giống mặt phải (R)', text: 'Đưa nó vào bên phải.', moves: "U R U' R' U' F' U F", blocks: [["U R U' R'", 'a'], ["U' F' U F", 'b']], spoken: true, start: low(mr, P.topFront), follow: [P.topFront] }] },
-        { name: 'Mặt trái (L)', items: [{ id: 'giong-trai', title: 'Giống mặt trái (L)', text: 'Đưa nó vào bên trái. Hình nhìn từ bên trái.', moves: "U' L' U L U F U' F'", blocks: [["U' L' U L", 'a'], ["U F U' F'", 'b']], spoken: true, start: low(ml, P.topFront), follow: [P.topFront], view: LEFT, why: 'Đây là công thức bên phải soi gương: đổi R thành L, nước nào cũng xoay ngược chiều.' }] },
-        { name: 'Viên bị kẹt', items: [{ id: 'canh-ket', title: 'Viên cạnh nào ở tầng trên cũng có vàng', text: 'Viên cần tìm đang kẹt ở tầng 2, sai chỗ hoặc ngược màu. Để nó ở phía trước, bên phải, làm công thức bên phải 1 lần.', moves: "U R U' R' U' F' U F", blocks: [["U R U' R'", 'a'], ["U' F' U F", 'b']], spoken: true, start: show(stuckEdge, k => is.centre(k) || k.p[1] === -1 || at(P.slot)(k)), follow: [P.slot], why: 'Công thức đẩy một viên khác vào chỗ đó, nên viên bị kẹt phải đi lên tầng trên. Giờ bạn lắp nó lại.' }] }],
+        { name: 'Mặt phải (R)', items: [{ id: 'giong-phai', title: 'Giống mặt phải (R)', text: 'Đưa nó vào bên phải.', moves: "U R U' R' U' F' U F", spoken: true, start: low(mr, P.topFront), follow: [P.topFront] }] },
+        { name: 'Mặt trái (L)', items: [{ id: 'giong-trai', title: 'Giống mặt trái (L)', text: 'Đưa nó vào bên trái. Hình nhìn từ bên trái.', moves: "U' L' U L U F U' F'", spoken: true, start: low(ml, P.topFront), follow: [P.topFront], view: LEFT, why: 'Đây là công thức bên phải soi gương: đổi R thành L, nước nào cũng xoay ngược chiều.' }] },
+        { name: 'Viên bị kẹt', items: [{ id: 'canh-ket', title: 'Viên cạnh nào ở tầng trên cũng có vàng', text: 'Viên cần tìm đang kẹt ở tầng 2, sai chỗ hoặc ngược màu. Để nó ở phía trước, bên phải, làm công thức bên phải 1 lần.', moves: "U R U' R' U' F' U F", spoken: true, start: show(stuckEdge, k => is.centre(k) || k.p[1] === -1 || at(P.slot)(k)), follow: [P.slot], why: 'Công thức đẩy một viên khác vào chỗ đó, nên viên bị kẹt phải đi lên tầng trên. Giờ bạn lắp nó lại.' }] }],
       before: () => part('Tìm viên và khớp màu',
         p('Nhìn 4 viên cạnh ở tầng trên (U). Viên có màu vàng thuộc về tầng 3, bỏ qua. Lấy viên không có vàng.'),
         figs(fig(cube({ state: low(off, P.topFront), ring: [P.topFront] }), 'Có vàng, bỏ qua.', 'no'), fig(cube({ state: low(off, P.topRight), ring: [P.topRight] }), 'Không có vàng, lấy viên này.', 'yes')),
@@ -146,14 +147,14 @@
   };
 
   /* ---- 4. Dấu cộng vàng ---- */
-  const CROSS = "F R U R' U' F'", crossBlocks = ['F', [SEXY, 'a'], "F'"];
+  const CROSS = "F R U R' U' F'";
   const dot0 = start('yellow-cross', 'dot'), el0 = start('yellow-cross', 'L'), line0 = start('yellow-cross', 'line'), ye = s => cube({ state: LAST.cross(s), view: HIGH }, '');
   // Both lessons about the yellow cross show the same three cases.
   const crossGroups = ([line, el, dot], spoken) => [
     [line, 'Đường thẳng', line0, CROSS, 1, 'Để đường thẳng nằm ngang. Làm 1 lần.'],
     [el, 'Chữ L', el0, CROSS, 2, 'Để chữ L nằm phía sau, bên trái. Làm 2 lần liền, giữ nguyên cách cầm.', 'Lần 1 đổi chữ L thành đường thẳng nằm ngang sẵn, nên làm tiếp luôn được.'],
     [dot, 'Chỉ có chấm giữa', dot0, `${CROSS} U2 ${CROSS} ${CROSS}`, 1, 'Cầm sao cũng được. Làm 1 lần để ra chữ L, xoay U2 đưa chữ L về phía sau, bên trái, rồi làm 2 lần nữa.']
-  ].map(([id, title, state, moves, times, text, why]) => ({ name: title, items: [{ id, title, text, moves, times, blocks: crossBlocks, why, start: LAST.cross(state), view: HIGH, spoken: spoken && id !== dot }] }));
+  ].map(([id, title, state, moves, times, text, why]) => ({ name: title, items: [{ id, title, text, moves, times, print: CROSS, why, start: LAST.cross(state), view: HIGH, spoken: spoken && id !== dot }] }));
   const crossView = k => is.centre(k) || k.p[1] < 1 || is.edge(k) && k.c === 'Y';
   const dauCongVang = {
     id: 'dau-cong-vang', step: 4, name: 'Dấu cộng vàng', short: 'Một công thức, làm 1 tới 3 lần',
@@ -165,7 +166,7 @@
     body: () => done(p('Mặt trên có dấu cộng vàng. Mấy ô ở góc và mặt bên còn lộn xộn là bình thường.'), figs(fig(goal('dau-cong-vang'), '', 'yes')),
         p('<strong>Đếm được 1 hoặc 3 ô vàng?</strong> Khối từng bị tháo ra và lắp sai một viên cạnh, xoay kiểu gì cũng không giải được. Tháo một viên cạnh ra, lắp ngược lại rồi làm tiếp.'))
       + part(['ly-do', 'Vì sao phải có F ở đầu?'],
-        demo({ start: show(line0, crossView), rows: [['F', 'Mở: xoay mặt trước (F) theo chiều kim đồng hồ.'], [SEXY, 'Làm cụm bốn nước quen thuộc.'], ["F'", 'Đóng: trả mặt trước về. Hai tầng dưới y như cũ.']] }),
+        demo({ start: show(line0, crossView), rows: [['F', 'Mở: xoay mặt trước (F) theo chiều kim đồng hồ.'], [SEXY, 'Làm Sexy Move, cụm bốn nước quen thuộc.'], ["F'", 'Đóng: trả mặt trước về. Hai tầng dưới y như cũ.']] }),
         p('Cụm R U R′ U′ luôn đụng vào hai viên ở phía trước, bên phải của hai tầng dưới. F đưa hai viên của tầng trên vào đúng hai chỗ đó. Nhờ vậy cụm chỉ xáo tầng trên, còn F′ trả hai tầng dưới về nguyên vẹn.'))
   };
 
@@ -179,8 +180,8 @@
       goal: 'Dấu cộng vàng có rồi, nhưng nhìn mặt bên thì màu còn lệch. Bước này làm cho dấu cộng khớp với cả bốn mặt bên. Khớp nghĩa là ô ở mặt bên của viên cạnh cùng màu với ô tâm ngay dưới nó.', picture: () => goal('khop-canh'),
       how: 'Hai mặt khớp nằm thế nào? Cả bốn mặt cùng khớp thì xong rồi, qua bước sau.',
       groups: [
-        { name: 'Nằm cạnh nhau', items: [{ id: 'canh-nhau', title: 'Hai mặt khớp nằm cạnh nhau', text: 'Cầm cho một mặt khớp ở phía sau (B), một mặt khớp ở bên phải (R). Làm 1 lần là xong.', moves: SUNE + ' U', blocks: [[SUNE, 'a'], 'U'], spoken: true, start: show(near, edgeView), view: HIGH, raw: near, flat: x => se(x), why: 'Bảy nước đầu có tên là Sune. Nó đổi chỗ đúng hai viên ở phía trước và bên trái, tức là hai mặt chưa khớp.' }] },
-        { name: 'Nằm đối diện nhau', items: [{ id: 'doi-dien', title: 'Hai mặt khớp nằm đối diện nhau', text: 'Cầm cho hai mặt khớp ở phía trước (F) và phía sau (B). Làm 1 lần, rồi xoay tầng trên và đếm lại.', moves: SUNE + ' U', blocks: [[SUNE, 'a'], 'U'], spoken: true, start: show(far, edgeView), view: HIGH, raw: far, flat: x => se(x), why: 'Một lần chưa đủ, nhưng nó đổi thành kiểu nằm cạnh nhau. Làm tiếp theo kiểu đó là xong.' }] }],
+        { name: 'Nằm cạnh nhau', items: [{ id: 'canh-nhau', title: 'Hai mặt khớp nằm cạnh nhau', text: 'Cầm cho một mặt khớp ở phía sau (B), một mặt khớp ở bên phải (R). Làm 1 lần là xong.', moves: SUNE + ' U', spoken: true, start: show(near, edgeView), view: HIGH, raw: near, flat: x => se(x), why: 'Bảy nước đầu có tên là Sune. Nó đổi chỗ đúng hai viên ở phía trước và bên trái, tức là hai mặt chưa khớp.' }] },
+        { name: 'Nằm đối diện nhau', items: [{ id: 'doi-dien', title: 'Hai mặt khớp nằm đối diện nhau', text: 'Cầm cho hai mặt khớp ở phía trước (F) và phía sau (B). Làm 1 lần, rồi xoay tầng trên và đếm lại.', moves: SUNE + ' U', spoken: true, start: show(far, edgeView), view: HIGH, raw: far, flat: x => se(x), why: 'Một lần chưa đủ, nhưng nó đổi thành kiểu nằm cạnh nhau. Làm tiếp theo kiểu đó là xong.' }] }],
       before: () => part('Cách đọc hình trong bài', figs(fig(edges3(near), 'Khối trên tay bạn'), fig(se(near), 'Cùng khối đó, nhìn từ trên')),
         p('Cầm khối thì chỉ thấy hai mặt bên một lúc. Hình nhìn từ trên cho thấy đủ bốn mặt: vạch ngắn là viên cạnh, vạch dài là ô tâm của mặt đó.'), p('Hai vạch cùng màu là mặt đó đã khớp. Trong hình, mặt phải và mặt sau đã khớp.'))
         + part('Xoay tầng trên tới khi có 2 mặt khớp',
@@ -194,7 +195,7 @@
   };
 
   /* ---- 6. Đưa góc về chỗ ---- */
-  const NIKLAS = "U R U' L' U R' U' L", niklas = [["U R U'", 'a'], ["L'", 'b'], ["U R' U'", 'a'], ['L', 'b']];
+  const NIKLAS = "U R U' L' U R' U' L";
   const one = start('yellow-corners', 'one'), none = start('yellow-corners', 'none');
   const cornerOnly = (s, ...places) => show(s, k => is.centre(k) || k.p[1] < 1 || is.edge(k) || at(...places)(k));
   const duaGoc = {
@@ -203,8 +204,8 @@
       goal: 'Chỉ còn 4 viên góc ở tầng trên. Bước này đưa mỗi góc về đúng chỗ. Ô vàng chưa nằm ở mặt trên cũng kệ, bước cuối mới xoay nó.', picture: () => goal('dua-goc'),
       how: 'Có mấy góc đúng chỗ? Chỉ có thể là 0, 1 hoặc 4 góc, đếm ra số khác thì so lại từng góc. Cả 4 góc đúng chỗ thì qua bước cuối.',
       groups: [
-        { name: 'Có 1 góc đúng', items: [{ id: 'mot-goc', title: 'Có 1 góc đúng chỗ', text: 'Cầm cho góc đó ở phía trước, bên phải. Làm 1 lần rồi xem lại, chưa đúng hết thì làm thêm 1 lần, vẫn cầm như cũ.', moves: NIKLAS, blocks: niklas, spoken: true, start: one, follow: [P.corner], why: 'Góc ở phía trước, bên phải đứng yên. Ba góc kia đổi chỗ vòng tròn, nên một hoặc hai lần là về đúng.' }] },
-        { name: 'Không góc nào đúng', items: [{ id: 'khong-goc', title: 'Không có góc nào đúng chỗ', text: 'Cầm sao cũng được, miễn vàng ở trên. Làm 1 lần là sẽ có 1 góc đúng, rồi làm theo mục Có 1 góc đúng.', moves: NIKLAS, blocks: niklas, spoken: true, start: none }] }],
+        { name: 'Có 1 góc đúng', items: [{ id: 'mot-goc', title: 'Có 1 góc đúng chỗ', text: 'Cầm cho góc đó ở phía trước, bên phải. Làm 1 lần rồi xem lại, chưa đúng hết thì làm thêm 1 lần, vẫn cầm như cũ.', moves: NIKLAS, spoken: true, start: one, follow: [P.corner], why: 'Góc ở phía trước, bên phải đứng yên. Ba góc kia đổi chỗ vòng tròn, nên một hoặc hai lần là về đúng.' }] },
+        { name: 'Không góc nào đúng', items: [{ id: 'khong-goc', title: 'Không có góc nào đúng chỗ', text: 'Cầm sao cũng được, miễn vàng ở trên. Làm 1 lần là sẽ có 1 góc đúng, rồi làm theo mục Có 1 góc đúng.', moves: NIKLAS, spoken: true, start: none }] }],
       before: () => part('Đúng chỗ khác với đúng màu',
         p('So ba màu của viên góc với ba ô tâm quanh nó. Đủ ba màu là đúng chỗ, dù màu nào đang nằm ở mặt nào.'),
         figs(fig(cube({ state: cornerOnly(one, P.corner), ring: [P.corner] }), 'Góc có vàng, xanh lá, đỏ. Ba ô tâm quanh nó cũng vậy. Đúng chỗ.', 'yes'), fig(cube({ state: cornerOnly(none, P.corner), ring: [P.corner] }), 'Góc có xanh dương, mà không ô tâm nào ở đây màu xanh dương. Sai chỗ.', 'no')),
@@ -225,8 +226,8 @@
       goal: 'Bước cuối cùng. Các góc đã đúng chỗ, chỉ còn xoay cho ô vàng lên mặt trên. Cả bước chỉ lặp bốn nước R′ D′ R D. Đọc hết trang này một lần rồi hãy làm.', picture: () => goal('xoay-goc'),
       how: 'Cầm vàng ở trên. Nhìn góc ở phía trước, bên phải của tầng trên (U): ô vàng của nó ở mặt nào? Đã ở mặt trên thì góc này xong, xoay tầng trên (U) đưa góc khác tới.',
       groups: [
-        { name: 'Mặt phải (R)', items: [{ id: 'vang-phai', title: 'Ô vàng ở mặt phải (R)', text: 'Làm 2 lần.', moves: TWIST, times: 2, blocks: [[TWIST, 'a']], spoken: true, start: topCorner(fin), follow: [P.corner] }] },
-        { name: 'Mặt trước (F)', items: [{ id: 'vang-truoc', title: 'Ô vàng ở mặt trước (F)', text: 'Làm 4 lần.', moves: TWIST, times: 4, blocks: [[TWIST, 'a']], spoken: true, start: topCorner(finNext), follow: [P.corner] }] }],
+        { name: 'Mặt phải (R)', items: [{ id: 'vang-phai', title: 'Ô vàng ở mặt phải (R)', text: 'Làm 2 lần.', moves: TWIST, times: 2, spoken: true, start: topCorner(fin), follow: [P.corner] }] },
+        { name: 'Mặt trước (F)', items: [{ id: 'vang-truoc', title: 'Ô vàng ở mặt trước (F)', text: 'Làm 4 lần.', moves: TWIST, times: 4, spoken: true, start: topCorner(finNext), follow: [P.corner] }] }],
       before: () => part('Hai điều phải giữ', '<ul class="rules"><li>Lần nào cũng làm đủ 4 nước rồi mới dừng.</li><li>Từ đầu tới cuối giữ nguyên cách cầm, vàng ở trên. Muốn đổi góc thì chỉ xoay tầng trên (U).</li></ul>',
         p('Giữa chừng hai tầng dưới sẽ rối tung lên. Đừng sửa, cứ làm tiếp.'))
         + part('Xoay từng góc một',

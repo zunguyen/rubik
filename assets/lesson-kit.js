@@ -76,12 +76,9 @@
   const times = (moves, n = 1) => Array(n).fill(moves).join(' ');
   const nice = moves => split(moves).join(' ').replaceAll("'", '′');
   const words = moves => split(moves).map(m => WORDS[m]).join(', ');
-  /* A formula is a string, or blocks: [['R U R\' U\'', 'a'], 'U', …]. The letter picks the colour of the block. */
-  const formula = (blocks, spoken = false) => {
-    const list = (typeof blocks === 'string' ? [blocks] : blocks).map(b => typeof b === 'string' ? [b, ''] : b);
-    return `<p class="fm">${list.map(([m, tone]) => `<span class="${tone ? 'ch ch-' + tone : 'ch'}">${nice(m)}</span>`).join(' ')}</p>`
-      + (spoken ? `<p class="wd">${words(list.map(b => b[0]).join(' '))}</p>` : '');
-  };
+  /* A formula is written in its clusters (assets/formula-patterns.js), each with its own colour and name. */
+  const formula = (moves, { spoken = false, pairs = false } = {}) => `<p class="fm">${formulaChunks(moves, pairs).map(c => `<span class="ch${c.tone ? ' k-' + c.tone : ''}"${c.label ? ` data-n="${c.label}"` : ''}>${nice(c.moves.join(' '))}</span>`).join(' ')}</p>`
+    + (spoken ? `<p class="wd">${words(moves)}</p>` : '');
 
   /* ---- cubes that turn ---- */
   const TURNERS = [];
@@ -106,7 +103,7 @@
     const id = turner({ moves: rows.map(r => r[0]).join(' '), ...o });
     let n = 0;
     return `<div class="demo" data-demo="${id}"><div class="demo-c">${svg(frame(TURNERS[id]), 'Khối Rubik xoay theo lời bên cạnh')}<button type="button" class="play" data-turn="${id}"><i aria-hidden="true"></i><span>Play</span></button></div>
-      <div class="demo-r">${rows.map(([m, say, name]) => { const from = n; n += split(m).length; return `<button type="button" data-from="${from}" data-to="${n}"><b><i aria-hidden="true"></i>${name || nice(m)}</b><span>${say}</span></button>`; }).join('')}</div></div>`;
+      <div class="demo-r">${rows.map(([m, say, name]) => { const from = n; n += split(m).length; const known = KNOWN_MOVEMENTS.find(c => c.moves.join(' ') === m); return `<button type="button" data-from="${from}" data-to="${n}"><b${known ? ` class="k-${known.tone}"` : ''}><i aria-hidden="true"></i>${name || nice(m)}${known ? ` <em>${known.label}</em>` : ''}</b><span>${say}</span></button>`; }).join('')}</div></div>`;
   };
 
   /* ---- page parts ---- */
@@ -120,7 +117,7 @@
   // One situation: what it looks like, how to hold it, what to turn, and why that works.
   // A long formula gets the full width under the picture, so it does not break into scraps on a phone.
   const card = ({ id, title, pic = '', hold = '', moves = null, spoken = false, extra = '', why = '', more = '' }) => {
-    const f = moves ? formula(moves, spoken) : '', long = pic && [moves].flat(2).join(' ').split(' ').filter(m => FACE[m[0]]).length > 7;
+    const f = moves ? formula(moves, { spoken }) : '', long = pic && split(moves || '').length > 7;
     return `<article class="card" id="${id}"><h3>${title}</h3><div class="card-b${pic ? '' : ' plain'}">${pic}<div>${hold ? p(hold) : ''}${long ? '' : f}</div></div>${long ? f : ''}${extra}${why ? `<p class="why"><strong>Vì sao?</strong> ${why}</p>` : ''}${more ? p(more) : ''}</article>`;
   };
   // Pictures joined by what was done between them.
@@ -136,7 +133,7 @@
   // A lesson as one plain page. Lessons with a board (assets/board.js) list their cases as cards here.
   const still = l => {
     if (!l.board) return l.body();
-    const cases = l.sheet ? l.sheet() : l.board.groups.flatMap(g => g.items).map(c => card({ id: c.id, title: c.title, hold: c.text, moves: c.blocks || c.moves, spoken: c.spoken, why: c.why, pic: cube({ state: c.start, view: c.view, same: c.same, ring: c.follow }, ''), extra: c.flat ? sides(c.flat(c.raw, true), 'Cùng khối đó, nhìn từ trên.') : '' })).join('');
+    const cases = l.sheet ? l.sheet() : l.board.groups.flatMap(g => g.items).map(c => card({ id: c.id, title: c.title, hold: c.text, moves: c.print || c.moves, spoken: c.spoken, why: c.why, pic: cube({ state: c.start, view: c.view, same: c.same, ring: c.follow }, ''), extra: c.flat ? sides(c.flat(c.raw, true), 'Cùng khối đó, nhìn từ trên.') : '' })).join('');
     return `<section class="part"><h2>Mục tiêu</h2>${aside(l.board.picture(), p(l.board.goal))}</section>${l.board.before?.() || ''}${find('<h2>Các trường hợp</h2>', l.board.how ? p(l.board.how) : '', cases)}${l.body()}`;
   };
 

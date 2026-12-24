@@ -1,5 +1,11 @@
 # Rubik Interactive
 
+## v2.8.0
+
+- Phím công thức chia theo cụm có tên: Sexy Move, Sune, Anti-Sune, Sledgehammer, U-perm… Mỗi cụm một màu, giống nhau ở mọi bài. Trang Công thức có thêm mục Các cụm có tên.
+- Tab có 2 hoặc 3 trường hợp thì hiện hết, có hình bên cạnh, thay cho hai mũi tên.
+- Sửa lỗi dòng chữ phía trên tab bị che mất một phần trên iPhone.
+
 ## v2.7.0
 
 - Mọi bài có trường hợp dùng chung một khung: Mục tiêu, tab các trường hợp, khối, công thức dạng phím, Vì sao ở cuối. 7 bước cơ bản, PLL 1 và PLL 2 chuyển sang khung này.
