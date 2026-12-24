@@ -28,6 +28,21 @@ h3 { margin: 0; font-size: 17px; line-height: 1.4; font-weight: 600; text-wrap: 
 .list b { display: block; line-height: 1.35; }
 .list span { display: block; color: var(--muted); font-size: 15px; line-height: 1.45; }
 
+/* ---- formulas, listed by lesson ---- */
+.book { border-bottom: 1px solid var(--line); scroll-margin-top: 8px; }
+#nhom > .book:first-child { margin-top: 12px; border-top: 1px solid var(--line); }
+.book summary { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 14px; align-items: center; min-height: 68px; padding: 4px 6px 4px 0; list-style: none; cursor: pointer; }
+.book summary::-webkit-details-marker { display: none; }
+.book summary svg { width: 52px; height: 56px; }
+.book summary::after { content: ''; width: 8px; height: 8px; margin-top: -4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.book[open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.book > div { padding-bottom: 20px; }
+.book .group { margin-top: 24px; } .book .group h3 { font-size: 17px; }
+.fr { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.fr > svg, .fr .tap { width: 96px; height: auto; }
+.fr b { display: block; line-height: 1.4; } .fr p { margin-top: 4px; font-size: 16px; } .fr .fm { margin-top: 8px; }
+.why-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 16px; }
+
 /* ---- lesson ---- */
 .crumb { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
 .crumb > i { width: 4px; height: 4px; border-radius: 50%; background: #b9b5a8; }
@@ -146,18 +161,6 @@ figure .tap { width: 100%; max-width: 150px; margin: 0 auto; }
 .pad-k button { min-height: 46px; padding: 0; border: 1px solid #d8d4c6; border-radius: 10px; background: #fff; font-weight: 600; }
 .pad-k button:active, .pad-k .now { background: var(--accent); border-color: var(--accent); }
 
-/* quiz */
-.quiz { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 16px; align-items: center; margin-top: 14px; }
-.quiz-p svg { width: 128px; height: auto; }
-.quiz-p .cube + .flat { width: 84px; margin: 4px auto 0; }
-.quiz-p b { display: grid; place-items: center; height: 116px; border-radius: 14px; background: var(--soft); font-size: 40px; }
-.quiz-k { display: grid; gap: 8px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 16px; border: 1px solid #d8d4c6; border-radius: 12px; background: #fff; font-size: 16px; font-weight: 500; text-decoration: none; }
-.btn.main { background: var(--key); border-color: var(--key); color: #fff; }
-.quiz-a { min-height: 92px; margin-top: 12px; }
-.quiz-a p { margin: 0; }
-.quiz-a .fm { margin-top: 8px; }
-
 /* next lesson */
 .next { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 14px; align-items: center; margin-top: 36px; padding: 14px; border-radius: 14px; background: var(--accent); text-decoration: none; }
 .next svg { width: 76px; height: 80px; }
@@ -185,8 +188,6 @@ figure .tap { width: 100%; max-width: 150px; margin: 0 auto; }
   .card-b { grid-template-columns: 132px minmax(0, 1fr); gap: 20px; }
   .card-b > svg, .tap { width: 132px; }
   .strip svg, .strip.long svg { width: 72px; height: 72px; } .strip .cube, .strip.long .cube { width: 92px; height: 99px; }
-  .quiz { grid-template-columns: 160px minmax(0, 260px); }
-  .quiz-p > .cube, .quiz-p > .flat:first-child { width: 160px; }
   .pick { grid-template-columns: repeat(3, 92px); }
   .pick.solid { grid-template-columns: repeat(3, 140px); } .pick.solid svg { max-width: 124px; }
   .pick.wide svg { width: 120px; height: 128px; }

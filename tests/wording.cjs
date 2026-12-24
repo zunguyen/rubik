@@ -32,13 +32,13 @@ function scan(file,text){
   }
  });
 }
-for(const f of ['lesson-data','cfop-lessons','formula-patterns','lesson-kit','lessons-basic','lessons-cfop','board','site','sim3d','formulas'].map(n=>`assets/${n}.js`))scan(f,read(f));
+for(const f of ['lesson-data','cfop-lessons','lesson-kit','lessons-basic','lessons-cfop','board','site','sim3d'].map(n=>`assets/${n}.js`))scan(f,read(f));
 const guide=read('guide.html');
 scan('guide.html',guide.slice(guide.indexOf('<body')).replace(/<svg[\s\S]*?<\/svg>/g,''));
 for(const f of ['index.html','practice.html','cong-thuc.html'])scan(f,read(f).slice(read(f).indexOf('<body')));
 
-// Every page carries the same three links, and the static copy is up to date.
-for(const f of ['index.html','practice.html','cong-thuc.html'])for(const link of ['index.html','cong-thuc.html','practice.html'])if(!read(f).includes(`href="${link}"`))failures.push(`${f}: header link to ${link} missing`);
+// The formulas live inside index.html, the old address still leads there, and the static copy is up to date.
+for(const [f,link] of [['index.html','#cong-thuc'],['cong-thuc.html','index.html#cong-thuc'],['practice.html','index.html#cong-thuc']])if(!read(f).includes(`href="${link}"`))failures.push(`${f}: link to ${link} missing`);
 if(require('../tools/build-guide.cjs').build()!==guide)failures.push('guide.html is out of date: run node tools/build-guide.cjs');
 
 // A practice case is picked from a list, so its name must say what the learner sees.

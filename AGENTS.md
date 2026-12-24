@@ -15,7 +15,7 @@ Text comes first and is never hidden behind a button. A lesson teaches: it remin
 3. **Cái mới** (`part`): the new word, picture or cluster, with one small cube (`demo`) whose sentences sit beside it. Every formula gets its reason here or on its card. The reason must be true on the cube engine; tests/lessons.cjs checks the ones we claim.
 4. **Find your picture** (`find`): a question about something visible, then one card per answer (`card`): title, how to hold the cube, formula, "Vì sao?". Cards cover every situation that can occur, including stuck pieces. OLL and F2L have small pictures above the cards that jump to the right one; short lessons go straight to the cards.
 5. **Xong chưa?** (`done`): a picture of the end, what must be true, and what to do if it is not. A check for a twisted corner or a flipped edge comes before the formula, because afterwards the cube no longer shows it.
-6. **Tự kiểm tra** (`quiz`): a random picture, "Xem đáp án", "Hình khác", a link to the 3D practice page. Then the next lesson.
+6. Then the next lesson. No self test and no practice page: Zu had both removed on December 24, 2026. Do not bring them back unasked.
 
 Before writing a lesson, read how at least two established tutorials teach that step (J Perm, cube.academy, Ruwix, Sarah's Beginner Method) and follow the way they split the situations. Then check every claim with the cube engine: tutorials also contain mistakes. Show Zu the plan or a draft and wait for his yes before changing a lesson, the front page or the navigation.
 
@@ -65,12 +65,12 @@ Faces carry their letter at the first mention in a paragraph: tầng trên (U), 
 - Long sequences get one row per move or per round: picture after it, the moves, one short sentence.
 
 ### 7. F2L data
-The lesson lists all 41 cases in `F2L_SHEET` (assets/lessons-cfop.js): left column written out, right column made by `mirror()`, six groups, one line per idea. The practice page uses the 24 cases with both pieces on top from `F2L_REDUCTIONS` (assets/cfop-lessons.js). The empty slot is always at front right. Practice sentences come from `f2lCues()`; never hand-write them.
+The lesson lists all 41 cases in `F2L_SHEET` (assets/lessons-cfop.js): left column written out, right column made by `mirror()`, six groups, one line per idea. `F2L_REDUCTIONS` (assets/cfop-lessons.js) holds the 24 cases with both pieces on top for the unlinked practice.html. The empty slot is always at front right. Practice sentences come from `f2lCues()`; never hand-write them.
 
 ### 8. Checks
 After a change to several lessons, have an independent reader go through every rendered page once as a first-time solver and once as an expert who simulates each claim. Fix every place where they had to guess.
 
-Run all three tests; CI runs them too. `tests/lessons.cjs` reads the formulas from the rendered cards and follows the text on 600 random cubes for the seven steps and 600 for CFOP, and checks the reasons, links and practice cases. `tests/wording.cjs` fails on banned words, repeated practice names and an outdated guide.html. `tests/lesson-quality.cjs` checks the practice cases. A new rule goes into this section and into a test together. Where older sections below disagree with this one, this one wins.
+Run all three tests; CI runs them too. `tests/lessons.cjs` reads the formulas from the rendered cards and follows the text on 600 random cubes for the seven steps and 600 for CFOP, and checks the reasons and links. `tests/wording.cjs` fails on banned words, repeated practice names and an outdated guide.html. `tests/lesson-quality.cjs` checks the practice cases. A new rule goes into this section and into a test together. Where older sections below disagree with this one, this one wins.
 
 ## Highest priority: help a person solve the cube
 
@@ -79,7 +79,7 @@ The website is for people learning and playing with a physical Rubik, including 
 - Use plain Vietnamese first, English terminology second. Prefer "Làm kín mặt vàng (OLL)" to an unexplained technical heading. Explain only terms that help the current task; repeat short definitions beside the recognition image whenever needed.
 - Every case must answer: What am I looking at? How do I hold the cube? What do I turn? When do I stop? What do I do next? A learner should not have to leave the case to answer these questions.
 - Use recognition-first navigation labels that are distinguishable without knowing the algorithm name. F2L labels must include the white sticker direction and relevant matching-color pattern, not merely the edge location; group long lists when useful. Keep the current case selector reachable without returning to the top of a long article.
-- Lesson, practice and quick reference must agree on the selected case, start state, holding orientation, formula and outcome. Derive them from shared case data. If offering an alternate algorithm, label it explicitly and provide a matching example/state; never silently substitute it.
+- Lesson and formula page must agree on the selected case, start state, holding orientation, formula and outcome. Derive them from shared case data. If offering an alternate algorithm, label it explicitly and provide a matching example/state; never silently substitute it.
 - The formula page groups its cards by method and links every card to the lesson that explains it.
 - Review each change using the real task of a learner holding a cube: can they identify their situation, locate the right case, follow it, and check the outcome without unnecessary jumps? Preserve the plain-language explanations that already work. Do not add new components or terminology solely for completeness.
 
@@ -103,16 +103,16 @@ Acceptance test: read each case as a beginner holding an unfamiliar scrambled cu
 
 ## Site design (approved December 24, 2026; replaces the earlier workspace, breadcrumb and accordion designs)
 
-- **Three pages:** Bài học (index.html, header with a menu button), Công thức (cong-thuc.html) and Luyện tập (practice.html), which still carry the three links of assets/header.css. No switch between a reading mode and a cube mode.
+- **One page, one menu:** everything opens inside index.html, so the header, menu and names are the same everywhere. cong-thuc.html only forwards to `#cong-thuc`. practice.html is still in the repository but nothing links to it.
+- **Công thức** (`#cong-thuc`, `#cong-thuc/oll`): two tabs, 7 bước cơ bản and CFOP, then the lessons with the numbers and names of the menu. A lesson opens in place and shows its cases with the titles they have in the lesson. The rows are read from the lesson, never typed again. A formula never appears there under a name the lesson does not use.
 - **index.html is an app with hash addresses** (assets/site.js): `#` is the list of lessons, `#oll` a lesson, `#oll/hai-goc-cheo` a card in it. Every jump is a real address, so Back returns to the place the reader left, and a link can point at a single card. Never scroll someone back to the top because they picked a case.
-- **Home:** three tabs by how far the reader is: Làm quen, 7 bước cơ bản, Giải nhanh; one list at a time, so nobody scrolls past one group to reach another. The number of tabs stays three: another fast method (Roux, ZZ) becomes a row that opens inside Giải nhanh, and is only listed once its lessons exist. Each tab has an address (`#nhom/giai-nhanh`) and a lesson's back link opens its own tab. Every row has a picture of the cube after that step. Someone who is stuck finds the first picture their cube does not match.
+- **Home:** three tabs with the names of the menu: Làm quen, 7 bước cơ bản, CFOP; one list at a time, so nobody scrolls past one group to reach another. The number of tabs stays three: another fast method (Roux, ZZ) becomes a row that opens inside the third tab, and is only listed once its lessons exist. Each tab has an address (`#nhom/giai-nhanh`) and a lesson's back link opens its own tab. Every row has a picture of the cube after that step. Someone who is stuck finds the first picture their cube does not match.
 - **Case board (Figma: General UI › Rubik › Wireframe - 1, built December 24, 2026).** The layout for lessons with cases, used by OLL and the CFOP lesson Dấu cộng vàng (assets/board.js, assets/board.css; data in the lesson's `board`). Goal with a picture, tabs for the groups, then one case at a time: cube, words, formula as keys. ‹ › moves inside a group, and the title says how many there are. The yellow cross is pale and every other colour grey. On a phone the two columns stack, the tabs stay at the top while the cases are on screen, the three round buttons stand to the right of the cube, and tabs, cube, words and the longest formula fit the 664px that Safari leaves on a 390px iPhone. Changing a case never moves the page, except to bring back a cube that has slipped under the tabs. Sizes, radii and greys come from the frame: read the Figma frame before changing them. The theory stands below the board until Wireframe - 2 is built.
 - **Breadcrumb** on every lesson: group ▾ • lesson ▾, both change the lesson in place. The menu button lists every lesson. CFOP is numbered 1 to 6: Dấu cộng trắng, F2L, Dấu cộng vàng, Làm kín mặt vàng, PLL 1, PLL 2.
-- **Inside the other lessons:** one slim bar with Giải thích, Các trường hợp, Tự kiểm tra. A label names what is in that part, not what the reader should feel. It sits at the bottom edge on a phone (46px) and at the top on a wide screen. No large tabs, no floating table of contents.
+- **Inside the other lessons:** one slim bar with Giải thích, Các trường hợp. A label names what is in that part, not what the reader should feel. It sits at the bottom edge on a phone (46px) and at the top on a wide screen. No large tabs, no floating table of contents.
 - **Moving cubes stay small and next to their sentences.** One label everywhere: Play, and Dừng while it runs. Tapping a sentence plays only that part. A card picture turns in place when tapped, then goes back to the case it shows. No cube on this page asks for dragging.
 - **Phone first:** check 360 and 390px before anything else. One column, text 16–17px, nothing below 14px, targets at least 44px, no sideways scroll. Reading column 680px.
 - Tokens are at the top of assets/site.css: white page, thin warm lines, yellow only for what can be tapped: a yellow round triangle means "tap and the cube turns", on pictures, on Play and on every formula beside a cube. Blue and green mark clusters inside a formula, blue also the last three moves of an F2L case. Pink only rings the pieces being discussed.
-- The 3D cube, playback and random cases belong to the practice page.
 
 ## Instructional contract
 
@@ -143,13 +143,11 @@ There is no separate glossary. A word is explained on the page where it is first
 ## Code ownership and implementation
 
 Inspect current files and actual call sites before editing. Existing important locations:
-- cong-thuc.html, assets/formulas.js, assets/formulas.css: the formulas to memorise on one page, with a cover mode. Moves and start states are read from the lesson cases by id; never type a formula there.
-- index.html, assets/site.js, assets/site.css: the lesson site (addresses, home, bar, players, quiz).
+- index.html, assets/site.js, assets/site.css: the lesson site (addresses, home, formula page, bar, players).
 - assets/lesson-kit.js: pictures and page parts shared by every lesson.
 - assets/lessons-basic.js: Làm quen and the seven steps. assets/lessons-cfop.js: F2L, OLL, PLL.
 - assets/lesson-data.js, assets/cfop-lessons.js: the practice cases, also used for the start states and formulas of the lessons and the formula page.
 - assets/cube-core.js: canonical cube model, moves, sticker lookup, the 3D picture and the top view.
-- assets/formula-patterns.js: named clusters of the formula page.
 - guide.html: the lessons without JavaScript. Generated: run `node tools/build-guide.cjs` after every lesson change, never edit it by hand.
 
 Prefer shared parts and data over per-lesson exceptions. Keep scope small; preserve existing formulas and case data unless the task explicitly requires changing them.
@@ -158,7 +156,7 @@ Prefer shared parts and data over per-lesson exceptions. Keep scope small; prese
 
 - Check JS syntax and inspect all changed call sites. Verify chunks reconstruct their source formulas exactly.
 - For new/changed algorithms, use the cube engine to verify the actual start state, recognition cues, required holding orientation, intermediate states if described, and intended result. Confirm previously solved pieces remain solved as required. Generating a start state by inverting a formula alone is insufficient to prove it matches the claimed recognition pattern.
-- Test every address, the jump from a small picture to its card, Back, reload, the next lesson, Play and Dừng, the quiz, and the practice link of each lesson.
+- Test every address, the jump from a small picture to its card, Back, reload, the next lesson, Play and Dừng, and the formula page.
 - Render and inspect desktop and mobile (including narrow widths around 320–390px), long labels/formulas, diagrams, scroll behavior, sticky headers and keyboard focus. Check that article style transfers beyond OLL.
 - Do not claim visual, runtime, physical-cube or deployment tests that were not executed. Report actual tests, blockers and remaining limitations separately.
 - Keep unfinished teaching content marked as a working draft. Update existing lesson content rather than creating duplicate guides. When a design decision changes, update this file and the shared implementation together.

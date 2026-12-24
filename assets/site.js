@@ -97,27 +97,12 @@
     });
   }
 
-  /* ---- quiz ---- */
-  function quiz(box, q) {
-    let item = null;
-    const pic = box.querySelector('.quiz-p'), out = box.querySelector('.quiz-a');
-    const ask = () => {
-      const last = item, others = q.items.filter(i => i !== last);
-      item = others[Math.floor(Math.random() * others.length)] || last;
-      pic.innerHTML = item.pic ? item.pic(Math.floor(Math.random() * (item.spin || 1))) : `<b>${item.big}</b>`;
-      out.innerHTML = '';
-    };
-    box.querySelector('[data-q=show]').addEventListener('click', () => { out.innerHTML = `<p>${item.answer}</p>${item.moves ? formula(item.moves) : ''}`; });
-    box.querySelector('[data-q=next]').addEventListener('click', ask);
-    ask();
-  }
-
   /* ---- pages ---- */
   // Home shows one group at a time, by how far the reader is, so a new method never adds a tab. The address (#nhom/giai-nhanh) lets Back and a shared link open the same group.
   const GROUPS = [
     { id: 'lam-quen', name: 'Làm quen', note: 'Đọc một lần trước khi vào 7 bước. Đã biết các chữ R, U, F nghĩa là gì thì bỏ qua.', rows: () => byId('lam-quen').parts().map(x => ({ ...x, id: 'lam-quen/' + x.id })) },
     { id: 'co-ban', name: '7 bước cơ bản', note: 'Đang làm dở? Bấm vào hình đầu tiên mà khối của bạn chưa giống.', rows: () => STEPS.map(l => ({ ...l, picture: picture(l.id) })) },
-    { id: 'giai-nhanh', name: 'Giải nhanh', note: 'Cách CFOP, học khi bạn đã tự giải được khối. Bấm vào hình đầu tiên mà khối của bạn chưa giống.', rows: () => [{ ...byId('dau-cong-trang'), short: 'Giống bước 1 của cách cơ bản' }, ...CFOP].map(l => ({ ...l, picture: picture(l.id) })) }
+    { id: 'giai-nhanh', name: 'CFOP', note: 'Cách giải nhanh, học khi bạn đã tự giải được khối. Bấm vào hình đầu tiên mà khối của bạn chưa giống.', rows: () => [{ ...byId('dau-cong-trang'), short: 'Giống bước 1 của cách cơ bản' }, ...CFOP].map(l => ({ ...l, picture: picture(l.id) })) }
   ];
   const groupOf = l => GROUPS.find(g => g.id === (!l || l.id === 'lam-quen' ? 'lam-quen' : l.group ? 'giai-nhanh' : 'co-ban'));
   const panel = g => `<p>${g.note}</p><ol class="list">${g.rows().map((x, i) => `<li><a href="#${x.id}">${x.picture}<div><b>${g.id === 'lam-quen' ? '' : i + 1 + '. '}${x.name}</b>${x.short ? `<span>${x.short}</span>` : ''}</div></a></li>`).join('')}</ol>`;
@@ -143,29 +128,54 @@
     const path = l && pathOf(l);
     menu.querySelector('.menu-p').innerHTML = PATHS.map(x => x.list.length === 1 ? `<a href="#${x.list[0].id}"${x === path ? ' aria-current="page"' : ''}>${x.name}</a>`
       : `<details name="nhom"${x === path ? ' open' : ''}><summary>${x.name}</summary><ol>${x.list.map((y, k) => `<li><a href="#${y.id}"${y === l && x === path ? ' aria-current="page"' : ''}>${k + 1}. ${title(y)}</a></li>`).join('')}</ol></details>`).join('')
-      + '<a href="cong-thuc.html">Công thức</a><a href="practice.html">Luyện tập</a>';
+      + `<a href="#cong-thuc"${current === 'cong-thuc' ? ' aria-current="page"' : ''}>Công thức</a>`;
   }
   function lesson(l) {
     const next = LESSONS.filter(x => x.group === l.group)[LESSONS.filter(x => x.group === l.group).indexOf(l) + 1];
     return `${crumb(l)}<h1 id="hieu">${l.name}</h1>${l.board ? `${Board.html(l.board)}<div class="theory" id="ly-thuyet"><h2 class="big">Lý thuyết</h2>` : ''}${l.body()}
-      <section class="part" id="kiem-tra"><h2>Tự kiểm tra</h2><p>${l.quiz.ask} Nghĩ xong rồi hãy xem đáp án.</p>
-        <div class="quiz"><div class="quiz-p"></div><div class="quiz-k"><button type="button" class="btn main" data-q="show">Xem đáp án</button>${l.quiz.items.length > 1 || l.quiz.items[0].spin ? `<button type="button" class="btn" data-q="next">${l.quiz.items[0].big ? 'Chữ khác' : 'Hình khác'}</button>` : ''}</div></div>
-        <div class="quiz-a" aria-live="polite"></div>
-        ${l.practice ? `<a class="btn" href="practice.html?case=${l.practice}">Tập trên khối 3D</a>` : ''}</section>${l.board ? '</div>' : ''}
-      ${next ? `<a class="next" href="#${next.id}">${picture(next.id)}<div><small>Học tiếp</small><b>${next.name}</b></div></a>` : l.id === 'xoay-goc' ? '<a class="next" href="#f2l">' + picture('f2l') + '<div><small>Muốn giải nhanh hơn</small><b>Học CFOP, bắt đầu từ F2L</b></div></a>' : '<a class="next" href="practice.html">' + picture('pll-canh') + '<div><small>Học hết rồi</small><b>Xáo khối và luyện tập</b></div></a>'}`;
+      ${l.board ? '</div>' : ''}
+      ${next ? `<a class="next" href="#${next.id}">${picture(next.id)}<div><small>Học tiếp</small><b>${next.name}</b></div></a>` : l.id === 'xoay-goc' ? '<a class="next" href="#f2l">' + picture('f2l') + '<div><small>Muốn giải nhanh hơn</small><b>Học CFOP, bắt đầu từ F2L</b></div></a>' : '<a class="next" href="#cong-thuc">' + picture('pll-canh') + '<div><small>Học hết rồi</small><b>Xem lại mọi công thức</b></div></a>'}`;
   }
+
+  /* ---- Công thức: every formula, listed under the lesson it comes from, with the same names. It is read from that lesson, so the two never differ. ---- */
+  const BOOK = [{ id: 'co-ban', path: PATHS[1] }, { id: 'cfop', path: PATHS[2] }];
+  const bookOf = spot => BOOK.find(b => b.id === spot) || BOOK.find(b => b.path.list.includes(byId(spot)));
+  const row = (pic, name, hold, moves) => `<div class="fr">${pic}<div><b>${name}</b>${hold ? `<p>${hold}</p>` : ''}${moves}</div></div>`;
+  function formulas(l) {
+    let html;
+    if (l.sheet) html = l.sheet();
+    else if (l.board) html = l.board.groups.flatMap(g => g.items).map(c => row(Kit.tap(c), c.title, c.text, formula(c.blocks))).join('');
+    else {
+      const page = document.createElement('div');
+      page.innerHTML = l.body();
+      html = [...page.querySelectorAll('.card')].filter(c => c.querySelector('.fm')).map(c => row(c.querySelector('.tap, svg')?.outerHTML || '', c.querySelector('h3').innerHTML, c.querySelector('.card-b p:not(.fm)')?.innerHTML, c.querySelector('.fm').outerHTML)).join('');
+    }
+    return `${html}<a class="why-link" href="#${l.id}">Vì sao làm vậy? Mở bài ${title(l)}</a>`;
+  }
+  const chapters = (b, spot) => b.path.list.map((l, k) => `<details class="book" data-l="${l.id}"${l.id === spot ? ' open' : ''}><summary>${picture(l.id)}<b>${k + 1}. ${title(l)}</b></summary><div>${l.id === spot ? formulas(l) : ''}</div></details>`).join('');
+  function book(spot) {
+    const b = bookOf(spot) || bookOf(memory.get()) || BOOK[0];
+    return `<div class="home"><h1>Công thức</h1><p>Xếp theo bài. Bấm tên bài để xem công thức, bấm hình để xem khối xoay.</p>
+      <div class="tabs" role="tablist" aria-label="Chọn cách giải">${BOOK.map(x => `<a role="tab" href="#cong-thuc/${x.id}" aria-selected="${x === b}">${x.path.name}</a>`).join('')}</div><div id="nhom" role="tabpanel">${chapters(b, spot)}</div></div>`;
+  }
+  app.addEventListener('toggle', event => {
+    const box = event.target;
+    if (!box.matches?.('.book') || !box.open) return;
+    if (!box.lastElementChild.innerHTML) box.lastElementChild.innerHTML = formulas(byId(box.dataset.l));
+    history.replaceState({ y: scrollY }, '', '#cong-thuc/' + box.dataset.l);
+  }, true);
 
   /* ---- moving around: Back always returns to where the reader was ---- */
   let current = null, board = null;
-  const parse = () => { const [id, spot] = decodeURIComponent(location.hash.slice(1)).split('/'); return { id: byId(id) ? id : '', spot }; };
+  const parse = () => { const [id, spot] = decodeURIComponent(location.hash.slice(1)).split('/'); return { id: byId(id) || id === 'cong-thuc' ? id : '', spot }; };
   const smooth = () => calm.matches ? 'auto' : 'smooth';
   function open({ y = null, jump = false } = {}) {
     const { id, spot } = parse(), fresh = id !== current;
     if (fresh) {
       stop(false); board?.stop(); board = null; TURNERS.length = 0; current = id;
       const l = byId(id);
-      app.innerHTML = l ? lesson(l) : home(spot);
-      document.title = (l ? l.name + ' · ' : '') + 'Học giải khối Rubik 3×3';
+      app.innerHTML = l ? lesson(l) : id ? book(spot) : home(spot);
+      document.title = (l ? l.name + ' · ' : id ? 'Công thức · ' : '') + 'Học giải khối Rubik 3×3';
       // A lesson with a board follows the wireframe: no bar, the tabs of the board do that job.
       document.body.classList.toggle('in-lesson', !!l && !l.board);
       document.body.classList.toggle('paper', !!l?.board);
@@ -173,16 +183,16 @@
       fillMenu(l);
       if (l) {
         memory.set(id);
-        bar.innerHTML = [['hieu', 'Giải thích'], ['tim', 'Các trường hợp'], ['kiem-tra', 'Tự kiểm tra']].filter(([a]) => document.getElementById(a)).map(([a, name]) => `<a href="#${id}/${a}">${name}</a>`).join('');
+        bar.innerHTML = [['hieu', 'Giải thích'], ['tim', 'Các trường hợp']].filter(([a]) => document.getElementById(a)).map(([a, name]) => `<a href="#${id}/${a}">${name}</a>`).join('');
         app.querySelectorAll('[data-pad]').forEach(pad);
-        quiz(app.querySelector('#kiem-tra'), l.quiz);
+        if (bar.children.length < 2) bar.hidden = true;
         if (l.board) board = Board.mount(app, l.board, x => { history.replaceState({ y: scrollY }, '', `#${id}/${x}`); });
       }
       if (jump) app.focus({ preventScroll: true });
     }
     menu.open = false;
     if (board) board.show(spot);
-    const target = current && spot && document.getElementById(board?.has(spot) ? 'tim' : spot);
+    const target = current && spot && (app.querySelector(`.book[data-l="${spot}"]`) || document.getElementById(board?.has(spot) ? 'tim' : spot));
     if (y !== null) scrollTo(0, y);
     else if (!target || spot === 'hieu') scrollTo({ top: 0, behavior: fresh ? 'auto' : smooth() });
     else {
@@ -199,8 +209,9 @@
     if (tab) { // same page, other group: nothing jumps, and Back does not walk through the tabs
       event.preventDefault();
       history.replaceState(history.state, '', tab.hash);
-      const g = GROUPS.find(x => x.id === tab.hash.split('/')[1]);
-      document.getElementById('nhom').innerHTML = panel(g);
+      const spot = tab.hash.split('/')[1];
+      stop(false);
+      document.getElementById('nhom').innerHTML = current ? chapters(bookOf(spot)) : panel(GROUPS.find(x => x.id === spot));
       return app.querySelectorAll('.tabs a').forEach(a => a.setAttribute('aria-selected', a === tab));
     }
     if (link && !event.metaKey && !event.ctrlKey && !event.shiftKey && link.origin === location.origin && link.pathname === location.pathname && link.hash !== undefined && (link.getAttribute('href')[0] === '#' || link.closest('.top-brand'))) {

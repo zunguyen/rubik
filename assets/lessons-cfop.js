@@ -57,8 +57,11 @@
   };
   const groupPic = moves => { const o = pair(moves); return cube({ state: o.start, ring: o.follow, bold: 8 }, ''); };
   const hard = "F' U F U2 R U R'";
+  // All 41 cases with their formulas: in the lesson, and on the formula page.
+  const sheet = () => p('Hai hình cùng hàng là soi gương của nhau. Ba nước cuối tô xanh, cả 41 kiểu chỉ có bốn cách kết thúc. Bấm hình để xem nó xoay.')
+    + F2L_SHEET.map(([id, name, list]) => `<div class="group" id="${id}"><h3>${name}</h3>${list.map(([why, ms]) => `<p class="note">${why}</p>${f2lRows(ms)}`).join('')}</div>`).join('');
   const f2l = {
-    id: 'f2l', name: 'F2L: ghép cặp', short: 'Lắp tầng 1 và tầng 2 cùng lúc', group: 'cfop',
+    sheet, id: 'f2l', name: 'F2L: ghép cặp', short: 'Lắp tầng 1 và tầng 2 cùng lúc', group: 'cfop',
     body: () => p('Cách cơ bản lắp 4 góc trắng, rồi mới lắp 4 viên cạnh. F2L gom một góc với một viên cạnh thành cặp ở tầng trên, rồi thả cả hai xuống một lần. Làm 4 lần là xong hai tầng dưới.')
       + p('Bắt đầu khi đã có dấu cộng trắng, cầm mặt trắng ở dưới.')
       + figs(fig(cube({ state: show(S, k => is.centre(k) || is.edge(k) && k.p[1] === -1) }), 'Đang có dấu cộng trắng'), fig(cube({ state: show(S, k => is.centre(k) || k.p[1] < 1), ring: [P.home, P.slot] }), 'Lắp đủ 4 cặp như cặp viền hồng'))
@@ -72,13 +75,10 @@
       + find('<h2>Cặp của bạn đang nằm thế nào?</h2>', p('Có 41 kiểu, chia thành 6 nhóm. Bấm nhóm giống khối của bạn để tới đó.'),
         `<div class="pick wide">${F2L_SHEET.map(([id, name, list]) => `<a href="#f2l/${id}">${groupPic(list[0][1][0])}<span>${name}</span></a>`).join('')}</div>`,
         p('Có viên kẹt ở chỗ của cặp khác thì <a href="#f2l/cho-khac">nhấc nó lên trước</a>.'),
-        p('Hai hình cùng hàng là soi gương của nhau. Ba nước cuối tô xanh, cả 41 kiểu chỉ có bốn cách kết thúc. Bấm hình để xem nó xoay.'),
-        F2L_SHEET.map(([id, name, list]) => `<div class="group" id="${id}"><h3>${name}</h3>${list.map(([why, ms]) => `<p class="note">${why}</p>${f2lRows(ms)}`).join('')}</div>`).join(''),
+        sheet(),
         `<div class="group" id="cho-khac"><h3>Một viên kẹt ở chỗ của cặp khác</h3>${p('Xoay cả khối cho chỗ đó ở phía trước, bên phải, rồi làm R U R′ để nhấc nó lên tầng trên. Sau đó xoay khối lại và tìm hình như bình thường.') + p('Viên đi chung với nó đang ở tầng trên (U) thì trước khi làm, xoay tầng trên cho viên đó sang bên trái. Không thì nó bị kéo xuống theo.')}</div>`)
       + done(p('Ở bốn mặt bên, hai hàng dưới cùng màu với ô tâm, mặt trắng kín.'), figs(fig(goal('f2l'), '', 'yes')),
-        p('Mới học thì đừng cố nhớ 41 kiểu. Thuộc 4 kiểu dễ và mẹo giấu tạm là giải được hết, bảng này để tra khi bí.')),
-    quiz: { ask: 'Bạn sẽ làm gì với cặp này?', items: F2L_CASES.map(c => ({ pic: () => groupPic(c.moves), moves: c.moves, answer: c.why === 'Hai kiểu này không có hình soi gương.' ? 'Nhấc viên cạnh lên, rồi lắp lại.' : c.why })) },
-    practice: 'f2l-basic-1'
+        p('Mới học thì đừng cố nhớ 41 kiểu. Thuộc 4 kiểu dễ và mẹo giấu tạm là giải được hết, bảng này để tra khi bí.'))
   };
 
   /* ---- OLL ---- */
@@ -102,12 +102,9 @@
     body: () => recall(['Cụm R U R′ U′,', 'còn gọi là Sexy Move: phải lên, trên qua trái, phải xuống, trên qua phải.'], ['Xoay ra rồi trả lại.', 'F xoay mặt trước, F′ trả nó về.'])
       + part('Mở mặt trước, làm, rồi đóng lại',
         demo({ start: show(YELLOW_CROSS.start, YELLOW_CROSS.keep), rows: [['F', 'Mở mặt trước (F).'], ["R U R' U'", 'Làm Sexy Move.'], ["F'", 'Đóng mặt trước. Hai tầng dưới y như cũ.']] }),
-        p('Muốn biết vì sao phải có F ở đầu thì xem <a href="#dau-cong-vang">bước 4 của cách cơ bản</a>.')),
-    quiz: { ask: 'Để hình này thế nào, rồi làm mấy lần?', items: YELLOW_CROSS.quiz },
-    practice: 'line'
+        p('Muốn biết vì sao phải có F ở đầu thì xem <a href="#dau-cong-vang">bước 4 của cách cơ bản</a>.'))
   };
   const twoLayers = k => k.p[1] < 1 || k.c === 'Y';
-  const spins = ['', 'U', 'U2', "U'"];
   const oll = {
     id: 'oll', name: 'OLL: làm kín mặt vàng', crumb: 'Làm kín mặt vàng', short: '7 kiểu, chỉ dùng Sune và Sune ngược', group: 'cfop',
     board: { goal: 'Sau khi đã có dấu cộng vàng, bước tiếp theo là làm cho cả mặt trên vàng kín. Đếm số góc vàng ở mặt trên, rồi chọn trường hợp bên dưới.', picture: () => cube(GOALS.oll, 'Khối khi xong bài này'),
@@ -120,9 +117,7 @@
         p('Đọc Sune từ cuối về đầu, nước nào cũng xoay ngược chiều, là ra cụm này. Nó xoay 3 góc theo chiều ngược lại và chừa góc ở phía sau, bên phải. Dân chơi gọi là Anti Sune.'), p('Cả 7 kiểu trong bài chỉ dùng hai cụm này.'))
       + part('Cái mới: hai đèn pha', aside(face(OLL[2].start, 'F'), p('Hai ô vàng nằm ở hai đầu hàng trên của cùng một mặt bên, trông như hai đèn trước của ô tô.'), p('Có những kiểu mà mặt trên giống hệt nhau. Có đèn pha hay không là cách phân biệt chúng.')))
       + done(p('Mặt trên vàng kín là xong. Mặt bên còn lệch màu là bình thường, hai bài sau mới xếp chỗ đó.'), figs(fig(goal('oll'), '', 'yes')),
-        p('<strong>Đếm được đúng 3 góc vàng?</strong> Có một viên góc bị vặn lệch, phải vặn lại bằng tay.')),
-    quiz: { ask: 'Hình này có thể bị xoay lệch. Bạn để nó thế nào, rồi làm gì?', items: OLL.map(c => ({ pic: n => face(apply(c.start, spins[n])), spin: 4, moves: c.moves, answer: c.text })) },
-    practice: 'sune'
+        p('<strong>Đếm được đúng 3 góc vàng?</strong> Có một viên góc bị vặn lệch, phải vặn lại bằng tay.'))
   };
 
   /* ---- PLL, góc ---- */
@@ -147,12 +142,7 @@
         card({ id: 'mot-den-pha', title: '1 mặt có hai đèn pha: T-perm', hold: 'Cầm cho mặt đó ở bên trái (L). Làm 1 lần. Hình nhìn từ bên trái.', pic: tap({ start: LAST.cornerSides(tS), moves: T, ...look('L') }), extra: sides(sc(tS, 'L'), 'Nhìn từ trên: chỉ mặt trái có hai ô cùng màu.'), moves: [["R U R' U'", 'a'], "R' F R2", ["U' R' U' R U R' F'", 'b']], why: 'T-perm đổi chỗ hai góc bên phải. Hai góc bên trái đã đúng với nhau nên phải để ở chỗ không bị đụng tới.' }),
         card({ id: 'khong-den-pha', title: 'Không mặt nào có đèn pha: Y-perm', hold: 'Cầm sao cũng được, miễn mặt vàng ở trên. Làm 1 lần.', pic: tap({ start: LAST.cornerSides(yS), moves: Y, view: HIGH }), extra: sides(sc(yS), 'Nhìn từ trên: mặt nào cũng là hai ô khác màu.'), moves: [[HALF_B, 'b'], [HALF_A, 'a']], why: 'Y-perm đổi chỗ hai góc nằm chéo nhau.', more: 'Chưa thuộc Y-perm thì làm T-perm một lần, sẽ hiện ra một mặt có đèn pha, đưa nó sang trái rồi làm T-perm lần nữa.' }),
         card({ id: 'bon-den-pha', title: 'Cả 4 mặt đều có đèn pha', hold: 'Các góc đã đúng với nhau. Xoay tầng trên (U) cho khớp ô tâm, qua bài sau.', pic: c3(cornersDone), extra: sides(sc(cornersDone), 'Nhìn từ trên: mặt nào cũng là hai ô cùng màu.') }))
-      + done(p('Xoay tầng trên (U) tới khi ở cả bốn mặt bên, 2 ô ở hai đầu hàng trên cùng màu với ô tâm. Ô ở giữa hàng trên còn sai là bình thường.'), figs(fig(goal('pll-goc'), '', 'yes'))),
-    quiz: { ask: 'Hình này có thể bị xoay lệch. Bạn cầm sao, rồi làm gì?', items: [
-      { pic: n => c3(apply(tS, spins[n])) + sc(apply(tS, spins[n])), spin: 4, moves: T, answer: 'Có 1 mặt có đèn pha. Để mặt đó ở bên trái, làm T-perm.' },
-      { pic: n => c3(apply(yS, spins[n])) + sc(apply(yS, spins[n])), spin: 4, moves: Y, answer: 'Không mặt nào có đèn pha. Cầm sao cũng được, làm Y-perm.' },
-      { pic: n => c3(apply(S, spins[n])) + sc(apply(S, spins[n])), spin: 4, answer: 'Mặt nào cũng có đèn pha. Xoay tầng trên cho khớp ô tâm là xong.' }] },
-    practice: 'pll-adjacent'
+      + done(p('Xoay tầng trên (U) tới khi ở cả bốn mặt bên, 2 ô ở hai đầu hàng trên cùng màu với ô tâm. Ô ở giữa hàng trên còn sai là bình thường.'), figs(fig(goal('pll-goc'), '', 'yes')))
   };
 
   /* ---- PLL, cạnh ---- */
@@ -178,13 +168,7 @@
         card({ id: 'u-trai', title: '1 mặt đã khớp, ô ở phía trước giống mặt trái', hold: 'Cầm cho mặt đã khớp ở phía sau (B). Ô giữa hàng trên của mặt trước (F) cùng màu với mặt trái (L). Làm 2 lần liền, giữ nguyên cách cầm. Hình nhìn từ bên trái.', pic: tap({ start: ubS, moves: UPERM + ' ' + UPERM, ...goes.trai }), extra: sides(sd(ubS, [P.topFront]), 'Nhìn từ trên: mặt sau đã khớp.'), moves: [u, u], why: 'Làm 2 lần bằng cho ba viên chạy một vòng theo chiều ngược lại.', more: 'Muốn nhanh thì học thêm chiều ngược: ' + nice(UBACK) + '. Đó là U-perm đọc từ cuối về đầu, nước nào cũng xoay ngược lại.' }),
         card({ id: 'doi-dien-nhau', title: 'Chưa mặt nào khớp, ô ở phía trước giống mặt sau', hold: 'Cầm sao cũng được.', pic: tap({ start: hS, moves: `${UPERM} U ${UPERM} U'`, ...goes.sau }), extra: sides(sd(hS, [P.topFront]), 'Nhìn từ trên: chưa mặt nào khớp.'), moves: [u, 'U', u, "U'"], why: 'Bốn viên đổi chỗ qua lại từng đôi. Làm một lần, xoay U cho lệch đi một mặt, làm lần nữa rồi xoay U′ trả các góc về.' }),
         card({ id: 'canh-ben-nhau', title: 'Chưa mặt nào khớp, ô ở phía trước giống mặt phải', hold: 'Thấy nó giống mặt trái (L) thì xoay cả khối cho mặt trái ra phía trước, nó sẽ giống mặt phải (R).', pic: tap({ start: zS, moves: `${UPERM} U' ${UPERM} U`, ...goes.phai }), extra: sides(sd(zS, [P.topFront]), 'Nhìn từ trên: chưa mặt nào khớp.'), moves: [u, "U'", u, 'U'], why: 'Giống kiểu trên, chỉ khác chiều xoay tầng trên ở giữa hai lần.' }))
-      + done(p('Cả 6 mặt đều một màu. Bạn vừa giải xong bằng CFOP.'), figs(fig(goal('pll-canh'), '', 'yes')), p('Vẫn còn ô sai? Xoay tầng trên (U) cho các góc khớp ô tâm rồi nhìn lại từ đầu.')),
-    quiz: { ask: 'Bạn cầm sao, rồi làm gì?', items: [
-      { pic: () => e3(uaS, 'phai') + sd(uaS, [P.topFront]), moves: [u], answer: 'Mặt đã khớp ở phía sau, ô phía trước giống mặt phải. Làm U-perm 1 lần.' },
-      { pic: () => e3(ubS, 'trai') + sd(ubS, [P.topFront]), moves: [u, u], answer: 'Mặt đã khớp ở phía sau, ô phía trước giống mặt trái. Làm U-perm 2 lần liền.' },
-      { pic: () => e3(hS, 'sau') + sd(hS, [P.topFront]), moves: [u, 'U', u, "U'"], answer: 'Chưa mặt nào khớp, ô phía trước giống mặt sau.' },
-      { pic: () => e3(zS, 'phai') + sd(zS, [P.topFront]), moves: [u, "U'", u, 'U'], answer: 'Chưa mặt nào khớp, ô phía trước giống mặt phải.' }] },
-    practice: 'pll-ua'
+      + done(p('Cả 6 mặt đều một màu. Bạn vừa giải xong bằng CFOP.'), figs(fig(goal('pll-canh'), '', 'yes')), p('Vẫn còn ô sai? Xoay tầng trên (U) cho các góc khớp ô tâm rồi nhìn lại từ đầu.'))
   };
 
   globalThis.F2L_CASES = F2L_CASES;

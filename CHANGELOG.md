@@ -1,5 +1,11 @@
 # Rubik Interactive
 
+## v2.5.0
+
+- Trang Công thức xếp theo bài, tên và số thứ tự giống hệt menu. Bấm tên bài là công thức mở ra ngay đó, tên trường hợp y như trong bài.
+- Trang Công thức dùng chung menu với các bài. Tab Giải nhanh ở trang chủ đổi tên thành CFOP cho giống menu.
+- Bỏ trang Luyện tập khỏi menu và bỏ phần Tự kiểm tra ở cuối bài.
+
 ## v2.4.1
 
 - Trên điện thoại, hàng tab các trường hợp ghim ở đầu màn hình khi lướt, và cả ba tab hiện đủ chữ.

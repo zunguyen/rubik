@@ -7,16 +7,14 @@ const failures = [], need = (ok, what) => { if (!ok) failures.push(what); };
 const LESSONS = [...BASIC_LESSONS, ...CFOP_LESSONS], { P } = Kit, SEXY = "R U R' U'";
 const plain = html => html.replace(/<svg[\\s\\S]*?<\\/svg>/g, '');
 
-/* ---- pages: pictures drawn, ids unique, every link and practice case exists ---- */
-const cardsOf = {}, ids = {}, practice = practiceGroups().flatMap(g => g.cases.map(c => c.id));
+/* ---- pages: pictures drawn, ids unique, every link leads somewhere ---- */
+const cardsOf = {}, ids = {};
 for (const l of LESSONS) {
   Kit.TURNERS.length = 0;
-  const html = Kit.still(l), quiz = l.quiz.items.map(i => i.pic ? i.pic(0) + i.answer : i.big + i.answer).join('');
-  need(!/undefined|NaN|\\[object/.test(html + quiz), l.id + ': broken picture or text');
+  const html = Kit.still(l);
+  need(!/undefined|NaN|\\[object/.test(html), l.id + ': broken picture or text');
   ids[l.id] = [...plain(html).matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
   need(new Set(ids[l.id]).size === ids[l.id].length, l.id + ': repeated id');
-  need(!l.practice || practice.includes(l.practice), l.id + ': practice case ' + l.practice);
-  need(l.quiz.items.length > 0, l.id + ': no self check');
   need(LESSON_GOALS[l.id], l.id + ': no picture for the list');
   if (l.board) for (const c of l.board.groups.flatMap(g => g.items)) need(c.text && c.start.length === 54 && split(c.moves).length, l.id + ': case ' + c.id);
   if (l.id !== 'lam-quen') need(/Nhắc lại/.test(html) && /id="tim"/.test(html) && (l.id === 'cfop-cong-vang' || /Xong chưa\\?/.test(html)), l.id + ': recall, find or done part missing');
