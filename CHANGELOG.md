@@ -1,5 +1,9 @@
 # Rubik Interactive
 
+## v2.8.5
+
+- Soát lại phần Vì sao bằng máy. Sửa lời giải thích về Sune ở bài Khớp cạnh vàng và OLL, chia nhịp U-perm và tên cụm ở Tầng 2 cho giống phần trên.
+
 ## v2.8.3
 
 - Cụm dài chia thành nhịp 3 hoặc 4 nước, cùng màu nhưng đậm nhạt xen kẽ: U-perm, Sune, Anti-Sune, Middle chunk. U-perm có thêm mẹo nhớ. Trang Công thức chia nhịp giống hệt trong bài.

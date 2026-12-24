@@ -103,7 +103,7 @@
     const id = turner({ moves: rows.map(r => r[0]).join(' '), ...o });
     let n = 0;
     return `<div class="demo" data-demo="${id}"><div class="demo-c">${svg(frame(TURNERS[id]), 'Khối Rubik xoay theo lời bên cạnh')}<button type="button" class="play" data-turn="${id}"><i aria-hidden="true"></i><span>Play</span></button></div>
-      <div class="demo-r">${rows.map(([m, say, name]) => { const from = n; n += split(m).length; const known = KNOWN_MOVEMENTS.find(c => c.moves.join(' ') === m); return `<button type="button" data-from="${from}" data-to="${n}"><b${known ? ` class="k-${known.tone}"` : ''}><i aria-hidden="true"></i>${name || nice(m)}${known ? ` <em>${known.label}</em>` : ''}</b><span>${say}</span></button>`; }).join('')}</div></div>`;
+      <div class="demo-r">${rows.map(([m, say, name]) => { const from = n; n += split(m).length; const known = (FORMULA_PATTERNS[rows.map(r => r[0]).join(' ')] || KNOWN_MOVEMENTS).find(c => c.label && c.moves.join(' ') === m); return `<button type="button" data-from="${from}" data-to="${n}"><b${known ? ` class="k-${known.tone}"` : ''}><i aria-hidden="true"></i>${name || nice(m)}${known ? ` <em>${known.label}</em>` : ''}</b><span>${say}</span></button>`; }).join('')}</div></div>`;
   };
 
   /* ---- page parts ---- */

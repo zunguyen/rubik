@@ -34,6 +34,10 @@ for (const l of LESSONS) if (l.board && !l.sheet) for (const c of l.board.groups
   for (const [m, pairs] of all) { const cs = formulaChunks(m, pairs); need(cs.flatMap(c => c.moves).join(' ') === split(m).join(' '), 'clusters do not add up: ' + m); for (const c of cs) if (c.label) { need(!tone[c.label] || tone[c.label] === c.tone, 'two colours for ' + c.label); tone[c.label] = c.tone; } }
   for (const n of ['Sexy Move', 'Sune', 'Anti-Sune', 'Sledgehammer', 'U-perm']) need(tone[n], 'cluster not shown in any lesson: ' + n);
   need(new Set(KNOWN_MOVEMENTS.map(c => c.tone)).size === KNOWN_MOVEMENTS.length, 'two known clusters share a colour'); }
+// What the reasons say about Sune and U-perm: which pieces trade places.
+{ const goes = (m, from, to) => { const s0 = solved(), e = apply(s0, m), i = s0.findIndex(k => k.p.join() === from.join()); return e[i].p.join() === to.join(); }, SU = "R U R' U R U2 R'", UP = "R U' R U R U R U' R' U' R2";
+  need(goes(SU + ' U', [0, 1, 1], [-1, 1, 0]) && goes(SU + ' U', [-1, 1, 0], [0, 1, 1]) && goes(SU + ' U', [0, 1, -1], [0, 1, -1]) && goes(SU + ' U', [1, 1, 0], [1, 1, 0]), 'Sune + U swaps front and left');
+  need(goes(UP, [-1, 1, 0], [0, 1, 1]) && goes(UP, [0, 1, 1], [1, 1, 0]) && goes(UP, [1, 1, 0], [-1, 1, 0]) && goes(UP, [0, 1, -1], [0, 1, -1]), 'U-perm: left, front, right'); }
 // After the last key the picture itself shows the yellow cross.
 for (const g of YELLOW_CROSS.groups) for (const c of g.items) { const end = apply(c.start, Kit.times(c.moves, c.times)); need(end.filter(k => k.n[1] === 1 && k.p[1] === 1 && k.c === 'Y').length === 5, 'yellow cross: the picture does not end with a cross, ' + c.id); }
 // Cases that stand side by side need a few words each, and no two alike.

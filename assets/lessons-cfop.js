@@ -101,8 +101,8 @@
   // The three sides in view are enough to tell all seven cases apart, however the top layer is turned (tests/lessons.cjs).
   const look = lamps => ({ same: LAMPS[lamps?.[0]] || [], view: lamps?.[0] === 'L' ? FROM_LEFT : HIGH });
   const OLL = [
-    { id: 'mot-goc-truoc', short: 'Góc kế bên, vàng ở trước', n: 1, title: '1 góc ngửa, ô vàng của góc kế bên ở mặt trước', text: 'Cầm góc ngửa ở phía trước, bên trái. Góc kế bên, ở bên phải, có ô vàng nằm ở mặt trước (F).', steps: [['Sune', SUNE]], why: 'Công thức này có tên là Sune. Nó xoay ba góc cùng lúc và chừa góc ở phía trước, bên trái, đúng chỗ góc ngửa đang nằm.' },
-    { id: 'mot-goc-phai', short: 'Góc kế bên, vàng bên phải', n: 1, title: '1 góc ngửa, ô vàng của góc kế bên ở mặt phải', text: 'Cầm góc ngửa ở phía trước, bên trái. Góc kế bên, ở bên phải, có ô vàng nằm ở mặt phải (R).', steps: [['U2', 'U2'], ['Anti-Sune', BACK]], why: 'Bảy nước sau là Sune làm ngược từ cuối lên đầu. Nó chừa góc ở phía sau, bên phải, nên phải đưa góc ngửa về đó trước.' },
+    { id: 'mot-goc-truoc', short: 'Góc kế bên, vàng ở trước', n: 1, title: '1 góc ngửa, ô vàng của góc kế bên ở mặt trước', text: 'Cầm góc ngửa ở phía trước, bên trái. Góc kế bên, ở bên phải, có ô vàng nằm ở mặt trước (F).', steps: [['Sune', SUNE]], why: 'Công thức này có tên là Sune. Nó xoay ba góc cùng lúc. Riêng góc ở phía trước, bên trái có đổi chỗ nhưng vẫn ngửa, nên phải để góc ngửa ở đó.' },
+    { id: 'mot-goc-phai', short: 'Góc kế bên, vàng bên phải', n: 1, title: '1 góc ngửa, ô vàng của góc kế bên ở mặt phải', text: 'Cầm góc ngửa ở phía trước, bên trái. Góc kế bên, ở bên phải, có ô vàng nằm ở mặt phải (R).', steps: [['U2', 'U2'], ['Anti-Sune', BACK]], why: 'Bảy nước sau là Sune làm ngược từ cuối lên đầu. Góc vẫn ngửa là góc ở phía sau, bên phải, nên phải đưa góc ngửa về đó trước.' },
     { id: 'hai-goc-cheo', short: 'Nằm chéo', n: 2, title: '2 góc ngửa nằm chéo nhau', text: 'Cầm một góc ngửa ở phía trước, bên phải. Góc bên trái có ô vàng nằm ở mặt trước (F). Chưa giống hình thì xoay U2.', steps: [['Sune', SUNE], ['U2', 'U2'], ['Anti-Sune', BACK]], why: 'Sune đầu ra kiểu 1 góc ngửa nằm ở đối diện, nên xoay U2.' },
     { id: 'hai-goc-den-pha', short: 'Có đèn pha', n: 2, lamps: 'F', title: '2 góc ngửa cạnh nhau, có hai đèn pha', text: 'Một mặt bên có hai đèn pha, tức là hai ô vàng ở hai đầu hàng trên. Để mặt đó ở phía trước (F).', steps: [['Sune', SUNE], ['U', 'U'], ['Anti-Sune', BACK]], why: 'Sune đầu đổi nó thành kiểu 1 góc ngửa. Xoay U đưa góc ngửa về chỗ Anti-Sune chừa ra.' },
     { id: 'hai-goc-khong-den', short: 'Không đèn pha', n: 2, turn: "U'", title: '2 góc ngửa cạnh nhau, không có đèn pha', text: 'Hai góc ngửa nằm cạnh nhau, không mặt nào có hai đèn pha. Để hai góc ngửa ở bên phải.', steps: [['Sune', SUNE], ['U′', "U'"], ['Anti-Sune', BACK]], why: 'Cũng ra kiểu 1 góc ngửa sau Sune đầu, chỉ khác chỗ nên xoay U′.' },
@@ -126,7 +126,7 @@
         p('<strong>Đếm được đúng 3 góc ngửa?</strong> Có một viên góc bị vặn lệch, phải vặn lại bằng tay.'))
       + part(['ly-do', 'Vì sao chỉ cần Sune và Anti-Sune?'],
         demo({ start: show(OLL[0].start, twoLayers), follow: [P.slot, P.home], view: [.65, .55], rows: [["R U R'", 'Cặp viền hồng, đã lắp ở bài F2L, lên tầng trên.'], ['U', 'Cặp đi theo tầng trên.'], ["R U2 R'", 'Đủ một vòng thì cặp về chỗ cũ. Ba góc đã được xoay cho ô vàng lên trên.']] }),
-        p('Sune chừa lại góc ở phía trước, bên trái: ô vàng của góc đó vẫn ở mặt trên. Anti-Sune xoay ba góc theo chiều kia và chừa góc ở phía sau, bên phải.'),
+        p('Sune chừa lại góc ở phía trước, bên trái: góc đó có đổi chỗ, nhưng ô vàng vẫn ở mặt trên. Anti-Sune xoay ba góc theo chiều kia và chừa góc ở phía sau, bên phải.'),
         p('Vì vậy lúc nào cũng hỏi: góc ngửa có nằm ở chỗ được chừa không? Kiểu 2 góc và kiểu không có góc ngửa thì làm một cụm trước, nó sẽ thành kiểu 1 góc ngửa.'))
   };
 
@@ -181,7 +181,7 @@
     },
     body: () => done(p('Cả 6 mặt đều một màu. Bạn vừa giải xong bằng CFOP.'), figs(fig(goal('pll-canh'), '', 'yes')), p('Vẫn còn ô sai? Xoay tầng trên (U) cho các góc khớp ô tâm rồi nhìn lại từ đầu.'))
       + part(['ly-do', 'Vì sao chỉ cần thuộc một công thức?'],
-        demo({ start: uaS, follow: [P.topFront], rows: [["R U' R U R U", 'Nửa đầu xáo tầng trên và cột phải. Nhìn rối là bình thường.'], ["R U' R' U' R2", 'Nửa sau đưa hai tầng dưới về như cũ. Viên viền hồng đã sang mặt phải (R), khớp màu.']] }),
+        demo({ start: uaS, follow: [P.topFront], rows: [["R U' R U", 'Nhịp 1: U′ rồi U. Khối bắt đầu rối, đó là bình thường.'], ["R U R U'", 'Nhịp 2: U rồi U′. Vẫn còn rối, cứ làm tiếp.'], ["R' U' R2", 'Nhịp 3: hai tầng dưới về như cũ. Viên viền hồng đã sang mặt phải (R), khớp màu.']] }),
         p('Công thức này tên là U-perm. Viên cạnh ở phía sau nằm yên, ba viên kia chạy một vòng: trái ra trước, trước sang phải, phải sang trái.'),
         p('Ba viên chạy vòng tròn thì làm 3 lần là về như cũ. Vậy làm 2 lần cũng bằng chạy một vòng theo chiều ngược lại.'))
   };

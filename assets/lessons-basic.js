@@ -180,7 +180,7 @@
       goal: 'Có dấu cộng vàng rồi, giờ làm cho nó khớp cả bốn mặt bên. Khớp là ô giữa hàng trên cùng màu với ô tâm ngay dưới nó.', picture: () => goal('khop-canh'),
       how: 'Hai mặt khớp nằm thế nào? Cả bốn mặt cùng khớp thì xong rồi, qua bước sau.',
       groups: [
-        { name: 'Nằm cạnh nhau', items: [{ id: 'canh-nhau', title: 'Hai mặt khớp nằm cạnh nhau', text: 'Cầm cho một mặt khớp ở phía sau (B), một mặt khớp ở bên phải (R). Làm 1 lần là xong.', moves: SUNE + ' U', spoken: true, start: show(near, edgeView), view: HIGH, raw: near, flat: x => se(x), why: 'Bảy nước đầu có tên là Sune. Nó đổi chỗ đúng hai viên ở phía trước và bên trái, tức là hai mặt chưa khớp.' }] },
+        { name: 'Nằm cạnh nhau', items: [{ id: 'canh-nhau', title: 'Hai mặt khớp nằm cạnh nhau', text: 'Cầm cho một mặt khớp ở phía sau (B), một mặt khớp ở bên phải (R). Làm 1 lần là xong.', moves: SUNE + ' U', spoken: true, start: show(near, edgeView), view: HIGH, raw: near, flat: x => se(x), why: 'Bảy nước đầu có tên là Sune. Làm thêm nước U cuối thì chỉ còn hai viên cạnh ở phía trước và bên trái đổi chỗ, tức là hai mặt chưa khớp.' }] },
         { name: 'Nằm đối diện nhau', items: [{ id: 'doi-dien', title: 'Hai mặt khớp nằm đối diện nhau', text: 'Cầm cho hai mặt khớp ở phía trước (F) và phía sau (B). Làm 1 lần, rồi xoay tầng trên và đếm lại.', moves: SUNE + ' U', spoken: true, start: show(far, edgeView), view: HIGH, raw: far, flat: x => se(x), why: 'Một lần chưa đủ, nhưng nó đổi thành kiểu nằm cạnh nhau. Làm tiếp theo kiểu đó là xong.' }] }],
       before: () => part('Xoay tầng trên tới khi có 2 mặt khớp',
         p('Xoay tầng trên (U) từng nước, mỗi nước đếm xem mấy mặt khớp. Có 2 mặt khớp thì dừng.'),
@@ -189,7 +189,7 @@
     body: () => done(p('Ở bốn mặt bên, ô giữa hàng trên cùng màu với ô tâm.'), figs(fig(goal('khop-canh'), '', 'yes')))
       + part(['ly-do', 'Vì sao hai tầng dưới không hư?'], p('Bảy nước đầu có tên là <strong>Sune</strong>. Cặp viền hồng là viên góc trắng và viên cạnh bạn đã lắp ở hai tầng dưới.'),
         demo({ start: show(near, edgeView), follow: [P.slot, P.home], rows: [["R U R'", 'Cặp viền hồng lên tầng trên, rồi được để lại đó.'], ['U', 'Gạt tầng trên, cặp đi theo.'], ["R U2 R'", 'Đi nốt cho đủ một vòng, rồi về đúng chỗ cũ.'], ['U', 'Nước cuối, xoay tầng trên cho khớp màu.']] }),
-        p('Cặp viền hồng chỉ đi nhờ. U, U rồi U2 cộng lại đúng một vòng, nên R′ thả nó xuống đúng chỗ cũ. Còn tầng trên thì đã bị đổi: hai viên cạnh ở phía trước và bên trái đổi chỗ cho nhau.'))
+        p('Cặp viền hồng chỉ đi nhờ. U, U rồi U2 cộng lại đúng một vòng, nên R′ thả nó xuống đúng chỗ cũ. Còn ở tầng trên, xong cả nước U cuối thì hai viên cạnh ở phía trước và bên trái đổi chỗ cho nhau.'))
   };
 
   /* ---- 6. Đưa góc về chỗ ---- */
