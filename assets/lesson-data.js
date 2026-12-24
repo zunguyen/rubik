@@ -12,15 +12,14 @@ const sexy="R U R' U'", right="U R U' R' U' F' U F", left="U' L' U L U F U' F'",
 const toCase=(id,label,setup,steps,moves,start,result,tip,formula,groups)=>({id,label,setup,steps,moves:split(moves),start,result,tip,formula,groups});
 const ds=apply(solved(),"R U R' U' U2 R U R' U'");
 const daisy=fromEnd('F2 R2 B2 L2',ds);
-// The last step is done with the yellow side down: the same four moves as step 2, twice or four times per corner.
-const flipState=s=>s.map(k=>({...k,p:[-k.p[0],-k.p[1],k.p[2]],n:[-k.n[0],-k.n[1],k.n[2]]}));
-const lastSequence=[...repeat(sexy,4),'D',...repeat(sexy,2),"D'"];
+// The last step: these four moves twice or four times per corner, turning only the top layer between corners.
+const twist="R' D' R D", twistSequence=[...repeat(twist,2),'U',...repeat(twist,4),"U'"];
 function yawState(s,q){return s.map(k=>({...k,p:rotate(k.p,1,q*Math.PI/2).map(Math.round),n:rotate(k.n,1,q*Math.PI/2).map(Math.round)}));}
 function conjugate(s,alg,q){return yawState(apply(yawState(s,q),alg),-q);}
 const oppStart=apply(fromEnd([...split(edges),'U2',...split(edges)]),'U');
 const yellowDotSeq=[...split(cross),'U2',...split(cross),...split(cross)];
-// After step 6: every corner in its place, two of them still showing yellow on a side. Yellow side up.
-const cornerGoal=flipState(apply(flipState(solved()),inverse(lastSequence)));
+// After step 6: every corner in its place, two of them still showing yellow on a side.
+const cornerGoal=fromEnd(twistSequence);
 const edgeGoal=apply(cornerGoal,corners);
 const crossGoal=apply(cornerGoal,edges);
 const whiteCornerGoal=apply(solved(),right);
@@ -45,7 +44,7 @@ toCase('opposite','2 mặt khớp nằm đối diện nhau','Xoay cả khối đ
 toCase('one','Có 1 góc đúng chỗ','Xoay cả khối để góc đúng nằm ở phía trước, bên phải. Trong hình là góc có màu vàng, xanh lá, đỏ.',['Làm hết 8 nước. Giữa chừng hai tầng dưới bị lệch là bình thường, làm hết công thức thì chúng tự về lại.','Góc đó về lại chỗ cũ, ba góc kia đổi chỗ cho nhau.','Kiểm tra lại cả 4 góc. Ba góc kia vẫn sai thì làm công thức thêm một lần, giữ nguyên cách cầm.'],corners,fromEnd(corners,cornerGoal),'Cả 4 góc đều đúng chỗ. Ô vàng có thể còn nằm ở mặt bên, bước 7 sẽ xoay.','Làm 2 lần vẫn sai? Có thể góc bạn chọn chưa đúng chỗ. So lại 3 màu của nó.',corners),
 toCase('none','Chưa góc nào đúng chỗ','Cầm mặt nào ở phía trước cũng được, miễn mặt vàng ở trên.',['Làm hết 8 nước. Giữa chừng hai tầng dưới bị lệch là bình thường, làm hết công thức thì chúng tự về lại.','Sẽ có 1 góc về đúng chỗ.','Tìm góc đó, rồi làm tiếp trường hợp “Có 1 góc đúng chỗ”.'],corners,conjugate(apply(cornerGoal,corners),corners,1),'Có 1 góc đúng chỗ. Bước này chưa xong, làm tiếp trường hợp “Có 1 góc đúng chỗ”.','Nhớ chỉ so đủ 3 màu. Ô vàng còn nằm ở mặt bên vẫn tính là đúng chỗ.',corners)]},
 {id:'finish',cases:[
-toCase('finish','Xoay góc vàng','Mặt vàng ở dưới. Tìm một góc ở tầng dưới (D) còn thấy ô vàng ở mặt bên. Xoay cả khối để góc đó ở phía trước, bên phải. Từ đây đến hết bài, giữ nguyên cách cầm này.',['Lặp R U R\' U\' tới khi góc này hết thấy ô vàng. Ô vàng đang ở mặt phải (R) thì làm 2 lần, đang ở mặt trước (F) thì làm 4 lần.','Phần còn lại lúc này trông rối tung. Đừng sửa, cuối bài nó tự về lại.','Chỉ xoay tầng dưới (D) để đưa góc tiếp theo còn thấy vàng về phía trước, bên phải. Lặp R U R\' U\' cho góc đó như trên. Trong hình, xoay D rồi làm 2 lần.','Khi không góc nào còn thấy vàng, xoay tầng dưới cho các mặt bên khớp màu.'],lastSequence,yawState(apply(flipState(solved()),inverse(lastSequence)),0),'Cả 6 mặt đều kín màu. Bạn đã giải xong!','Hết thấy vàng mà khối vẫn rối? Có thể bạn quên một nước hoặc đổi cách cầm giữa chừng. Lúc này không sửa ngược được. Quay lại bước 1, xem bước nào còn đúng, rồi làm tiếp từ bước đầu tiên bị sai.',sexy,[{at:0,label:'Góc thứ nhất, lần 1 trong 4'},{at:4,label:'Góc thứ nhất, lần 2 trong 4'},{at:8,label:'Góc thứ nhất, lần 3 trong 4'},{at:12,label:'Góc thứ nhất, lần 4 trong 4'},{at:16,label:'Đưa góc thứ hai tới'},{at:17,label:'Góc thứ hai, lần 1 trong 2'},{at:21,label:'Góc thứ hai, lần 2 trong 2'},{at:25,label:'Xoay tầng dưới cho khớp màu'}])]}]}];
+toCase('finish','Xoay góc vàng','Tìm một góc có ô vàng chưa nằm ở mặt trên (U). Xoay cả khối để góc đó ở phía trước, bên phải. Từ đây đến hết bài, giữ nguyên cách cầm này.',['Làm R\' D\' R D nhiều lần, đến khi ô vàng của góc này lên mặt trên. Ô vàng đang ở mặt phải (R) thì làm 2 lần, đang ở mặt trước (F) thì làm 4 lần.','Phần bên dưới lúc này trông rối tung. Đừng lo và đừng sửa, cuối bài nó tự về lại.','Chỉ xoay tầng trên (U) để đưa góc tiếp theo chưa xong về phía trước, bên phải. Làm R\' D\' R D cho góc đó như trên. Trong hình, xoay U rồi làm 4 lần.','Khi cả 4 ô vàng đã ở mặt trên, xoay tầng trên cho các mặt bên khớp màu.'],twistSequence,fromEnd(twistSequence),'Cả 6 mặt đều kín màu. Bạn đã giải xong!','Mặt trên vàng hết mà bên dưới vẫn rối? Có thể bạn quên một nước, đổi cách cầm, hoặc có viên góc bị vặn lệch từ trước. Lúc này không sửa ngược được. Quay lại bước 1, xem bước nào còn đúng, rồi làm tiếp từ bước đầu tiên bị sai.',twist,[{at:0,label:'Góc thứ nhất, lần 1 trong 2'},{at:4,label:'Góc thứ nhất, lần 2 trong 2'},{at:8,label:'Đưa góc thứ hai tới'},{at:9,label:'Góc thứ hai, lần 1 trong 4'},{at:13,label:'Góc thứ hai, lần 2 trong 4'},{at:17,label:'Góc thứ hai, lần 3 trong 4'},{at:21,label:'Góc thứ hai, lần 4 trong 4'},{at:25,label:'Xoay tầng trên cho khớp màu'}])]}]}];
 METHODS.push(createCfopMethod());
 function practiceGroups(){
  const cases=(m,id)=>METHODS[m].steps.find(s=>s.id===id).cases;
@@ -78,8 +77,7 @@ function lessonGoalReached(c,s){
  if(c.id==='none')return lowerSolved(s)&&edges()&&topCorners.some(p=>posCorrect(s,p));
  if(c.id==='sune'||c.id==='antisune'||c.id.startsWith('oll-'))return lowerSolved(s)&&yellow();
  if(['pll-adjacent','pll-diagonal'].includes(c.id))return lowerSolved(s)&&yellow()&&topCorners.every(p=>pieceSolved(s,p));
- if(c.id==='finish')return s.every(k=>k.c===sticker(s,k.n,k.n)); // held with the yellow side down
- if(c.id.startsWith('pll-'))return isSolved(s);
+ if(c.id==='finish'||c.id.startsWith('pll-'))return isSolved(s);
  return false;
 }
 globalThis.RubikLessonData={METHODS,practiceGroups,lessonGoalReached};

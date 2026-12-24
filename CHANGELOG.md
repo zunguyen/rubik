@@ -1,5 +1,9 @@
 # Rubik Interactive
 
+## v2.2.1
+
+- Bước 7 cầm vàng ở trên và dùng R′ D′ R D, không lật khối nữa. Bài học, trang Luyện tập và trang Công thức cùng đổi theo.
+
 ## v2.2.0
 
 - Trang đầu có 3 tab: Làm quen, 7 bước cơ bản, Giải nhanh. Không phải lướt qua cả danh sách mới tới CFOP.

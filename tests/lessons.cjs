@@ -116,22 +116,21 @@ function yellowCorners(s) {
   return s;
 }
 function lastCorners(s) {
-  s = Kit.flip(s);
-  const bad = (t, p) => sticker(t, p, P.down) !== 'Y', left = () => lowCorners.filter(p => bad(s, p)).length;
+  const bad = (t, p) => sticker(t, p, P.up) !== 'Y', left = () => topCorners.filter(p => bad(s, p)).length;
   if (left() === 1) throw new Error('a single twisted corner from a legal scramble');
-  if (left()) s = spin(s, t => bad(t, P.home));
+  if (left()) s = spin(s, t => bad(t, P.corner));
   let total = 0;
   while (left()) {
-    if (bad(s, P.home)) {
-      const [card, times] = sticker(s, P.home, P.right) === 'Y' ? ['vang-phai', 2] : ['vang-truoc', 4];
+    if (bad(s, P.corner)) {
+      const [card, times] = sticker(s, P.corner, P.right) === 'Y' ? ['vang-phai', 2] : ['vang-truoc', 4];
       hit(card); total += times;
-      for (let i = 0; i < times; i++) { if (!bad(s, P.home)) throw new Error(card + ' needs fewer'); s = apply(s, F('xoay-goc', card)); }
-      if (bad(s, P.home)) throw new Error(card);
-      // While the rest is scrambled only the bottom corners tell the truth, which is what the page tells the learner to look at.
-    } else s = turn(s, 'D');
+      for (let i = 0; i < times; i++) { if (!bad(s, P.corner)) throw new Error(card + ' needs fewer'); s = apply(s, F('xoay-goc', card)); }
+      if (bad(s, P.corner)) throw new Error(card);
+      // While the rest is scrambled only the top corners tell the truth, which is what the page tells the learner to look at.
+    } else s = turn(s, 'U');
   }
   if (![0, 6, 12].includes(total)) throw new Error('step 7 took ' + total);
-  for (let i = 0; i < 4 && !s.every(k => k.c === centre(s, k.n)); i++) s = turn(s, 'D');
+  for (let i = 0; i < 4 && !s.every(k => k.c === centre(s, k.n)); i++) s = turn(s, 'U');
   return s;
 }
 const finished = s => s.every(k => k.c === centre(s, k.n));
@@ -219,6 +218,7 @@ function pllEdges(s) {
 const same = (a, b) => a.every(k => sticker(b, k.p, k.n) === k.c), S = solved(), moved = m => places.filter(p => !pieceSolved(apply(S, m), p)).length;
 need(same(apply(S, "R U U' R'"), S) && moved(SEXY) === 7, 'R U R′ U′ changes 7 pieces and leaves 13');
 need(same(apply(S, repeat(SEXY, 6)), S), 'six times is back to the start');
+{ const t = F('xoay-goc', 'vang-phai'), s = apply(S, t); need(same(apply(S, repeat(t, 6)), S) && places.filter(p => p[1] === 1 && !pieceSolved(s, p)).join('|') === P.corner.join(), 'R′ D′ R D touches one piece of the top layer and is back after six times'); }
 const sune = "R U R' U R U2 R'", anti = "R U2 R' U' R U' R'";
 need(inverse(sune).join(' ') === anti && OLL_CASES.every(c => F('oll', c.id).includes(sune) || F('oll', c.id).includes(anti)), 'OLL uses two clusters');
 for (const [m, left, what] of [[sune, P.cornerLeft, 'Sune leaves the corner that starts front left'], [anti, P.cornerBack, 'Anti Sune leaves the corner that starts back right']]) {

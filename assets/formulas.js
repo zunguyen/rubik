@@ -15,14 +15,15 @@
   const flat = (focus, rings = [], options = {}) => s => topDiagram(s, focus, rings, options);
   const lines = flat('side-edges', [P.topFront], { centres: true });
   /* group: heading above the first card of each group. lesson: where the reason is explained.
-     holds: [case, turn of the top layer, caption]. draw: how each of those cases is drawn. */
+     holds: [case, moves before it looks like that, caption]. draw: how each of those cases is drawn.
+     once: the case repeats a cluster, and the card shows that cluster one time. */
   const CARDS = [
     { group: '7 bước cơ bản',
       id: 'corner-1', name: 'Cụm bốn nước', goal: 'lắp góc trắng', lesson: ['tang-1', 'Tầng 1'],
       holds: [['corner-1', '', 'Ô trắng ở mặt phải: 1 lần'], ['corner-3', '', 'Ô trắng ở mặt trên: 3 lần'], ['corner-5', '', 'Ô trắng ở mặt trước: 5 lần']], draw: corner,
       setup: 'Đưa góc trắng tới phía trước, bên phải của tầng trên (U), ngay trên chỗ của nó. Lặp cụm này tới khi góc vào đúng màu.',
       memory: 'Phải lên, trên qua trái, phải xuống, trên qua phải.',
-      after: 'Cụm này còn dùng ở bước 4 và bước 7. Bước 7 lật mặt vàng xuống dưới rồi cũng làm y như vậy.'
+      after: 'Cụm này còn nằm giữa công thức dấu cộng vàng ở bước 4.'
     },
     {
       id: 'right', name: 'Tầng 2, vào bên phải', goal: 'lắp viên cạnh', lesson: ['tang-2', 'Tầng 2'],
@@ -58,6 +59,13 @@
       setup: 'Tìm góc có đủ ba màu của ba mặt quanh nó, cầm cho góc đó ở phía trước, bên phải. Không có góc nào như vậy thì cầm sao cũng được.',
       memory: 'U R U′, L′, U R′ U′, L. Hai cụm ba nước chỉ khác ở giữa: R rồi R′.',
       after: 'Chưa đúng cả 4 góc thì làm thêm 1 lần, góc đã đúng vẫn ở phía trước, bên phải.'
+    },
+    {
+      id: 'finish', once: true, name: 'Xoay góc vàng', goal: 'bước cuối', lesson: ['xoay-goc', 'Xoay góc vàng'],
+      holds: [['finish', '', 'Ô vàng ở mặt phải: 2 lần'], ['finish', "R' D' R D R' D' R D U", 'Ô vàng ở mặt trước: 4 lần']], draw: s => Kit.cube({ state: show(s, k => is.centre(k) || k.p[1] === 1 && is.corner(k)), ring: [P.corner] }, ''),
+      setup: 'Cầm mặt vàng ở trên. Để góc chưa xong ở phía trước, bên phải. Lặp cụm này tới khi ô vàng lên mặt trên (U).',
+      memory: 'Phải xuống, đáy qua trái, phải lên, đáy qua phải.',
+      after: 'Hai tầng dưới rối là bình thường. Chỉ xoay tầng trên để đưa góc khác tới, giữ nguyên cách cầm. Xong hết các góc thì khối tự về.'
     },
     { group: 'CFOP: học trước',
       id: 'sune', name: 'Sune', goal: 'làm kín mặt vàng', lesson: ['oll', 'OLL'],
@@ -110,8 +118,9 @@
 
   // Same colour for the same named block in every formula.
   const tone = name => ({ 'Sexy Move': 'sexy', 'Inverse Sexy': 'inverse', 'Modified Sexy': 'modified', 'Closing chunk': 'closing', 'Sledgehammer': 'sledge' })[name] || 'other';
+  const movesOf = card => card.once ? split(lessonCase(card.id).formula) : lessonCase(card.id).moves;
   const chunksOf = card => {
-    const moves = lessonCase(card.id).moves;
+    const moves = movesOf(card);
     if (!CUTS[card.id]) return formulaChunks(moves.join(' ')).map(c => ({ moves: c.moves, name: c.highlighted && c.label !== 'Mở F' ? c.label : '' }));
     let at = 0;
     return CUTS[card.id].map(size => ({ moves: moves.slice(at, at += size), name: '' }));
@@ -130,7 +139,7 @@
   ].map(([name, moves, why]) => `<li><strong class="tone-${tone(name)}">${name}</strong> <code>${displayTurn(moves)}</code><span>${why}</span></li>`).join('');
 
   CARDS.forEach(card => {
-    const sample = lessonCase(card.id), moves = sample.moves;
+    const sample = lessonCase(card.id), moves = movesOf(card);
     const states = moves.reduce((all, move) => [...all, turn(all.at(-1), move)], [sample.start]);
     const anchor = document.createElement('a');
     anchor.href = '#' + card.id; anchor.textContent = card.name; jump.append(anchor);

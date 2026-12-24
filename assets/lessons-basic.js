@@ -2,7 +2,7 @@
    Order inside a lesson: where you are → what you already know → what is new and why it works → which case is yours → is it done?
    How each step splits its cases follows J Perm (jperm.net/3x3), cube.academy and Ruwix; the reasons are checked in tests/lessons.cjs. */
 (() => {
-  const { P, is, at, show, run, flip, cube, tap, demo, p, note, fig, figs, part, recall, aside, card, strip, find, done, start, words } = Kit;
+  const { P, is, at, show, run, cube, tap, demo, p, note, fig, figs, part, recall, aside, card, strip, find, done, start, words } = Kit;
   const S = solved(), BELOW = [.65, -.5], LEFT = [-.65, .48], SEXY = "R U R' U'";
   const times = (moves, n) => Array(n).fill(moves).join(' ');
   const top = (state, focus, rings, o) => topDiagram(state, focus, rings, o);
@@ -15,7 +15,7 @@
     'tang-2': { state: show(S, k => is.centre(k) || k.p[1] < 1) },
     'dau-cong-vang': { state: show(S, k => k.p[1] < 1 || k.n[1] === 1 && !is.corner(k)) },
     'khop-canh': { state: show(S, k => k.p[1] < 1 || !is.corner(k)) },
-    'dua-goc': { state: start('finish', 'finish-top') },
+    'dua-goc': { state: start('finish', 'finish') },
     'xoay-goc': { state: S }
   };
   const goal = id => cube(GOALS[id], 'Khối khi xong bước này');
@@ -55,7 +55,7 @@
         p('Ở các bài cơ bản, công thức mới nào cũng có lời đọc đi kèm, như “phải lên, trên qua trái”. Quên chữ thì đọc lời.'))
       + part(INTRO[4],
         demo({ start: S, rows: [['R', 'Đẩy cột phải lên.'], ['U', 'Gạt tầng trên (U) qua trái.'], ["R'", 'Kéo cột phải xuống.'], ["U'", 'Gạt tầng trên về lại.']] }),
-        p('Bạn sẽ gặp lại nó ở bước 2, 4 và 7. Dân chơi Rubik gọi nó là Sexy Move. Thử trên khối của bạn: làm liền 6 lần, khối trở về y như lúc đầu.'))
+        p('Bạn sẽ gặp lại nó ở bước 2 và bước 4. Dân chơi Rubik gọi nó là Sexy Move. Thử trên khối của bạn: làm liền 6 lần, khối trở về y như lúc đầu.'))
       + part(INTRO[5],
         p('Thử hai kiểu này. Cả hai đều xoay R và U, rồi trả lại.'),
         demo({ start: S, rows: [["R U", 'Làm hai việc: đẩy cột phải lên, gạt tầng trên.'], ["U' R'", 'Trả đúng thứ tự: việc nào làm sau thì trả trước. Khối y như cũ.']] }),
@@ -236,29 +236,33 @@
   };
 
   /* ---- 7. Xoay góc vàng ---- */
-  const fin = start('finish', 'finish'), finDone1 = run(fin, times(SEXY, 4)), finNext = run(finDone1, 'D'), finDone2 = run(finNext, times(SEXY, 2));
-  const lowCorner = s => show(s, k => is.centre(k) || k.p[1] === -1 && is.corner(k));
+  const TWIST = "R' D' R D", fin = start('finish', 'finish'), finNext = run(fin, times(TWIST, 2) + ' U');
+  const topCorner = s => show(s, k => is.centre(k) || k.p[1] === 1 && is.corner(k));
   const xoayGoc = {
-    id: 'xoay-goc', step: 7, name: 'Xoay góc vàng', short: 'Lật khối lại, vẫn bốn nước đó',
-    body: () => p('Bước cuối cùng. Các góc đã đúng chỗ, chỉ còn xoay cho ô vàng về mặt vàng. Đọc hết trang này một lần rồi hãy làm.')
-      + recall(['Cụm R U R′ U′', 'vừa đưa viên góc lên xuống vừa xoay nó, như ở bước 2.'], ['Làm liền 6 lần', 'thì khối trở về y như cũ.'])
-      + part('Hai điều phải giữ', '<ul class="rules"><li>Lần nào cũng làm đủ 4 nước rồi mới dừng.</li><li>Từ đầu tới cuối giữ nguyên cách cầm. Muốn đổi góc thì chỉ xoay tầng dưới (D).</li></ul>',
-        p('Giữa chừng khối sẽ rối tung lên. Đừng sửa, cứ làm tiếp.'))
-      + part('Lật khối cho mặt vàng xuống dưới',
-        p('Đếm các góc ở tầng dưới (D) còn thấy ô vàng ở mặt bên. Có từ 2 góc trở lên là bình thường. Không còn góc nào thì khối đã xong.'),
+    id: 'xoay-goc', step: 7, name: 'Xoay góc vàng', short: 'Lặp bốn nước R′ D′ R D',
+    body: () => p('Bước cuối cùng. Các góc đã đúng chỗ, chỉ còn xoay cho ô vàng lên mặt trên. Đọc hết trang này một lần rồi hãy làm.')
+      + recall(['Cụm R U R′ U′', 'xoay ra rồi trả lệch thứ tự, nên chỉ vài viên bị đổi.'], ['Lặp một cụm nhiều lần', 'thì viên góc vừa chạy lên xuống vừa xoay, như ở bước 2.'])
+      + part('Cái mới: cụm R′ D′ R D',
+        demo({ start: topCorner(fin), follow: [P.corner], rows: [["R'", 'Kéo cột phải xuống.'], ["D'", 'Gạt tầng dưới (D) qua trái.'], ['R', 'Đẩy cột phải lên.'], ['D', 'Gạt tầng dưới qua phải. Góc đang ở tầng dưới, làm thêm lần nữa nó mới lên lại.']] }),
+        p('Nó giống cụm bốn nước cũ, chỉ khác là xoay tầng dưới (D) thay cho tầng trên (U).'),
+        p('<strong>Vì sao dùng tầng dưới?</strong> Tầng trên gần xong rồi, phải giữ. Cụm này chỉ lấy đúng một viên góc của tầng trên xuống, xoay nó, rồi đưa lên lại. Các viên khác ở tầng trên nằm yên.'))
+      + part('Hai điều phải giữ', '<ul class="rules"><li>Lần nào cũng làm đủ 4 nước rồi mới dừng.</li><li>Từ đầu tới cuối giữ nguyên cách cầm, vàng ở trên. Muốn đổi góc thì chỉ xoay tầng trên (U).</li></ul>',
+        p('Giữa chừng hai tầng dưới sẽ rối tung lên. Đừng sửa, cứ làm tiếp.'))
+      + part('Xoay từng góc một',
+        p('Đếm các góc ở tầng trên (U) có ô vàng còn nằm ở mặt bên. Có từ 2 góc trở lên là bình thường. Không còn góc nào thì khối đã xong.'),
         p('<strong>Chỉ có đúng 1 góc?</strong> Đừng làm công thức. Viên góc đó từng bị vặn lệch, thường là do rớt khối, vì công thức nào cũng xoay từ hai góc trở lên. Cầm chắc khối, vặn riêng viên góc đó cho ô vàng về mặt vàng.'),
-        p('Đếm xong, cầm khối cho một góc còn thấy vàng ở phía trước, bên phải.'),
-        demo({ start: fin, follow: [P.home], rows: [[times(SEXY, 4), 'Lặp R U R′ U′ tới khi góc này hết thấy vàng. Ô vàng đã nằm xuống mặt dưới.', 'R U R′ U′, làm 4 lần'], ['D', 'Chỉ xoay tầng dưới, đưa góc còn thấy vàng tới chỗ đó.'], [times(SEXY, 2), 'Lại lặp tới khi hết thấy vàng.', 'R U R′ U′, làm 2 lần'], ["D'", 'Hết góc thấy vàng thì xoay tầng dưới cho khớp màu. Xong cả khối.']] }),
+        p('Đếm xong, cầm khối cho một góc như vậy ở phía trước, bên phải.'),
+        demo({ start: fin, follow: [P.corner], rows: [[times(TWIST, 2), 'Lặp tới khi ô vàng của góc này lên mặt trên.', 'R′ D′ R D, làm 2 lần'], ['U', 'Chỉ xoay tầng trên, đưa góc chưa xong tới chỗ đó.'], [times(TWIST, 4), 'Lại lặp tới khi ô vàng lên mặt trên.', 'R′ D′ R D, làm 4 lần'], ["U'", 'Hết góc phải xoay thì xoay tầng trên cho khớp màu. Xong cả khối.']] }),
         p('<strong>Vì sao rối vậy mà tự về?</strong> Mỗi góc cần 2 hoặc 4 lần. Cộng tất cả các góc lại luôn ra 6 hoặc 12 lần, mà cứ đủ 6 lần thì mọi thứ về như cũ. Xong góc cuối cùng cũng là lúc phần bị rối vừa về đủ vòng.'))
-      + find('<h2>Góc của bạn cần mấy lần?</h2>', p('Nhìn góc ở phía trước, bên phải của tầng dưới (D).'),
-        card({ id: 'vang-phai', title: 'Ô vàng ở mặt phải (R)', hold: 'Làm 2 lần.', moves: [[SEXY, 'a']], pic: tap({ start: lowCorner(finNext), moves: times(SEXY, 2), follow: [P.home] }) }),
-        card({ id: 'vang-truoc', title: 'Ô vàng ở mặt trước (F)', hold: 'Làm 4 lần.', moves: [[SEXY, 'a']], pic: tap({ start: lowCorner(fin), moves: times(SEXY, 4), follow: [P.home] }) }),
-        card({ id: 'het-vang', title: 'Không thấy ô vàng', hold: 'Góc này xong rồi. Xoay tầng dưới (D) đưa góc khác tới.' }))
+      + find('<h2>Góc của bạn cần mấy lần?</h2>', p('Cầm vàng ở trên. Nhìn góc ở phía trước, bên phải của tầng trên (U).'),
+        card({ id: 'vang-phai', title: 'Ô vàng ở mặt phải (R)', hold: 'Làm 2 lần.', moves: [[TWIST, 'a']], spoken: true, pic: tap({ start: topCorner(fin), moves: times(TWIST, 2), follow: [P.corner] }) }),
+        card({ id: 'vang-truoc', title: 'Ô vàng ở mặt trước (F)', hold: 'Làm 4 lần.', moves: [[TWIST, 'a']], pic: tap({ start: topCorner(finNext), moves: times(TWIST, 4), follow: [P.corner] }) }),
+        card({ id: 'het-vang', title: 'Ô vàng đã ở mặt trên (U)', hold: 'Góc này xong rồi. Xoay tầng trên (U) đưa góc khác tới.' }))
       + done(p('Cả 6 mặt đều một màu. Chúc mừng, bạn vừa giải xong một khối Rubik!'), figs(fig(goal('xoay-goc'), '', 'yes')),
         p('Xáo lên và làm lại từ đầu. Lần thứ ba, thứ tư là bạn bắt đầu nhớ mà không cần mở bài.')),
-    quiz: { ask: 'Góc viền hồng cần làm R U R′ U′ mấy lần?', items: [
-      { pic: () => cube({ state: lowCorner(finNext), ring: [P.home] }), answer: '2 lần. Ô vàng đang ở mặt phải.' },
-      { pic: () => cube({ state: lowCorner(fin), ring: [P.home] }), answer: '4 lần. Ô vàng đang ở mặt trước.' }] },
+    quiz: { ask: 'Góc viền hồng cần làm R′ D′ R D mấy lần?', items: [
+      { pic: () => cube({ state: topCorner(fin), ring: [P.corner] }), answer: '2 lần. Ô vàng đang ở mặt phải.' },
+      { pic: () => cube({ state: topCorner(finNext), ring: [P.corner] }), answer: '4 lần. Ô vàng đang ở mặt trước.' }] },
     practice: 'finish'
   };
 

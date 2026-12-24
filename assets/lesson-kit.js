@@ -19,8 +19,6 @@
   const whole = (s, q) => s.map(k => ({ ...k, p: rotate(k.p, 1, q * Math.PI / 2).map(Math.round), n: rotate(k.n, 1, q * Math.PI / 2).map(Math.round) }));
   const step = (s, m) => m === 'y' ? whole(s, -1) : m === "y'" ? whole(s, 1) : turn(s, m);
   const run = (s, moves) => split(moves).reduce(step, s);
-  // Yellow side down, front stays in front.
-  const flip = s => s.map(k => ({ ...k, p: [-k.p[0], -k.p[1], k.p[2]], n: [-k.n[0], -k.n[1], k.n[2]] }));
 
   /* ---- 3D picture: cubeMarkup() plus pink rings that travel with the pieces ---- */
   const path = pts => 'M' + pts.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L');
@@ -118,9 +116,8 @@
   const find = (...body) => `<section class="part" id="tim">${body.join('')}</section>`;
   const done = (...body) => `<section class="part done"><h2>Xong chưa?</h2>${body.join('')}</section>`;
 
-  // 'finish-top' is the cube after step 6, still with the yellow side up.
-  const start = (stepId, id) => id === 'finish-top' ? cornerGoal : METHODS.flatMap(m => m.steps).find(s => s.id === stepId && s.cases.some(c => c.id === id)).cases.find(c => c.id === id).start;
+  const start = (stepId, id) => METHODS.flatMap(m => m.steps).find(s => s.id === stepId && s.cases.some(c => c.id === id)).cases.find(c => c.id === id).start;
   const caseMoves = id => METHODS.flatMap(m => m.steps).flatMap(s => s.cases).find(c => c.id === id).moves.join(' ');
 
-  globalThis.Kit = { P, PINK, same3, is, at, show, whole, step, run, flip, inside, svg, cube, WORDS, nice, words, formula, TURNERS, turner, frame, tap, demo, p, note, fig, figs, part, recall, aside, card, strip, find, done, start, caseMoves };
+  globalThis.Kit = { P, PINK, same3, is, at, show, whole, step, run, inside, svg, cube, WORDS, nice, words, formula, TURNERS, turner, frame, tap, demo, p, note, fig, figs, part, recall, aside, card, strip, find, done, start, caseMoves };
 })();
