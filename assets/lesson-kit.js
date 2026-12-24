@@ -1,0 +1,125 @@
+/* Pictures and page parts shared by every lesson.
+   Every picture is drawn from a real cube state in cube-core.js, so it can never show a cube that does not exist. */
+(() => {
+  const PINK = '#e6006e';
+  const P = {
+    up: [0, 1, 0], down: [0, -1, 0], front: [0, 0, 1], back: [0, 0, -1], right: [1, 0, 0], left: [-1, 0, 0],
+    topFront: [0, 1, 1], topRight: [1, 1, 0], topBack: [0, 1, -1], topLeft: [-1, 1, 0],
+    corner: [1, 1, 1], cornerBack: [1, 1, -1], cornerLeft: [-1, 1, 1],
+    slot: [1, 0, 1], slotLeft: [-1, 0, 1], home: [1, -1, 1], homeBack: [1, -1, -1], homeLeft: [-1, -1, 1], bottomFront: [0, -1, 1]
+  };
+  const same3 = (a, b) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
+  const count = k => k.p.filter(Boolean).length;
+  const is = { centre: k => count(k) === 1, edge: k => count(k) === 2, corner: k => count(k) === 3 };
+  const at = (...places) => k => places.some(p => same3(k.p, p));
+  // Keep the colours the learner must look at, grey out the rest.
+  const show = (state, keep) => state.map(k => keep(k) ? k : { ...k, c: 'muted' });
+
+  // y turns the whole cube: the right side comes to the front.
+  const whole = (s, q) => s.map(k => ({ ...k, p: rotate(k.p, 1, q * Math.PI / 2).map(Math.round), n: rotate(k.n, 1, q * Math.PI / 2).map(Math.round) }));
+  const step = (s, m) => m === 'y' ? whole(s, -1) : m === "y'" ? whole(s, 1) : turn(s, m);
+  const run = (s, moves) => split(moves).reduce(step, s);
+  // Yellow side down, front stays in front.
+  const flip = s => s.map(k => ({ ...k, p: [-k.p[0], -k.p[1], k.p[2]], n: [-k.n[0], -k.n[1], k.n[2]] }));
+
+  /* ---- 3D picture: cubeMarkup() plus pink rings that travel with the pieces ---- */
+  const path = pts => 'M' + pts.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L');
+  const line = (d, w) => `<path d="${d}" fill="none" stroke="#fff" stroke-width="${w + 4}" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${PINK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  // ring: whole pieces. same: tiles being compared, joined by a line.
+  function inside({ state, view = [.65, .48], ring = [], same = [], anim = null, bold = 5, labels = false }) {
+    const [yaw, pitch] = view;
+    const eye = [Math.cos(pitch) * Math.sin(yaw), Math.sin(pitch), Math.cos(pitch) * Math.cos(yaw)], across = norm(crossV([0, 1, 0], eye)), up = crossV(eye, across);
+    const project = p => [170 + dot(p, across) * 49, 140 - dot(p, up) * 49];
+    const tile = (p, n) => {
+      const spin = v => anim && p[anim.axis] === anim.sign ? rotate(v, anim.axis, anim.angle * anim.progress) : v;
+      if (dot(spin(n), eye) < .02) return null;
+      const axis = n.findIndex(v => v), [a, b] = [0, 1, 2].filter(i => i !== axis);
+      return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([s, t]) => project(spin(add(add(add(p, mul(n, .5)), V(a, s * .47)), V(b, t * .47)))));
+    };
+    const middle = pts => [0, 1].map(i => pts.reduce((sum, p) => sum + p[i], 0) / pts.length);
+    const box = t => line(path(t) + 'Z', bold);
+    const pieces = ring.flatMap(p => p.map((v, i) => v ? V(i, v) : null).filter(Boolean).map(n => tile(p, n))).filter(Boolean);
+    const pair = same.map(([p, n]) => tile(p, n)).filter(Boolean), spots = pair.map(middle), last = spots.at(-1);
+    let out = '';
+    spots.slice(0, -1).forEach(s => {
+      const gap = Math.hypot(last[0] - s[0], last[1] - s[1]), point = t => [s[0] + (last[0] - s[0]) * t, s[1] + (last[1] - s[1]) * t];
+      if (gap > 66) out += line(path([point(24 / gap), point(1 - 24 / gap)]), 4);
+    });
+    out += [...pieces, ...pair].map(box).join('');
+    if (labels) out += Object.entries(labels).map(([f, name]) => {
+      const n = V(FACE[f].axis, FACE[f].sign);
+      if (dot(n, eye) < .3) return '';
+      const [x, y] = project(mul(n, 1.5));
+      return `<text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" font-size="17" font-weight="600" fill="#111" stroke="#fff" stroke-width="4" paint-order="stroke">${name}</text>`;
+    }).join('');
+    return cubeMarkup(state, yaw, pitch, anim) + out;
+  }
+  const svg = (inner, label) => `<svg class="cube" viewBox="54 16 232 248" role="img" aria-label="${label}">${inner}</svg>`;
+  const cube = (o, label = 'Khối Rubik') => svg(inside(o), label);
+
+  /* ---- words under a formula, so nobody has to remember the letters ---- */
+  const WORDS = {
+    R: 'phải lên', "R'": 'phải xuống', R2: 'phải 2 lần', L: 'trái xuống', "L'": 'trái lên', L2: 'trái 2 lần',
+    U: 'trên qua trái', "U'": 'trên qua phải', U2: 'trên 2 lần', D: 'đáy qua phải', "D'": 'đáy qua trái', D2: 'đáy 2 lần',
+    F: 'trước ↻', "F'": 'trước ↺', F2: 'trước 2 lần', B: 'sau ↻', "B'": 'sau ↺', B2: 'sau 2 lần'
+  };
+  const nice = moves => split(moves).join(' ').replaceAll("'", '′');
+  const words = moves => split(moves).map(m => WORDS[m]).join(', ');
+  /* A formula is a string, or blocks: [['R U R\' U\'', 'a'], 'U', …]. The letter picks the colour of the block. */
+  const formula = (blocks, spoken = false) => {
+    const list = (typeof blocks === 'string' ? [blocks] : blocks).map(b => typeof b === 'string' ? [b, ''] : b);
+    return `<p class="fm">${list.map(([m, tone]) => `<span class="${tone ? 'ch ch-' + tone : 'ch'}">${nice(m)}</span>`).join(' ')}</p>`
+      + (spoken ? `<p class="wd">${words(list.map(b => b[0]).join(' '))}</p>` : '');
+  };
+
+  /* ---- cubes that turn ---- */
+  const TURNERS = [];
+  function turner({ start, moves, follow = [], view = [.65, .48], endView = null, bold = 5 }) {
+    const list = split(moves), states = [start];
+    list.forEach(m => states.push(step(states.at(-1), m)));
+    const ids = follow.map(p => start.findIndex(k => same3(k.p, p)));
+    TURNERS.push({ list, states, ids, view, endView: endView || view, now: 0, look: view, bold });
+    return TURNERS.length - 1;
+  }
+  const frame = (t, anim = null, spun = 0) => {
+    const state = t.states[t.now];
+    return inside({ state, view: [t.look[0] + spun, t.look[1]], ring: t.ids.map(i => state[i].p), anim, bold: t.bold });
+  };
+  // Small picture in a card: tap it and it turns in place.
+  const tap = (o, label = 'Bấm để xem khối xoay') => {
+    const id = turner({ bold: 7, ...o });
+    return `<button type="button" class="tap" data-turn="${id}" aria-label="${label}">${svg(frame(TURNERS[id]), '')}<i aria-hidden="true"></i></button>`;
+  };
+  // Cube next to its explanation. rows: [moves, sentence, shorter way to write the moves]. Tap a sentence and the cube makes just that move.
+  const demo = ({ rows, ...o }) => {
+    const id = turner({ moves: rows.map(r => r[0]).join(' '), ...o });
+    let n = 0;
+    return `<div class="demo" data-demo="${id}"><div class="demo-c">${svg(frame(TURNERS[id]), 'Khối Rubik xoay theo lời bên cạnh')}<button type="button" class="play" data-turn="${id}"><i aria-hidden="true"></i><span>Play</span></button></div>
+      <div class="demo-r">${rows.map(([m, say, name]) => { const from = n; n += split(m).length; return `<button type="button" data-from="${from}" data-to="${n}"><b>${name || nice(m)}</b><span>${say}</span></button>`; }).join('')}</div></div>`;
+  };
+
+  /* ---- page parts ---- */
+  const p = text => `<p>${text}</p>`;
+  const note = text => `<p class="note">${text}</p>`;
+  const fig = (picture, text = '', kind = '') => `<figure${kind ? ` class="${kind}"` : ''}>${picture}${text ? `<figcaption>${text}</figcaption>` : ''}</figure>`;
+  const figs = (...list) => `<div class="figs">${list.join('')}</div>`;
+  const part = (title, ...body) => `<section class="part"><h2>${title}</h2>${body.join('')}</section>`;
+  const recall = (...list) => `<section class="part recall"><h2>Nhắc lại</h2>${list.map(([name, text]) => `<p><strong>${name}</strong> ${text}</p>`).join('')}</section>`;
+  const aside = (picture, ...body) => `<div class="aside">${picture}<div>${body.join('')}</div></div>`;
+  // One situation: what it looks like, how to hold it, what to turn, and why that works.
+  // A long formula gets the full width under the picture, so it does not break into scraps on a phone.
+  const card = ({ id, title, pic = '', hold = '', moves = null, spoken = false, extra = '', why = '', more = '' }) => {
+    const f = moves ? formula(moves, spoken) : '', long = pic && [moves].flat(2).join(' ').split(' ').filter(m => FACE[m[0]]).length > 7;
+    return `<article class="card" id="${id}"><h3>${title}</h3><div class="card-b${pic ? '' : ' plain'}">${pic}<div>${hold ? p(hold) : ''}${long ? '' : f}</div></div>${long ? f : ''}${extra}${why ? `<p class="why"><strong>Vì sao?</strong> ${why}</p>` : ''}${more ? p(more) : ''}</article>`;
+  };
+  // Pictures joined by what was done between them.
+  const strip = list => `<div class="strip${list.length > 5 ? ' long' : ''}">${list.map((x, i) => i % 2 ? `<span>${x}<br>→</span>` : `<div>${x}</div>`).join('')}</div>`;
+  const find = (...body) => `<section class="part" id="tim">${body.join('')}</section>`;
+  const done = (...body) => `<section class="part done"><h2>Xong chưa?</h2>${body.join('')}</section>`;
+
+  // 'finish-top' is the cube after step 6, still with the yellow side up.
+  const start = (stepId, id) => id === 'finish-top' ? cornerGoal : METHODS.flatMap(m => m.steps).find(s => s.id === stepId && s.cases.some(c => c.id === id)).cases.find(c => c.id === id).start;
+  const caseMoves = id => METHODS.flatMap(m => m.steps).flatMap(s => s.cases).find(c => c.id === id).moves.join(' ');
+
+  globalThis.Kit = { P, PINK, same3, is, at, show, whole, step, run, flip, inside, svg, cube, WORDS, nice, words, formula, TURNERS, turner, frame, tap, demo, p, note, fig, figs, part, recall, aside, card, strip, find, done, start, caseMoves };
+})();

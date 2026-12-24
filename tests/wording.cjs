@@ -32,46 +32,23 @@ function scan(file,text){
   }
  });
 }
-for(const f of ['lesson-data','cfop-lessons','cfop-ui','lesson-cues','formula-patterns','reference','navigation','sim3d','formulas','beginner-lessons'].map(n=>`assets/${n}.js`))scan(f,read(f));
-const html=read('index.html'),guide=read('guide.html');
-// The page must stay light: the picture-only copy lives in guide.html, never inside index.html.
-if(html.length>150000)failures.push('index.html is '+html.length+' characters; keep embedded pictures out of it');
-const start=guide.indexOf('id="staticGuide"'),end=guide.indexOf('</main>',start);
-scan('guide.html',guide.slice(start,end).replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/data:[^"]*/g,''));
-scan('index.html',html.slice(html.indexOf('<body>')));scan('practice.html',read('practice.html'));scan('cong-thuc.html',read('cong-thuc.html'));
+for(const f of ['lesson-data','cfop-lessons','formula-patterns','lesson-kit','lessons-basic','lessons-cfop','site','sim3d','formulas'].map(n=>`assets/${n}.js`))scan(f,read(f));
+const guide=read('guide.html');
+scan('guide.html',guide.slice(guide.indexOf('<body')).replace(/<svg[\s\S]*?<\/svg>/g,''));
+for(const f of ['index.html','practice.html','cong-thuc.html'])scan(f,read(f).slice(read(f).indexOf('<body')));
 
-// One diagram function only.
-const nav=read('assets/navigation.js');
-if(/function (?:oll|pll)Diagram/.test(nav))failures.push('navigation.js: draw top views with topDiagram() in cube-core.js');
+// Every page carries the same three links, and the static copy is up to date.
+for(const f of ['index.html','practice.html','cong-thuc.html'])for(const link of ['index.html','cong-thuc.html','practice.html'])if(!read(f).includes(`href="${link}"`))failures.push(`${f}: header link to ${link} missing`);
+if(require('../tools/build-guide.cjs').build()!==guide)failures.push('guide.html is out of date: run node tools/build-guide.cjs');
 
-// The OLL finder must show what its captions say.
+// A practice case is picked from a list, so its name must say what the learner sees.
 const source=['cube-core.js','cfop-lessons.js','lesson-data.js'].map(f=>read('assets/'+f)).join('\n');
-const bad=new Function(source+`
- const out=[],D={'0,1,0':'U','1,0,0':'R','-1,0,0':'L','0,0,1':'F','0,0,-1':'B'};
- const want={'oll-h':'FBBF','oll-pi':'FBLL',sune:'FRBU',antisune:'RBLU','oll-diagonal':'URUF','oll-u':'FUUF','oll-t':'RUUL'};
- const cases=METHODS[1].steps.find(s=>s.id==='cfop-oll').cases;
- if(cases.map(c=>c.id).join()!==Object.keys(want).join())out.push('OLL order must be 0, 1, 2 yellow corners');
- for(const c of cases){
-  const seen=topCorners.map(p=>D[cubie(apply(c.start,c.spot.turn),p).find(k=>k.c==='Y').n]).join('');
-  if(seen!==want[c.id])out.push(c.id+': finder shows '+seen+', expected '+want[c.id]);
-  if(!lessonGoalReached(c,apply(c.start,c.moves)))out.push(c.id+': formula');
- }
- return out;`)();
-failures.push(...bad);
-// Every step keeps the page shape.
 failures.push(...new Function(source+`
- const out=[];
- for(const m of METHODS)for(const st of m.steps){
-  if(st.id==='intro')continue;
-  const where=m.id+' '+st.id;
-  if(!st.desc&&!st.goal?.[0])out.push(where+': opening sentence missing');
-  if(!['f2l','cfop-pll-edges','white-cross','finish'].includes(st.id)&&!st.prep?.length)out.push(where+': "Chuẩn bị" missing');
-  if(st.cases.length>1&&!['f2l','cfop-pll-edges'].includes(st.id)&&!/[?]$/.test(st.ask||''))out.push(where+': question missing');
-  for(const c of st.cases){
-   if(!c.setup)out.push(where+' '+c.id+': start not described');
-   if(c.moves.length&&(!c.steps.length||!c.result||!c.tip))out.push(where+' '+c.id+': steps, result or "if it went wrong" missing');
-   if(c.label.split(' ').length<3)out.push(where+' '+c.id+': name "'+c.label+'" does not stand alone');
-  }
+ const out=[],names=new Set();
+ for(const g of practiceGroups())for(const c of g.cases){
+  if(!c.setup||!c.steps.length||!c.result||!c.tip)out.push(c.id+': start, steps, result or "if it went wrong" missing');
+  if(names.has(g.id+c.label))out.push(c.id+': the name "'+c.label+'" is used twice');
+  names.add(g.id+c.label);
  }
  return out;`)());
 console.log({wordingChecked:checked,failures:failures.length});

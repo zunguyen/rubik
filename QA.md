@@ -1,7 +1,11 @@
 # Lesson QA
 
-Executed cube-engine checks: 47 practice cases, 391 assertions, no failures. Run `node tests/lesson-quality.cjs`.
+Automatic, run by CI on every push:
 
-Lesson and Practice share exact starting states, formulas, instructions and stage-specific goals. F2L setup describes actual piece positions and orientations. Random mode selects a case without rotating its documented orientation.
+- `node tests/lessons.cjs`: follows the text of the lessons on 600 random cubes for the seven steps and 600 for CFOP, using the formulas read from the cards. Also checks the 41 F2L cases, the 7 OLL pictures, the reasons given for the formulas, links and practice cases.
+- `node tests/lesson-quality.cjs`: every practice case starts where its text says, reaches its goal and can be undone.
+- `node tests/wording.cjs`: banned words, practice names, guide.html up to date.
 
-Manual acceptance still required: compare every Read/Play illustration and directional cue, test navigation and overflow, practice hints, stage completion, undo/redo, share/reopen, animation, mobile Safari and physical cube transfer. These were not executed in this audit.
+Checked by hand in Chrome on December 24, 2026, at 360, 390 and 1280px: every lesson, jumps, Back, reload, Play and Dừng, quiz, practice link of every lesson, formula page, guide.html without JavaScript.
+
+Not checked: Safari on a real phone, and a real learner with a real cube.

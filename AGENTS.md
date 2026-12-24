@@ -8,17 +8,16 @@ This repository teaches Rubik 3×3 through interactive practice and readable exp
 
 The learner is holding a scrambled cube, knows nothing, and must never have to guess. Read this section before writing or changing any lesson text. Think the instruction through in plain English first, then write it in the Vietnamese a friend would speak. Before shipping, read the rendered page from top to bottom as that learner, for every case.
 
-### 1. One page shape
-**Cơ bản (approved December 24, 2026):** the seven lessons live in `assets/beginner-lessons.js`. Shape: two pictures "Đang có / Cần có" → numbered steps (tìm gì, đưa về đâu, chia tình huống) → each situation with a picture before, a picture after and its formula → "Bị kẹt thì sao?" → one closing sentence. Few words; the picture carries the explanation. Do not explain why a formula works in the main text.
-- Before writing a lesson, read how at least two established tutorials teach that step (J Perm, Ruwix, University of Michigan cubing club, Sarah's Beginner Method) and follow the way they split the situations. Do not invent a new explanation. Then check every claim with the cube engine: tutorials also contain mistakes.
-- Show Zu the plan or a draft and wait for his yes before changing or publishing a lesson, the front page or the navigation.
+### 1. One page shape (approved December 24, 2026)
+Text comes first and is never hidden behind a button. A lesson teaches: it reminds the learner of what they already know, brings in one new thing at the moment it is needed, says why it works, and only then sends them to their case. A list of formulas is not a lesson. All twelve lessons use this order:
+1. One to three sentences: what is done already, what this step does. Two pictures "đang có / cần có" when that helps.
+2. **Nhắc lại** (`recall`): the two or three things from earlier lessons this page leans on, each in one line, always open.
+3. **Cái mới** (`part`): the new word, picture or cluster, with one small cube (`demo`) whose sentences sit beside it. Every formula gets its reason here or on its card. The reason must be true on the cube engine; tests/lessons.cjs checks the ones we claim.
+4. **Find your picture** (`find`): a question about something visible, then one card per answer (`card`): title, how to hold the cube, formula, "Vì sao?". Cards cover every situation that can occur, including stuck pieces. OLL and F2L have small pictures above the cards that jump to the right one; short lessons go straight to the cards.
+5. **Xong chưa?** (`done`): a picture of the end, what must be true, and what to do if it is not. A check for a twisted corner or a flipped edge comes before the formula, because afterwards the cube no longer shows it.
+6. **Tự kiểm tra** (`quiz`): a random picture, "Xem đáp án", "Hình khác", a link to the 3D practice page. Then the next lesson.
 
-**CFOP:** `stepGuide()` builds every step (F2L and the last PLL step have their own builder with the same shape). Do not add other sections.
-1. One or two sentences: what this step does.
-2. **Chuẩn bị**: how to hold the cube, what to look at, and when the step is already finished.
-3. **A question** about something visible, with one picture per answer. The answers cover every situation that can occur.
-4. **Làm như sau**: the case name, a picture of the start, where to hold it, the moves.
-5. **Xong chưa?**: a picture of the end, what must be true, and what to do if it is not.
+Before writing a lesson, read how at least two established tutorials teach that step (J Perm, cube.academy, Ruwix, Sarah's Beginner Method) and follow the way they split the situations. Then check every claim with the cube engine: tutorials also contain mistakes. Show Zu the plan or a draft and wait for his yes before changing a lesson, the front page or the navigation.
 
 ### 2. A situation is described with four facts, in this order
 1. **Which** face or piece to look for, by something visible ("mặt bên đã kín một màu"), never by a verdict ("cạnh đúng", "cạnh lệch").
@@ -58,18 +57,19 @@ Faces carry their letter at the first mention in a paragraph: tầng trên (U), 
 ### 6. Pictures
 - Show only what the learner must look at. Colour those tiles, grey or fade the rest. In the last step nearly every side is finished, so keep real colours there.
 - A picture that refers to a piece rings that piece in pink. Two tiles being compared are both ringed. Never write "lấy viên này" without a ring.
-- Pictures come from the case state through `blPicture()` (Cơ bản), `stepPicture()`, `focusCube()`, `f2lDiagram()`, `edgeCube()` or `topDiagram()`. Do not write another drawing function.
+- Pictures come from a cube state through `Kit` (assets/lesson-kit.js): `cube()`, `tap()`, `demo()`, and `topDiagram()` for the view from above. Do not write another drawing function.
+- In the last layer, draw what is already finished pale: the yellow cross fades when the page is about the corners.
 - Every mark in a picture (★, ✓, numbers) is explained next to it, or it is removed. A picture seen from the left says so.
 - Turn the picture so both things being compared are visible. When checking the white side, flip the cube.
 - Long sequences get one row per move or per round: picture after it, the moves, one short sentence.
 
 ### 7. F2L data
-Four easy cases (`F2L_BASICS`) and 20 rows in `F2L_REDUCTIONS` that lead to them. The empty slot is always at front right. Move sentences come from `f2lCues()`; never hand-write them.
+The lesson lists all 41 cases in `F2L_SHEET` (assets/lessons-cfop.js): left column written out, right column made by `mirror()`, six groups, one line per idea. The practice page uses the 24 cases with both pieces on top from `F2L_REDUCTIONS` (assets/cfop-lessons.js). The empty slot is always at front right. Practice sentences come from `f2lCues()`; never hand-write them.
 
 ### 8. Checks
 After a change to several lessons, have an independent reader go through every rendered page once as a first-time solver and once as an expert who simulates each claim. Fix every place where they had to guess.
 
-Run `node tests/lesson-quality.cjs`, `node tests/wording.cjs` and `node tests/beginner-lessons.cjs` (every caption in Cơ bản against its cube). They fail on banned words, missing parts of the page shape, F2L positions that do not exist, and names that need guessing. A new rule goes into this section and into a test together. Where older sections below disagree with this one, this one wins.
+Run all three tests; CI runs them too. `tests/lessons.cjs` reads the formulas from the rendered cards and follows the text on 600 random cubes for the seven steps and 600 for CFOP, and checks the reasons, links and practice cases. `tests/wording.cjs` fails on banned words, repeated practice names and an outdated guide.html. `tests/lesson-quality.cjs` checks the practice cases. A new rule goes into this section and into a test together. Where older sections below disagree with this one, this one wins.
 
 ## Highest priority: help a person solve the cube
 
@@ -79,7 +79,7 @@ The website is for people learning and playing with a physical Rubik, including 
 - Every case must answer: What am I looking at? How do I hold the cube? What do I turn? When do I stop? What do I do next? A learner should not have to leave the case to answer these questions.
 - Use recognition-first navigation labels that are distinguishable without knowing the algorithm name. F2L labels must include the white sticker direction and relevant matching-color pattern, not merely the edge location; group long lists when useful. Keep the current case selector reachable without returning to the top of a long article.
 - Lesson, practice and quick reference must agree on the selected case, start state, holding orientation, formula and outcome. Derive them from shared case data. If offering an alternate algorithm, label it explicitly and provide a matching example/state; never silently substitute it.
-- Quick reference must clearly identify the active method, allow switching methods, and take users directly to the relevant explanation/case. Do not make users infer which method they are viewing.
+- The formula page groups its cards by method and links every card to the lesson that explains it.
 - Review each change using the real task of a learner holding a cube: can they identify their situation, locate the right case, follow it, and check the outcome without unnecessary jumps? Preserve the plain-language explanations that already work. Do not add new components or terminology solely for completeness.
 
 ## Mandatory teaching rule: Never make the learner guess
@@ -96,34 +96,20 @@ Applies to EVERY lesson, case, foundation explanation, practice cue, diagram and
 - Use short, natural Vietnamese sentences, with technical English terms only when useful. Prefer explicit comparisons and concrete examples to vague instructions such as "cầm đúng hướng", "căn theo hình", "cạnh đúng", or "đưa sang phải" without the criteria that establish them.
 - The lesson may reuse knowledge already taught, but repeat the minimum actionable cue wherever omitting it would force guessing. Avoid unnecessary repetition and formalism.
 
-Review procedure: audit existing lessons as well as new ones. Start with recognition and setup, compare each instruction against the actual case record and cube-engine state, and revise ambiguous wording before changing layout. Check Read Mode, Practice Mode and Quick Reference for conflicting descriptions. Distinguish verified cases from pending review; do not claim that a whole curriculum has passed when only a subset was checked.
+Review procedure: audit existing lessons as well as new ones. Start with recognition and setup, compare each instruction against the actual case record and cube-engine state, and revise ambiguous wording before changing layout. Check the lesson, the formula page and the practice page for conflicting descriptions. Distinguish verified cases from pending review; do not claim that a whole curriculum has passed when only a subset was checked.
 
 Acceptance test: read each case as a beginner holding an unfamiliar scrambled cube. Can the learner independently identify the case, determine the holding orientation, select the correct formula, execute it, and verify the result? If any answer depends on inference not explained by the text or labeled illustration, revise the instruction before shipping. Check the actual cube-engine start state and transformation, not merely whether the formula solves its inverse-generated state. Apply this test to existing lessons when reviewing or editing them, as well as all new content. User explicitly established this as a site-wide rule, not a PLL-specific exception.
 
-## Canonical design reference
+## Site design (approved December 24, 2026; replaces the earlier workspace, breadcrumb and accordion designs)
 
-The OLL full-screen lesson is the approved visual reference for all instructional and reference content. Inspect its current implementation in assets/navigation.js before changing a lesson. Reuse the existing shared lesson presentation, site tokens and CSS. Do not create a new visual language per lesson.
-
-- Reading surfaces: calm, editorial article layout; existing paper/background/ink/line tokens; generous whitespace; thin dividers; avoid redundant cards, decorative badges, gradients and shadows.
-- Reading column: max-width 800px, centered; responsive horizontal padding. Body 16–17px with line-height 1.7; article title 28–32px, weight 500, letter-spacing -0.3px; section headings 22–24px, weight 500; subheadings approximately 20px. Keep typography roles consistent and use existing tokens where possible.
-- Formulas: monospace, neutral base, wrap at sensible chunk boundaries. Color only meaningful movement chunks; pair colors with names, not color alone. The same movement has the same name and color across lessons and quick reference.
-- Diagrams: place next to the explanation they support; make them large enough to distinguish stickers. Use 2D face/top diagrams for recognition and 3D for spatial movement. Label U/F/L/R/B/D orientation; distinguish ignored stickers from relevant stickers. Use actual cube states, not invented sticker arrangements.
-- Mobile: natural vertical scrolling, no clipped labels, no page-level horizontal overflow, no fixed content heights that truncate text. Controls remain quiet and compact, with adequate touch targets.
-- Preserve the existing visual style of the practice workspace, playback and cube controls. Do not apply article styling indiscriminately to interactive controls.
-
-## Navigation contract
-
-There are three distinct destinations:
-
-1. Practice View — interactive cube, case selection, formula and playback.
-2. Lesson View — full-screen reading surface; accessible directly from the global curriculum accordion and from the relevant practice step.
-3. Reference View (Tra cứu nhanh) — same full-screen reading style as lessons; formula and notation tabs; accessible from global navigation.
-
-Keep the existing method/step controls as the source of truth. Global navigation uses one accordion with three peer groups: Nền tảng, Cơ bản, CFOP. Nền tảng is shared prerequisite knowledge (cube structure, notation, movements), not a child of either method. Exclude intro from both method lists; preserve its existing underlying record for compatibility. Selecting a curriculum item opens its reading view directly. Allow multiple accordion groups to remain expanded; highlight the current item and expand its parent. Tra cứu nhanh and Tự luyện tập remain independent tools. Never duplicate method or step lists for practice versus reading. Place the Bài học / Thực hành segmented control locally at the selected lesson, not in the global navigation; switching view alone preserves cube state.
-
-Lesson breadcrumb: Rubik › knowledge group dropdown › lesson dropdown. Group selects Nền tảng, Beginner or CFOP; lesson selects a foundation section or a valid method step. Use breadcrumb and global menu to navigate lessons; no dedicated previous/next lesson buttons. Every multi-case lesson has a local case selector, using the shared card/dropdown rule below. Use the application's existing case index and openCase handler; choosing a case keeps the reader open, updates the relevant explanation, and synchronizes Practice View. Do not reset the selected case on a view-only switch. For overview articles covering all cases, jump to and highlight the selected case instead of hiding the entire overview. Reader navigation must remain in the reader when switching lessons. Close returns to the current practice state; opening/closing the same lesson must not reset the cube, case, move index or view. Explicit step/case changes may initialize their own state. Stop playback safely before reading.
-
-Do not regress the inline reader into drawers, bottom sheets or small popups. The lesson reader is a nonmodal inline view; quick reference may retain its full-screen dialog. If migrating to route-based pages, preserve deep linking, Back/close semantics, reader navigation, and practice state. Do not claim URL/history support until implemented and tested.
+- **Three pages, one header** (assets/header.css): Bài học (index.html), Công thức (cong-thuc.html), Luyện tập (practice.html). No menu, no breadcrumb dropdowns, no switch between a reading mode and a cube mode.
+- **index.html is an app with hash addresses** (assets/site.js): `#` is the list of lessons, `#oll` a lesson, `#oll/hai-goc-cheo` a card in it. Every jump is a real address, so Back returns to the place the reader left, and a link can point at a single card. Never scroll someone back to the top because they picked a case.
+- **Home:** the list of steps with a picture of the cube after each one. Someone who is stuck finds the first picture their cube does not match.
+- **Inside a lesson:** one slim bar with Hiểu bài, Tìm hình, Tự kiểm tra. It sits at the bottom edge on a phone (46px) and at the top on a wide screen. No large tabs, no floating table of contents.
+- **Moving cubes stay small and next to their sentences.** One label everywhere: Play, and Dừng while it runs. Tapping a sentence plays only that part. A card picture turns in place when tapped, then goes back to the case it shows. No cube on this page asks for dragging.
+- **Phone first:** check 360 and 390px before anything else. One column, text 16–17px, nothing below 14px, targets at least 44px, no sideways scroll. Reading column 680px.
+- Tokens are at the top of assets/site.css: white page, thin warm lines, yellow for "next" and for the last three moves of an F2L case, blue and green for the two clusters of a formula. Pink only rings the pieces being discussed.
+- The 3D cube, playback and random cases belong to the practice page.
 
 ## Instructional contract
 
@@ -134,7 +120,6 @@ For each lesson, use the relevant parts of this sequence:
 4. Movement: use known chunks first, show the complete executable formula and explain any new chunk.
 5. Visual transformation: before → intermediate states when helpful → after.
 6. Result check: what should be true, what may still be unsolved, and when to skip the algorithm.
-7. Quick reference: concise recognition-to-movement mapping.
 
 Do not force all sections onto short lessons with no meaningful content. Avoid generic instructions such as "match the corners" without identifying the exact stickers and comparison target. Do not confuse the top-middle edge sticker with the fixed center sticker.
 
@@ -150,74 +135,31 @@ Face names carry their notation letter at the first mention in each paragraph: t
 
 Explain each unfamiliar technical term at its first meaningful use in a lesson, not only in a separate glossary. Keep the English term, expand acronyms, provide a short Vietnamese explanation, and identify what the learner must look at or do. For visual patterns, show the relevant stickers using a labeled diagram. For movements, show the exact notation and distinguish standard names from local mnemonics. Define Headlights as two matching corner stickers at the two ends of the top row on the same side face, like car headlights; distinguish yellow OLL headlights from side-color PLL headlights. Explain Orientation versus Permutation, sticker versus cubie, and setup versus U turns. Avoid assuming the learner already understands English pattern names.
 
-Keep the shared Thuật ngữ Rubik glossary under Nền tảng. Extend the existing glossary in assets/navigation.js rather than creating duplicate glossaries or navigation destinations. The glossary supplements contextual definitions; it never replaces them. Repeat short recognition definitions wherever a learner needs them to act, even if already explained in another lesson or case. Put the definition and its labeled recognition diagram beside the relevant formula; never require jumping to the glossary to understand a case. Reuse the same meaning and visual convention. Keep entries concise and introduce only useful terms.
+There is no separate glossary. A word is explained on the page where it is first needed and recalled where it is used again.
 
 ## Code ownership and implementation
 
 Inspect current files and actual call sites before editing. Existing important locations:
 - cong-thuc.html, assets/formulas.js, assets/formulas.css: the formulas to memorise on one page, with a cover mode. Moves and start states are read from the lesson cases by id; never type a formula there.
-- guide.html: picture and text copy for browsers without JavaScript. Keep its lesson text in step with lesson-data.js. Never put it back inside index.html: it is about 2 MB and showed up on phones while the page loaded.
-- index.html: main application, state, lesson rendering, playback, practice navigation.
-- assets/navigation.js: global menu, breadcrumbs, full-screen readers, shared article presentation and current OLL/PLL lesson enhancements.
-- assets/beginner-lessons.js, assets/beginner-lessons.css: the seven Cơ bản lesson pages and their pictures.
-- assets/cfop-lessons.js: CFOP lesson data and cases.
-- assets/cube-core.js: canonical cube model, moves, sticker lookup and SVG rendering.
-- assets/formula-patterns.js: canonical formula chunks and mnemonic notes.
-- assets/reference.js and assets/reference.css: quick reference rendering and styles.
-- assets/system.css and other existing stylesheets: shared site tokens and components.
+- index.html, assets/site.js, assets/site.css: the lesson site (addresses, home, bar, players, quiz).
+- assets/lesson-kit.js: pictures and page parts shared by every lesson.
+- assets/lessons-basic.js: Làm quen and the seven steps. assets/lessons-cfop.js: F2L, OLL, PLL.
+- assets/lesson-data.js, assets/cfop-lessons.js: the practice cases, also used for the start states and formulas of the lessons and the formula page.
+- assets/cube-core.js: canonical cube model, moves, sticker lookup, the 3D picture and the top view.
+- assets/formula-patterns.js: named clusters of the formula page.
+- guide.html: the lessons without JavaScript. Generated: run `node tools/build-guide.cjs` after every lesson change, never edit it by hand.
 
-Prefer shared components/styles/data over new per-lesson overrides. Keep original guide event handlers and accessible controls functional. If refactoring CSS out of navigation.js, preserve cascade and remove redundant overrides deliberately; do not add parallel style systems. Keep scope small; preserve existing formulas, case data and user progress unless the task explicitly requires changing them.
+Prefer shared parts and data over per-lesson exceptions. Keep scope small; preserve existing formulas and case data unless the task explicitly requires changing them.
 
 ## Verification before delivery
 
 - Check JS syntax and inspect all changed call sites. Verify chunks reconstruct their source formulas exactly.
 - For new/changed algorithms, use the cube engine to verify the actual start state, recognition cues, required holding orientation, intermediate states if described, and intended result. Confirm previously solved pieces remain solved as required. Generating a start state by inverting a formula alone is insufficient to prove it matches the claimed recognition pattern.
-- Test direct lesson access from global nav, breadcrumb method/step switching, Previous/Next, close/return, quick-reference tabs and links; confirm no unintended cube resets and no broken playback.
+- Test every address, the jump from a small picture to its card, Back, reload, the next lesson, Play and Dừng, the quiz, and the practice link of each lesson.
 - Render and inspect desktop and mobile (including narrow widths around 320–390px), long labels/formulas, diagrams, scroll behavior, sticky headers and keyboard focus. Check that article style transfers beyond OLL.
 - Do not claim visual, runtime, physical-cube or deployment tests that were not executed. Report actual tests, blockers and remaining limitations separately.
 - Keep unfinished teaching content marked as a working draft. Update existing lesson content rather than creating duplicate guides. When a design decision changes, update this file and the shared implementation together.
 
-## User-approved decisions
-
-OLL article style is the canonical reading design (user approved December 22, 2026). Global direct lesson access and full-screen quick reference are required. Movement chunks and explicit 2D recognition diagrams are approved teaching patterns. These are project-specific requirements, not universal design rules.
-
-Accordion curriculum navigation with shared Nền tảng and local Bài học / Thực hành switching was approved by the user on December 22, 2026. Foundation entries may be sections of the existing introduction article rather than new independent records; do not invent duplicated lesson data.
-
-## Responsive workspace refinement (December 22, 2026)
-
-- Foundation is a shared curriculum group at the same hierarchy as Beginner and CFOP; never duplicate it under both methods.
-- Desktop and mobile share a centered application shell (target max-width 960px). Practice stacks case tabs, cube viewport and formula panel vertically. Read Mode replaces the practice workspace with a centered article (max-width 800px); no permanent sidebar. Both use the same header, breadcrumb and global accordion popover. A small yellow contextual button switches modes without resetting cube state. The existing reader element is opened nonmodally in document flow; do not restore a full-screen modal or introduce a second navigation system.
-- Reader has no previous/next lesson footer; use breadcrumb and global menu. Case navigation is local to the shared case selector. On desktop, every lesson with 2–8 cases uses the same visual card selector; 9 or more uses a compact dropdown (or a grouped picker where appropriate). On mobile, retain a compact select. Hide the selector for one case. Use engine-generated OLL top-view thumbnails for OLL and actual cube-state thumbnails for other steps; never use an OLL-specific UI exception to decide between cards and dropdown.
-- Long OLL transformations use separate before → movement → after rows, not a single crowded strip. Never break a movement label into individual letters. Preserve all intermediate states and exact moves.
-- Formula rendering uses shared formulaChunks/formulaPatternHTML. Prefer known named patterns, then neutral short groups (up to four moves); wrap between groups when possible. Preserve exact sequence and do not invent algorithm names for arbitrary groups.
-- Check the actual longest OLL case on desktop and mobile, footer hierarchy, and practice cube visibility before marking the UI verified.
-
-## Case selection and anchor navigation
-
-- Use the same card anatomy across lessons: recognition diagram, concise case label, visible selected state and accessible pressed state. Let cards wrap; do not stretch a two-case set across the entire reading column. The 2–8 threshold is the current implementation default, not a universal UX rule.
-- Selecting a case in Lesson View updates shared case state and smoothly scrolls to its corresponding explanation/recognition section, not back to the selector. Use the shared scrollToReaderAnchor helper for case selection, table of contents, and foundation anchors. Respect prefers-reduced-motion with instant scrolling; keep keyboard focus changes from causing competing scroll jumps. Reserve instant scroll resets for actual page/lesson changes rather than in-page anchor navigation.
-- Verify case cards for both OLL step 4 and PLL step 5, larger-case dropdown fallback, anchor offsets below the header, mobile, and reduced-motion behavior in the browser before reporting runtime verification.
-
-## Approved centered workspace (supersedes earlier sidebar/inspector proposals)
-
-User approved the supplied stacked Practice mockup and shared Read Mode on December 22, 2026. Keep one compact wordmark/menu header and one breadcrumb. Yellow document/cube icon is a contextual view switch, not a second global nav. Preserve the mode when navigating to another method lesson; Foundation opens in Read Mode. Keep the cube and its controls above the formula panel, with clear chunk spacing; no persistent inspector or sidebar. Global menu is an anchored, compact accordion popover with outside-click and Escape dismissal. Read Mode scrolls naturally and can offer a per-case return to practice. Do not treat placeholder labels or mockup move sequences as actual lesson data. Preserve shared case and move state on view-only switches. Verify both modes, the menu, mobile reflow, and simulator playback in a real browser before declaring visual/runtime completion.
-
-- Practice is an above-the-fold workspace on ordinary desktop/laptop heights: prioritize simultaneous visibility of case selector, cube, playback and formula. Size the cube against available viewport height, not width alone. Reduce vertical padding before shrinking essential controls; permit natural scroll for unusually long formulas or short viewports rather than clipping. Read Mode is exempt. Verify at 1280×720 and 1440×900 in a browser.
-
-- Read Mode must hide the entire interactive practice workspace (3D playground, practice case tabs, playback controls and formula panel). Keep only shared navigation and lesson content, including instructional formulas and diagrams inside the article. Preserve the hidden simulator DOM and state; restore it when returning to Practice Mode.
-
-- Keep the interface minimal: no visible formula-source footer, previous/next lesson buttons, or separate previous/next move buttons in either workspace. Retain source attribution in repository documentation/source markup, and preserve clickable formula moves, play/pause, restart, case selection, and shared breadcrumb/menu navigation. Keep legacy control nodes if simulator code depends on them; hide them from the UI rather than breaking event handlers.
-
-- Camera controls: users rotate the cube directly by dragging. Keep one cube-icon button to restore the default lesson-specific 3D camera angle without resetting moves or stickers. Do not expose separate top/front/back/bottom angle presets or a redundant orbit icon in the lesson playground.
-
-## Read Mode illustration and TOC consistency
-
-- CFOP steps 3–6 share a flat top-down last-layer diagram language: matching dimensions, tile spacing, muted irrelevant stickers, side strips, and F orientation label. OLL emphasizes yellow orientation; PLL uses actual side sticker colors for relevant corner or edge permutation. Use the same before–chunk–after flow layout and actual cube-engine states; retain specialized recognition diagrams where they explain a different relationship. Interactive 3D belongs primarily to Practice Mode.
-- Replace inline underlined lists of section anchors with a single Notion-style floating TOC in Read Mode: quiet short horizontal markers, darker current section, clickable expansion to readable section titles, smooth anchor scrolling and reduced-motion support. Position it in the right reading gutter on wide screens and use a compact accessible floating trigger on narrow screens. Keep case selection distinct from section navigation. Hide the TOC when reading is closed or fewer than two sections exist. No duplicate inline TOC.
-- Canonical content max-width is 798px excluding outer padding. Formula panel #F0F0F0; case strip #EDEDED; selected tab white. Case tabs in Practice Mode scroll horizontally at all widths with partial clipping as overflow affordance; no wrapping or Xem thêm menu. Reader visual case cards retain their separate small-set rule.
-
-- The shared header and breadcrumb bar must have identical height, padding, margins, alignment and responsive breakpoints in Read and Practice modes. Never scope shell spacing to a mode; switching views must not shift navigation or the yellow mode button. Only workspace content below the shared navigation changes.
-
 ## Lesson QA gate
 - Authored lesson data lives in `assets/lesson-data.js` and `assets/cfop-lessons.js`. Practice reads the same cases; no copied formula or setup data.
-- Run `node tests/lesson-quality.cjs` and `node tests/wording.cjs` before shipping. Test stage-specific goals and intermediate pairing, not just inverse-generated solutions. Random selection preserves documented orientation. Browser, animation and physical-cube checks remain mandatory manual acceptance.
+- Run `node tests/lesson-quality.cjs`, `node tests/wording.cjs` and `node tests/lessons.cjs` before shipping. Test stage-specific goals and intermediate pairing, not just inverse-generated solutions. Random selection preserves documented orientation. Browser, animation and physical-cube checks remain mandatory manual acceptance.

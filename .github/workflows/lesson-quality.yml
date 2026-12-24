@@ -10,5 +10,5 @@ jobs:
           node-version: '22'
       - run: node tests/lesson-quality.cjs
       - run: node tests/wording.cjs
-      - run: node tests/beginner-lessons.cjs
+      - run: node tests/lessons.cjs
       - run: node --input-type=module --check < assets/sim3d.js

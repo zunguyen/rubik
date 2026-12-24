@@ -3,30 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Công thức cần thuộc · Rubik</title>
-<meta name="description" content="Sune, T-perm, U-perm, Anti-Sune và Y-perm trên một trang: cầm thế nào, xoay thế nào, che lại để tự nhớ.">
+<title>Công thức Rubik 3×3 cần thuộc</title>
+<meta name="description" content="Mọi công thức của 7 bước cơ bản và CFOP trên một trang: cầm thế nào, xoay thế nào, che lại để tự nhớ.">
 <meta name="apple-mobile-web-app-title" content="Công thức Rubik">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/header.css">
 <link rel="stylesheet" href="assets/sim.css">
 <link rel="stylesheet" href="assets/formulas.css">
 </head>
 <body>
+<header class="top"><div>
+  <a class="top-brand" href="index.html">RUBIK</a>
+  <nav aria-label="Các trang"><a href="index.html">Bài học</a><a href="cong-thuc.html" aria-current="page">Công thức</a><a href="practice.html">Luyện tập</a></nav>
+</div></header>
 <div class="sim-shell fm-shell">
-  <header class="sim-header">
-    <a class="sim-brand" href="index.html">RUBIK</a>
-    <a class="sim-back" href="index.html">Về bài học</a>
-  </header>
   <main>
     <h1>Công thức cần thuộc</h1>
-    <p class="fm-intro">Thuộc 3 cái đầu là giải trọn được tầng trên, sau khi đã có dấu cộng vàng. Các cái sau để dành khi muốn nhanh hơn.</p>
+    <p class="fm-intro">Quên công thức thì tra ở đây. Muốn biết vì sao nó chạy được thì mở bài học ghi trong từng thẻ.</p>
     <nav class="fm-jump" id="fmJump" aria-label="Chọn công thức"></nav>
     <label class="fm-hide"><input type="checkbox" id="fmHide"> <span>Che công thức để tự nhớ</span></label>
-    <p class="fm-legend">Hình nhìn từ trên xuống, mặt trước ở phía dưới hình.</p>
+    <p class="fm-legend">Hình phẳng là nhìn từ trên xuống, cạnh dưới của hình là phía gần bạn.</p>
     <div id="fmCards"></div>
     <h2 class="fm-group">Tên các cụm</h2>
-    <p class="fm-legend">Thuộc mấy cụm này thì công thức dài cũng chỉ còn vài cụm để nhớ. Cụm không ghi tên là vì nó chỉ có ở công thức đó.</p>
+    <p class="fm-legend">Thuộc mấy cụm này thì công thức dài cũng chỉ còn vài cụm để nhớ. Cụm không ghi tên thì chỉ có ở công thức đó.</p>
     <ul class="fm-names" id="fmNames"></ul>
     <noscript><p>Trình duyệt này đang tắt JavaScript. <a href="guide.html">Mở bản chỉ có chữ và hình</a></p></noscript>
   </main>
@@ -35,6 +36,7 @@
 <script src="assets/formula-patterns.js"></script>
 <script src="assets/cfop-lessons.js"></script>
 <script src="assets/lesson-data.js"></script>
+<script src="assets/lesson-kit.js"></script>
 <script src="assets/formulas.js"></script>
 </body>
 </html>

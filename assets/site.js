@@ -1,0 +1,199 @@
+/* Pages of the lesson site: home, and one page per lesson. #oll opens a lesson, #oll/ten-the opens it at that card. */
+(() => {
+  const { TURNERS, frame, inside, formula, cube, words, step } = Kit;
+  const LESSONS = [...BASIC_LESSONS, ...CFOP_LESSONS], byId = id => LESSONS.find(l => l.id === id), STEPS = LESSONS.filter(l => l.step), CFOP = LESSONS.filter(l => l.group === 'cfop');
+  const app = document.getElementById('app'), bar = document.getElementById('bar');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const memory = { get() { try { return localStorage.getItem('rubik-lesson'); } catch { return null; } }, set(v) { try { localStorage.setItem('rubik-lesson', v); } catch { /* private window */ } } };
+  const picture = id => cube(LESSON_GOALS[id], '');
+
+  /* ---- cubes that turn ---- */
+  let playing = null;
+  const svgOf = button => (button.closest('.demo') || button).querySelector('svg');
+  const wait = ms => new Promise(ok => setTimeout(ok, ms));
+  function stop(reset = true) {
+    if (!playing) return;
+    const { button, t, label } = playing;
+    playing = null;
+    button.classList.remove('on');
+    if (label) label.textContent = 'Play';
+    button.closest('.demo')?.querySelectorAll('.now').forEach(r => r.classList.remove('now'));
+    if (reset) { t.now = 0; t.look = t.view; svgOf(button).innerHTML = frame(t); }
+  }
+  const ease = u => u * u * (3 - 2 * u);
+  const lookAt = (t, n) => t.view.map((v, i) => v + (t.endView[i] - v) * n / t.list.length);
+  // One turn of one layer, or of the whole cube (y).
+  function animate(svg, t, me, ms) {
+    const m = t.list[t.now], from = t.now;
+    return new Promise(ok => {
+      const began = performance.now();
+      const draw = time => {
+        if (playing !== me) return ok(false);
+        const u = calm.matches ? 1 : Math.min(1, Math.max(0, time - began) / ms), e = ease(u);
+        t.look = lookAt(t, from + e);
+        if (u === 1) { t.now = from + 1; svg.innerHTML = frame(t); return ok(true); }
+        if (m[0] === 'y') svg.innerHTML = frame(t, null, (m === 'y' ? 1 : -1) * e * Math.PI / 2);
+        else { const { axis, sign, angle } = params(m); svg.innerHTML = frame(t, { axis, sign, angle, progress: e }); }
+        requestAnimationFrame(draw);
+      };
+      requestAnimationFrame(draw);
+    });
+  }
+  async function play(button, t, from = 0, to = t.list.length) {
+    const demo = button.closest('.demo'), rows = demo ? [...demo.querySelectorAll('.demo-r button')] : [], whole = from === 0 && to === t.list.length;
+    stop(false);
+    const me = playing = { button, t, label: whole ? button.querySelector('span') : null }, svg = svgOf(button);
+    if (!button.classList.contains('play')) me.label = null;
+    button.classList.add('on');
+    if (me.label) me.label.textContent = 'Dừng';
+    t.now = from; t.look = lookAt(t, from); svg.innerHTML = frame(t);
+    const quick = to - from > 9 ? 300 : 520;
+    for (let i = from; i < to; i++) {
+      rows.forEach(r => r.classList.toggle('now', i >= +r.dataset.from && i < +r.dataset.to));
+      await wait(calm.matches ? 500 : i === from ? 180 : rows.some(r => +r.dataset.from === i) ? 520 : 110);
+      if (playing !== me || !await animate(svg, t, me, t.list[i].includes('2') ? quick * 1.5 : quick)) return;
+    }
+    await wait(1400);
+    if (playing !== me) return;
+    // A picture goes back to the case it shows; a demo keeps the result, so the last sentence can be read next to it.
+    stop(!demo);
+  }
+
+  /* ---- letters pad ---- */
+  const FACES = { R: 'R', L: 'L', U: 'U', D: 'D', F: 'F', B: 'B' };
+  function pad(box) {
+    const t = { list: [], states: [solved()], ids: [], view: [.65, .48], endView: [.65, .48], look: [.65, .48], now: 0, bold: 5 };
+    const still = () => inside({ state: t.states[t.now], labels: FACES });
+    const names = ['R', 'L', 'U', 'D', 'F', 'B'];
+    box.className = 'pad';
+    box.innerHTML = `<svg class="cube" viewBox="54 16 232 248" role="img" aria-label="Khối Rubik">${still()}</svg><p aria-live="polite">Bấm một chữ</p><div class="pad-k">${[...names, ...names.map(n => n + "'")].map(m => `<button type="button" data-m="${m}">${m.replace("'", '′')}</button>`).join('')}</div>`;
+    const svg = box.querySelector('svg'), say = box.querySelector('p');
+    box.addEventListener('click', async event => {
+      const key = event.target.closest('[data-m]');
+      if (!key) return;
+      stop();
+      const m = key.dataset.m, me = playing = { button: key, t: { ...t, view: t.view }, label: null };
+      box.querySelectorAll('.now').forEach(k => k.classList.remove('now'));
+      key.classList.add('now');
+      say.innerHTML = `<b>${m.replace("'", '′')}</b> ${words(m)}`;
+      t.list[t.now] = m; t.states[t.now + 1] = step(t.states[t.now], m);
+      const { axis, sign, angle } = params(m), began = performance.now(), base = t.states[t.now];
+      t.now++;
+      // The back and the bottom are out of sight, so tip the cube while they turn.
+      const lean = m[0] === 'B' ? [2.3, 0] : m[0] === 'D' ? [0, -.95] : m[0] === 'L' ? [-1.3, 0] : [0, 0];
+      await new Promise(ok => {
+        const long = lean.some(Boolean) ? 1500 : 620;
+        const draw = time => {
+          const u = calm.matches ? 1 : Math.min(1, Math.max(0, time - began) / long);
+          const tip = !lean.some(Boolean) ? 0 : u < .3 ? ease(u / .3) : u > .75 ? ease((1 - u) / .25) : 1, spin = lean.some(Boolean) ? Math.min(1, Math.max(0, (u - .3) / .4)) : u;
+          if (u === 1 || playing !== me) { svg.innerHTML = still(); return ok(); }
+          svg.innerHTML = inside({ state: base, view: [.65 + lean[0] * tip, .48 + lean[1] * tip], anim: { axis, sign, angle, progress: ease(spin) }, labels: FACES });
+          requestAnimationFrame(draw);
+        };
+        requestAnimationFrame(draw);
+      });
+      if (playing === me) playing = null;
+    });
+  }
+
+  /* ---- quiz ---- */
+  function quiz(box, q) {
+    let item = null;
+    const pic = box.querySelector('.quiz-p'), out = box.querySelector('.quiz-a');
+    const ask = () => {
+      const last = item, others = q.items.filter(i => i !== last);
+      item = others[Math.floor(Math.random() * others.length)] || last;
+      pic.innerHTML = item.pic ? item.pic(Math.floor(Math.random() * (item.spin || 1))) : `<b>${item.big}</b>`;
+      out.innerHTML = '';
+    };
+    box.querySelector('[data-q=show]').addEventListener('click', () => { out.innerHTML = `<p>${item.answer}</p>${item.moves ? formula(item.moves) : ''}`; });
+    box.querySelector('[data-q=next]').addEventListener('click', ask);
+    ask();
+  }
+
+  /* ---- pages ---- */
+  const row = l => `<li><a href="#${l.id}">${picture(l.id)}<div>${l.step ? `<em>Bước ${l.step}</em>` : ''}<b>${l.name}</b><span>${l.short}</span></div></a></li>`;
+  function home() {
+    const last = byId(memory.get());
+    return `<div class="home"><h1>Học giải khối Rubik</h1>
+      <p class="lead">Chưa biết gì cũng học được. Mỗi bước chỉ làm một việc, có hình để so với khối trên tay, và có nói vì sao công thức chạy được.</p>
+      ${last ? `<a class="go" href="#${last.id}">Học tiếp: ${last.name}</a>` : '<a class="go" href="#lam-quen">Bắt đầu học</a>'}
+      <h2>Trước khi bắt đầu</h2><ul class="list">${row(byId('lam-quen'))}</ul>
+      <h2>7 bước cơ bản</h2><p>Mỗi hình là khối sau khi xong bước đó. Đang làm dở thì bấm vào hình đầu tiên mà khối của bạn chưa giống.</p>
+      <ol class="list">${STEPS.map(row).join('')}</ol>
+      <h2>Giải nhanh hơn: CFOP</h2><p>Dành cho lúc bạn đã tự giải được khối vài lần. Bắt đầu từ dấu cộng trắng, bốn bài này thay cho các bước 2, 3, 5, 6 và 7.</p>
+      <ol class="list">${CFOP.map(row).join('')}</ol></div>`;
+  }
+  const place = l => l.step ? `Bước ${l.step} trong ${STEPS.length}` : l.group ? `CFOP, bài ${CFOP.indexOf(l) + 1} trong ${CFOP.length}` : 'Trước khi bắt đầu';
+  function lesson(l) {
+    const next = byId(l.next) || LESSONS.filter(x => x.group === l.group)[LESSONS.filter(x => x.group === l.group).indexOf(l) + 1];
+    return `<div class="crumb"><a href="#">‹ Tất cả bài</a><span>${place(l)}</span></div><h1 id="hieu">${l.name}</h1>${l.body()}
+      <section class="part" id="kiem-tra"><h2>Tự kiểm tra</h2><p>${l.quiz.ask} Nghĩ xong rồi hãy xem đáp án.</p>
+        <div class="quiz"><div class="quiz-p"></div><div class="quiz-k"><button type="button" class="btn main" data-q="show">Xem đáp án</button>${l.quiz.items.length > 1 || l.quiz.items[0].spin ? `<button type="button" class="btn" data-q="next">${l.quiz.items[0].big ? 'Chữ khác' : 'Hình khác'}</button>` : ''}</div></div>
+        <div class="quiz-a" aria-live="polite"></div>
+        ${l.practice ? `<a class="btn" href="practice.html?case=${l.practice}">Tập trên khối 3D</a>` : ''}</section>
+      ${l.also ? `<p>${l.also.text} <a href="#${l.also.to}">${l.also.label}</a></p>` : ''}
+      ${next ? `${l.nextNote ? `<p>${l.nextNote}</p>` : ''}<a class="next" href="#${next.id}">${picture(next.id)}<div><small>Học tiếp</small><b>${next.name}</b></div></a>` : l.id === 'xoay-goc' ? '<a class="next" href="#f2l">' + picture('f2l') + '<div><small>Muốn giải nhanh hơn</small><b>Học CFOP, bắt đầu từ F2L</b></div></a>' : '<a class="next" href="practice.html">' + picture('pll-canh') + '<div><small>Học hết rồi</small><b>Xáo khối và luyện tập</b></div></a>'}`;
+  }
+
+  /* ---- moving around: Back always returns to where the reader was ---- */
+  let current = null;
+  const parse = () => { const [id, spot] = decodeURIComponent(location.hash.slice(1)).split('/'); return { id: byId(id) ? id : '', spot }; };
+  const smooth = () => calm.matches ? 'auto' : 'smooth';
+  function open({ y = null, jump = false } = {}) {
+    const { id, spot } = parse(), fresh = id !== current;
+    if (fresh) {
+      stop(false); TURNERS.length = 0; current = id;
+      const l = byId(id);
+      app.innerHTML = l ? lesson(l) : home();
+      document.title = (l ? l.name + ' · ' : '') + 'Học giải khối Rubik 3×3';
+      document.body.classList.toggle('in-lesson', !!l);
+      bar.hidden = !l;
+      if (l) {
+        memory.set(id);
+        bar.innerHTML = [['hieu', 'Hiểu bài'], ['tim', 'Tìm hình'], ['kiem-tra', 'Tự kiểm tra']].filter(([a]) => document.getElementById(a)).map(([a, name]) => `<a href="#${id}/${a}">${name}</a>`).join('');
+        app.querySelectorAll('[data-pad]').forEach(pad);
+        quiz(app.querySelector('#kiem-tra'), l.quiz);
+      }
+      if (jump) app.focus({ preventScroll: true });
+    }
+    const target = spot && document.getElementById(spot);
+    if (y !== null) scrollTo(0, y);
+    else if (!target || spot === 'hieu') scrollTo({ top: 0, behavior: fresh ? 'auto' : smooth() });
+    else {
+      target.scrollIntoView({ behavior: fresh ? 'auto' : smooth(), block: 'start' });
+      if (target.matches('.card, .group')) { target.classList.remove('hit'); void target.offsetWidth; target.classList.add('hit'); target.tabIndex = -1; target.focus({ preventScroll: true }); }
+    }
+    where();
+  }
+  const keep = () => history.replaceState({ y: scrollY }, '');
+  history.scrollRestoration = 'manual';
+  addEventListener('popstate', event => open({ y: event.state?.y ?? null }));
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (link && !event.metaKey && !event.ctrlKey && !event.shiftKey && link.origin === location.origin && link.pathname === location.pathname && link.hash !== undefined && (link.getAttribute('href')[0] === '#' || link.closest('.top'))) {
+      event.preventDefault();
+      keep(); history.pushState(null, '', link.hash || location.pathname);
+      return open({ jump: true });
+    }
+    const line = event.target.closest('.demo-r button'), button = event.target.closest('[data-turn]');
+    if (line) { const box = line.closest('.demo'); return play(box.querySelector('.play'), TURNERS[box.dataset.demo], +line.dataset.from, +line.dataset.to); }
+    if (button) { if (playing?.button === button) stop(); else { stop(); play(button, TURNERS[button.dataset.turn]); } }
+  });
+
+  // Which part of the lesson is on screen.
+  function where() {
+    if (bar.hidden) return;
+    const links = [...bar.children], line = scrollY + innerHeight * .4, end = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+    let now = 0;
+    links.forEach((a, i) => { const el = document.getElementById(a.hash.split('/')[1]); if (el.getBoundingClientRect().top + scrollY <= line) now = i; });
+    if (end) now = links.length - 1;
+    links.forEach((a, i) => i === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  }
+  // The place is kept after every scroll, so a reload opens at the same spot.
+  let resting = 0;
+  addEventListener('scroll', () => { where(); clearTimeout(resting); resting = setTimeout(keep, 200); }, { passive: true });
+  addEventListener('resize', where);
+
+  open({ y: history.state?.y ?? null });
+})();

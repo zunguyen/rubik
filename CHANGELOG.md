@@ -1,5 +1,18 @@
 # Rubik Interactive
 
+## v2.1.0 — Viết lại toàn bộ: đọc trước, xoay sau
+
+- Trang chủ là danh sách bài có hình khối sau mỗi bước. Đang làm dở thì bấm vào hình đầu tiên mà khối chưa giống.
+- 12 bài học theo một khuôn: nhắc lại điều đã biết, dạy cái mới kèm lý do, tìm hình giống khối, xong chưa, tự kiểm tra, học tiếp. Phần hướng dẫn luôn hiện sẵn, không còn nằm sau nút vàng.
+- Khối xoay nhỏ nằm cạnh lời giải thích, bấm Play hoặc bấm từng câu để xem đúng đoạn đó.
+- F2L có đủ 41 kiểu chia 6 nhóm. OLL có đủ 7 kiểu, chỉ dùng Sune và Sune ngược. PLL giải thích vì sao thuộc hai nửa là có cả T-perm lẫn Y-perm.
+- Bấm hình là chạy tới đúng thẻ, bấm Back là về đúng chỗ đang đọc. Mỗi thẻ có địa chỉ riêng để gửi cho người khác.
+- Trong bài chỉ còn một thanh mảnh: Hiểu bài, Tìm hình, Tự kiểm tra.
+- Bước 7 lật mặt vàng xuống dưới và dùng lại đúng cụm R U R′ U′ của bước 2, không phải học thêm công thức.
+- Trang Công thức có thêm công thức của 7 bước cơ bản, thẻ nào cũng dẫn về bài giải thích nó.
+- Kiểm tra mới: làm theo lời bài trên 600 khối xáo ngẫu nhiên cho mỗi cách, phải giải được hết.
+- Bỏ menu, breadcrumb, chế độ đọc và chế độ khối cũ.
+
 ## v1.29.1
 
 - Chọn bài Cơ bản là mở thẳng bài học. Khối 3D mở từ dòng "Xoay thử trên khối 3D" hoặc nút tròn màu vàng.

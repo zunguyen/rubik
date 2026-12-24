@@ -1,7 +1,7 @@
 /* Page "Công thức cần thuộc". Tokens, header and buttons come from sim.css. */
 .fm-shell { max-width: 640px; }
 .fm-shell main { font-size: 16px; line-height: 1.6; }
-.fm-shell h1 { margin-top: 12px; }
+.fm-shell h1 { padding-top: 24px; }
 .fm-shell p { margin: 0; }
 .fm-intro { margin-top: 8px !important; color: var(--muted); }
 .fm-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 12px; }
@@ -42,7 +42,8 @@
 .fm-count { min-height: 24px; font-size: 14px; color: var(--muted); }
 .fm-play > div { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; margin-top: 8px; }
 .fm-play .btn { min-height: 48px; justify-content: center; touch-action: manipulation; }
-.fm-try { display: inline-flex; margin-top: 16px; text-decoration: none; }
+.fm-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.fm-links .btn { min-height: 44px; text-decoration: none; }
 .fm-names { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
 .fm-names strong { padding: 3px 8px; border-radius: 8px; background: var(--tone); color: var(--tone-ink); font-weight: 500; }
 .fm-names code { margin-left: 6px; font: 500 16px var(--mono); white-space: nowrap; }

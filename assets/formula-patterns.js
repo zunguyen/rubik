@@ -38,10 +38,6 @@ const FORMULA_PATTERNS = {
       { moves: ["U", "R'", "U'", "L"], label: "Nửa sau", breakBefore: true }
     ],
     note: "Chia làm 2 nửa: U R U′ L′, rồi U R′ U′ L. U và U′ giữ nguyên, R và L đổi chiều ở nửa sau."
-  },
-  "R' D' R D": {
-    chunks: [{ moves: ["R'", "D'", "R", "D"], label: "Đi ngược, về thuận" }],
-    note: "Đọc theo tay: phải xuống, dưới sang trái, phải lên, dưới sang phải. Luôn làm đủ 4 nước rồi mới nhìn ô vàng."
   }
 };
 
@@ -163,8 +159,7 @@ const KNOWN_MOVEMENTS = [
  ["Sune","R U R' U R U2 R'","sune"],
  ["Inverse Sexy","U R U' R'","inverse"],
  ["Sexy Move","R U R' U'","sexy"],
- ["Sledgehammer","R' F R F'","sledge"],
- ["Cụm xoay góc","R' D' R D","twist"]
+ ["Sledgehammer","R' F R F'","sledge"]
 ].map(([label,formula,tone])=>({label,moves:formula.split(' '),tone,highlighted:true}));
 function formulaChunks(formula) {
  const moves=String(formula||'').trim().split(/\s+/).filter(Boolean);
@@ -181,12 +176,4 @@ function formulaChunks(formula) {
    chunks.push({moves:group,label:group.length===1?group[0]:'Cụm '+(chunks.length+1)});
  }
  return chunks;
-}
-function formulaPatternHTML(formula, escapeHTML, named = false) {
-  const chunks = formulaChunks(formula);
-  return chunks.map((chunk,i) => {
-    const turns = chunk.moves.map(displayTurn).join(' ');
-    return `${i ? '<i aria-hidden="true">·</i>' : ''}
-      <span class="formula-readable-chunk ${chunk.highlighted ? 'formula-pattern' : 'formula-plain'}${chunk.tone ? ' pll-chunk pll-'+chunk.tone : ''}">${escapeHTML(turns)}${named && chunk.highlighted && chunk.moves.length > 1 ? `<small>${escapeHTML(chunk.label)}</small>` : ''}</span>`;
-  }).join('');
 }

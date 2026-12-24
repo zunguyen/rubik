@@ -1,0 +1,242 @@
+// Follows the lessons on random cubes. The formulas are read from the rendered cards, so a wrong card fails here.
+const fs = require('node:fs'), path = require('node:path');
+const read = f => fs.readFileSync(path.join(__dirname, '..', 'assets', f), 'utf8');
+const source = ['cube-core.js', 'cfop-lessons.js', 'lesson-data.js', 'lesson-kit.js', 'lessons-basic.js', 'lessons-cfop.js'].map(read).join('\n');
+const result = new Function('process', source + `
+const failures = [], need = (ok, what) => { if (!ok) failures.push(what); };
+const LESSONS = [...BASIC_LESSONS, ...CFOP_LESSONS], { P } = Kit, SEXY = "R U R' U'";
+const plain = html => html.replace(/<svg[\\s\\S]*?<\\/svg>/g, '');
+
+/* ---- pages: pictures drawn, ids unique, every link and practice case exists ---- */
+const cardsOf = {}, ids = {}, practice = practiceGroups().flatMap(g => g.cases.map(c => c.id));
+for (const l of LESSONS) {
+  Kit.TURNERS.length = 0;
+  const html = l.body(), quiz = l.quiz.items.map(i => i.pic ? i.pic(0) + i.answer : i.big + i.answer).join('');
+  need(!/undefined|NaN|\\[object/.test(html + quiz), l.id + ': broken picture or text');
+  ids[l.id] = [...plain(html).matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
+  need(new Set(ids[l.id]).size === ids[l.id].length, l.id + ': repeated id');
+  need(!l.practice || practice.includes(l.practice), l.id + ': practice case ' + l.practice);
+  need(l.quiz.items.length > 0, l.id + ': no self check');
+  need(LESSON_GOALS[l.id], l.id + ': no picture for the list');
+  if (l.id !== 'lam-quen') need(/Nhắc lại/.test(html) && /id="tim"/.test(html) && /Xong chưa\\?/.test(html), l.id + ': recall, find or done part missing');
+  need(/Vì sao/.test(html) || l.id === 'dau-cong-trang', l.id + ': no reason given');
+  cardsOf[l.id] = Object.fromEntries([...plain(html).matchAll(/<article class="card" id="([^"]+)">([\\s\\S]*?)<\\/article>/g)].map(m => [m[1], (m[2].match(/<p class="fm">([\\s\\S]*?)<\\/p>/) || ['', ''])[1].replace(/<[^>]+>/g, '').replaceAll('′', "'")]));
+}
+for (const l of LESSONS) for (const [, id, spot] of plain(l.body()).matchAll(/href="#([\\w-]*)(?:\\/([\\w-]+))?"/g)) need(ids[id] && (!spot || ids[id].includes(spot)), l.id + ': link #' + id + '/' + spot);
+const F = (lesson, id) => { const m = cardsOf[lesson][id]; if (!m) throw new Error('no formula on card ' + lesson + '/' + id); return m; };
+
+/* ---- helpers that only do what the text says ---- */
+const rnd = n => Math.floor(Math.random() * n), scramble = () => { let s = solved(); for (let i = 0; i < 30; i++) s = turn(s, 'URFDLB'[rnd(6)] + ['', "'", '2'][rnd(3)]); return s; };
+const places = [...new Map(solved().map(k => [k.p.join(), k.p])).values()], edgesAll = places.filter(p => p.filter(Boolean).length === 2), lowCorners = places.filter(p => p.every(Boolean) && p[1] === -1), mids = edgesAll.filter(p => p[1] === 0);
+const key = (s, p) => cubie(s, p).map(k => k.c).sort().join(''), centre = (s, n) => sticker(s, n, n), ok = (s, p) => cubie(s, p).every(k => k.c === centre(s, k.n));
+const spin = (s, test) => { for (let i = 0; i < 4; i++) { if (test(s)) return s; s = Kit.whole(s, 1); } throw new Error('cannot hold it that way'); };
+const topTurn = (s, test) => { for (let i = 0; i < 4; i++) { if (test(s)) return s; s = turn(s, 'U'); } return null; };
+const inPlace = (s, p) => key(s, p) === [0, 1, 2].map(a => centre(s, V(a, p[a]))).sort().join('');
+const petal = (s, p) => sticker(s, p, P.up) === 'W', seen = {}, hit = k => seen[k] = (seen[k] || 0) + 1;
+const topOf = { R: P.topRight, F: P.topFront };
+
+function whiteCross(s) {
+  for (let g = 0; topEdges.some(p => !petal(s, p)); g++) {
+    if (g > 20) throw new Error('daisy does not end');
+    const p = edgesAll.find(p => cubie(s, p).some(k => k.c === 'W') && !petal(s, p)), name = key(s, p), w = cubie(s, p).find(k => k.c === 'W').n;
+    const hold = spot => { s = spin(s, t => key(t, spot) === name); };
+    let card;
+    if (p[1] === 0) { hold(P.slot); card = sticker(s, P.slot, P.front) === 'W' ? 'giua-truoc' : 'giua-phai'; }
+    else if (p[1] === -1) { hold(P.bottomFront); card = w[1] === -1 ? 'day' : 'duoi-truoc'; }
+    else { hold(P.topFront); card = 'tren-truoc'; }
+    hit(card);
+    for (const m of split(F('dau-cong-trang', card))) { s = topTurn(s, t => !petal(t, topOf[m[0]])); if (!s) throw new Error('no room for the petal'); s = turn(s, m); }
+  }
+  for (let i = 0; i < 4; i++) {
+    const match = t => topEdges.find(p => petal(t, p) && sticker(t, p, [p[0], 0, p[2]]) === centre(t, [p[0], 0, p[2]]));
+    s = topTurn(s, match); const p = match(s);
+    s = turn(s, Object.keys(FACE).find(f => V(FACE[f].axis, FACE[f].sign).join() === [p[0], 0, p[2]].join()) + '2');
+  }
+  if (!bottomEdges.every(p => ok(s, p))) throw new Error('white cross');
+  return s;
+}
+function layerOne(s) {
+  for (let g = 0; !lowCorners.every(p => ok(s, p)); g++) {
+    if (g > 12) throw new Error('corners do not end');
+    const c = topCorners.find(p => cubie(s, p).some(k => k.c === 'W'));
+    if (!c) { hit('goc-ket'); s = apply(spin(s, t => !ok(t, P.home) && cubie(t, P.home).some(k => k.c === 'W')), F('tang-1', 'goc-ket')); continue; }
+    const name = key(s, c);
+    s = spin(s, t => ['W', centre(t, P.front), centre(t, P.right)].sort().join('') === name);
+    s = topTurn(s, t => key(t, P.corner) === name);
+    const [card, times] = sticker(s, P.corner, P.right) === 'W' ? ['trang-ben-phai', 1] : sticker(s, P.corner, P.up) === 'W' ? ['trang-tren-dinh', 3] : ['trang-phia-truoc', 5];
+    hit(card);
+    for (let i = 0; i < times; i++) { if (ok(s, P.home)) throw new Error(card + ' needs fewer than ' + times); s = apply(s, F('tang-1', card)); }
+    if (!ok(s, P.home)) throw new Error(card);
+  }
+  return s;
+}
+function layerTwo(s) {
+  for (let g = 0; !mids.every(p => ok(s, p)); g++) {
+    if (g > 12) throw new Error('middle layer does not end');
+    const e = topEdges.find(p => !cubie(s, p).some(k => k.c === 'Y'));
+    if (!e) { hit('canh-ket'); s = apply(spin(s, t => !ok(t, P.slot)), F('tang-2', 'canh-ket')); continue; }
+    const name = key(s, e), at = () => topEdges.find(p => key(s, p) === name);
+    s = topTurn(s, t => { const p = topEdges.find(p => key(t, p) === name), n = [p[0], 0, p[2]]; return sticker(t, p, n) === centre(t, n); });
+    s = spin(s, t => key(t, P.topFront) === name);
+    const card = sticker(s, P.topFront, P.up) === centre(s, P.right) ? 'giong-phai' : 'giong-trai';
+    hit(card); s = apply(s, F('tang-2', card));
+    if (!lowCorners.every(p => ok(s, p))) throw new Error('tầng 2 breaks tầng 1');
+  }
+  return s;
+}
+const yellows = s => topEdges.map(p => petalYellow(s, p)).join(''), petalYellow = (s, p) => sticker(s, p, P.up) === 'Y' ? 1 : 0;
+function yellowCross(s) {
+  const f = F('dau-cong-vang', 'duong-thang'), to = want => { s = topTurn(s, t => yellows(t) === want); if (!s) throw new Error('yellow cross: no ' + want); };
+  need(f === F('dau-cong-vang', 'chu-l') && f === F('dau-cong-vang', 'cham-giua'), 'yellow cross: one formula');
+  const seenNow = yellows(s);
+  if (seenNow === '1111') return hit('cong-san'), s;
+  if (seenNow === '0000') { hit('cham-giua'); s = apply(s, f); to('0011'); s = apply(apply(s, f), f); }
+  else if (['0101', '1010'].includes(seenNow)) { hit('duong-thang'); to('0101'); s = apply(s, f); }
+  else { hit('chu-l'); to('0011'); s = apply(apply(s, f), f); }
+  if (yellows(s) !== '1111') throw new Error('yellow cross from ' + seenNow);
+  return s;
+}
+const matches = s => topEdges.map(p => sticker(s, p, [p[0], 0, p[2]]) === centre(s, [p[0], 0, p[2]]) ? 1 : 0).join(''), count = x => x.split('1').length - 1;
+function yellowEdges(s) {
+  for (let g = 0; ; g++) {
+    if (g > 2) throw new Error('yellow edges take more than 2 rounds');
+    s = topTurn(s, t => count(matches(t)) >= 2); if (!s) throw new Error('fewer than 2 matching sides');
+    if (matches(s) === '1111') return s;
+    const near = !['0101', '1010'].includes(matches(s)), card = near ? 'canh-nhau' : 'doi-dien';
+    hit(card); s = apply(spin(s, t => matches(t) === (near ? '0110' : '1010')), F('khop-canh', card));
+    if (near && matches(s) !== '1111') throw new Error('canh-nhau is not done in 1');
+  }
+}
+function yellowCorners(s) {
+  const good = () => topCorners.filter(p => inPlace(s, p)).length;
+  if (good() === 0) { hit('khong-goc'); s = apply(s, F('dua-goc', 'khong-goc')); if (good() !== 1) throw new Error('khong-goc'); }
+  if (good() === 1) { hit('mot-goc'); s = spin(s, t => inPlace(t, P.corner)); s = apply(s, F('dua-goc', 'mot-goc')); if (good() !== 4) s = apply(s, F('dua-goc', 'mot-goc')); }
+  if (good() !== 4) throw new Error('corners in place: ' + good());
+  return s;
+}
+function lastCorners(s) {
+  s = Kit.flip(s);
+  const bad = (t, p) => sticker(t, p, P.down) !== 'Y', left = () => lowCorners.filter(p => bad(s, p)).length;
+  if (left() === 1) throw new Error('a single twisted corner from a legal scramble');
+  if (left()) s = spin(s, t => bad(t, P.home));
+  let total = 0;
+  while (left()) {
+    if (bad(s, P.home)) {
+      const [card, times] = sticker(s, P.home, P.right) === 'Y' ? ['vang-phai', 2] : ['vang-truoc', 4];
+      hit(card); total += times;
+      for (let i = 0; i < times; i++) { if (!bad(s, P.home)) throw new Error(card + ' needs fewer'); s = apply(s, F('xoay-goc', card)); }
+      if (bad(s, P.home)) throw new Error(card);
+      // While the rest is scrambled only the bottom corners tell the truth, which is what the page tells the learner to look at.
+    } else s = turn(s, 'D');
+  }
+  if (![0, 6, 12].includes(total)) throw new Error('step 7 took ' + total);
+  for (let i = 0; i < 4 && !s.every(k => k.c === centre(s, k.n)); i++) s = turn(s, 'D');
+  return s;
+}
+const finished = s => s.every(k => k.c === centre(s, k.n));
+
+/* ---- F2L: the sheet, then used as a lookup table ---- */
+const spot = (s, names) => places.filter(p => names.includes(key(s, p))).flatMap(p => cubie(s, p)).map(k => k.p.join() + k.n.join() + k.c).sort().join('|');
+const sheet = new Map(F2L_CASES.map(c => [spot(apply(solved(), inverse(c.moves)), ['GRW', 'GR']), c]));
+need(F2L_CASES.length === 41 && sheet.size === 41, 'F2L: 41 different cases, got ' + F2L_CASES.length + '/' + sheet.size);
+for (const c of F2L_CASES) {
+  const s = apply(solved(), inverse(c.moves));
+  need(bottomEdges.every(p => pieceSolved(s, p)) && [[1, -1, -1], [-1, -1, -1], [-1, -1, 1]].every(p => pieceSolved(s, p)) && mids.filter(p => p.join() !== '1,0,1').every(p => pieceSolved(s, p)), 'F2L ' + c.moves + ': touches another place');
+  need(["R U R'", "F' U' F", "R U' R'", "F' U F"].includes(split(c.moves).slice(-3).join(' ')), 'F2L ' + c.moves + ': other ending');
+  const corner = places.find(p => key(s, p) === 'GRW'), edge = places.find(p => key(s, p) === 'GR'), white = cubie(s, corner).find(k => k.c === 'W').n;
+  const group = corner[1] < 0 ? edge[1] === 0 ? 'hai-vien-duoi' : 'goc-duoi' : edge[1] === 0 ? 'canh-duoi' : white[1] === 1 ? 'trang-tren' : split(c.moves).length < 5 ? 'de' : 'trang-mat-ben';
+  need(group === c.group, 'F2L ' + c.moves + ': listed under ' + c.group);
+}
+function f2l(s) {
+  const pairDone = t => ok(t, P.home) && ok(t, P.slot);
+  for (let pair = 0; pair < 4; pair++) {
+    // Take any pair that is not in yet; hold its place at the front right.
+    const open = [0, 1, 2, 3].map(i => Kit.whole(s, i)).find(t => !pairDone(t)); if (!open) break;
+    s = open;
+    const names = [['W', centre(s, P.front), centre(s, P.right)].sort().join(''), [centre(s, P.front), centre(s, P.right)].sort().join('')];
+    const mine = t => places.filter(p => names.includes(key(t, p))), front = t => spin(t, x => ['W', centre(x, P.front), centre(x, P.right)].sort().join('') === names[0]);
+    const lookup = t => { const f = centre(t, P.front), r = centre(t, P.right); return sheet.get(mine(t).flatMap(p => cubie(t, p)).map(k => k.p.join() + k.n.join() + (k.c === f ? 'G' : k.c === r ? 'R' : k.c)).sort().join('|')); };
+    for (let lifts = 0; ; lifts++) {
+      if (lifts > 2) throw new Error('F2L: a piece is still stuck after 2 lifts');
+      s = front(s);
+      const stuck = mine(s).find(p => p[1] < 1 && ![P.home.join(), P.slot.join()].includes(p.join()));
+      if (!stuck) break;
+      hit('f2l cho-khac');
+      const name = key(s, stuck), other = names.find(n => n !== name);
+      s = spin(s, t => mine(t).some(p => key(t, p) === name && [P.home.join(), P.slot.join()].includes(p.join())));
+      s = topTurn(s, t => { const p = mine(t).find(p => key(t, p) === other); return p[1] < 1 || p[0] === -1; });
+      s = apply(s, "R U R'");
+    }
+    const t = topTurn(s, lookup); if (!t) throw new Error('F2L: no picture for this pair');
+    hit('f2l ' + lookup(t).group); s = apply(t, lookup(t).moves);
+    if (!pairDone(s)) throw new Error('F2L pair not in');
+    if (!bottomEdges.every(p => ok(s, p))) throw new Error('F2L breaks the white cross');
+  }
+  if (![0, 1, 2, 3].every(i => pairDone(Kit.whole(s, i)))) throw new Error('F2L: a finished pair was disturbed');
+  return s;
+}
+need(/R U R′ để nhấc nó lên/.test(plain(CFOP_LESSONS[0].body())) && /viên đó sang bên trái/.test(plain(CFOP_LESSONS[0].body())), 'F2L: what to do with a piece in another place');
+
+/* ---- OLL and PLL ---- */
+const D6 = { '0,1,0': 'U', '1,0,0': 'R', '-1,0,0': 'L', '0,0,1': 'F', '0,0,-1': 'B' }, code = s => topCorners.map(p => D6[cubie(s, p).find(k => k.c === 'Y').n.join()]).join('');
+need(new Set(OLL_CASES.map(c => code(c.seen))).size === 7, 'OLL: 7 different pictures');
+function oll(s) {
+  if (code(s) === 'UUUU') return s;
+  let card; const t = topTurn(s, t => card = OLL_CASES.find(c => code(t) === code(c.seen)));
+  if (!t) throw new Error('OLL picture missing for ' + code(s));
+  hit('oll ' + card.id);
+  s = topTurn(t, t => code(t) === code(card.start)); s = apply(s, F('oll', card.id));
+  if (code(s) !== 'UUUU' || yellows(s) !== '1111') throw new Error('OLL ' + card.id);
+  return s;
+}
+const sides = [[P.front, P.right], [P.right, P.back], [P.back, P.left], [P.left, P.front]];
+const lamp = (s, n) => { const [a, b] = topCorners.filter(p => dot(p, n) === 1).map(p => sticker(s, p, n)); return a === b; }, faces = [P.front, P.right, P.back, P.left];
+function pllCorners(s) {
+  const n = faces.filter(f => lamp(s, f)).length;
+  if (n === 1) { hit('mot-den-pha'); s = apply(spin(s, t => lamp(t, P.left)), F('pll-goc', 'mot-den-pha')); }
+  else if (n === 0) {
+    hit('khong-den-pha');
+    const twice = apply(s, F('pll-goc', 'mot-den-pha')); need(faces.filter(f => lamp(twice, f)).length === 1, 'PLL: T-perm on a diagonal case must leave one side with lamps');
+    s = apply(s, F('pll-goc', 'khong-den-pha'));
+  } else if (n !== 4) throw new Error('sides with lamps: ' + n);
+  s = topTurn(s, t => topCorners.every(p => ok(t, p))); if (!s) throw new Error('PLL corners');
+  return s;
+}
+function pllEdges(s) {
+  const front = t => faces.find(f => centre(t, f) === sticker(t, P.topFront, P.front)), full = t => matches(t);
+  const n = count(matches(s)); if (n === 4) return s;
+  if (n === 1) {
+    s = spin(s, t => matches(t) === '0010');
+    const card = front(s) === P.right ? 'u-phai' : 'u-trai'; hit(card); return apply(s, F('pll-canh', card));
+  }
+  if (n !== 0) throw new Error('matching sides: ' + n);
+  if (front(s) === P.back) { hit('doi-dien-nhau'); return apply(s, F('pll-canh', 'doi-dien-nhau')); }
+  s = spin(s, t => front(t) === P.right); hit('canh-ben-nhau'); return apply(s, F('pll-canh', 'canh-ben-nhau'));
+}
+
+/* ---- the reasons given in the text ---- */
+const same = (a, b) => a.every(k => sticker(b, k.p, k.n) === k.c), S = solved(), moved = m => places.filter(p => !pieceSolved(apply(S, m), p)).length;
+need(same(apply(S, "R U U' R'"), S) && moved(SEXY) === 7, 'R U R′ U′ changes 7 pieces and leaves 13');
+need(same(apply(S, repeat(SEXY, 6)), S), 'six times is back to the start');
+const sune = "R U R' U R U2 R'", anti = "R U2 R' U' R U' R'";
+need(inverse(sune).join(' ') === anti && OLL_CASES.every(c => F('oll', c.id).includes(sune) || F('oll', c.id).includes(anti)), 'OLL uses two clusters');
+for (const [m, left, what] of [[sune, P.cornerLeft, 'Sune leaves the corner that starts front left'], [anti, P.cornerBack, 'Anti Sune leaves the corner that starts back right']]) {
+  const s = apply(S, m), up = topCorners.filter(p => sticker(s, p, P.up) === 'Y');
+  need(up.length === 1 && key(s, up[0]) === key(S, left), what);
+}
+{ const s = apply(S, sune + ' U'); need(key(s, P.topFront) === key(S, P.topLeft) && key(s, P.topLeft) === key(S, P.topFront) && ok(s, P.topBack) && ok(s, P.topRight), 'Sune and U swap the front and left edges'); }
+{ const s = apply(S, F('dua-goc', 'mot-goc')); need(places.filter(p => !pieceSolved(s, p)).length === 3 && key(s, P.corner) === key(S, P.corner), 'corner formula moves 3 corners and keeps the front right one in place'); }
+const A = "R U R' U' R' F R F'", B = "F R U' R' U' R U R' F'", T = F('pll-goc', 'mot-den-pha'), Y = F('pll-goc', 'khong-den-pha');
+need(same(apply(S, A + ' ' + B), apply(S, T)) && Y === B + ' ' + A, 'T = A B, Y = B A');
+for (const h of [A, B]) need(lowerSolved(apply(S, h)) && !places.filter(p => p[1] === 1).every(p => sticker(apply(S, h), p, P.up) === 'Y'), 'half a PLL disturbs the yellow side only');
+{ const u = F('pll-canh', 'u-phai'), s = apply(S, u); need(same(apply(S, repeat(u, 3)), S) && same(apply(S, repeat(u, 2)), apply(S, inverse(u))), 'U-perm: 3 times is back, twice is the other way round'); need(ok(s, P.topBack) && key(s, P.topFront) === key(S, P.topLeft) && key(s, P.topRight) === key(S, P.topFront) && key(s, P.topLeft) === key(S, P.topRight), 'U-perm: left → front → right → left'); }
+
+/* ---- random cubes, both ways ---- */
+const N = Number(process.env.CUBES) || 600, run = (name, steps) => { let good = 0; for (let i = 0; i < N; i++) { try { if (finished(steps.reduce((s, f) => f(s), scramble()))) good++; } catch (e) { failures.push(name + ': ' + e.message); if (failures.length > 8) break; } } need(good === N, name + ': solved ' + good + '/' + N); return good + '/' + N; };
+const basic = run('7 steps', [whiteCross, layerOne, layerTwo, yellowCross, yellowEdges, yellowCorners, lastCorners]);
+const cfop = run('CFOP', [whiteCross, f2l, yellowCross, oll, pllCorners, pllEdges]);
+for (const [l, list] of Object.entries(cardsOf)) for (const [id, moves] of Object.entries(list)) if (moves) need(seen[id] || seen['oll ' + id] || id === 'vuong-canh-hoa', 'card never used: ' + l + '/' + id);
+return { lessons: LESSONS.length, basic, cfop, f2lGroups: Object.fromEntries(Object.entries(seen).filter(([k]) => k.startsWith('f2l'))), failures: [...new Set(failures)] };
+`)(process);
+console.log(result);
+if (result.failures.length) process.exitCode = 1;
