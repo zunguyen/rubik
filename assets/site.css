@@ -109,6 +109,7 @@ figure.no figcaption::before { content: '✗ '; color: #b3321f; font-weight: 600
 .k-in { --k: #e6f0cf; --ki: #46600f; --kl: #cbdd9f; }
 .k-middle, .k-half { --k: #e7ebf0; --ki: #3b4a5c; --kl: #cbd4de; }
 .k-half2 { --k: #f1ecdc; --ki: #5c5230; --kl: #ddd3b4; }
+.pt { white-space: nowrap; } .pt + .pt { margin-left: .35em; }
 .demo-r b[class*=k-] { border-color: var(--kl); background: var(--k); color: var(--ki); } .demo-r em { font-style: normal; font-weight: 500; font-size: 14px; }
 .wd { font-size: 15px; color: var(--muted); }
 

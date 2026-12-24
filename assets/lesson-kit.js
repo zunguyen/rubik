@@ -77,7 +77,7 @@
   const nice = moves => split(moves).join(' ').replaceAll("'", '′');
   const words = moves => split(moves).map(m => WORDS[m]).join(', ');
   /* A formula is written in its clusters (assets/formula-patterns.js), each with its own colour and name. */
-  const formula = (moves, { spoken = false, pairs = false } = {}) => `<p class="fm">${formulaChunks(moves, pairs).map(c => `<span class="ch${c.tone ? ' k-' + c.tone : ''}"${c.label ? ` data-n="${c.label}"` : ''}>${nice(c.moves.join(' '))}</span>`).join(' ')}</p>`
+  const formula = (moves, { spoken = false, pairs = false } = {}) => `<p class="fm">${formulaChunks(moves, pairs).map(c => `<span class="ch${c.tone ? ' k-' + c.tone : ''}"${c.label ? ` data-n="${c.label}"` : ''}>${chunkParts(c).map(x => `<span class="pt">${nice(x.moves.join(' '))}</span>`).join(' ')}</span>`).join(' ')}</p>`
     + (spoken ? `<p class="wd">${words(moves)}</p>` : '');
 
   /* ---- cubes that turn ---- */

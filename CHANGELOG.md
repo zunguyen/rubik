@@ -1,5 +1,9 @@
 # Rubik Interactive
 
+## v2.8.3
+
+- Cụm dài chia thành nhịp 3 hoặc 4 nước, cùng màu nhưng đậm nhạt xen kẽ: U-perm, Sune, Anti-Sune, Middle chunk. U-perm có thêm mẹo nhớ.
+
 ## v2.8.2
 
 - Bài OLL gọi góc có ô vàng nằm ở mặt trên là góc ngửa, và nói rõ ô vàng của góc kế bên nằm ở mặt nào.
