@@ -4,7 +4,7 @@
   const lessonCase = id => cases.find(c => c.id === id);
   const esc = value => String(value).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-  const { P, is, at, show } = Kit;
+  const { P, is, at, show, LAST, LAMPS, HIGH, FROM_LEFT } = Kit;
 
   // These are one block in the shared data; cut them where the hand pauses.
   const CUTS = { sune: [4, 3], antisune: [3, 4], adjacent: [7, 1], one: [3, 1, 3, 1] };
@@ -13,9 +13,13 @@
   const middle = view => s => Kit.cube({ state: show(s, k => is.centre(k) || k.p[1] === -1 || at(P.topFront)(k)), ring: [P.topFront], view }, '');
   const last = s => Kit.cube({ state: show(s, k => is.centre(k) || k.p[1] < 1 || is.edge(k) || at(P.corner)(k)), ring: [P.corner] }, '');
   const flat = (focus, rings = [], options = {}) => s => topDiagram(s, focus, rings, options);
-  const lines = flat('side-edges', [P.topFront], { centres: true });
+  const cross = s => Kit.cube({ state: LAST.cross(s), view: HIGH }, '');
+  const yellow = ring => (s, left) => Kit.cube({ state: LAST.yellowCorners(s), ring: [ring], view: left ? FROM_LEFT : HIGH }, '');
+  const lamps = s => Kit.cube({ state: LAST.cornerSides(s), same: LAMPS.L, view: FROM_LEFT }, '');
+  const goes = (side, view) => s => Kit.cube({ state: s, same: [[P.topFront, P.front], [side, side]], view }, '');
   /* group: heading above the first card of each group. lesson: where the reason is explained.
-     holds: [case, moves before it looks like that, caption]. draw: how each of those cases is drawn.
+     holds: [case, moves before it looks like that, caption, true when seen from the left].
+     draw: 3D wherever the sides in view are enough; from above only when all four sides must be compared.
      once: the case repeats a cluster, and the card shows that cluster one time. */
   const CARDS = [
     { group: '7 bước cơ bản',
@@ -41,7 +45,7 @@
     },
     {
       id: 'line', name: 'Dấu cộng vàng', goal: 'cho 4 viên cạnh ở tầng trên', lesson: ['dau-cong-vang', 'Dấu cộng vàng'],
-      holds: [['line', '', 'Nằm ngang: 1 lần'], ['L', '', 'Phía sau, bên trái: 2 lần'], ['dot', '', '1 lần, đưa chữ L về hình giữa, rồi 2 lần']], draw: flat('yellow-edges'),
+      holds: [['line', '', 'Nằm ngang: 1 lần'], ['L', '', 'Phía sau, bên trái: 2 lần'], ['dot', '', '1 lần, đưa chữ L về hình giữa, rồi 2 lần']], draw: cross,
       setup: 'Chỉ nhìn 4 ô nằm sát ô tâm vàng. Xoay tầng trên (U) cho giống hình, giữ nguyên cách cầm rồi làm.',
       memory: 'F mở ra, cụm bốn nước, F′ đóng lại.',
       after: 'Đếm được 1 hoặc 3 ô vàng thì khối bị lắp sai một viên cạnh, phải tháo ra lắp lại.'
@@ -71,38 +75,38 @@
       id: 'sune', name: 'Sune', goal: 'làm kín mặt vàng', lesson: ['oll', 'OLL'],
       holds: [
         ['sune', '', '1 góc vàng'],
-        ['oll-h', 'U', 'Không góc vàng'],
+        ['oll-h', 'U', 'Không góc vàng, nhìn từ bên trái', true],
         ['oll-u', '', '2 góc vàng']
       ],
-      draw: flat('yellow-corners', [P.cornerLeft]),
+      draw: yellow(P.cornerLeft),
       setup: 'Đếm góc vàng ở mặt trên (U), rồi xoay tầng trên cho góc viền hồng giống hình. Có 1 góc vàng: góc đó nằm phía trước, bên trái. Không có góc vàng: ô vàng của góc viền hồng ở mặt trái (L). Có 2 góc vàng: ô vàng của góc viền hồng ở mặt trước (F). Các góc khác không cần giống hình.',
       memory: 'Phải lên, trên qua trái, phải xuống, trên qua trái. Rồi phải lên, trên 2 lần, phải xuống.',
       after: 'Chưa vàng hết thì đếm lại góc vàng, cầm theo hình mới và làm lại. Nhiều nhất 3 lần là xong.'
     },
     {
       id: 'pll-adjacent', name: 'T-perm', goal: 'xếp góc', lesson: ['pll-goc', 'PLL 1'],
-      holds: [['pll-adjacent', '', 'Hai đèn pha ở bên trái']], draw: flat('side-corners', [], { lamps: 'L' }),
+      holds: [['pll-adjacent', '', 'Hai đèn pha ở bên trái, hình nhìn từ bên trái']], draw: lamps,
       setup: 'Mặt trên đã vàng hết. Tìm mặt bên có hai đèn pha, tức là 2 ô cùng màu ở hai đầu hàng trên. Xoay cả khối để đưa mặt đó sang bên trái (L).',
       memory: 'Bắt đầu bằng cụm bốn nước đã quen. Chỉ cần học thêm 2 cụm sau.',
       after: 'Không mặt nào có đèn pha? Cứ làm một lần. Sau đó sẽ có một mặt như vậy, đưa nó sang trái rồi làm lần nữa.'
     },
     {
       id: 'pll-ua', name: 'U-perm', goal: 'xếp cạnh', lesson: ['pll-canh', 'PLL 2'],
-      holds: [['pll-ua', '', 'Mặt sau đã khớp. Viên viền hồng giống mặt phải, trong hình là đỏ']], draw: lines,
+      holds: [['pll-ua', '', 'Mặt sau đã khớp. Ô ở phía trước giống mặt phải, trong hình là đỏ']], draw: goes(P.right, HIGH),
       setup: 'Xoay tầng trên (U) cho các góc khớp ô tâm. Có mặt bên nào đã kín một màu thì xoay cả khối để đưa mặt đó ra phía sau (B). Ô giữa hàng trên ở mặt trước (F) phải cùng màu với mặt phải (R).',
       memory: 'Tay phải làm gần hết, tay trái chỉ giữ khối. Nước cuối là R2.',
       after: 'Ô giữa hàng trên ở mặt trước (F) lại cùng màu với mặt trái (L)? Làm 2 lần liền, giữ nguyên cách cầm. Chưa mặt nào kín màu thì cứ làm một lần, rồi nhìn lại.'
     },
     { group: 'CFOP: học sau, để làm nhanh hơn',
       id: 'antisune', name: 'Sune ngược', goal: 'kín mặt vàng nhanh hơn', lesson: ['oll', 'OLL'],
-      holds: [['antisune', '', '1 góc vàng ở phía sau, bên phải. Góc viền hồng có ô vàng ở mặt phải']], draw: flat('yellow-corners', [P.corner]),
+      holds: [['antisune', '', '1 góc vàng ở phía sau, bên phải. Góc viền hồng có ô vàng ở mặt phải']], draw: yellow(P.corner),
       setup: 'Còn gọi là Anti Sune. Dùng khi mặt trên (U) có đúng 1 góc vàng, và xoay tầng trên thì được giống hệt hình này. Không giống thì dùng Sune.',
       memory: 'Là Sune làm ngược từ cuối lên đầu, nước nào cũng xoay ngược lại.',
       after: 'Mặt trên phải vàng hết sau 1 lần. Chưa vàng thì lúc đầu cầm chưa giống hình.'
     },
     {
       id: 'pll-ub', name: 'U-perm ngược', goal: 'xếp cạnh, chiều còn lại', lesson: ['pll-canh', 'PLL 2'],
-      holds: [['pll-ub', '', 'Mặt sau đã khớp. Viên viền hồng giống mặt trái, trong hình là cam']], draw: lines,
+      holds: [['pll-ub', '', 'Mặt sau đã khớp. Ô ở phía trước giống mặt trái, trong hình là cam. Hình nhìn từ bên trái']], draw: goes(P.left, FROM_LEFT),
       setup: 'Cầm giống U-perm: mặt đã kín màu ở phía sau (B). Khác một chỗ: ô giữa hàng trên ở mặt trước (F) cùng màu với mặt trái (L).',
       memory: 'Là U-perm làm ngược từ cuối lên đầu, nên bắt đầu bằng R2.',
       after: 'Chưa thuộc cái này vẫn giải được: làm U-perm 2 lần liền là ra cùng kết quả.'
@@ -152,8 +156,8 @@
     section.className = 'fm-card'; section.id = card.id;
     section.innerHTML = `<h3>${card.name}: ${card.goal}</h3>
       <div class="fm-formula">${formula}</div>
-      <div class="fm-holds${card.holds.length > 1 ? ' many' : ''}">${card.holds.map(([id, spin, caption]) =>
-        `<figure>${card.draw(apply(lessonCase(id).start, spin))}<figcaption>${esc(caption)}</figcaption></figure>`).join('')}</div>
+      <div class="fm-holds${card.holds.length > 1 ? ' many' : ''}">${card.holds.map(([id, spin, caption, left]) =>
+        `<figure>${card.draw(apply(lessonCase(id).start, spin), left)}<figcaption>${esc(caption)}</figcaption></figure>`).join('')}</div>
       <details><summary>Cách cầm và xem từng nước</summary>
         <p>${esc(card.setup)}</p>
         <div class="fm-play"><svg viewBox="50 13 240 254" role="img" aria-label="Khối Rubik xoay theo công thức ${card.name}"></svg>

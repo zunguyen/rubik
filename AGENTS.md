@@ -58,7 +58,8 @@ Faces carry their letter at the first mention in a paragraph: tầng trên (U), 
 - Show only what the learner must look at. Colour those tiles, grey or fade the rest. In the last step nearly every side is finished, so keep real colours there.
 - A picture that refers to a piece rings that piece in pink. Two tiles being compared are both ringed. Never write "lấy viên này" without a ring.
 - Pictures come from a cube state through `Kit` (assets/lesson-kit.js): `cube()`, `tap()`, `demo()`, and `topDiagram()` for the view from above. Do not write another drawing function.
-- In the last layer, draw what is already finished pale: the yellow cross fades when the page is about the corners.
+- **3D first (approved December 24, 2026).** The main picture is the cube as it sits in the hand, and tapping it runs the formula. In the last layer use `Kit.LAST`: what the step is about in full colour, what is finished pale, the rest grey. The view from above (`topDiagram()`) is only an extra, for steps where all four sides must be compared (Khớp cạnh vàng, PLL), and always stands beside a 3D picture with words saying what to see in it (`sides()`). When a side that matters is hidden, turn the picture to the left and say so. tests/lessons.cjs proves that the visible sides are enough for the seven OLL cases.
+- A lesson never assumes a step it does not show. OLL starts with making the yellow cross, because CFOP readers skip the seven steps; both lessons take those cards from `YELLOW_CROSS`.
 - Every mark in a picture (★, ✓, numbers) is explained next to it, or it is removed. A picture seen from the left says so.
 - Turn the picture so both things being compared are visible. When checking the white side, flip the cube.
 - Long sequences get one row per move or per round: picture after it, the moves, one short sentence.

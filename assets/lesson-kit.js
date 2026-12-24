@@ -52,6 +52,17 @@
     }).join('');
     return cubeMarkup(state, yaw, pitch, anim) + out;
   }
+  /* ---- the last layer as it looks in the hand: what this step is about in full colour, what is finished pale, the rest grey ---- */
+  const paint = (s, full, pale = () => false) => s.map(k => is.centre(k) && k.p[1] < 1 || full(k) ? k : { ...k, c: pale(k) ? 'pale' : 'muted' });
+  const onTop = k => k.p[1] === 1, LAST = {
+    cross: s => paint(s, k => onTop(k) && k.n[1] === 1 && k.c === 'Y' && !is.corner(k)),
+    yellowCorners: s => paint(s, k => onTop(k) && k.c === 'Y' && is.corner(k), k => onTop(k) && k.c === 'Y'),
+    cornerSides: s => paint(s, k => onTop(k) && is.corner(k) && k.n[1] !== 1, k => onTop(k) && k.n[1] === 1)
+  };
+  // Pictures of the last layer look down a little more. Seen from the left only when the left side is what counts.
+  const HIGH = [.65, .55], FROM_LEFT = [-.65, .55];
+  // "Hai đèn pha": the two tiles at the ends of the top row of one side.
+  const LAMPS = { F: [[P.cornerLeft, P.front], [P.corner, P.front]], L: [[[-1, 1, -1], P.left], [P.cornerLeft, P.left]] };
   const svg = (inner, label) => `<svg class="cube" viewBox="54 16 232 248" role="img" aria-label="${label}">${inner}</svg>`;
   const cube = (o, label = 'Khối Rubik') => svg(inside(o), label);
 
@@ -72,16 +83,16 @@
 
   /* ---- cubes that turn ---- */
   const TURNERS = [];
-  function turner({ start, moves, follow = [], view = [.65, .48], endView = null, bold = 5 }) {
+  function turner({ start, moves, follow = [], same = [], view = [.65, .48], endView = null, bold = 5 }) {
     const list = split(moves), states = [start];
     list.forEach(m => states.push(step(states.at(-1), m)));
     const ids = follow.map(p => start.findIndex(k => same3(k.p, p)));
-    TURNERS.push({ list, states, ids, view, endView: endView || view, now: 0, look: view, bold });
+    TURNERS.push({ list, states, ids, same, view, endView: endView || view, now: 0, look: view, bold });
     return TURNERS.length - 1;
   }
   const frame = (t, anim = null, spun = 0) => {
     const state = t.states[t.now];
-    return inside({ state, view: [t.look[0] + spun, t.look[1]], ring: t.ids.map(i => state[i].p), anim, bold: t.bold });
+    return inside({ state, view: [t.look[0] + spun, t.look[1]], ring: t.ids.map(i => state[i].p), same: t.now || anim ? [] : t.same, anim, bold: t.bold });
   };
   // Small picture in a card: tap it and it turns in place.
   const tap = (o, label = 'Bấm để xem khối xoay') => {
@@ -113,11 +124,13 @@
   };
   // Pictures joined by what was done between them.
   const strip = list => `<div class="strip${list.length > 5 ? ' long' : ''}">${list.map((x, i) => i % 2 ? `<span>${x}<br>→</span>` : `<div>${x}</div>`).join('')}</div>`;
+  // Four sides at once: a small view from above next to the words that say what to see in it.
+  const sides = (flat, text) => `<div class="sides">${flat}<p>${text}</p></div>`;
   const find = (...body) => `<section class="part" id="tim">${body.join('')}</section>`;
   const done = (...body) => `<section class="part done"><h2>Xong chưa?</h2>${body.join('')}</section>`;
 
   const start = (stepId, id) => METHODS.flatMap(m => m.steps).find(s => s.id === stepId && s.cases.some(c => c.id === id)).cases.find(c => c.id === id).start;
   const caseMoves = id => METHODS.flatMap(m => m.steps).flatMap(s => s.cases).find(c => c.id === id).moves.join(' ');
 
-  globalThis.Kit = { P, PINK, same3, is, at, show, whole, step, run, inside, svg, cube, WORDS, nice, words, formula, TURNERS, turner, frame, tap, demo, p, note, fig, figs, part, recall, aside, card, strip, find, done, start, caseMoves };
+  globalThis.Kit = { P, PINK, same3, is, at, show, whole, step, run, inside, svg, cube, WORDS, nice, words, formula, TURNERS, turner, frame, tap, demo, p, note, fig, figs, part, recall, aside, card, strip, sides, LAST, LAMPS, HIGH, FROM_LEFT, find, done, start, caseMoves };
 })();

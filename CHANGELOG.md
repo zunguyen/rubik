@@ -1,5 +1,11 @@
 # Rubik Interactive
 
+## v2.3.0
+
+- Bài OLL có thêm phần 1: làm dấu cộng vàng bằng F, cụm R U R′ U′, F′. Trước đó bài nhảy thẳng vào 4 góc.
+- OLL, Dấu cộng vàng, Khớp cạnh vàng, PLL 1 và PLL 2 dùng hình 3D, bấm vào là khối xoay theo công thức. Hình nhìn từ trên chỉ còn đi kèm ở chỗ phải so đủ bốn mặt bên.
+- Trang Công thức đổi hình theo.
+
 ## v2.2.1
 
 - Bước 7 cầm vàng ở trên và dùng R′ D′ R D, không lật khối nữa. Bài học, trang Luyện tập và trang Công thức cùng đổi theo.

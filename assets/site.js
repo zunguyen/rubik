@@ -117,7 +117,7 @@
   const GROUPS = [
     { id: 'lam-quen', name: 'Làm quen', note: 'Đọc một lần trước khi vào 7 bước. Đã biết các chữ R, U, F nghĩa là gì thì bỏ qua.', rows: () => byId('lam-quen').parts().map(x => ({ ...x, id: 'lam-quen/' + x.id })) },
     { id: 'co-ban', name: '7 bước cơ bản', note: 'Đang làm dở? Bấm vào hình đầu tiên mà khối của bạn chưa giống.', rows: () => STEPS.map(l => ({ ...l, picture: picture(l.id) })) },
-    { id: 'giai-nhanh', name: 'Giải nhanh', note: 'Cách CFOP, học khi bạn đã tự giải được khối. Bước 1 và bước 4 vẫn giữ, bốn bài này thay các bước còn lại.', rows: () => CFOP.map(l => ({ ...l, picture: picture(l.id) })) }
+    { id: 'giai-nhanh', name: 'Giải nhanh', note: 'Cách CFOP, học khi bạn đã tự giải được khối. Vẫn làm dấu cộng trắng ở bước 1, bốn bài này thay các bước còn lại.', rows: () => CFOP.map(l => ({ ...l, picture: picture(l.id) })) }
   ];
   const groupOf = l => GROUPS.find(g => g.id === (!l || l.id === 'lam-quen' ? 'lam-quen' : l.group ? 'giai-nhanh' : 'co-ban'));
   const panel = g => `<p>${g.note}</p><ol class="list">${g.rows().map((x, i) => `<li><a href="#${x.id}">${x.picture}<div><b>${g.id === 'co-ban' ? i + 1 + '. ' : ''}${x.name}</b>${x.short ? `<span>${x.short}</span>` : ''}</div></a></li>`).join('')}</ol>`;
@@ -131,14 +131,13 @@
   }
   const place = l => l.step ? `Bước ${l.step} trong ${STEPS.length}` : l.group ? `CFOP, bài ${CFOP.indexOf(l) + 1} trong ${CFOP.length}` : '';
   function lesson(l) {
-    const next = byId(l.next) || LESSONS.filter(x => x.group === l.group)[LESSONS.filter(x => x.group === l.group).indexOf(l) + 1];
+    const next = LESSONS.filter(x => x.group === l.group)[LESSONS.filter(x => x.group === l.group).indexOf(l) + 1];
     return `<div class="crumb"><a href="#nhom/${groupOf(l).id}">‹ ${groupOf(l).name}</a><span>${place(l)}</span></div><h1 id="hieu">${l.name}</h1>${l.body()}
       <section class="part" id="kiem-tra"><h2>Tự kiểm tra</h2><p>${l.quiz.ask} Nghĩ xong rồi hãy xem đáp án.</p>
         <div class="quiz"><div class="quiz-p"></div><div class="quiz-k"><button type="button" class="btn main" data-q="show">Xem đáp án</button>${l.quiz.items.length > 1 || l.quiz.items[0].spin ? `<button type="button" class="btn" data-q="next">${l.quiz.items[0].big ? 'Chữ khác' : 'Hình khác'}</button>` : ''}</div></div>
         <div class="quiz-a" aria-live="polite"></div>
         ${l.practice ? `<a class="btn" href="practice.html?case=${l.practice}">Tập trên khối 3D</a>` : ''}</section>
-      ${l.also ? `<p>${l.also.text} <a href="#${l.also.to}">${l.also.label}</a></p>` : ''}
-      ${next ? `${l.nextNote ? `<p>${l.nextNote}</p>` : ''}<a class="next" href="#${next.id}">${picture(next.id)}<div><small>Học tiếp</small><b>${next.name}</b></div></a>` : l.id === 'xoay-goc' ? '<a class="next" href="#f2l">' + picture('f2l') + '<div><small>Muốn giải nhanh hơn</small><b>Học CFOP, bắt đầu từ F2L</b></div></a>' : '<a class="next" href="practice.html">' + picture('pll-canh') + '<div><small>Học hết rồi</small><b>Xáo khối và luyện tập</b></div></a>'}`;
+      ${next ? `<a class="next" href="#${next.id}">${picture(next.id)}<div><small>Học tiếp</small><b>${next.name}</b></div></a>` : l.id === 'xoay-goc' ? '<a class="next" href="#f2l">' + picture('f2l') + '<div><small>Muốn giải nhanh hơn</small><b>Học CFOP, bắt đầu từ F2L</b></div></a>' : '<a class="next" href="practice.html">' + picture('pll-canh') + '<div><small>Học hết rồi</small><b>Xáo khối và luyện tập</b></div></a>'}`;
   }
 
   /* ---- moving around: Back always returns to where the reader was ---- */

@@ -2,7 +2,7 @@
    Order inside a lesson: where you are → what you already know → what is new and why it works → which case is yours → is it done?
    How each step splits its cases follows J Perm (jperm.net/3x3), cube.academy and Ruwix; the reasons are checked in tests/lessons.cjs. */
 (() => {
-  const { P, is, at, show, run, cube, tap, demo, p, note, fig, figs, part, recall, aside, card, strip, find, done, start, words } = Kit;
+  const { P, is, at, show, run, cube, tap, demo, p, note, fig, figs, part, recall, aside, card, strip, find, done, start, words, sides, LAST, HIGH } = Kit;
   const S = solved(), BELOW = [.65, -.5], LEFT = [-.65, .48], SEXY = "R U R' U'";
   const times = (moves, n) => Array(n).fill(moves).join(' ');
   const top = (state, focus, rings, o) => topDiagram(state, focus, rings, o);
@@ -156,42 +156,47 @@
 
   /* ---- 4. Dấu cộng vàng ---- */
   const CROSS = "F R U R' U' F'", crossBlocks = ['F', [SEXY, 'a'], "F'"];
-  const dot0 = start('yellow-cross', 'dot'), el0 = start('yellow-cross', 'L'), line0 = start('yellow-cross', 'line'), ye = s => top(s, 'yellow-edges');
-  const afterDot = apply(dot0, CROSS), dotL = apply(afterDot, 'U2'), dotLine = apply(dotL, CROSS), dotDone = apply(dotLine, CROSS);
+  const dot0 = start('yellow-cross', 'dot'), el0 = start('yellow-cross', 'L'), line0 = start('yellow-cross', 'line'), ye = s => cube({ state: LAST.cross(s), view: HIGH }, '');
+  const afterDot = apply(dot0, CROSS), dotL = apply(afterDot, 'U2'), dotDone = apply(dotL, CROSS + ' ' + CROSS);
+  // The same three cases open the OLL lesson, so both pages take them from here.
+  const crossTap = (s, moves) => tap({ start: LAST.cross(s), moves, view: HIGH });
+  const crossCards = ([line, el, dot]) => card({ id: line, title: 'Đường thẳng', hold: 'Để nó nằm ngang. Làm 1 lần.', moves: crossBlocks, spoken: true, pic: crossTap(line0, CROSS) })
+    + card({ id: el, title: 'Chữ L', hold: 'Để nó nằm phía sau, bên trái. Làm 2 lần liền.', moves: crossBlocks, pic: crossTap(el0, CROSS + ' ' + CROSS), extra: strip([ye(el0), 'lần 1', ye(apply(el0, CROSS)), 'lần 2', ye(apply(el0, CROSS + ' ' + CROSS))]), why: 'Lần 1 đổi chữ L thành đường thẳng nằm ngang sẵn, nên làm tiếp luôn được.' })
+    + card({ id: dot, title: 'Chỉ có chấm giữa', hold: 'Cầm sao cũng được. Làm 1 lần để ra chữ L, xoay nó về phía sau, bên trái, rồi làm 2 lần nữa.', moves: crossBlocks, pic: crossTap(dot0, `${CROSS} U2 ${CROSS} ${CROSS}`), extra: strip([ye(dot0), 'lần 1', ye(afterDot), 'U2', ye(dotL), '2 lần', ye(dotDone)]) });
+  const spun = n => ['', 'U', 'U2', "U'"][n];
+  const crossQuiz = [
+    { pic: n => ye(apply(line0, spun(n))), spin: 4, moves: crossBlocks, answer: 'Đường thẳng: để nằm ngang, làm 1 lần.' },
+    { pic: n => ye(apply(el0, spun(n))), spin: 4, moves: crossBlocks, answer: 'Chữ L: để phía sau, bên trái, làm 2 lần.' },
+    { pic: () => ye(dot0), moves: crossBlocks, answer: 'Chấm giữa: làm 1 lần ra chữ L, xoay chữ L về phía sau, bên trái, rồi làm 2 lần nữa.' }
+  ];
   const crossView = k => is.centre(k) || k.p[1] < 1 || is.edge(k) && k.c === 'Y';
   const dauCongVang = {
     id: 'dau-cong-vang', step: 4, name: 'Dấu cộng vàng', short: 'Một công thức, làm 1 tới 3 lần',
     body: () => p('Hai tầng dưới xong rồi. Bước này làm hiện dấu cộng vàng ở mặt trên. Cả bước chỉ có một công thức.')
       + figs(fig(goal('tang-2'), 'Đang có hai tầng dưới'), fig(goal('dau-cong-vang'), 'Cần có dấu cộng vàng'))
       + recall(['Cụm R U R′ U′:', 'phải lên, trên qua trái, phải xuống, trên qua phải.'], ['Xoay ra rồi trả lại.', 'F xoay mặt trước, F′ trả nó về.'])
-      + part('Cách đọc hình trong bài', aside(ye(line0), p('Hình nhìn thẳng từ trên xuống. Cạnh dưới của hình là phía gần bạn.'), p('Chỉ nhìn 4 ô nằm sát ô tâm vàng. Bốn ô ở góc vẽ mờ, vàng hay không cũng kệ.')))
       + part('Cái mới: mở mặt trước, làm, rồi đóng lại',
         demo({ start: show(line0, crossView), rows: [['F', 'Mở: xoay mặt trước (F) theo chiều kim đồng hồ.'], [SEXY, 'Làm cụm bốn nước quen thuộc.'], ["F'", 'Đóng: trả mặt trước về. Hai tầng dưới y như cũ.']] }),
         p('<strong>Vì sao phải có F ở đầu?</strong> Cụm R U R′ U′ luôn đụng vào hai viên ở phía trước, bên phải của hai tầng dưới. F đưa hai viên của tầng trên vào đúng hai chỗ đó. Nhờ vậy cụm chỉ xáo tầng trên, còn F′ trả hai tầng dưới về nguyên vẹn.'))
-      + find('<h2>Mặt trên giống hình nào?</h2>', p('Xoay tầng trên (U) cho giống hình, giữ nguyên cách cầm rồi làm công thức.'),
-        card({ id: 'duong-thang', title: 'Đường thẳng', hold: 'Để nó nằm ngang. Làm 1 lần.', moves: crossBlocks, spoken: true, extra: strip([ye(line0), '1 lần', ye(apply(line0, CROSS))]) }),
-        card({ id: 'chu-l', title: 'Chữ L', hold: 'Để nó nằm phía sau, bên trái. Làm 2 lần liền.', moves: crossBlocks, extra: strip([ye(el0), 'lần 1', ye(apply(el0, CROSS)), 'lần 2', ye(run(el0, CROSS + ' ' + CROSS))]), why: 'Lần 1 đổi chữ L thành đường thẳng nằm ngang sẵn, nên làm tiếp luôn được.' }),
-        card({ id: 'cham-giua', title: 'Chỉ có chấm giữa', hold: 'Cầm sao cũng được. Làm 1 lần để ra chữ L, xoay nó về phía sau, bên trái, rồi làm 2 lần nữa.', moves: crossBlocks, extra: strip([ye(dot0), 'lần 1', ye(afterDot), 'U2', ye(dotL), '2 lần', ye(dotDone)]) }),
+      + find('<h2>Mặt trên giống hình nào?</h2>', p('Chỉ nhìn 4 ô nằm sát ô tâm vàng. Các ô vẽ xám thì vàng hay không cũng kệ. Xoay tầng trên (U) cho giống hình, giữ nguyên cách cầm rồi làm công thức.'),
+        crossCards(['duong-thang', 'chu-l', 'cham-giua']),
         card({ id: 'cong-san', title: 'Đã có dấu cộng', hold: 'May mắn, qua bước sau luôn.' }))
       + done(p('Mặt trên có dấu cộng vàng. Mấy ô ở góc và mặt bên còn lộn xộn là bình thường.'), figs(fig(goal('dau-cong-vang'), '', 'yes')),
         p('<strong>Đếm được 1 hoặc 3 ô vàng?</strong> Khối từng bị tháo ra và lắp sai một viên cạnh, xoay kiểu gì cũng không giải được. Tháo một viên cạnh ra, lắp ngược lại rồi làm tiếp.')),
-    quiz: { ask: 'Đưa hình này về đâu, rồi làm mấy lần?', items: [
-      { pic: n => ye(run(line0, ['', 'U', 'U2', "U'"][n])), spin: 4, moves: crossBlocks, answer: 'Đường thẳng để nằm ngang, làm 1 lần.' },
-      { pic: n => ye(run(el0, ['', 'U', 'U2', "U'"][n])), spin: 4, moves: crossBlocks, answer: 'Chữ L để phía sau, bên trái, làm 2 lần.' },
-      { pic: () => ye(dot0), moves: crossBlocks, answer: 'Chấm giữa: làm 1 lần ra chữ L, xoay chữ L về phía sau, bên trái, rồi làm 2 lần nữa.' }] },
-    also: { text: 'Bạn đang học CFOP?', to: 'oll', label: 'Qua bài OLL' },
+    quiz: { ask: 'Đưa hình này về đâu, rồi làm mấy lần?', items: crossQuiz },
     practice: 'line'
   };
 
   /* ---- 5. Khớp cạnh vàng ---- */
-  const SUNE = "R U R' U R U2 R'", near = start('yellow-edges', 'adjacent'), far = start('yellow-edges', 'opposite'), farNext = run(far, SUNE + ' U' + " U'");
+  const SUNE = "R U R' U R U2 R'", near = start('yellow-edges', 'adjacent'), far = start('yellow-edges', 'opposite');
   const se = (s, rings = []) => top(s, 'side-edges', rings, { centres: true });
-  const edgeView = k => is.centre(k) || k.p[1] < 1 || is.edge(k);
+  const edgeView = k => is.centre(k) || k.p[1] < 1 || is.edge(k), edges3 = s => cube({ state: show(s, edgeView), view: HIGH }, '');
   const khopCanh = {
     id: 'khop-canh', step: 5, name: 'Khớp cạnh vàng', short: 'Cho bốn mặt bên khớp màu',
     body: () => p('Dấu cộng vàng có rồi, nhưng nhìn mặt bên thì màu còn lệch. Bước này làm cho dấu cộng khớp với cả bốn mặt bên.')
       + recall(['Khớp màu', 'nghĩa là ô ở mặt bên của viên cạnh cùng màu với ô tâm ngay dưới nó.'], ['Cặp ở phía trước, bên phải', 'là viên góc trắng và viên cạnh bạn đã lắp ở hai tầng dưới. Công thức sắp học mượn cặp này.'])
-      + part('Cách đọc hình trong bài', aside(se(near), p('Hình nhìn từ trên xuống. Mỗi phía có hai vạch: vạch ngắn là viên cạnh, vạch dài là ô tâm của mặt đó.'), p('Hai vạch cùng màu là mặt đó đã khớp. Trong hình, mặt phải và mặt sau đã khớp.')))
+      + part('Cách đọc hình trong bài', figs(fig(edges3(near), 'Khối trên tay bạn'), fig(se(near), 'Cùng khối đó, nhìn từ trên')),
+        p('Cầm khối thì chỉ thấy hai mặt bên một lúc. Hình nhìn từ trên cho thấy đủ bốn mặt: vạch ngắn là viên cạnh, vạch dài là ô tâm của mặt đó.'), p('Hai vạch cùng màu là mặt đó đã khớp. Trong hình, mặt phải và mặt sau đã khớp.'))
       + part('Cái mới: cụm Sune',
         demo({ start: show(near, edgeView), follow: [P.slot, P.home], rows: [["R U R'", 'Cặp viền hồng lên tầng trên, rồi được để lại đó.'], ['U', 'Gạt tầng trên, cặp đi theo.'], ["R U2 R'", 'Đi nốt cho đủ một vòng, rồi về đúng chỗ cũ.'], ['U', 'Nước cuối, xoay tầng trên cho khớp màu.']] }),
         p('<strong>Vì sao hai tầng dưới không hư?</strong> Cặp viền hồng chỉ đi nhờ. U, U rồi U2 cộng lại đúng một vòng, nên R′ thả nó xuống đúng chỗ cũ. Còn tầng trên thì đã bị đổi: hai viên cạnh ở phía trước và bên trái đổi chỗ cho nhau.'))
@@ -199,13 +204,13 @@
         p('Gạt tầng trên (U) từng nước một. Sau mỗi nước, đi một vòng bốn mặt bên và đếm xem mấy mặt khớp. Lúc nào cũng tìm được chỗ có ít nhất 2 mặt khớp.'),
         figs(fig(cube({ state: show(near, edgeView), same: [[P.topFront, P.front], [P.front, P.front]] }), 'Hai ô khác màu, chưa khớp.', 'no'), fig(cube({ state: show(near, edgeView), same: [[P.topRight, P.right], [P.right, P.right]] }), 'Hai ô cùng màu, khớp rồi.', 'yes')))
       + find('<h2>Hai mặt khớp nằm thế nào?</h2>',
-        card({ id: 'canh-nhau', title: 'Nằm cạnh nhau', hold: 'Cầm cho một mặt khớp ở phía sau (B), một mặt khớp ở bên phải (R). Làm 1 lần là xong.', moves: [[SUNE, 'a'], 'U'], spoken: true, pic: se(near), why: 'Sune đổi chỗ đúng hai viên ở phía trước và bên trái, tức là hai mặt chưa khớp.' }),
-        card({ id: 'doi-dien', title: 'Nằm đối diện nhau', hold: 'Cầm cho hai mặt khớp ở phía trước (F) và phía sau (B). Làm 1 lần, rồi xoay tầng trên và đếm lại.', moves: [[SUNE, 'a'], 'U'], pic: se(far), extra: strip([se(far), 'Sune, U, rồi đếm lại', se(farNext)]), why: 'Một lần chưa đủ, nhưng nó đổi thành kiểu nằm cạnh nhau. Làm tiếp như trên là xong.' }),
+        card({ id: 'canh-nhau', title: 'Nằm cạnh nhau', hold: 'Cầm cho một mặt khớp ở phía sau (B), một mặt khớp ở bên phải (R). Làm 1 lần là xong.', moves: [[SUNE, 'a'], 'U'], spoken: true, pic: tap({ start: show(near, edgeView), moves: SUNE + ' U', view: HIGH }), extra: sides(se(near), 'Nhìn từ trên: mặt phải và mặt sau đã khớp.'), why: 'Sune đổi chỗ đúng hai viên ở phía trước và bên trái, tức là hai mặt chưa khớp.' }),
+        card({ id: 'doi-dien', title: 'Nằm đối diện nhau', hold: 'Cầm cho hai mặt khớp ở phía trước (F) và phía sau (B). Làm 1 lần, rồi xoay tầng trên và đếm lại.', moves: [[SUNE, 'a'], 'U'], pic: tap({ start: show(far, edgeView), moves: SUNE + ' U', view: HIGH }), extra: sides(se(far), 'Nhìn từ trên: mặt trước và mặt sau đã khớp.'), why: 'Một lần chưa đủ, nhưng nó đổi thành kiểu nằm cạnh nhau. Làm tiếp như trên là xong.' }),
         card({ id: 'bon-mat', title: 'Cả bốn mặt cùng khớp', hold: 'Xong rồi, qua bước sau.' }))
       + done(p('Ở bốn mặt bên, ô giữa hàng trên cùng màu với ô tâm.'), figs(fig(goal('khop-canh'), '', 'yes'))),
     quiz: { ask: 'Cầm hai mặt khớp ở đâu, rồi làm gì?', items: [
-      { pic: () => se(near), moves: [[SUNE, 'a'], 'U'], answer: 'Nằm cạnh nhau: để ở phía sau và bên phải, làm 1 lần.' },
-      { pic: () => se(far), moves: [[SUNE, 'a'], 'U'], answer: 'Nằm đối diện: để ở phía trước và phía sau, làm 1 lần rồi đếm lại.' }] },
+      { pic: () => edges3(near) + se(near), moves: [[SUNE, 'a'], 'U'], answer: 'Nằm cạnh nhau: để ở phía sau và bên phải, làm 1 lần.' },
+      { pic: () => edges3(far) + se(far), moves: [[SUNE, 'a'], 'U'], answer: 'Nằm đối diện: để ở phía trước và phía sau, làm 1 lần rồi đếm lại.' }] },
     practice: 'adjacent'
   };
 
@@ -266,6 +271,7 @@
     practice: 'finish'
   };
 
+  globalThis.YELLOW_CROSS = { cards: crossCards, quiz: crossQuiz, moves: CROSS, start: line0, keep: crossView };
   globalThis.LESSON_GOALS = GOALS;
   globalThis.BASIC_LESSONS = [lamQuen, dauCongTrang, tang1, tang2, dauCongVang, khopCanh, duaGoc, xoayGoc];
 })();

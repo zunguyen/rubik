@@ -1,5 +1,5 @@
 const FACE={U:{axis:1,sign:1,dir:-1,color:'Y',name:'Top'},D:{axis:1,sign:-1,dir:1,color:'W',name:'Bottom'},R:{axis:0,sign:1,dir:-1,color:'R',name:'Right'},L:{axis:0,sign:-1,dir:1,color:'O',name:'Left'},F:{axis:2,sign:1,dir:-1,color:'G',name:'Front'},B:{axis:2,sign:-1,dir:1,color:'B',name:'Back'}};
-const COL={muted:'#c3c9cf',Y:'#f5cc35',W:'#fafafa',R:'#e84e49',O:'#f29442',G:'#35ae67',B:'#4286d7'};
+const COL={muted:'#c3c9cf',pale:'#fbeeb8',Y:'#f5cc35',W:'#fafafa',R:'#e84e49',O:'#f29442',G:'#35ae67',B:'#4286d7'};
 const V=(axis,s)=>[0,1,2].map(a=>a===axis?s:0);
 function solved(){let s=[];for(const [f,d] of Object.entries(FACE)) for(let a=-1;a<=1;a++) for(let b=-1;b<=1;b++){const p=[0,0,0],axes=[0,1,2].filter(i=>i!==d.axis);p[d.axis]=d.sign;p[axes[0]]=a;p[axes[1]]=b;s.push({p,n:V(d.axis,d.sign),c:d.color});}return s;}
 const split=s=>Array.isArray(s)?s:s.trim().split(/\s+/).filter(Boolean);
