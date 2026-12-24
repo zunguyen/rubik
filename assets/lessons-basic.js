@@ -2,7 +2,7 @@
    Order inside a lesson: where you are → what you already know → what is new and why it works → which case is yours → is it done?
    How each step splits its cases follows J Perm (jperm.net/3x3), cube.academy and Ruwix; the reasons are checked in tests/lessons.cjs. */
 (() => {
-  const { P, is, at, show, run, cube, tap, demo, p, note, fig, figs, part, recall, aside, card, strip, find, done, start, words, sides, LAST, HIGH } = Kit;
+  const { P, is, at, show, run, cube, tap, demo, p, note, fig, figs, part, aside, card, strip, find, done, start, words, sides, LAST, HIGH } = Kit;
   const S = solved(), BELOW = [.65, -.5], LEFT = [-.65, .48], SEXY = "R U R' U'";
   const times = (moves, n) => Array(n).fill(moves).join(' ');
   const top = (state, focus, rings, o) => topDiagram(state, focus, rings, o);
@@ -82,7 +82,6 @@
   const dauCongTrang = {
     id: 'dau-cong-trang', step: 1, name: 'Dấu cộng trắng', short: 'Làm bông hoa trước, rồi thành dấu cộng',
     body: () => p('Bước này đưa 4 viên cạnh trắng về nằm quanh ô tâm trắng, thành hình dấu cộng.')
-      + recall(['Viên cạnh có 2 màu.', 'Bốn viên cần tìm là trắng với xanh lá, trắng với đỏ, trắng với xanh dương, trắng với cam.'], ['Ô tâm màu gì thì mặt đó là màu đó.', 'Dấu cộng phải khớp với cả ô tâm ở bốn mặt bên.'])
       + part('Đi đường vòng cho dễ: làm bông hoa trước',
         p('Làm thẳng dấu cộng ở mặt dưới thì khó nhìn. Mình gom 4 ô trắng quanh ô tâm vàng ở trên trước, giống một bông hoa. Xong bông hoa mới đưa từng cánh xuống.'),
         figs(fig(cube({ state: petals(daisy) }), 'Làm trước: bông hoa quanh ô tâm vàng'), fig(goal('dau-cong-trang'), 'Làm sau: dấu cộng trắng, nhìn từ dưới lên')))
@@ -110,18 +109,17 @@
     id: 'tang-1', step: 2, name: 'Tầng 1', short: 'Lắp 4 viên góc trắng',
     body: () => p('Bước này lắp 4 viên góc trắng vào cạnh dấu cộng. Xong là tầng 1 hoàn chỉnh. Từ giờ cầm mặt trắng ở dưới.')
       + figs(fig(cube({ state: cornerView(S) }), 'Đang có dấu cộng trắng ở dưới'), fig(cube({ state: show(S, k => is.centre(k) || k.p[1] === -1), ring: [P.home] }), 'Lắp thêm 4 góc như viên viền hồng'))
-      + recall(['Viên góc có 3 màu.', 'Chỗ của nó nằm giữa ba mặt có đúng ba màu đó.'], ['Cụm R U R′ U′:', 'phải lên, trên qua trái, phải xuống, trên qua phải.'])
       + part('Đưa góc tới ngay trên chỗ của nó',
         p('Tìm ở tầng trên (U) một viên góc có màu trắng. Góc trong hình còn xanh lá và đỏ, vậy chỗ của nó nằm giữa mặt xanh lá và mặt đỏ. Xoay cả khối cho hai mặt đó ở phía trước và bên phải.'),
         demo({ start: cornerView(apply(c1, "U'"), P.cornerBack), follow: [P.cornerBack], rows: [['U', 'Gạt tầng trên cho góc tới phía trước, bên phải. Chỗ của nó ở ngay bên dưới.']] }))
       + part('Lặp một cụm tới khi góc vào chỗ',
         demo({ start: cornerView(c3, P.corner), follow: [P.corner], rows: [[SEXY, 'Lần 1: góc xuống dưới, nhưng còn sai màu.'], [SEXY, 'Lần 2: góc lên lại, đã xoay đi một chút.'], [SEXY, 'Lần 3: góc xuống dưới, đúng màu. Xong góc này.']] }),
-        p('<strong>Vì sao lặp hoài mà được?</strong> Mỗi lần làm cụm này, viên góc chạy giữa tầng trên và tầng dưới, vừa chạy vừa xoay. Sau 1, 3 hoặc 5 lần nó nằm ở dưới, và một trong ba lần đó là đúng màu. Các viên khác của tầng 1 thì lần nào cũng nằm yên.'),
         p('Nhớ làm hết 4 nước rồi mới dừng lại nhìn.'))
       + find('<h2>Góc trắng của bạn đang ở đâu?</h2>', p('Góc nằm ở tầng trên (U), phía trước, bên phải thì xem ô trắng ở mặt nào. Quên đếm cũng không sao, cứ lặp tới khi vào.'),
         CORNERS.map(c => card({ id: c.id, title: c.title, hold: `Làm ${c.n} lần.`, moves: [[SEXY, 'a']], pic: tap({ start: cornerView(c.s, P.corner), moves: times(SEXY, c.n), follow: [P.corner] }) })).join(''),
         card({ id: 'goc-ket', title: 'Tầng trên hết góc trắng mà tầng 1 chưa xong', hold: 'Có góc trắng đang kẹt ở tầng dưới (D), sai chỗ hoặc sai màu. Để nó ở phía trước, bên phải, làm cụm này 1 lần.', moves: [[SEXY, 'a']], why: 'Cụm này đưa góc ở dưới lên trên. Góc lên rồi thì bạn lắp lại như bình thường.', pic: tap({ start: cornerView(stuckCorner, P.home), moves: SEXY, follow: [P.home] }) }))
       + done(p('Mặt dưới trắng kín. Ở bốn mặt bên, nguyên hàng dưới cùng màu với ô tâm.'), figs(fig(goal('tang-1'), 'Nhìn từ trên', 'yes'), fig(cube({ ...GOALS['tang-1'], view: BELOW }), 'Nhìn từ dưới lên', 'yes')))
+      + part(['ly-do', 'Vì sao lặp hoài mà được?'], p('Mỗi lần làm cụm này, viên góc chạy giữa tầng trên và tầng dưới, vừa chạy vừa xoay. Sau 1, 3 hoặc 5 lần nó nằm ở dưới, và một trong ba lần đó là đúng màu. Các viên khác của tầng 1 thì lần nào cũng nằm yên.'))
   };
 
   /* ---- 3. Tầng 2 ---- */
@@ -131,18 +129,17 @@
     id: 'tang-2', step: 3, name: 'Tầng 2', short: 'Lắp 4 viên cạnh không có vàng',
     body: () => p('Tầng 2 chỉ thiếu 4 viên cạnh nằm giữa các mặt bên. Tầng 2 không có màu vàng, nên bốn viên đó cũng không có vàng.')
       + figs(fig(cube({ state: low(S) }), 'Đang có tầng 1'), fig(cube({ state: show(S, k => is.centre(k) || k.p[1] < 1), ring: [P.slot] }), 'Lắp thêm 4 viên cạnh như viên viền hồng'))
-      + recall(['Khớp màu trước.', 'Như lúc đưa cánh hoa xuống, xoay tới khi ô ở mặt bên nằm ngay trên ô tâm cùng màu.'], ['Xoay ra rồi trả lại.', 'Phần đã xong bị kéo ra một lát rồi về chỗ cũ.'])
       + part('Tìm viên và khớp màu',
         p('Nhìn 4 viên cạnh ở tầng trên (U). Viên có màu vàng thuộc về tầng 3, bỏ qua. Lấy viên không có vàng.'),
         figs(fig(cube({ state: low(off, P.topFront), ring: [P.topFront] }), 'Có vàng, bỏ qua.', 'no'), fig(cube({ state: low(off, P.topRight), ring: [P.topRight] }), 'Không có vàng, lấy viên này.', 'yes')),
         demo({ start: low(off, P.topRight), follow: [P.topRight], rows: [['U', 'Gạt tầng trên tới khi màu ở mặt bên của nó nằm trên ô tâm cùng màu. Rồi cầm mặt đó ra phía trước.']] }))
-      + part('Vì sao công thức này không phá tầng 1?',
-        demo({ start: low(mr, P.topFront), follow: [P.topFront, P.home], rows: [["U R U' R'", 'Nửa đầu: kéo góc trắng ở phía trước, bên phải lên tầng trên. Nó dính vào viên cạnh thành một cặp.'], ["U' F' U F", 'Nửa sau: đưa cả cặp xuống. Góc trắng về lại chỗ cũ và kéo theo viên cạnh vào tầng 2.']] }))
       + find('<h2>Màu trên đỉnh của viên cạnh giống mặt nào?</h2>', p('Viên cạnh đang ở phía trước, đã khớp màu. Nhìn ô ở mặt trên (U) của nó.'),
         card({ id: 'giong-phai', title: 'Giống mặt phải (R)', hold: 'Đưa nó vào bên phải.', moves: [["U R U' R'", 'a'], ["U' F' U F", 'b']], spoken: true, pic: tap({ start: low(mr, P.topFront), moves: "U R U' R' U' F' U F", follow: [P.topFront] }) }),
         card({ id: 'giong-trai', title: 'Giống mặt trái (L)', hold: 'Đưa nó vào bên trái. Hình nhìn từ bên trái.', moves: [["U' L' U L", 'a'], ["U F U' F'", 'b']], spoken: true, why: 'Đây là công thức bên phải soi gương: đổi R thành L, nước nào cũng xoay ngược chiều.', pic: tap({ start: low(ml, P.topFront), moves: "U' L' U L U F U' F'", follow: [P.topFront], view: LEFT }) }),
         card({ id: 'canh-ket', title: 'Viên cạnh nào ở tầng trên cũng có vàng', hold: 'Viên cần tìm đang kẹt ở tầng 2, sai chỗ hoặc ngược màu. Để nó ở phía trước, bên phải, làm công thức bên phải 1 lần.', moves: [["U R U' R'", 'a'], ["U' F' U F", 'b']], why: 'Công thức đẩy một viên khác vào chỗ đó, nên viên bị kẹt phải đi lên tầng trên. Giờ bạn lắp nó lại.', pic: tap({ start: show(stuckEdge, k => is.centre(k) || k.p[1] === -1 || at(P.slot)(k)), moves: "U R U' R' U' F' U F", follow: [P.slot] }) }))
       + done(p('Ở bốn mặt bên, hai hàng dưới cùng màu với ô tâm. Được hai phần ba khối rồi.'), figs(fig(goal('tang-2'), '', 'yes')))
+      + part(['ly-do', 'Vì sao công thức này không phá tầng 1?'],
+        demo({ start: low(mr, P.topFront), follow: [P.topFront, P.home], rows: [["U R U' R'", 'Nửa đầu: kéo góc trắng ở phía trước, bên phải lên tầng trên. Nó dính vào viên cạnh thành một cặp.'], ["U' F' U F", 'Nửa sau: đưa cả cặp xuống. Góc trắng về lại chỗ cũ và kéo theo viên cạnh vào tầng 2.']] }))
   };
 
   /* ---- 4. Dấu cộng vàng ---- */
@@ -160,15 +157,14 @@
     id: 'dau-cong-vang', step: 4, name: 'Dấu cộng vàng', short: 'Một công thức, làm 1 tới 3 lần',
     body: () => p('Hai tầng dưới xong rồi. Bước này làm hiện dấu cộng vàng ở mặt trên. Cả bước chỉ có một công thức.')
       + figs(fig(goal('tang-2'), 'Đang có hai tầng dưới'), fig(goal('dau-cong-vang'), 'Cần có dấu cộng vàng'))
-      + recall(['Cụm R U R′ U′:', 'phải lên, trên qua trái, phải xuống, trên qua phải.'], ['Xoay ra rồi trả lại.', 'F xoay mặt trước, F′ trả nó về.'])
-      + part('Cái mới: mở mặt trước, làm, rồi đóng lại',
-        demo({ start: show(line0, crossView), rows: [['F', 'Mở: xoay mặt trước (F) theo chiều kim đồng hồ.'], [SEXY, 'Làm cụm bốn nước quen thuộc.'], ["F'", 'Đóng: trả mặt trước về. Hai tầng dưới y như cũ.']] }),
-        p('<strong>Vì sao phải có F ở đầu?</strong> Cụm R U R′ U′ luôn đụng vào hai viên ở phía trước, bên phải của hai tầng dưới. F đưa hai viên của tầng trên vào đúng hai chỗ đó. Nhờ vậy cụm chỉ xáo tầng trên, còn F′ trả hai tầng dưới về nguyên vẹn.'))
       + find('<h2>Mặt trên giống hình nào?</h2>', p('Chỉ nhìn 4 ô nằm sát ô tâm vàng. Các ô vẽ xám thì vàng hay không cũng kệ. Xoay tầng trên (U) cho giống hình, giữ nguyên cách cầm rồi làm công thức.'),
         crossCards(['duong-thang', 'chu-l', 'cham-giua']),
         card({ id: 'cong-san', title: 'Đã có dấu cộng', hold: 'May mắn, qua bước sau luôn.' }))
       + done(p('Mặt trên có dấu cộng vàng. Mấy ô ở góc và mặt bên còn lộn xộn là bình thường.'), figs(fig(goal('dau-cong-vang'), '', 'yes')),
         p('<strong>Đếm được 1 hoặc 3 ô vàng?</strong> Khối từng bị tháo ra và lắp sai một viên cạnh, xoay kiểu gì cũng không giải được. Tháo một viên cạnh ra, lắp ngược lại rồi làm tiếp.'))
+      + part(['ly-do', 'Vì sao phải có F ở đầu?'],
+        demo({ start: show(line0, crossView), rows: [['F', 'Mở: xoay mặt trước (F) theo chiều kim đồng hồ.'], [SEXY, 'Làm cụm bốn nước quen thuộc.'], ["F'", 'Đóng: trả mặt trước về. Hai tầng dưới y như cũ.']] }),
+        p('Cụm R U R′ U′ luôn đụng vào hai viên ở phía trước, bên phải của hai tầng dưới. F đưa hai viên của tầng trên vào đúng hai chỗ đó. Nhờ vậy cụm chỉ xáo tầng trên, còn F′ trả hai tầng dưới về nguyên vẹn.'))
   };
 
   /* ---- 5. Khớp cạnh vàng ---- */
@@ -177,21 +173,20 @@
   const edgeView = k => is.centre(k) || k.p[1] < 1 || is.edge(k), edges3 = s => cube({ state: show(s, edgeView), view: HIGH }, '');
   const khopCanh = {
     id: 'khop-canh', step: 5, name: 'Khớp cạnh vàng', short: 'Cho bốn mặt bên khớp màu',
-    body: () => p('Dấu cộng vàng có rồi, nhưng nhìn mặt bên thì màu còn lệch. Bước này làm cho dấu cộng khớp với cả bốn mặt bên.')
-      + recall(['Khớp màu', 'nghĩa là ô ở mặt bên của viên cạnh cùng màu với ô tâm ngay dưới nó.'], ['Cặp ở phía trước, bên phải', 'là viên góc trắng và viên cạnh bạn đã lắp ở hai tầng dưới. Công thức sắp học mượn cặp này.'])
+    body: () => p('Dấu cộng vàng có rồi, nhưng nhìn mặt bên thì màu còn lệch. Bước này làm cho dấu cộng khớp với cả bốn mặt bên. Khớp nghĩa là ô ở mặt bên của viên cạnh cùng màu với ô tâm ngay dưới nó.')
       + part('Cách đọc hình trong bài', figs(fig(edges3(near), 'Khối trên tay bạn'), fig(se(near), 'Cùng khối đó, nhìn từ trên')),
         p('Cầm khối thì chỉ thấy hai mặt bên một lúc. Hình nhìn từ trên cho thấy đủ bốn mặt: vạch ngắn là viên cạnh, vạch dài là ô tâm của mặt đó.'), p('Hai vạch cùng màu là mặt đó đã khớp. Trong hình, mặt phải và mặt sau đã khớp.'))
-      + part('Cái mới: cụm Sune',
-        demo({ start: show(near, edgeView), follow: [P.slot, P.home], rows: [["R U R'", 'Cặp viền hồng lên tầng trên, rồi được để lại đó.'], ['U', 'Gạt tầng trên, cặp đi theo.'], ["R U2 R'", 'Đi nốt cho đủ một vòng, rồi về đúng chỗ cũ.'], ['U', 'Nước cuối, xoay tầng trên cho khớp màu.']] }),
-        p('<strong>Vì sao hai tầng dưới không hư?</strong> Cặp viền hồng chỉ đi nhờ. U, U rồi U2 cộng lại đúng một vòng, nên R′ thả nó xuống đúng chỗ cũ. Còn tầng trên thì đã bị đổi: hai viên cạnh ở phía trước và bên trái đổi chỗ cho nhau.'))
       + part('Xoay tầng trên tới khi có 2 mặt khớp',
         p('Gạt tầng trên (U) từng nước một. Sau mỗi nước, đi một vòng bốn mặt bên và đếm xem mấy mặt khớp. Lúc nào cũng tìm được chỗ có ít nhất 2 mặt khớp.'),
         figs(fig(cube({ state: show(near, edgeView), same: [[P.topFront, P.front], [P.front, P.front]] }), 'Hai ô khác màu, chưa khớp.', 'no'), fig(cube({ state: show(near, edgeView), same: [[P.topRight, P.right], [P.right, P.right]] }), 'Hai ô cùng màu, khớp rồi.', 'yes')))
       + find('<h2>Hai mặt khớp nằm thế nào?</h2>',
-        card({ id: 'canh-nhau', title: 'Nằm cạnh nhau', hold: 'Cầm cho một mặt khớp ở phía sau (B), một mặt khớp ở bên phải (R). Làm 1 lần là xong.', moves: [[SUNE, 'a'], 'U'], spoken: true, pic: tap({ start: show(near, edgeView), moves: SUNE + ' U', view: HIGH }), extra: sides(se(near), 'Nhìn từ trên: mặt phải và mặt sau đã khớp.'), why: 'Sune đổi chỗ đúng hai viên ở phía trước và bên trái, tức là hai mặt chưa khớp.' }),
+        card({ id: 'canh-nhau', title: 'Nằm cạnh nhau', hold: 'Cầm cho một mặt khớp ở phía sau (B), một mặt khớp ở bên phải (R). Làm 1 lần là xong.', moves: [[SUNE, 'a'], 'U'], spoken: true, pic: tap({ start: show(near, edgeView), moves: SUNE + ' U', view: HIGH }), extra: sides(se(near), 'Nhìn từ trên: mặt phải và mặt sau đã khớp.'), why: 'Bảy nước tô xanh có tên là Sune. Nó đổi chỗ đúng hai viên ở phía trước và bên trái, tức là hai mặt chưa khớp.' }),
         card({ id: 'doi-dien', title: 'Nằm đối diện nhau', hold: 'Cầm cho hai mặt khớp ở phía trước (F) và phía sau (B). Làm 1 lần, rồi xoay tầng trên và đếm lại.', moves: [[SUNE, 'a'], 'U'], pic: tap({ start: show(far, edgeView), moves: SUNE + ' U', view: HIGH }), extra: sides(se(far), 'Nhìn từ trên: mặt trước và mặt sau đã khớp.'), why: 'Một lần chưa đủ, nhưng nó đổi thành kiểu nằm cạnh nhau. Làm tiếp như trên là xong.' }),
         card({ id: 'bon-mat', title: 'Cả bốn mặt cùng khớp', hold: 'Xong rồi, qua bước sau.' }))
       + done(p('Ở bốn mặt bên, ô giữa hàng trên cùng màu với ô tâm.'), figs(fig(goal('khop-canh'), '', 'yes')))
+      + part(['ly-do', 'Vì sao hai tầng dưới không hư?'], p('Bảy nước đầu có tên là <strong>Sune</strong>. Cặp viền hồng là viên góc trắng và viên cạnh bạn đã lắp ở hai tầng dưới.'),
+        demo({ start: show(near, edgeView), follow: [P.slot, P.home], rows: [["R U R'", 'Cặp viền hồng lên tầng trên, rồi được để lại đó.'], ['U', 'Gạt tầng trên, cặp đi theo.'], ["R U2 R'", 'Đi nốt cho đủ một vòng, rồi về đúng chỗ cũ.'], ['U', 'Nước cuối, xoay tầng trên cho khớp màu.']] }),
+        p('Cặp viền hồng chỉ đi nhờ. U, U rồi U2 cộng lại đúng một vòng, nên R′ thả nó xuống đúng chỗ cũ. Còn tầng trên thì đã bị đổi: hai viên cạnh ở phía trước và bên trái đổi chỗ cho nhau.'))
   };
 
   /* ---- 6. Đưa góc về chỗ ---- */
@@ -201,19 +196,18 @@
   const duaGoc = {
     id: 'dua-goc', step: 6, name: 'Đưa góc về chỗ', short: 'Mỗi viên góc nằm đúng chỗ của nó',
     body: () => p('Chỉ còn 4 viên góc ở tầng trên. Bước này đưa mỗi góc về đúng chỗ. Ô vàng chưa nằm ở mặt trên cũng kệ, bước cuối mới xoay nó.')
-      + recall(['Chỗ của một viên góc', 'nằm giữa ba mặt có đúng ba màu của nó.'], ['Trả lệch thứ tự', 'thì khối gần như về như cũ, chỉ vài viên bị đổi.'])
       + part('Đúng chỗ khác với đúng màu',
         p('So ba màu của viên góc với ba ô tâm quanh nó. Đủ ba màu là đúng chỗ, dù màu nào đang nằm ở mặt nào.'),
         figs(fig(cube({ state: cornerOnly(one, P.corner), ring: [P.corner] }), 'Góc có vàng, xanh lá, đỏ. Ba ô tâm quanh nó cũng vậy. Đúng chỗ.', 'yes'), fig(cube({ state: cornerOnly(none, P.corner), ring: [P.corner] }), 'Góc có xanh dương, mà không ô tâm nào ở đây màu xanh dương. Sai chỗ.', 'no')),
         p('Muốn xem góc khác thì xoay cả khối, đừng xoay riêng tầng trên.'))
-      + part('Cái mới: công thức đổi chỗ 3 góc',
-        demo({ start: one, follow: [P.corner], rows: [["U R U'", 'Việc thứ nhất, gồm 3 nước.'], ["L'", 'Việc thứ hai, chỉ 1 nước.'], ["U R' U'", 'Trả việc thứ nhất. Chỉ khác ở giữa: R đổi thành R′.'], ['L', 'Trả việc thứ hai. Góc viền hồng về đúng chỗ cũ.']] }),
-        p('<strong>Vì sao chỉ có 3 góc bị đổi?</strong> Trả đúng thứ tự thì phải trả việc thứ hai trước. Ở đây trả việc thứ nhất trước, nên khối không về y như cũ. Mọi viên đều về chỗ, trừ 3 góc nằm đúng chỗ hai việc đó chạm nhau.'))
       + find('<h2>Có mấy góc đúng chỗ?</h2>', p('Chỉ có thể là 0, 1 hoặc 4 góc. Đếm ra số khác thì so lại từng góc.'),
         card({ id: 'mot-goc', title: 'Có 1 góc đúng chỗ', hold: 'Cầm cho góc đó ở phía trước, bên phải. Làm 1 lần rồi xem lại, chưa đúng hết thì làm thêm 1 lần, vẫn cầm như cũ.', moves: niklas, spoken: true, why: 'Góc ở phía trước, bên phải đứng yên. Ba góc kia đổi chỗ vòng tròn, nên một hoặc hai lần là về đúng.', pic: tap({ start: one, moves: NIKLAS, follow: [P.corner] }) }),
         card({ id: 'khong-goc', title: 'Không có góc nào đúng chỗ', hold: 'Cầm sao cũng được, miễn vàng ở trên. Làm 1 lần là sẽ có 1 góc đúng, rồi làm như trên.', moves: niklas, pic: tap({ start: none, moves: NIKLAS }) }),
         card({ id: 'bon-goc', title: 'Cả 4 góc đúng chỗ', hold: 'Xong rồi, qua bước cuối.' }))
       + done(p('Góc nào cũng có đủ ba màu của ba mặt quanh nó. Còn ô vàng nằm ở mặt bên là bình thường.'), figs(fig(goal('dua-goc'), '', 'yes')))
+      + part(['ly-do', 'Vì sao chỉ có 3 góc đổi chỗ?'],
+        demo({ start: one, follow: [P.corner], rows: [["U R U'", 'Việc thứ nhất, gồm 3 nước.'], ["L'", 'Việc thứ hai, chỉ 1 nước.'], ["U R' U'", 'Trả việc thứ nhất. Chỉ khác ở giữa: R đổi thành R′.'], ['L', 'Trả việc thứ hai. Góc viền hồng về đúng chỗ cũ.']] }),
+        p('Trả đúng thứ tự thì phải trả việc thứ hai trước. Ở đây trả việc thứ nhất trước, nên khối không về y như cũ. Mọi viên đều về chỗ, trừ 3 góc nằm đúng chỗ hai việc đó chạm nhau.'))
   };
 
   /* ---- 7. Xoay góc vàng ---- */
@@ -221,26 +215,24 @@
   const topCorner = s => show(s, k => is.centre(k) || k.p[1] === 1 && is.corner(k));
   const xoayGoc = {
     id: 'xoay-goc', step: 7, name: 'Xoay góc vàng', short: 'Lặp bốn nước R′ D′ R D',
-    body: () => p('Bước cuối cùng. Các góc đã đúng chỗ, chỉ còn xoay cho ô vàng lên mặt trên. Đọc hết trang này một lần rồi hãy làm.')
-      + recall(['Cụm R U R′ U′', 'xoay ra rồi trả lệch thứ tự, nên chỉ vài viên bị đổi.'], ['Lặp một cụm nhiều lần', 'thì viên góc vừa chạy lên xuống vừa xoay, như ở bước 2.'])
-      + part('Cái mới: cụm R′ D′ R D',
-        demo({ start: topCorner(fin), follow: [P.corner], rows: [["R'", 'Kéo cột phải xuống.'], ["D'", 'Gạt tầng dưới (D) qua trái.'], ['R', 'Đẩy cột phải lên.'], ['D', 'Gạt tầng dưới qua phải. Góc đang ở tầng dưới, làm thêm lần nữa nó mới lên lại.']] }),
-        p('Nó giống cụm bốn nước cũ, chỉ khác là xoay tầng dưới (D) thay cho tầng trên (U).'),
-        p('<strong>Vì sao dùng tầng dưới?</strong> Tầng trên gần xong rồi, phải giữ. Cụm này chỉ lấy đúng một viên góc của tầng trên xuống, xoay nó, rồi đưa lên lại. Các viên khác ở tầng trên nằm yên.'))
+    body: () => p('Bước cuối cùng. Các góc đã đúng chỗ, chỉ còn xoay cho ô vàng lên mặt trên. Cả bước chỉ lặp bốn nước R′ D′ R D: phải xuống, đáy qua trái, phải lên, đáy qua phải.') + p('Đọc hết trang này một lần rồi hãy làm.')
       + part('Hai điều phải giữ', '<ul class="rules"><li>Lần nào cũng làm đủ 4 nước rồi mới dừng.</li><li>Từ đầu tới cuối giữ nguyên cách cầm, vàng ở trên. Muốn đổi góc thì chỉ xoay tầng trên (U).</li></ul>',
         p('Giữa chừng hai tầng dưới sẽ rối tung lên. Đừng sửa, cứ làm tiếp.'))
       + part('Xoay từng góc một',
         p('Đếm các góc ở tầng trên (U) có ô vàng còn nằm ở mặt bên. Có từ 2 góc trở lên là bình thường. Không còn góc nào thì khối đã xong.'),
         p('<strong>Chỉ có đúng 1 góc?</strong> Đừng làm công thức. Viên góc đó từng bị vặn lệch, thường là do rớt khối, vì công thức nào cũng xoay từ hai góc trở lên. Cầm chắc khối, vặn riêng viên góc đó cho ô vàng về mặt vàng.'),
         p('Đếm xong, cầm khối cho một góc như vậy ở phía trước, bên phải.'),
-        demo({ start: fin, follow: [P.corner], rows: [[times(TWIST, 2), 'Lặp tới khi ô vàng của góc này lên mặt trên.', 'R′ D′ R D, làm 2 lần'], ['U', 'Chỉ xoay tầng trên, đưa góc chưa xong tới chỗ đó.'], [times(TWIST, 4), 'Lại lặp tới khi ô vàng lên mặt trên.', 'R′ D′ R D, làm 4 lần'], ["U'", 'Hết góc phải xoay thì xoay tầng trên cho khớp màu. Xong cả khối.']] }),
-        p('<strong>Vì sao rối vậy mà tự về?</strong> Mỗi góc cần 2 hoặc 4 lần. Cộng tất cả các góc lại luôn ra 6 hoặc 12 lần, mà cứ đủ 6 lần thì mọi thứ về như cũ. Xong góc cuối cùng cũng là lúc phần bị rối vừa về đủ vòng.'))
+        demo({ start: fin, follow: [P.corner], rows: [[times(TWIST, 2), 'Lặp tới khi ô vàng của góc này lên mặt trên.', 'R′ D′ R D, làm 2 lần'], ['U', 'Chỉ xoay tầng trên, đưa góc chưa xong tới chỗ đó.'], [times(TWIST, 4), 'Lại lặp tới khi ô vàng lên mặt trên.', 'R′ D′ R D, làm 4 lần'], ["U'", 'Hết góc phải xoay thì xoay tầng trên cho khớp màu. Xong cả khối.']] }))
       + find('<h2>Góc của bạn cần mấy lần?</h2>', p('Cầm vàng ở trên. Nhìn góc ở phía trước, bên phải của tầng trên (U).'),
         card({ id: 'vang-phai', title: 'Ô vàng ở mặt phải (R)', hold: 'Làm 2 lần.', moves: [[TWIST, 'a']], spoken: true, pic: tap({ start: topCorner(fin), moves: times(TWIST, 2), follow: [P.corner] }) }),
         card({ id: 'vang-truoc', title: 'Ô vàng ở mặt trước (F)', hold: 'Làm 4 lần.', moves: [[TWIST, 'a']], pic: tap({ start: topCorner(finNext), moves: times(TWIST, 4), follow: [P.corner] }) }),
         card({ id: 'het-vang', title: 'Ô vàng đã ở mặt trên (U)', hold: 'Góc này xong rồi. Xoay tầng trên (U) đưa góc khác tới.' }))
       + done(p('Cả 6 mặt đều một màu. Chúc mừng, bạn vừa giải xong một khối Rubik!'), figs(fig(goal('xoay-goc'), '', 'yes')),
         p('Xáo lên và làm lại từ đầu. Lần thứ ba, thứ tư là bạn bắt đầu nhớ mà không cần mở bài.'))
+      + part(['ly-do', 'Vì sao rối vậy mà khối tự về?'],
+        demo({ start: topCorner(fin), follow: [P.corner], rows: [["R'", 'Kéo cột phải xuống.'], ["D'", 'Gạt tầng dưới (D) qua trái.'], ['R', 'Đẩy cột phải lên.'], ['D', 'Gạt tầng dưới qua phải. Góc đang ở tầng dưới, làm thêm lần nữa nó mới lên lại.']] }),
+        p('Cụm này chỉ lấy đúng một viên góc của tầng trên xuống, xoay nó, rồi đưa lên lại. Các viên khác ở tầng trên nằm yên.'),
+        p('Mỗi góc cần 2 hoặc 4 lần. Cộng tất cả các góc lại luôn ra 6 hoặc 12 lần, mà cứ đủ 6 lần thì mọi thứ về như cũ. Xong góc cuối cùng cũng là lúc phần bị rối vừa về đủ vòng.'))
   };
 
   // The CFOP lesson shows the same three cases on a board.

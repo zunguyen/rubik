@@ -132,7 +132,7 @@
   }
   function lesson(l) {
     const next = LESSONS.filter(x => x.group === l.group)[LESSONS.filter(x => x.group === l.group).indexOf(l) + 1];
-    return `${crumb(l)}<h1 id="hieu">${l.name}</h1>${l.board ? `${Board.html(l.board)}<div class="theory" id="ly-thuyet"><h2 class="big">Lý thuyết</h2>` : ''}${l.body()}
+    return `${crumb(l)}<h1 id="hieu">${l.name}</h1>${l.board ? `${Board.html(l.board)}<div class="theory">` : ''}${l.body()}
       ${l.board ? '</div>' : ''}
       ${next ? `<a class="next" href="#${next.id}">${picture(next.id)}<div><small>Học tiếp</small><b>${next.name}</b></div></a>` : l.id === 'xoay-goc' ? '<a class="next" href="#f2l">' + picture('f2l') + '<div><small>Muốn giải nhanh hơn</small><b>Học CFOP, bắt đầu từ F2L</b></div></a>' : '<a class="next" href="#cong-thuc">' + picture('pll-canh') + '<div><small>Học hết rồi</small><b>Xem lại mọi công thức</b></div></a>'}`;
   }
@@ -183,7 +183,7 @@
       fillMenu(l);
       if (l) {
         memory.set(id);
-        bar.innerHTML = [['hieu', 'Giải thích'], ['tim', 'Các trường hợp']].filter(([a]) => document.getElementById(a)).map(([a, name]) => `<a href="#${id}/${a}">${name}</a>`).join('');
+        bar.innerHTML = [['hieu', 'Cách làm'], ['tim', 'Các trường hợp'], ['ly-do', 'Vì sao']].filter(([a]) => document.getElementById(a)).map(([a, name]) => `<a href="#${id}/${a}">${name}</a>`).join('');
         app.querySelectorAll('[data-pad]').forEach(pad);
         if (bar.children.length < 2) bar.hidden = true;
         if (l.board) board = Board.mount(app, l.board, x => { history.replaceState({ y: scrollY }, '', `#${id}/${x}`); });
@@ -191,7 +191,8 @@
       if (jump) app.focus({ preventScroll: true });
     }
     menu.open = false;
-    if (board) board.show(spot);
+    // An address that is not a case (the reason below, for example) leaves the case on the board alone.
+    if (board && (!spot || board.has(spot))) board.show(spot);
     const target = current && spot && (app.querySelector(`.book[data-l="${spot}"]`) || document.getElementById(board?.has(spot) ? 'tim' : spot));
     if (y !== null) scrollTo(0, y);
     else if (!target || spot === 'hieu') scrollTo({ top: 0, behavior: fresh ? 'auto' : smooth() });

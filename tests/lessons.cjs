@@ -17,12 +17,16 @@ for (const l of LESSONS) {
   need(new Set(ids[l.id]).size === ids[l.id].length, l.id + ': repeated id');
   need(LESSON_GOALS[l.id], l.id + ': no picture for the list');
   if (l.board) for (const c of l.board.groups.flatMap(g => g.items)) need(c.text && c.start.length === 54 && split(c.moves).length, l.id + ': case ' + c.id);
-  if (l.id !== 'lam-quen') need(/Nhắc lại/.test(html) && /id="tim"/.test(html) && (l.id === 'cfop-cong-vang' || /Xong chưa\\?/.test(html)), l.id + ': recall, find or done part missing');
+  if (l.id !== 'lam-quen') need(/id="tim"/.test(html) && (l.id === 'cfop-cong-vang' || /Xong chưa\\?/.test(html)), l.id + ': find or done part missing');
+  // Nothing stands between the reader and the case except what is needed to pick it: the reasons come after the last instruction.
+  if (l.id !== 'lam-quen') { const heads = [...html.matchAll(/<h2>(.*?)<\\/h2>/g)].map(m => m[1]), last = heads.findIndex(h => /^Vì sao/.test(h)); need(last < 0 || heads.slice(last).every(h => /^Vì sao/.test(h)), l.id + ': an explanation stands before the instructions, ' + heads.join(' | ')); }
   need(/Vì sao/.test(html) || l.id === 'dau-cong-trang', l.id + ': no reason given');
   cardsOf[l.id] = Object.fromEntries([...plain(html).matchAll(/<article class="card" id="([^"]+)"[^>]*>([\\s\\S]*?)<\\/article>/g)].map(m => [m[1], (m[2].match(/<p class="fm">([\\s\\S]*?)<\\/p>/) || ['', ''])[1].replace(/<[^>]+>/g, '').replaceAll('′', "'")]));
 }
 for (const l of LESSONS) for (const [, id, spot] of plain(Kit.still(l)).matchAll(/href="#([\\w-]*)(?:\\/([\\w-]+))?"/g)) need(ids[id] && (!spot || ids[id].includes(spot)), l.id + ': link #' + id + '/' + spot);
 for (const x of LESSONS[0].parts()) need(ids['lam-quen'].includes(x.id) && x.picture, 'home: Làm quen row ' + x.id);
+// The board and the sheet hold the same 41 cases, and no two pictures are described with the same words.
+{ const f = CFOP_LESSONS[0].board.groups.flatMap(g => g.items); need(f.length === 41 && f.every(c => F2L_CASES.some(x => x.moves === c.moves)) && new Set(f.map(c => c.moves)).size === 41 && new Set(f.map(c => c.text)).size === 41 && new Set(f.map(c => c.id)).size === 41, 'F2L board: 41 cases with their own words, got ' + new Set(f.map(c => c.text)).size); }
 // The keys on the board and the formula on the plain page are the same moves.
 for (const c of CFOP_LESSONS.find(l => l.id === 'oll').board.groups.flatMap(g => g.items)) need(split(c.moves).join(' ') === split(cardsOf.oll[c.id]).join(' '), 'board: ' + c.id);
 const F = (lesson, id) => { const m = cardsOf[lesson][id]; if (!m) throw new Error('no formula on card ' + lesson + '/' + id); return m; };

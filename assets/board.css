@@ -29,12 +29,25 @@
 .keys button { width: 56px; height: 40px; padding: 0; border: 1px solid #e8e8e8; border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 5%); font-size: 14px; font-weight: 500; }
 .keys .done { color: #a3a3a3; }
 .keys .due { border-color: #111; background: #111; color: #fff; }
+.keys .end:not(.due):not(.done) { border-color: #c9dcfb; background: #eef4ff; color: #173f7a; }
 .because { margin-top: 20px; font-size: 14px; line-height: 20px; color: #66645e; }
 .because strong { color: #202020; }
 @media (hover: hover) { .ctl button:hover, .keys button:not(.due):hover, .info-t button:not(:disabled):hover { background: #f1f1f1; } }
+.prep { margin-top: 24px; } .prep .aside { margin-top: 12px; } .prep p { margin-top: 8px; font-size: 14px; line-height: 20px; }
+/* the list of pictures that drops down from the tabs */
+.drop { position: relative; margin-top: 8px; }
+.drop-b { display: flex; align-items: center; gap: 10px; width: 100%; height: 48px; padding: 0 14px 0 8px; border: 1px solid #e8e8e8; border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 5%); font-size: 15px; font-weight: 500; text-align: left; }
+.drop-b svg { display: block; width: 36px; height: 38px; } .drop-b span { flex: 1; }
+.drop-b::after { content: ''; width: 7px; height: 7px; margin-top: -4px; border: solid currentColor; border-width: 0 1.75px 1.75px 0; transform: rotate(45deg); }
+.drop-b[aria-expanded=true]::after { margin-top: 4px; transform: rotate(-135deg); }
+.drop-p { position: absolute; z-index: 3; top: calc(100% + 6px); right: 0; left: 0; max-height: min(620px, calc(100vh - 90px)); max-height: min(620px, calc(100svh - 90px)); padding: 14px 16px; border: 1px solid #e8e8e8; border-radius: 16px; background: #fff; box-shadow: 0 8px 28px rgb(0 0 0 / 14%); overflow-y: auto; overscroll-behavior: contain; }
+.drop-p[hidden] { display: none; }
+.drop-p p { margin: 0; font-size: 15px; } .drop-p h3 { margin: 16px 0 0; font-size: 15px; line-height: 20px; } .drop-p p:last-child { margin-top: 14px; } .drop-p a { display: inline-flex; align-items: center; min-height: 44px; }
+.drop-g { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+.drop-g button { display: grid; justify-items: center; gap: 2px; padding: 6px 2px 4px; border: 1px solid #e8e8e8; border-radius: 12px; background: #fff; font-size: 14px; line-height: 18px; color: #66645e; }
+.drop-g svg { width: 100%; max-width: 76px; height: auto; } .drop-g [aria-current] { border-color: #111; color: #111; font-weight: 600; box-shadow: inset 0 0 0 1px #111; }
 .theory { margin-top: 56px; padding-top: 32px; border-top: 1px solid #e8e8e8; }
-.theory .big { margin-top: 0; }
-.theory .recall { background: #fff; border: 1px solid #e8e8e8; }
+.theory > .part:first-child { margin-top: 0; }
 
 /* phone: the two columns become one, and everything a case needs stays on one screen */
 @media (max-width: 699px) {
@@ -46,6 +59,8 @@
   .pin { position: sticky; z-index: 2; top: 0; margin: 4px -16px 0; padding: 8px 16px; background: #f9f9f9; }
   .pin::before { content: ''; position: absolute; right: 0; bottom: 100%; left: 0; height: 60px; background: inherit; }
   #tim { scroll-margin-top: -36px; } #tim .big { position: relative; z-index: 3; }
+  .prep p { font-size: 16px; line-height: 24px; }
+  .drop-p { max-height: calc(100vh - 134px); max-height: calc(100svh - 134px); padding: 12px; } .drop-g { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .seg { gap: 2px; margin: 0; } .seg button { flex: 1 1 auto; min-height: 40px; padding: 0 6px; font-size: 15px; }
   /* Tabs, cube, words and the longest formula (15 turns) fit the 664px that Safari leaves on a 390px iPhone. Shorter phones get a smaller cube. */
   .board { grid-template-columns: minmax(0, 1fr); gap: 10px; min-height: 0; margin-top: 0; }

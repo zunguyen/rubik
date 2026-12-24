@@ -114,7 +114,6 @@
   const figs = (...list) => `<div class="figs">${list.join('')}</div>`;
   // title, or [address, title] when something links straight to this part
   const part = (title, ...body) => { const [id, name] = Array.isArray(title) ? title : ['', title]; return `<section class="part"${id ? ` id="${id}"` : ''}><h2>${name}</h2>${body.join('')}</section>`; };
-  const recall = (...list) => `<section class="part recall"><h2>Nhắc lại</h2>${list.map(([name, text]) => `<p><strong>${name}</strong> ${text}</p>`).join('')}</section>`;
   const aside = (picture, ...body) => `<div class="aside">${picture}<div>${body.join('')}</div></div>`;
   // One situation: what it looks like, how to hold it, what to turn, and why that works.
   // A long formula gets the full width under the picture, so it does not break into scraps on a phone.
@@ -133,7 +132,11 @@
   const caseMoves = id => METHODS.flatMap(m => m.steps).flatMap(s => s.cases).find(c => c.id === id).moves.join(' ');
 
   // A lesson as one plain page. Lessons with a board (assets/board.js) list their cases as cards here.
-  const still = l => l.board ? `<section class="part"><h2>Mục tiêu</h2>${aside(l.board.picture(), p(l.board.goal))}</section>${find('<h2>Các trường hợp</h2>', l.board.groups.flatMap(g => g.items).map(c => card({ id: c.id, title: c.title, hold: c.text, moves: c.blocks, why: c.why, pic: cube({ state: c.start, view: c.view, same: c.same }, '') })).join(''))}${l.body()}` : l.body();
+  const still = l => {
+    if (!l.board) return l.body();
+    const cases = l.sheet ? l.sheet() : l.board.groups.flatMap(g => g.items).map(c => card({ id: c.id, title: c.title, hold: c.text, moves: c.blocks, why: c.why, pic: cube({ state: c.start, view: c.view, same: c.same }, '') })).join('');
+    return `<section class="part"><h2>Mục tiêu</h2>${aside(l.board.picture(), p(l.board.goal))}</section>${l.board.before ? `<section class="part">${l.board.before()}</section>` : ''}${find('<h2>Các trường hợp</h2>', cases)}${l.body()}`;
+  };
 
-  globalThis.Kit = { still, P, PINK, same3, is, at, show, whole, step, run, inside, svg, cube, WORDS, nice, words, formula, TURNERS, turner, frame, tap, demo, p, note, fig, figs, part, recall, aside, card, strip, sides, LAST, LAMPS, HIGH, FROM_LEFT, find, done, start, caseMoves };
+  globalThis.Kit = { still, P, PINK, same3, is, at, show, whole, step, run, inside, svg, cube, WORDS, nice, words, formula, TURNERS, turner, frame, tap, demo, p, note, fig, figs, part, aside, card, strip, sides, LAST, LAMPS, HIGH, FROM_LEFT, find, done, start, caseMoves };
 })();

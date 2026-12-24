@@ -53,9 +53,6 @@ h3 { margin: 0; font-size: 17px; line-height: 1.4; font-weight: 600; text-wrap: 
 .sel:focus-within { outline: 2px solid var(--key); outline-offset: 2px; border-radius: 6px; }
 @media (hover: hover) { .sel:hover { color: var(--ink); } }
 .part { margin-top: 36px; scroll-margin-top: calc(var(--bar) + 16px); }
-.recall { padding: 14px 16px 16px; border-radius: 14px; background: var(--soft); }
-.recall h2 { font-size: 17px; }
-.recall p { margin-top: 8px; font-size: 16px; }
 .figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
 .figs:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .figs:has(> :only-child) { grid-template-columns: minmax(0, 220px); justify-content: center; }
@@ -204,5 +201,5 @@ figure .tap { width: 100%; max-width: 150px; margin: 0 auto; }
 .toc { display: grid; gap: 2px; margin: 16px 0 0; padding: 0; list-style: none; }
 .toc a { display: inline-flex; align-items: center; min-height: 40px; }
 .still .lesson { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
-.still h2 { font-size: 26px; } .still h3 { font-size: 21px; } .still h4 { margin: 0; font-size: 17px; line-height: 1.4; } .still .recall h3 { font-size: 17px; }
+.still h2 { font-size: 26px; } .still h3 { font-size: 21px; } .still h4 { margin: 0; font-size: 17px; line-height: 1.4; }
 .still .line { padding: 8px 0; } .still .line b { min-height: 0; padding: 0; border: 0; } .still .card { overflow: hidden; }

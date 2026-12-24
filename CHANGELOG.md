@@ -1,5 +1,11 @@
 # Rubik Interactive
 
+## v2.6.0
+
+- F2L dùng cùng kiểu với OLL: bốn tab theo chỗ của hai viên, bấm xuống là danh sách hình chia nhóm, chọn hình thì khối và công thức hiện ra. Mỗi kiểu có câu mô tả riêng.
+- Xếp lại kiến thức trong mọi bài: bỏ hộp Nhắc lại, phần Vì sao dời xuống cuối bài. Trước các trường hợp chỉ còn những gì cần để chọn hình.
+- Bài OLL gộp ba phần lý thuyết thành một.
+
 ## v2.5.0
 
 - Trang Công thức xếp theo bài, tên và số thứ tự giống hệt menu. Bấm tên bài là công thức mở ra ngay đó, tên trường hợp y như trong bài.

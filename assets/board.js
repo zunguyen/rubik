@@ -11,18 +11,21 @@
   };
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), ease = u => u * u * (3 - 2 * u), wait = ms => new Promise(ok => setTimeout(ok, ms));
   const html = board => `<section class="goal"><div><h2>Mục tiêu</h2><p>${board.goal}</p></div>${board.picture()}</section>
+    ${board.before ? `<section class="prep">${board.before()}</section>` : ''}
     <section id="tim"><h2 class="big">Các trường hợp</h2>
-      <div class="pin"><div class="seg" role="tablist" aria-label="Các trường hợp">${board.groups.map((g, i) => `<button type="button" role="tab" data-g="${i}">${g.name}</button>`).join('')}</div></div>
+      <div class="pin"><div class="seg" role="tablist" aria-label="Các trường hợp">${board.groups.map((g, i) => `<button type="button" role="tab" data-g="${i}">${g.name}</button>`).join('')}</div>${board.pick ? `
+        <div class="drop"><button type="button" class="drop-b" aria-expanded="false" aria-controls="chon-hinh"><i aria-hidden="true"></i><span></span></button><div class="drop-p" id="chon-hinh" hidden></div></div>` : ''}</div>
       <div class="board"><div class="stage"><svg class="cube" viewBox="54 16 232 248" role="img" aria-label="Khối Rubik, kéo ngang để đổi góc nhìn"></svg>
           <div class="ctl"><button type="button" data-do="play" aria-label="Chạy công thức">${ICON.play}</button><button type="button" data-do="again" aria-label="Về đầu">${ICON.again}</button><button type="button" data-do="look" aria-label="Về góc nhìn ban đầu">${ICON.look}</button></div></div>
         <div class="info"><div class="info-t"><h3 aria-live="polite"></h3><nav aria-label="Trường hợp khác trong nhóm"><button type="button" data-do="prev" aria-label="Trường hợp trước">${ICON.prev}</button><button type="button" data-do="next" aria-label="Trường hợp sau">${ICON.next}</button></nav></div><p class="say"></p>
           <h3>Công thức</h3><div class="keys"></div><p class="because"></p></div></div></section>`;
 
   function mount(app, board, changed) {
+    const root = app.querySelector('#tim'), drop = root.querySelector('.drop-b'), panel = root.querySelector('.drop-p'), small = (c, label = '') => Kit.cube({ state: c.start, ring: c.follow, view: c.view, bold: 8 }, label);
     const box = app.querySelector('.board'), svg = box.querySelector('svg.cube'), tabs = [...app.querySelectorAll('[data-g]')], keys = box.querySelector('.keys');
     const act = name => box.querySelector(`[data-do="${name}"]`);
-    let g = 0, i = 0, c, list, states, at = 0, view, run = 0, busy = false;
-    const paint = anim => { svg.innerHTML = inside({ state: states[at], view, same: at || anim ? [] : c.same, anim, bold: 5 }); };
+    let g = 0, i = 0, c, list, states, ids = [], at = 0, view, run = 0, busy = false;
+    const paint = anim => { svg.innerHTML = inside({ state: states[at], view, ring: ids.map(k => states[at][k].p), same: at || anim ? [] : c.same, anim, bold: 5 }); };
     const sync = () => {
       [...keys.children].forEach((k, n) => { k.classList.toggle('due', n === at); k.classList.toggle('done', n < at); });
       act('play').innerHTML = busy ? ICON.pause : ICON.play;
@@ -54,14 +57,16 @@
       halt();
       g = group; i = item; c = board.groups[g].items[i]; list = split(c.moves); at = 0; view = [...c.view];
       states = list.reduce((all, m) => [...all, turn(all.at(-1), m)], [c.start]);
+      ids = (c.follow || []).map(p => c.start.findIndex(k => Kit.same3(k.p, p)));
       const n = board.groups[g].items.length;
       tabs.forEach((t, k) => t.setAttribute('aria-selected', k === g));
       box.querySelector('h3').textContent = n > 1 ? `Trường hợp ${i + 1} trong ${n}` : board.groups[g].name;
       box.querySelector('.info-t nav').hidden = n < 2;
       act('prev').disabled = i === 0; act('next').disabled = i === n - 1;
       box.querySelector('.say').textContent = c.text;
-      box.querySelector('.because').innerHTML = c.why ? `<strong>Vì sao?</strong> ${c.why}` : '';
-      keys.innerHTML = list.map((m, k) => `<button type="button" data-k="${k}" aria-label="Xoay tới nước ${k + 1}: ${nice(m)}">${nice(m)}</button>`).join('');
+      box.querySelector('.because').innerHTML = c.why ? `<strong>${c.say || 'Vì sao?'}</strong> ${c.why}` : '';
+      if (drop) { drop.firstElementChild.innerHTML = small(c); drop.querySelector('span').textContent = c.sec; drop.setAttribute('aria-label', `${c.sec}. Đổi hình khác`); }
+      keys.innerHTML = list.map((m, k) => `<button type="button" data-k="${k}"${k >= list.length - c.end ? ' class="end"' : ''} aria-label="Xoay tới nước ${k + 1}: ${nice(m)}">${nice(m)}</button>`).join('');
       paint(); sync();
     }
     // On a phone the tabs stay at the top. If the cube has slipped under them, bring it back so the new case is seen whole.
@@ -72,8 +77,26 @@
       if (gap < 0) scrollBy({ top: gap, behavior: calm.matches ? 'auto' : 'smooth' });
     };
     const move = (group, item) => { show(group, item); reveal(); changed(c.id); };
-    app.addEventListener('click', event => {
+    /* The list of pictures drops down from the tabs, under a heading for each kind. It covers the case while the reader picks. */
+    function pick(on) {
+      if (!drop || panel.hidden === !on && !on) return;
+      panel.hidden = !on; drop.setAttribute('aria-expanded', on);
+      if (!on) return;
+      const items = board.groups[g].items, secs = [...new Set(items.map(x => x.sec))];
+      panel.innerHTML = `<p>${board.pick}</p>${secs.map(sec => `<h3>${sec}</h3><div class="drop-g">${items.map((x, n) => x.sec === sec ? `<button type="button" data-i="${n}"${n === i ? ' aria-current="true"' : ''} aria-label="Trường hợp ${n + 1}. ${x.text}">${small(x)}<span>${n + 1}</span></button>` : '').join('')}</div>`).join('')}${board.foot ? `<p>${board.foot}</p>` : ''}`;
+      panel.scrollTop = 0;
+      const over = panel.getBoundingClientRect().bottom + 12 - innerHeight, room = pin.getBoundingClientRect().top;
+      if (over > 0 && room > 0) scrollBy({ top: Math.min(over, room), behavior: calm.matches ? 'auto' : 'smooth' });
+    }
+    app.onclick = event => { if (drop && !panel.hidden && !event.target.closest('.pin')) pick(false); };
+    root.addEventListener('keydown', event => { if (drop && event.key === 'Escape' && !panel.hidden) { pick(false); drop.focus(); } });
+    // The listeners sit on this lesson's own section, so they leave with it.
+    root.addEventListener('click', event => {
+      const small = event.target.closest('[data-i]');
+      if (event.target.closest('.drop-b')) return pick(panel.hidden);
+      if (small) { pick(false); drop.focus({ preventScroll: true }); return move(g, +small.dataset.i); }
       const tab = event.target.closest('[data-g]'), key = event.target.closest('[data-k]'), name = event.target.closest('[data-do]')?.dataset.do;
+      if (tab && drop) { const same = +tab.dataset.g === g; if (!same) { show(+tab.dataset.g, 0); changed(c.id); } return pick(!same || panel.hidden); }
       if (tab) return move(+tab.dataset.g, 0);
       if (key) return to(+key.dataset.k + 1);
       if (name === 'prev') return move(g, i - 1);
@@ -87,7 +110,7 @@
     svg.addEventListener('pointerdown', e => { grab = { x: e.clientX, y: e.clientY, view: [...view] }; svg.setPointerCapture(e.pointerId); });
     svg.addEventListener('pointermove', e => { if (!grab) return; view = [grab.view[0] - (e.clientX - grab.x) * .011, Math.max(-1.2, Math.min(1.2, grab.view[1] + (e.pointerType === 'mouse' ? (e.clientY - grab.y) * .009 : 0)))]; if (!busy) paint(); });
     ['pointerup', 'pointercancel'].forEach(n => svg.addEventListener(n, () => { grab = null; }));
-    const find = id => { for (const [a, x] of board.groups.entries()) { const b = x.items.findIndex(y => y.id === id); if (b >= 0) return [a, b]; } return null; };
+    const find = id => { for (const [a, x] of board.groups.entries()) { const b = x.items.findIndex(y => y.id === id || y.group === id); if (b >= 0) return [a, b]; } return null; };
     show(0, 0);
     return { has: id => !!find(id), show: id => show(...(find(id) || [0, 0])), stop: halt };
   }
