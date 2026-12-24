@@ -2,7 +2,7 @@
 
 ## v2.8.3
 
-- Cụm dài chia thành nhịp 3 hoặc 4 nước, cùng màu nhưng đậm nhạt xen kẽ: U-perm, Sune, Anti-Sune, Middle chunk. U-perm có thêm mẹo nhớ.
+- Cụm dài chia thành nhịp 3 hoặc 4 nước, cùng màu nhưng đậm nhạt xen kẽ: U-perm, Sune, Anti-Sune, Middle chunk. U-perm có thêm mẹo nhớ. Trang Công thức chia nhịp giống hệt trong bài.
 
 ## v2.8.2
 

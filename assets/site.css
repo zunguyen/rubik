@@ -42,7 +42,7 @@ h3 { margin: 0; font-size: 17px; line-height: 1.4; font-weight: 600; text-wrap: 
 .fr > svg, .fr .tap { width: 96px; height: auto; }
 .fr b { display: block; line-height: 1.4; } .fr p { margin-top: 4px; font-size: 16px; } .fr .fm { margin-top: 8px; }
 .sw { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: 40px; margin: 0 auto; } .sw i { height: 18px; border: 1px solid var(--kl); border-radius: 5px; background: var(--k); }
-.cl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); } .cl:first-of-type { margin-top: 10px; } .cl p { margin: 0; font-size: 15px; } .cl .fm { font-size: 17px; }
+.cl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); } .cl:first-of-type { margin-top: 10px; } .cl p { margin: 0; font-size: 15px; } .cl .fm { font-size: 17px; } .cl .ch { max-width: 100%; }
 .why-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 16px; }
 
 /* ---- lesson ---- */
@@ -109,7 +109,7 @@ figure.no figcaption::before { content: '✗ '; color: #b3321f; font-weight: 600
 .k-in { --k: #e6f0cf; --ki: #46600f; --kl: #cbdd9f; }
 .k-middle, .k-half { --k: #e7ebf0; --ki: #3b4a5c; --kl: #cbd4de; }
 .k-half2 { --k: #f1ecdc; --ki: #5c5230; --kl: #ddd3b4; }
-.pt { white-space: nowrap; } .pt + .pt { margin-left: .35em; }
+.pt { display: inline-block; white-space: nowrap; } .pt:not(:only-child) { margin: 1px 0; padding: 0 6px; border-radius: 6px; background: rgb(255 255 255 / 45%); } .pt:nth-child(even) { background: var(--kl); }
 .demo-r b[class*=k-] { border-color: var(--kl); background: var(--k); color: var(--ki); } .demo-r em { font-style: normal; font-weight: 500; font-size: 14px; }
 .wd { font-size: 15px; color: var(--muted); }
 
