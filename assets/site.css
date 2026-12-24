@@ -81,6 +81,8 @@ figure.no figcaption::before { content: '✗ '; color: #b3321f; font-weight: 600
 .card .fm { margin-top: 8px; }
 .card .wd { margin-top: 4px; }
 .why { padding-top: 10px; border-top: 1px solid var(--line); font-size: 16px; }
+/* Focus lands on a card after a jump; the yellow flash already shows which one. */
+.card:focus, .group:focus { outline: 0; }
 .hit { animation: hit 1.8s ease-out; }
 @keyframes hit { 0%, 45% { background: #fff1bc; } }
 .tap { position: relative; display: block; width: 104px; padding: 0; border: 0; border-radius: 12px; background: none; }
