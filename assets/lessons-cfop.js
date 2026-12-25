@@ -127,13 +127,12 @@
     body: () => done(p('Mặt trên vàng kín là xong. Mặt bên còn lệch màu là bình thường, hai bài sau mới xếp chỗ đó.'), figs(fig(goal('oll'), '', 'yes')),
         p('<strong>Đếm được đúng 3 góc ngửa?</strong> Có một viên góc bị vặn lệch, phải vặn lại bằng tay.'))
       + part(['ly-do', 'Vì sao chỉ cần Sune và Anti-Sune?'],
-        ...[['Sune', SUNE, 'phía trước, bên trái', 'Cặp ở phía trước, bên phải lên tầng trên, đi đúng một vòng rồi về chỗ cũ. Trong lúc đó ba góc bị xoay. Xem từng nước ở dưới.'], ['Anti-Sune', BACK, 'phía sau, bên phải', 'Nó là Sune làm ngược từ nước cuối về nước đầu, nên ba góc xoay theo chiều ngược lại.']].map(([name, m, spot, nho]) => {
-          const before = apply(solved(), inverse(m)); return use({ name, moves: m, pic: figs(...[before, apply(before, m)].map((x, k) => fig(cube({ state: LAST.yellowCorners(x), view: HIGH }, ''), k ? 'Sau' : 'Trước'))),
-          de: 'Xoay ba góc cho ô vàng lên mặt trên.', doi: 'Hướng của ba góc. Bốn góc và ba viên cạnh ở tầng trên cũng đổi chỗ, chuyện đó để PLL lo.',
-          giu: `Hai tầng dưới, dấu cộng vàng, và ô vàng của góc ở ${spot} vẫn nằm ở mặt trên.`, nho }); }),
+        ...[['Sune', SUNE, 'phía trước, bên trái', [[-1, 1, 1], [1, 1, -1]], 'Cặp ở phía trước, bên phải lên tầng trên, đi đúng một vòng rồi về chỗ cũ. Trong lúc đó ba góc bị xoay. Xem từng nước ở dưới.'], ['Anti-Sune', BACK, 'phía sau, bên phải', [[1, 1, -1], [-1, 1, 1]], 'Nó là Sune làm ngược từ nước cuối về nước đầu, nên ba góc xoay theo chiều ngược lại.']].map(([name, m, spot, kept, nho]) => {
+          const before = apply(solved(), inverse(m)); return use({ name, moves: m, pic: figs(...[before, apply(before, m)].map((x, k) => fig(cube({ state: LAST.yellowCorners(x), view: HIGH, ring: [kept[k]] }, ''), k ? 'Sau: 4 góc ngửa' : 'Trước: 1 góc ngửa'))),
+          de: 'Đang có 1 góc ngửa, làm xong thì cả 4 góc đều là góc ngửa. Mặt trên vàng kín.', doi: 'Ba góc còn lại: ô vàng đang nằm ở mặt bên, được xoay lên mặt trên.',
+          giu: `Góc ngửa có sẵn (viền hồng). Trước khi làm, đặt nó ở ${spot}. Nó chạy qua chỗ khác nhưng ô vàng vẫn ở mặt trên. Dấu cộng vàng và hai tầng dưới cũng còn nguyên.`, nho }); }),
         demo({ start: show(OLL[0].start, twoLayers), follow: [P.slot, P.home], view: [.65, .55], rows: [["R U R'", 'Cặp viền hồng, đã lắp ở bài F2L, lên tầng trên.'], ['U', 'Cặp đi theo tầng trên.'], ["R U2 R'", 'Đủ một vòng thì cặp về chỗ cũ. Ba góc đã được xoay cho ô vàng lên trên.']] }),
-        p('Sune chừa lại góc ở phía trước, bên trái: góc đó có đổi chỗ, nhưng ô vàng vẫn ở mặt trên. Anti-Sune xoay ba góc theo chiều kia và chừa góc ở phía sau, bên phải.'),
-        p('Vì vậy lúc nào cũng hỏi: góc ngửa có nằm ở chỗ được chừa không? Kiểu 2 góc và kiểu không có góc ngửa thì làm một cụm trước, nó sẽ thành kiểu 1 góc ngửa.'))
+        p('Vì vậy trước khi làm, luôn hỏi: góc ngửa đã nằm đúng chỗ chưa? Sune thì ở phía trước, bên trái. Anti-Sune thì ở phía sau, bên phải. Kiểu 2 góc và kiểu không có góc ngửa thì làm một cụm trước, nó sẽ thành kiểu 1 góc ngửa.'))
   };
 
   /* ---- PLL, góc ---- */

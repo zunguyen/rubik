@@ -49,6 +49,11 @@ need(!/đèn pha/i.test(Kit.still(LESSONS.find(l => l.id === 'oll'))), 'OLL must
   need(eff("R' D' R D").split(' ').filter(x => x[0] === 'U').join() === 'UFR>DFR', 'twist: one piece of the top layer');
   need(eff("U R U' R' U' F' U F").split(' ').filter(x => x[0] !== 'U').join() === 'FR>UB', 'layer 2: only the front right edge leaves the lower layers');
   for (const m of ["F R U R' U' F'", "R U R' U R U2 R'", "R U2 R' U' R U' R'"]) need(eff(m).split(' ').every(x => x[0] === 'U'), 'only the top layer: ' + m); }
+// Sune and Anti-Sune: the one corner with yellow on top keeps it, and the other three get it.
+for (const [m, from, to] of [["R U R' U R U2 R'", '-1,1,1', '1,1,-1'], ["R U2 R' U' R U' R'", '1,1,-1', '-1,1,1']]) {
+  const s0 = solved(), b = apply(s0, inverse(m)), up = s => s.map((k, i) => [k, i]).filter(([k]) => k.c === 'Y' && k.p[0] && k.p[2] && k.p[1] === 1 && k.n[1] === 1);
+  const kept = up(b); need(kept.length === 1 && kept[0][0].p.join() === from && apply(b, m)[kept[0][1]].p.join() === to && up(apply(b, m)).length === 4, 'one corner stays up: ' + m);
+}
 // After the last key the picture itself shows the yellow cross.
 for (const g of YELLOW_CROSS.groups) for (const c of g.items) { const end = apply(c.start, Kit.times(c.moves, c.times)); need(end.filter(k => k.n[1] === 1 && k.p[1] === 1 && k.c === 'Y').length === 5, 'yellow cross: the picture does not end with a cross, ' + c.id); }
 // Cases that stand side by side need a few words each, and no two alike.

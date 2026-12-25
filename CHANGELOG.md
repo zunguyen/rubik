@@ -1,5 +1,9 @@
 # Rubik Interactive
 
+## v2.9.1
+
+- Sune và Anti-Sune nói rõ góc nào được giữ, góc nào được xoay. Hình khoanh hồng góc được giữ.
+
 ## v2.9.0
 
 - Phần Vì sao có khung cho từng cụm: Để làm gì, Đổi cái gì, Giữ cái gì, Nhờ đâu, kèm hình. Có Sexy Move, Sune, Anti-Sune, T-perm, Y-perm, U-perm, công thức đưa góc và cụm xoay góc.
