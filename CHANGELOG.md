@@ -1,5 +1,9 @@
 # Rubik Interactive
 
+## v2.9.4
+
+- PLL 1 nói rõ: chỉ làm T-perm khi đúng 1 mặt có đèn pha, và mặt trái đang đủ 3 ô thì làm xong ô giữa lệch là bình thường.
+
 ## v2.9.3
 
 - Thêm nút lên đầu trang. Trên điện thoại nó nằm trong thanh dưới, trên máy tính là nút tròn ở góc phải.

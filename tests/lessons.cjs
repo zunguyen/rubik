@@ -57,6 +57,11 @@ for (const [m, from, to] of [["R U R' U R U2 R'", '-1,1,1', '1,1,-1'], ["R U2 R'
   need(up(held)[0][0].p.join() === '-1,1,1' && next.n.join() === (m.startsWith('R U R') ? '0,0,1' : '1,0,0'), 'Sune or Anti-Sune: ' + m);
   const kept = up(b); need(kept.length === 1 && kept[0][0].p.join() === from && apply(b, m)[kept[0][1]].p.join() === to && up(apply(b, m)).length === 4, 'one corner stays up: ' + m);
 }
+// T-perm with a complete bar on the left: the corners come out right on all four sides, and the middle tile of the left side does leave.
+{ const TP = "R U R' U' R' F R2 U' R' U' R U R' F'", UP = "R U' R U R U R U' R' U' R2", row = (s, n) => [-1, 0, 1].map(v => s.find(k => k.p.join() === (n[0] ? [n[0], 1, v] : [v, 1, n[2]]).join() && k.n.join() === n.join()).c), four = [[-1, 0, 0], [0, 0, 1], [1, 0, 0], [0, 0, -1]], lit = s => four.filter(n => row(s, n)[0] === row(s, n)[2]);
+  let seen = 0; for (const a of ['', 'U', 'U2', "U'"]) for (const b of ['', UP, UP + ' ' + UP]) for (const c of ['', 'U', 'U2', "U'"]) for (const d of ['', UP, UP + ' ' + UP]) { let s = solved(); for (const m of [TP, a, b, c, d]) if (m) s = apply(s, m);
+    if (lit(s).length === 1 && lit(s)[0][0] === -1 && new Set(row(s, four[0])).size === 1) { seen++; const e = apply(s, TP); need(lit(e).length === 4 && new Set(row(e, four[0])).size === 2, 'T-perm with a full bar on the left'); } }
+  need(seen > 0, 'a full bar was tried'); need(lit(apply(solved(), TP)).length === 1, 'T-perm on finished corners spoils them'); }
 // After the last key the picture itself shows the yellow cross.
 for (const g of YELLOW_CROSS.groups) for (const c of g.items) { const end = apply(c.start, Kit.times(c.moves, c.times)); need(end.filter(k => k.n[1] === 1 && k.p[1] === 1 && k.c === 'Y').length === 5, 'yellow cross: the picture does not end with a cross, ' + c.id); }
 // Cases that stand side by side need a few words each, and no two alike.

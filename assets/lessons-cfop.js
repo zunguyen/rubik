@@ -148,9 +148,9 @@
     id: 'pll-goc', name: 'PLL 1: xếp góc', short: 'Đổi chỗ 4 góc ở tầng trên', group: 'cfop',
     board: {
       goal: 'Mặt vàng đã kín. Bài này đưa 4 góc ở tầng trên về đúng chỗ, bài sau tới 4 viên cạnh.', picture: () => goal('pll-goc'),
-      how: 'Mấy mặt có hai đèn pha? Đủ cả 4 mặt thì xoay tầng trên (U) cho khớp ô tâm rồi qua bài sau.',
+      how: 'Mấy mặt có hai đèn pha? Đủ cả 4 mặt thì góc đã xong, đừng làm T-perm. Xoay tầng trên (U) cho khớp ô tâm rồi qua bài sau.',
       groups: [
-        { name: '1 mặt có đèn pha', items: [{ id: 'mot-den-pha', title: '1 mặt có hai đèn pha: T-perm', text: 'Cầm cho mặt đó ở bên trái (L). Làm 1 lần. Hình nhìn từ bên trái.', moves: T, start: LAST.cornerSides(tS), ...look('L'), raw: tS, flat: (x, first) => sc(x, first ? 'L' : ''), why: 'T-perm đổi chỗ hai góc bên phải. Hai góc bên trái đã đúng với nhau nên phải để ở chỗ không bị đụng tới.' }] },
+        { name: '1 mặt có đèn pha', items: [{ id: 'mot-den-pha', title: '1 mặt có hai đèn pha: T-perm', text: 'Chỉ làm khi ba mặt kia không có đèn pha. Cầm mặt có đèn pha ở bên trái (L), làm 1 lần. Hình nhìn từ bên trái.', moves: T, start: LAST.cornerSides(tS), ...look('L'), raw: tS, flat: (x, first) => sc(x, first ? 'L' : ''), why: 'T-perm đổi chỗ hai góc bên phải. Hai góc bên trái đã đúng với nhau nên phải để ở chỗ không bị đụng tới. Mặt trái đang đủ 3 ô cùng màu thì làm xong ô giữa hàng trên sẽ lệch. Không phải làm sai, bài sau xếp.' }] },
         { name: 'Không có đèn pha', items: [{ id: 'khong-den-pha', title: 'Không mặt nào có đèn pha: Y-perm', text: 'Cầm sao cũng được, miễn mặt vàng ở trên. Chưa thuộc thì làm T-perm một lần, rồi xem mục 1 mặt có đèn pha.', moves: Y, start: LAST.cornerSides(yS), view: HIGH, raw: yS, flat: x => sc(x), why: 'Y-perm đổi chỗ hai góc nằm chéo nhau.' }] }],
       before: () => part('Tìm hai đèn pha', figs(fig(c3(tS, 'L'), 'Khối trên tay bạn, nhìn từ bên trái'), fig(sc(tS, 'L'), 'Cùng khối đó, nhìn từ trên')),
         p('Cầm mặt vàng ở trên. Nhìn hàng trên của từng mặt bên: hai ô ở hai đầu cùng màu là <strong>hai đèn pha</strong>, như hai ô cam trong hình.'), p('Xoay cả khối, tìm đủ bốn mặt.'))
