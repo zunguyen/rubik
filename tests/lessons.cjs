@@ -52,6 +52,9 @@ need(!/đèn pha/i.test(Kit.still(LESSONS.find(l => l.id === 'oll'))), 'OLL must
 // Sune and Anti-Sune: the one corner with yellow on top keeps it, and the other three get it.
 for (const [m, from, to] of [["R U R' U R U2 R'", '-1,1,1', '1,1,-1'], ["R U2 R' U' R U' R'", '1,1,-1', '-1,1,1']]) {
   const s0 = solved(), b = apply(s0, inverse(m)), up = s => s.map((k, i) => [k, i]).filter(([k]) => k.c === 'Y' && k.p[0] && k.p[2] && k.p[1] === 1 && k.n[1] === 1);
+  // Held with that corner at the front left, the corner on its right tells Sune (yellow in front) from Anti-Sune (yellow on the right).
+  const held = m.startsWith('R U R') ? b : apply(b, 'U2'), next = held.find(k => k.c === 'Y' && k.p.join() === '1,1,1');
+  need(up(held)[0][0].p.join() === '-1,1,1' && next.n.join() === (m.startsWith('R U R') ? '0,0,1' : '1,0,0'), 'Sune or Anti-Sune: ' + m);
   const kept = up(b); need(kept.length === 1 && kept[0][0].p.join() === from && apply(b, m)[kept[0][1]].p.join() === to && up(apply(b, m)).length === 4, 'one corner stays up: ' + m);
 }
 // After the last key the picture itself shows the yellow cross.

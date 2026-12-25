@@ -1,5 +1,9 @@
 # Rubik Interactive
 
+## v2.9.2
+
+- Khung Sune và Anti-Sune có thêm Khi nào dùng, nói rõ cách phân biệt hai cụm. Bỏ mục Nhờ đâu vì tối nghĩa, viết lại các câu khó hiểu trong khung.
+
 ## v2.9.1
 
 - Sune và Anti-Sune nói rõ góc nào được giữ, góc nào được xoay. Hình khoanh hồng góc được giữ.

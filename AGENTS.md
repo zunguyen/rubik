@@ -170,4 +170,4 @@ Prefer shared parts and data over per-lesson exceptions. Keep scope small; prese
 
 **Đèn pha** is used in PLL 1 only: two tiles of the same colour, whatever the colour, at both ends of the top row of one side. In OLL write "2 ô vàng". On December 25, 2026 Zu took two blue tiles for the OLL case because both lessons used the same word.
 
-**Every cluster explains itself** (Zu, December 25, 2026: learners should understand, not parrot). The reason section opens with a `use` card: Để làm gì, Đổi cái gì, Giữ cái gì, Nhờ đâu. What it changes and keeps is checked in tests/lessons.cjs. Write Nhờ đâu only when the reason is true and simple.
+**Every cluster explains itself** (Zu, December 25, 2026: learners should understand, not parrot). The reason section opens with a `use` card: Để làm gì, Khi nào dùng (when two clusters are easy to mix up), Đổi cái gì, Giữ cái gì. What it changes and keeps is checked in tests/lessons.cjs. Never say "the pair" or "three corners" without saying which ones, and how to tell them on the cube.

@@ -127,12 +127,14 @@
     body: () => done(p('Mặt trên vàng kín là xong. Mặt bên còn lệch màu là bình thường, hai bài sau mới xếp chỗ đó.'), figs(fig(goal('oll'), '', 'yes')),
         p('<strong>Đếm được đúng 3 góc ngửa?</strong> Có một viên góc bị vặn lệch, phải vặn lại bằng tay.'))
       + part(['ly-do', 'Vì sao chỉ cần Sune và Anti-Sune?'],
-        ...[['Sune', SUNE, 'phía trước, bên trái', [[-1, 1, 1], [1, 1, -1]], 'Cặp ở phía trước, bên phải lên tầng trên, đi đúng một vòng rồi về chỗ cũ. Trong lúc đó ba góc bị xoay. Xem từng nước ở dưới.'], ['Anti-Sune', BACK, 'phía sau, bên phải', [[1, 1, -1], [-1, 1, 1]], 'Nó là Sune làm ngược từ nước cuối về nước đầu, nên ba góc xoay theo chiều ngược lại.']].map(([name, m, spot, kept, nho]) => {
+        ...[['Sune', SUNE, [[-1, 1, 1], [1, 1, -1]], 'Mặt trên có 1 góc ngửa. Cầm góc đó ở phía trước, bên trái. Góc ngay bên phải nó có ô vàng nằm ở <strong>mặt trước (F)</strong>.'],
+          ['Anti-Sune', BACK, [[1, 1, -1], [-1, 1, 1]], 'Cũng cầm như trên, nhưng góc ngay bên phải có ô vàng nằm ở <strong>mặt phải (R)</strong>. Xoay U2 cho giống hình Trước rồi làm.']].map(([name, m, kept, khi]) => {
           const before = apply(solved(), inverse(m)); return use({ name, moves: m, pic: figs(...[before, apply(before, m)].map((x, k) => fig(cube({ state: LAST.yellowCorners(x), view: HIGH, ring: [kept[k]] }, ''), k ? 'Sau: 4 góc ngửa' : 'Trước: 1 góc ngửa'))),
-          de: 'Đang có 1 góc ngửa, làm xong thì cả 4 góc đều là góc ngửa. Mặt trên vàng kín.', doi: 'Ba góc còn lại: ô vàng đang nằm ở mặt bên, được xoay lên mặt trên.',
-          giu: `Góc ngửa có sẵn (viền hồng). Trước khi làm, đặt nó ở ${spot}. Nó chạy qua chỗ khác nhưng ô vàng vẫn ở mặt trên. Dấu cộng vàng và hai tầng dưới cũng còn nguyên.`, nho }); }),
-        demo({ start: show(OLL[0].start, twoLayers), follow: [P.slot, P.home], view: [.65, .55], rows: [["R U R'", 'Cặp viền hồng, đã lắp ở bài F2L, lên tầng trên.'], ['U', 'Cặp đi theo tầng trên.'], ["R U2 R'", 'Đủ một vòng thì cặp về chỗ cũ. Ba góc đã được xoay cho ô vàng lên trên.']] }),
-        p('Vì vậy trước khi làm, luôn hỏi: góc ngửa đã nằm đúng chỗ chưa? Sune thì ở phía trước, bên trái. Anti-Sune thì ở phía sau, bên phải. Kiểu 2 góc và kiểu không có góc ngửa thì làm một cụm trước, nó sẽ thành kiểu 1 góc ngửa.'))
+          de: 'Làm cho mặt trên vàng kín.', khi, doi: 'Ba góc chưa có vàng ở mặt trên: ô vàng của chúng từ mặt bên lên mặt trên.',
+          giu: 'Góc viền hồng: ô vàng vẫn ở mặt trên, chỉ chạy qua chỗ khác. Dấu cộng vàng và hai tầng dưới cũng còn nguyên.' }); }),
+        p('Vì sao hai tầng dưới không hư? Bấm từng nước của Sune và nhìn hai viên viền hồng.'),
+        demo({ start: show(OLL[0].start, twoLayers), follow: [P.slot, P.home], view: [.65, .55], rows: [["R U R'", 'Hai viên viền hồng, bạn đã lắp ở bài F2L, lên tầng trên.'], ['U', 'Tầng trên xoay, hai viên đi theo.'], ["R U2 R'", 'Hai viên đi đủ một vòng, rồi về đúng chỗ cũ. Mặt trên cũng vừa vàng kín.']] }),
+        p('Còn kiểu 2 góc ngửa và kiểu không có góc ngửa thì làm một cụm trước, nó sẽ thành kiểu 1 góc ngửa. Vì vậy hai cụm này là đủ.'))
   };
 
   /* ---- PLL, góc ---- */
@@ -191,8 +193,7 @@
     body: () => done(p('Cả 6 mặt đều một màu. Bạn vừa giải xong bằng CFOP.'), figs(fig(goal('pll-canh'), '', 'yes')), p('Vẫn còn ô sai? Xoay tầng trên (U) cho các góc khớp ô tâm rồi nhìn lại từ đầu.'))
       + part(['ly-do', 'Vì sao chỉ cần thuộc một công thức?'],
         use({ name: 'U-perm', moves: UPERM, pic: figs(fig(arrows(UPERM), 'Ba viên cạnh chạy một vòng.')), de: 'Đưa các viên cạnh cuối cùng về đúng mặt.',
-          doi: 'Ba viên cạnh: trái ra trước, trước sang phải, phải sang trái.', giu: 'Viên cạnh ở phía sau, cả bốn góc, mặt vàng và hai tầng dưới.',
-          nho: 'Công thức chỉ xoay R và U, nên cột trái của hai tầng dưới không hề bị đụng. Cột phải bị xáo ở nhịp 1 và 2, tới nhịp 3 thì trả về.' }),
+          doi: 'Ba viên cạnh: trái ra trước, trước sang phải, phải sang trái.', giu: 'Viên cạnh ở phía sau, cả bốn góc, mặt vàng và hai tầng dưới.' }),
         demo({ start: uaS, follow: [P.topFront], rows: [["R U' R U", 'Nhịp 1: U′ rồi U. Khối bắt đầu rối, đó là bình thường.'], ["R U R U'", 'Nhịp 2: U rồi U′. Vẫn còn rối, cứ làm tiếp.'], ["R' U' R2", 'Nhịp 3: hai tầng dưới về như cũ. Viên viền hồng đã sang mặt phải (R), khớp màu.']] }),
         p('Ba viên chạy vòng tròn thì làm 3 lần là về như cũ. Vậy làm 2 lần cũng bằng chạy một vòng theo chiều ngược lại.'))
   };

@@ -109,8 +109,8 @@
   /* ---- page parts ---- */
   const p = text => `<p>${text}</p>`;
   const note = text => `<p class="note">${text}</p>`;
-  /* What a cluster is for: its purpose, what it changes, what it leaves alone, and how that can be. Same four questions for every cluster. */
-  const use = ({ moves, name, pic, de, doi, giu, nho }) => `<div class="use"><h3>${name}</h3>${formula(moves)}${pic}<dl>${[['Để làm gì', de], ['Đổi cái gì', doi], ['Giữ cái gì', giu], ['Nhờ đâu', nho]].filter(x => x[1]).map(([q, a]) => `<dt>${q}</dt><dd>${a}</dd>`).join('')}</dl></div>`;
+  /* What a cluster is for: its purpose, when to use it, what it changes, what it leaves alone. Same questions for every cluster; the demo below the card shows how. */
+  const use = ({ moves, name, pic, de, khi, doi, giu }) => `<div class="use"><h3>${name}</h3>${formula(moves)}${pic}<dl>${[['Để làm gì', de], ['Khi nào dùng', khi], ['Đổi cái gì', doi], ['Giữ cái gì', giu]].filter(x => x[1]).map(([q, a]) => `<dt>${q}</dt><dd>${a}</dd>`).join('')}</dl></div>`;
   // The top layer seen from above with an arrow for every piece that goes somewhere else. The arrows are read off the cube.
   const arrows = (moves, only = () => true) => {
     const s = solved(), end = apply(s, moves), go = new Map();
