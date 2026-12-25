@@ -167,3 +167,5 @@ Prefer shared parts and data over per-lesson exceptions. Keep scope small; prese
 - Run `node tests/lesson-quality.cjs`, `node tests/wording.cjs` and `node tests/lessons.cjs` before shipping. Test stage-specific goals and intermediate pairing, not just inverse-generated solutions. Random selection preserves documented orientation. Browser, animation and physical-cube checks remain mandatory manual acceptance.
 
 **Góc ngửa** (Zu, December 24, 2026): in OLL, a corner whose yellow tile faces up. The lesson explains it in its first lines. Do not call it "góc vàng": every corner of the top layer has a yellow tile, so the reader cannot tell which one is meant.
+
+**Đèn pha** is used in PLL 1 only: two tiles of the same colour, whatever the colour, at both ends of the top row of one side. In OLL write "2 ô vàng". On December 25, 2026 Zu took two blue tiles for the OLL case because both lessons used the same word.

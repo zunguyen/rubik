@@ -1,5 +1,9 @@
 # Rubik Interactive
 
+## v2.8.6
+
+- Bài OLL ghi thẳng 2 ô vàng thay cho đèn pha. Chữ đèn pha chỉ còn dùng ở PLL 1.
+
 ## v2.8.5
 
 - Soát lại phần Vì sao bằng máy. Sửa lời giải thích về Sune ở bài Khớp cạnh vàng và OLL, chia nhịp U-perm và tên cụm ở Tầng 2 cho giống phần trên.
