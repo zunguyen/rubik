@@ -2,7 +2,7 @@
    Order inside a lesson: where you are → what you already know → what is new and why it works → which case is yours → is it done?
    How each step splits its cases follows J Perm (jperm.net/3x3), cube.academy and Ruwix; the reasons are checked in tests/lessons.cjs. */
 (() => {
-  const { P, is, at, show, run, cube, tap, demo, p, fig, figs, part, aside, done, start, LAST, HIGH, times } = Kit;
+  const { use, arrows, touched, P, is, at, show, run, cube, tap, demo, p, fig, figs, part, aside, done, start, LAST, HIGH, times } = Kit;
   const S = solved(), BELOW = [.65, -.5], LEFT = [-.65, .48], SEXY = "R U R' U'";
   const top = (state, focus, rings, o) => topDiagram(state, focus, rings, o);
 
@@ -121,7 +121,13 @@
         demo({ start: cornerView(apply(c1, "U'"), P.cornerBack), follow: [P.cornerBack], rows: [['U', 'Gạt tầng trên cho góc tới phía trước, bên phải. Chỗ của nó ở ngay bên dưới.']] }))
     },
     body: () => done(p('Mặt dưới trắng kín. Ở bốn mặt bên, nguyên hàng dưới cùng màu với ô tâm.'), figs(fig(goal('tang-1'), 'Nhìn từ trên', 'yes'), fig(cube({ ...GOALS['tang-1'], view: BELOW }), 'Nhìn từ dưới lên', 'yes')))
-      + part(['ly-do', 'Vì sao lặp hoài mà được?'], p('Mỗi lần làm Sexy Move, viên góc chạy giữa tầng trên và tầng dưới, vừa chạy vừa xoay. Sau 1, 3 hoặc 5 lần nó nằm ở dưới, và một trong ba lần đó là đúng màu. Các viên khác của tầng 1 thì lần nào cũng nằm yên.'))
+      + part(['ly-do', 'Vì sao lặp hoài mà được?'],
+        use({ name: 'Sexy Move', moves: SEXY, pic: figs(fig(cube({ state: touched(SEXY) }, 'Các viên bị Sexy Move đổi còn màu, các viên nằm yên màu xám'), 'Có màu: bị đổi. Xám: nằm yên.')),
+          de: 'Đổi góc ở dưới với góc ở ngay trên nó, vừa đổi vừa xoay. Nhờ vậy đưa được góc trắng xuống đúng chỗ.',
+          doi: '7 viên: góc trên và góc dưới ở phía trước, bên phải; viên cạnh nằm giữa hai góc đó; 2 góc phía sau và 2 viên cạnh ở tầng trên.',
+          giu: '13 viên còn lại. Trong tầng 1, chỉ đúng một góc ở phía trước, bên phải bị đụng tới.',
+          nho: 'R U là xoay ra, R′ U′ là trả lại nhưng trả lệch thứ tự. Phần lớn khối về như cũ, chỉ chỗ R và U cắt nhau là khác.' }),
+        p('Mỗi lần làm Sexy Move, viên góc chạy giữa tầng trên và tầng dưới, vừa chạy vừa xoay. Sau 1, 3 hoặc 5 lần nó nằm ở dưới, và một trong ba lần đó là đúng màu. Các viên khác của tầng 1 thì lần nào cũng nằm yên.'))
   };
 
   /* ---- 3. Tầng 2 ---- */
@@ -143,6 +149,8 @@
     },
     body: () => done(p('Ở bốn mặt bên, hai hàng dưới cùng màu với ô tâm. Được hai phần ba khối rồi.'), figs(fig(goal('tang-2'), '', 'yes')))
       + part(['ly-do', 'Vì sao công thức này không phá tầng 1?'],
+        use({ name: 'Lắp cạnh sang phải', moves: "U R U' R' U' F' U F", pic: figs(fig(cube({ state: low(mr, P.topFront), ring: [P.topFront] }, 'Viên cạnh đang ở tầng trên'), 'Trước'), fig(cube({ state: low(apply(mr, "U R U' R' U' F' U F"), P.slot), ring: [P.slot] }, 'Viên cạnh đã vào chỗ'), 'Sau')),
+          de: 'Đưa viên cạnh từ tầng trên xuống chỗ trống bên phải.', doi: 'Viên cạnh ở phía trước, bên phải của tầng 2 bị thay ra. Các viên khác bị đổi đều nằm ở tầng trên.', giu: 'Cả tầng 1 và ba viên cạnh còn lại của tầng 2.' }),
         demo({ start: low(mr, P.topFront), follow: [P.topFront, P.home], rows: [["U R U' R'", 'Nửa đầu: kéo góc trắng ở phía trước, bên phải lên tầng trên. Nó dính vào viên cạnh thành một cặp.'], ["U' F' U F", 'Nửa sau: đưa cả cặp xuống. Góc trắng về lại chỗ cũ và kéo theo viên cạnh vào tầng 2.']] }))
   };
 
@@ -166,6 +174,8 @@
     body: () => done(p('Mặt trên có dấu cộng vàng. Mấy ô ở góc và mặt bên còn lộn xộn là bình thường.'), figs(fig(goal('dau-cong-vang'), '', 'yes')),
         p('<strong>Đếm được 1 hoặc 3 ô vàng?</strong> Khối từng bị tháo ra và lắp sai một viên cạnh, xoay kiểu gì cũng không giải được. Tháo một viên cạnh ra, lắp ngược lại rồi làm tiếp.'))
       + part(['ly-do', 'Vì sao phải có F ở đầu?'],
+        use({ name: 'F, Sexy Move, F′', moves: CROSS, pic: figs(fig(ye(line0), 'Trước'), fig(ye(apply(line0, CROSS)), 'Sau')),
+          de: 'Lật các viên cạnh cho ô vàng lên mặt trên, thành dấu cộng.', doi: 'Chỉ các viên ở tầng trên.', giu: 'Cả hai tầng dưới.' }),
         demo({ start: show(line0, crossView), rows: [['F', 'Mở: xoay mặt trước (F) theo chiều kim đồng hồ.'], [SEXY, 'Làm Sexy Move, cụm bốn nước quen thuộc.'], ["F'", 'Đóng: trả mặt trước về. Hai tầng dưới y như cũ.']] }),
         p('Cụm R U R′ U′ luôn đụng vào hai viên ở phía trước, bên phải của hai tầng dưới. F đưa hai viên của tầng trên vào đúng hai chỗ đó. Nhờ vậy cụm chỉ xáo tầng trên, còn F′ trả hai tầng dưới về nguyên vẹn.'))
   };
@@ -187,7 +197,12 @@
         figs(fig(cube({ state: show(near, edgeView), same: [[P.topFront, P.front], [P.front, P.front]] }), 'Hai ô khác màu, chưa khớp.', 'no'), fig(cube({ state: show(near, edgeView), same: [[P.topRight, P.right], [P.right, P.right]] }), 'Hai ô cùng màu, khớp rồi.', 'yes')))
     },
     body: () => done(p('Ở bốn mặt bên, ô giữa hàng trên cùng màu với ô tâm.'), figs(fig(goal('khop-canh'), '', 'yes')))
-      + part(['ly-do', 'Vì sao hai tầng dưới không hư?'], p('Bảy nước đầu có tên là <strong>Sune</strong>. Cặp viền hồng là viên góc trắng và viên cạnh bạn đã lắp ở hai tầng dưới.'),
+      + part(['ly-do', 'Vì sao hai tầng dưới không hư?'],
+        use({ name: 'Sune và nước U', moves: SUNE + ' U', pic: figs(fig(arrows(SUNE + ' U', p => !(p[0] && p[2])), 'Hai viên cạnh đổi chỗ cho nhau.')),
+          de: 'Đổi chỗ hai viên cạnh đang lệch, cho dấu cộng khớp mặt bên.',
+          doi: 'Viên cạnh ở phía trước đổi với viên cạnh bên trái. Bốn góc ở tầng trên cũng bị xáo, nhưng lúc này chưa cần tới góc.',
+          giu: 'Hai tầng dưới, dấu cộng vàng, viên cạnh ở phía sau và viên cạnh bên phải.' }),
+        p('Bảy nước đầu có tên là <strong>Sune</strong>. Cặp viền hồng là viên góc trắng và viên cạnh bạn đã lắp ở hai tầng dưới.'),
         demo({ start: show(near, edgeView), follow: [P.slot, P.home], rows: [["R U R'", 'Cặp viền hồng lên tầng trên, rồi được để lại đó.'], ['U', 'Gạt tầng trên, cặp đi theo.'], ["R U2 R'", 'Đi nốt cho đủ một vòng, rồi về đúng chỗ cũ.'], ['U', 'Nước cuối, xoay tầng trên cho khớp màu.']] }),
         p('Cặp viền hồng chỉ đi nhờ. U, U rồi U2 cộng lại đúng một vòng, nên R′ thả nó xuống đúng chỗ cũ. Còn ở tầng trên, xong cả nước U cuối thì hai viên cạnh ở phía trước và bên trái đổi chỗ cho nhau.'))
   };
@@ -211,6 +226,9 @@
     },
     body: () => done(p('Góc nào cũng có đủ ba màu của ba mặt quanh nó. Còn ô vàng nằm ở mặt bên là bình thường.'), figs(fig(goal('dua-goc'), '', 'yes')))
       + part(['ly-do', 'Vì sao chỉ có 3 góc đổi chỗ?'],
+        use({ name: 'Công thức đưa góc', moves: NIKLAS, pic: figs(fig(arrows(NIKLAS), 'Ba góc chạy một vòng.')),
+          de: 'Đưa các góc về đúng chỗ.', doi: 'Ba góc ở tầng trên chạy một vòng. Ô vàng của chúng cũng xoay, bước sau mới lo.',
+          giu: 'Góc ở phía trước, bên phải, bốn viên cạnh ở tầng trên và cả hai tầng dưới.' }),
         demo({ start: one, follow: [P.corner], rows: [["U R U'", 'Việc thứ nhất, gồm 3 nước.'], ["L'", 'Việc thứ hai, chỉ 1 nước.'], ["U R' U'", 'Trả việc thứ nhất. Chỉ khác ở giữa: R đổi thành R′.'], ['L', 'Trả việc thứ hai. Góc viền hồng về đúng chỗ cũ.']] }),
         p('Trả đúng thứ tự thì phải trả việc thứ hai trước. Ở đây trả việc thứ nhất trước, nên khối không về y như cũ. Mọi viên đều về chỗ, trừ 3 góc nằm đúng chỗ hai việc đó chạm nhau.'))
   };
@@ -237,6 +255,10 @@
     body: () => done(p('Cả 6 mặt đều một màu. Chúc mừng, bạn vừa giải xong một khối Rubik!'), figs(fig(goal('xoay-goc'), '', 'yes')),
         p('Xáo lên và làm lại từ đầu. Lần thứ ba, thứ tư là bạn bắt đầu nhớ mà không cần mở bài.'))
       + part(['ly-do', 'Vì sao rối vậy mà khối tự về?'],
+        use({ name: 'Cụm xoay góc', moves: TWIST, pic: figs(fig(cube({ state: touched(TWIST) }, 'Các viên bị đổi còn màu, các viên nằm yên màu xám'), 'Có màu: bị đổi. Xám: nằm yên.')),
+          de: 'Xoay một góc tại chỗ cho ô vàng lên mặt trên. Phải làm 2 hoặc 4 lần.',
+          doi: 'Ở tầng trên chỉ một góc, ở phía trước, bên phải. Phần còn lại bị đổi đều nằm bên dưới.',
+          giu: 'Tám viên còn lại của tầng trên. Hai tầng dưới bị rối tạm, làm đủ các góc thì tự về.' }),
         demo({ start: topCorner(fin), follow: [P.corner], rows: [["R'", 'Kéo cột phải xuống.'], ["D'", 'Gạt tầng dưới (D) qua trái.'], ['R', 'Đẩy cột phải lên.'], ['D', 'Gạt tầng dưới qua phải. Góc đang ở tầng dưới, làm thêm lần nữa nó mới lên lại.']] }),
         p('Cụm này chỉ lấy đúng một viên góc của tầng trên xuống, xoay nó, rồi đưa lên lại. Các viên khác ở tầng trên nằm yên.'),
         p('Mỗi góc cần 2 hoặc 4 lần. Cộng tất cả các góc lại luôn ra 6 hoặc 12 lần, mà cứ đủ 6 lần thì mọi thứ về như cũ. Xong góc cuối cùng cũng là lúc phần bị rối vừa về đủ vòng.'))

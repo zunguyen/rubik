@@ -40,6 +40,15 @@ for (const l of LESSONS) if (l.board && !l.sheet) for (const c of l.board.groups
   need(goes(UP, [-1, 1, 0], [0, 1, 1]) && goes(UP, [0, 1, 1], [1, 1, 0]) && goes(UP, [1, 1, 0], [-1, 1, 0]) && goes(UP, [0, 1, -1], [0, 1, -1]), 'U-perm: left, front, right'); }
 // Đèn pha means any two equal tiles, so it belongs to PLL 1 only.
 need(!/đèn pha/i.test(Kit.still(LESSONS.find(l => l.id === 'oll'))), 'OLL must say 2 ô vàng, not đèn pha');
+// What each cluster is said to change and to keep.
+{ const s0 = solved(), name = p => (p[1] > 0 ? 'U' : p[1] < 0 ? 'D' : '') + (p[2] > 0 ? 'F' : p[2] < 0 ? 'B' : '') + (p[0] > 0 ? 'R' : p[0] < 0 ? 'L' : '');
+  const eff = m => { const e = apply(s0, m), g = {}; s0.forEach((k, i) => { if (k.p.join() !== e[i].p.join() || k.n.join() !== e[i].n.join()) g[name(k.p)] = name(e[i].p); }); return Object.entries(g).map(x => x.join('>')).sort().join(' '); };
+  need(eff("R U R' U'").split(' ').length === 7 && eff("R U R' U'").split(' ').filter(x => x[0] === 'D').join() === 'DFR>UFR', 'Sexy Move: 7 pieces, one of them in layer 1');
+  need(eff("R U R' U' R' F R2 U' R' U' R U R' F'") === 'UBR>UFR UFR>UBR UL>UR UR>UL', 'T-perm'); need(eff("F R U' R' U' R U R' F' R U R' U' R' F R F'") === 'UB>UL UBL>UFR UFR>UBL UL>UB', 'Y-perm');
+  need(eff("R U' R U R U R U' R' U' R2") === 'UF>UR UL>UF UR>UL', 'U-perm'); need(eff("U R U' L' U R' U' L") === 'UBL>UFL UBR>UBL UFL>UBR', 'corner cycle');
+  need(eff("R' D' R D").split(' ').filter(x => x[0] === 'U').join() === 'UFR>DFR', 'twist: one piece of the top layer');
+  need(eff("U R U' R' U' F' U F").split(' ').filter(x => x[0] !== 'U').join() === 'FR>UB', 'layer 2: only the front right edge leaves the lower layers');
+  for (const m of ["F R U R' U' F'", "R U R' U R U2 R'", "R U2 R' U' R U' R'"]) need(eff(m).split(' ').every(x => x[0] === 'U'), 'only the top layer: ' + m); }
 // After the last key the picture itself shows the yellow cross.
 for (const g of YELLOW_CROSS.groups) for (const c of g.items) { const end = apply(c.start, Kit.times(c.moves, c.times)); need(end.filter(k => k.n[1] === 1 && k.p[1] === 1 && k.c === 'Y').length === 5, 'yellow cross: the picture does not end with a cross, ' + c.id); }
 // Cases that stand side by side need a few words each, and no two alike.

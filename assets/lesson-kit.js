@@ -109,6 +109,24 @@
   /* ---- page parts ---- */
   const p = text => `<p>${text}</p>`;
   const note = text => `<p class="note">${text}</p>`;
+  /* What a cluster is for: its purpose, what it changes, what it leaves alone, and how that can be. Same four questions for every cluster. */
+  const use = ({ moves, name, pic, de, doi, giu, nho }) => `<div class="use"><h3>${name}</h3>${formula(moves)}${pic}<dl>${[['Để làm gì', de], ['Đổi cái gì', doi], ['Giữ cái gì', giu], ['Nhờ đâu', nho]].filter(x => x[1]).map(([q, a]) => `<dt>${q}</dt><dd>${a}</dd>`).join('')}</dl></div>`;
+  // The top layer seen from above with an arrow for every piece that goes somewhere else. The arrows are read off the cube.
+  const arrows = (moves, only = () => true) => {
+    const s = solved(), end = apply(s, moves), go = new Map();
+    s.forEach((k, i) => { const a = k.p, b = end[i].p; if (a[1] === 1 && b[1] === 1 && !same3(a, b) && only(a)) go.set(a.join(), b); });
+    const X = v => 60 + v[0] * 32, Y = v => 60 + v[2] * 32, cells = [-1, 0, 1].flatMap(z => [-1, 0, 1].map(x => `<rect x="${45 + x * 32}" y="${45 + z * 32}" width="30" height="30" rx="4" fill="${go.has([x, 1, z].join()) ? COL.Y : '#dfe2e6'}"/>`)).join('');
+    const drawn = [...go].map(([a, b]) => {
+      const f = a.split(',').map(Number), dx = X(b) - X(f), dy = Y(b) - Y(f), n = Math.hypot(dx, dy), u = [dx / n, dy / n], x1 = X(f) + u[0] * 5, y1 = Y(f) + u[1] * 5, x2 = X(b) - u[0] * 6, y2 = Y(b) - u[1] * 6;
+      const line = `M${x1} ${y1}L${x2 - u[0] * 5} ${y2 - u[1] * 5}`;
+      return [`<path d="${line}" stroke="#fff" stroke-width="7"/>`, `<path d="${line}" stroke="${PINK}" stroke-width="3"/>`, `<path d="M${x2} ${y2}l${-u[0] * 10 - u[1] * 6} ${-u[1] * 10 + u[0] * 6}l${u[1] * 12} ${-u[0] * 12}z" fill="${PINK}"/>`];
+    });
+    // Heads go on last, so a two-way arrow shows both.
+    const lines = [0, 1, 2].map(n => drawn.map(d => d[n]).join('')).join('');
+    return `<svg class="arrows" viewBox="8 8 104 122" role="img" aria-label="Tầng trên nhìn từ trên xuống, mũi tên chỉ chỗ viên sẽ tới"><g fill="none">${cells}${lines}</g><text x="60" y="126" text-anchor="middle" font-size="12" fill="currentColor">phía trước</text></svg>`;
+  };
+  // Only the pieces a cluster touches keep their colours.
+  const touched = moves => { const s = solved(), end = apply(s, moves), hit = new Set(s.filter((k, i) => !same3(k.p, end[i].p) || !same3(k.n, end[i].n)).map(k => k.p.join())); return show(s, k => hit.has(k.p.join())); };
   const fig = (picture, text = '', kind = '') => `<figure${kind ? ` class="${kind}"` : ''}>${picture}${text ? `<figcaption>${text}</figcaption>` : ''}</figure>`;
   const figs = (...list) => `<div class="figs">${list.join('')}</div>`;
   // title, or [address, title] when something links straight to this part
@@ -137,5 +155,5 @@
     return `<section class="part"><h2>Mục tiêu</h2>${aside(l.board.picture(), p(l.board.goal))}</section>${l.board.before?.() || ''}${find('<h2>Các trường hợp</h2>', l.board.how ? p(l.board.how) : '', cases)}${l.body()}`;
   };
 
-  globalThis.Kit = { still, times, P, PINK, same3, is, at, show, whole, step, run, inside, svg, cube, WORDS, nice, words, formula, TURNERS, turner, frame, tap, demo, p, note, fig, figs, part, aside, card, strip, sides, LAST, LAMPS, HIGH, FROM_LEFT, find, done, start, caseMoves };
+  globalThis.Kit = { still, times, use, arrows, touched, P, PINK, same3, is, at, show, whole, step, run, inside, svg, cube, WORDS, nice, words, formula, TURNERS, turner, frame, tap, demo, p, note, fig, figs, part, aside, card, strip, sides, LAST, LAMPS, HIGH, FROM_LEFT, find, done, start, caseMoves };
 })();

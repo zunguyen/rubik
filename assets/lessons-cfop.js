@@ -1,7 +1,7 @@
 /* F2L, OLL and the two PLL lessons, for learners who can already solve the cube.
    The 41 F2L cases are listed once; the picture in the right column is always the mirror of the left one. */
 (() => {
-  const { P, is, at, show, cube, demo, p, fig, figs, part, aside, sides, LAST, LAMPS, HIGH, FROM_LEFT, done, start, nice, turner, frame, TURNERS, svg } = Kit;
+  const { use, arrows, P, is, at, show, cube, demo, p, fig, figs, part, aside, sides, LAST, LAMPS, HIGH, FROM_LEFT, done, start, nice, turner, frame, TURNERS, svg } = Kit;
   const S = solved(), from = moves => apply(S, inverse(moves));
   const GOALS = globalThis.LESSON_GOALS;
   Object.assign(GOALS, {
@@ -114,6 +114,8 @@
     id: 'cfop-cong-vang', name: 'Dấu cộng vàng', short: 'Nhắc lại bước 4: F, Sexy Move, F′', group: 'cfop',
     board: { goal: 'Hai tầng dưới xong rồi, giờ làm dấu cộng vàng ở mặt trên. Chỉ nhìn 4 ô sát ô tâm vàng, ô xám thì bỏ qua.', picture: () => cube(GOALS['dau-cong-vang'], 'Khối khi xong bài này'), groups: YELLOW_CROSS.groups },
     body: () => part(['ly-do', 'Vì sao phải có F ở đầu?'],
+        use({ name: 'F, Sexy Move, F′', moves: YELLOW_CROSS.moves, pic: figs(...[YELLOW_CROSS.start, apply(YELLOW_CROSS.start, YELLOW_CROSS.moves)].map((x, k) => fig(cube({ state: LAST.cross(x), view: HIGH }, ''), k ? 'Sau' : 'Trước'))),
+          de: 'Lật các viên cạnh cho ô vàng lên mặt trên, thành dấu cộng.', doi: 'Chỉ các viên ở tầng trên.', giu: 'Cả hai tầng dưới.' }),
         demo({ start: show(YELLOW_CROSS.start, YELLOW_CROSS.keep), rows: [['F', 'Mở mặt trước (F).'], ["R U R' U'", 'Làm cụm bốn nước, còn gọi là Sexy Move.'], ["F'", 'Đóng mặt trước. Hai tầng dưới y như cũ.']] }),
         p('Phần giải thích đầy đủ nằm ở <a href="#dau-cong-vang">bước 4 của cách cơ bản</a>.'))
   };
@@ -125,6 +127,10 @@
     body: () => done(p('Mặt trên vàng kín là xong. Mặt bên còn lệch màu là bình thường, hai bài sau mới xếp chỗ đó.'), figs(fig(goal('oll'), '', 'yes')),
         p('<strong>Đếm được đúng 3 góc ngửa?</strong> Có một viên góc bị vặn lệch, phải vặn lại bằng tay.'))
       + part(['ly-do', 'Vì sao chỉ cần Sune và Anti-Sune?'],
+        ...[['Sune', SUNE, 'phía trước, bên trái', 'Cặp ở phía trước, bên phải lên tầng trên, đi đúng một vòng rồi về chỗ cũ. Trong lúc đó ba góc bị xoay. Xem từng nước ở dưới.'], ['Anti-Sune', BACK, 'phía sau, bên phải', 'Nó là Sune làm ngược từ nước cuối về nước đầu, nên ba góc xoay theo chiều ngược lại.']].map(([name, m, spot, nho]) => {
+          const before = apply(solved(), inverse(m)); return use({ name, moves: m, pic: figs(...[before, apply(before, m)].map((x, k) => fig(cube({ state: LAST.yellowCorners(x), view: HIGH }, ''), k ? 'Sau' : 'Trước'))),
+          de: 'Xoay ba góc cho ô vàng lên mặt trên.', doi: 'Hướng của ba góc. Bốn góc và ba viên cạnh ở tầng trên cũng đổi chỗ, chuyện đó để PLL lo.',
+          giu: `Hai tầng dưới, dấu cộng vàng, và ô vàng của góc ở ${spot} vẫn nằm ở mặt trên.`, nho }); }),
         demo({ start: show(OLL[0].start, twoLayers), follow: [P.slot, P.home], view: [.65, .55], rows: [["R U R'", 'Cặp viền hồng, đã lắp ở bài F2L, lên tầng trên.'], ['U', 'Cặp đi theo tầng trên.'], ["R U2 R'", 'Đủ một vòng thì cặp về chỗ cũ. Ba góc đã được xoay cho ô vàng lên trên.']] }),
         p('Sune chừa lại góc ở phía trước, bên trái: góc đó có đổi chỗ, nhưng ô vàng vẫn ở mặt trên. Anti-Sune xoay ba góc theo chiều kia và chừa góc ở phía sau, bên phải.'),
         p('Vì vậy lúc nào cũng hỏi: góc ngửa có nằm ở chỗ được chừa không? Kiểu 2 góc và kiểu không có góc ngửa thì làm một cụm trước, nó sẽ thành kiểu 1 góc ngửa.'))
@@ -150,6 +156,10 @@
     },
     body: () => done(p('Xoay tầng trên (U) tới khi ở cả bốn mặt bên, 2 ô ở hai đầu hàng trên cùng màu với ô tâm. Ô ở giữa hàng trên còn sai là bình thường.'), figs(fig(goal('pll-goc'), '', 'yes')))
       + part(['ly-do', 'Vì sao công thức dài vậy?'],
+        use({ name: 'T-perm', moves: T, pic: figs(fig(arrows(T), 'Hai góc bên phải đổi chỗ.')), de: 'Đổi chỗ hai góc nằm cạnh nhau.',
+          doi: 'Hai góc bên phải đổi cho nhau. Kéo theo hai viên cạnh bên trái và bên phải cũng đổi, bài sau mới lo.', giu: 'Mặt vàng vẫn kín, hai góc bên trái và hai tầng dưới nằm yên.' }),
+        use({ name: 'Y-perm', moves: Y, pic: figs(fig(arrows(Y), 'Hai góc chéo nhau đổi chỗ.')), de: 'Đổi chỗ hai góc nằm chéo nhau.',
+          doi: 'Góc ở phía trước, bên phải đổi với góc ở phía sau, bên trái. Kéo theo hai viên cạnh ở phía sau và bên trái cũng đổi.', giu: 'Mặt vàng vẫn kín, hai góc kia và hai tầng dưới nằm yên.' }),
         demo({ start: show(tS, topView), rows: [[HALF_A, 'Nửa thứ nhất: đổi chỗ vài viên, nhưng làm hỏng mặt vàng.'], [HALF_B, 'Nửa thứ hai: đưa mặt vàng về kín. Hai góc bên phải đã đổi chỗ cho nhau.']] }),
         p('Mỗi nửa đều vừa đổi chỗ vừa xoay lệch ô vàng. Phải ghép cả hai thì phần xoay lệch mới triệt tiêu, chỉ còn phần đổi chỗ. Nửa thứ nhất chính là Sexy Move rồi tới Sledgehammer.'),
         p('Làm nửa thứ nhất rồi nửa thứ hai là T-perm. Đổi thứ tự hai nửa là Y-perm. Vậy thuộc hai nửa là có cả hai công thức.'),
@@ -181,8 +191,10 @@
     },
     body: () => done(p('Cả 6 mặt đều một màu. Bạn vừa giải xong bằng CFOP.'), figs(fig(goal('pll-canh'), '', 'yes')), p('Vẫn còn ô sai? Xoay tầng trên (U) cho các góc khớp ô tâm rồi nhìn lại từ đầu.'))
       + part(['ly-do', 'Vì sao chỉ cần thuộc một công thức?'],
+        use({ name: 'U-perm', moves: UPERM, pic: figs(fig(arrows(UPERM), 'Ba viên cạnh chạy một vòng.')), de: 'Đưa các viên cạnh cuối cùng về đúng mặt.',
+          doi: 'Ba viên cạnh: trái ra trước, trước sang phải, phải sang trái.', giu: 'Viên cạnh ở phía sau, cả bốn góc, mặt vàng và hai tầng dưới.',
+          nho: 'Công thức chỉ xoay R và U, nên cột trái của hai tầng dưới không hề bị đụng. Cột phải bị xáo ở nhịp 1 và 2, tới nhịp 3 thì trả về.' }),
         demo({ start: uaS, follow: [P.topFront], rows: [["R U' R U", 'Nhịp 1: U′ rồi U. Khối bắt đầu rối, đó là bình thường.'], ["R U R U'", 'Nhịp 2: U rồi U′. Vẫn còn rối, cứ làm tiếp.'], ["R' U' R2", 'Nhịp 3: hai tầng dưới về như cũ. Viên viền hồng đã sang mặt phải (R), khớp màu.']] }),
-        p('Công thức này tên là U-perm. Viên cạnh ở phía sau nằm yên, ba viên kia chạy một vòng: trái ra trước, trước sang phải, phải sang trái.'),
         p('Ba viên chạy vòng tròn thì làm 3 lần là về như cũ. Vậy làm 2 lần cũng bằng chạy một vòng theo chiều ngược lại.'))
   };
 

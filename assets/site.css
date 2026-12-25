@@ -214,3 +214,9 @@ figure .tap { width: 100%; max-width: 150px; margin: 0 auto; }
 .still .lesson { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
 .still h2 { font-size: 26px; } .still h3 { font-size: 21px; } .still h4 { margin: 0; font-size: 17px; line-height: 1.4; }
 .still .line { padding: 8px 0; } .still .line b { min-height: 0; padding: 0; border: 0; } .still .card { overflow: hidden; }
+
+/* what a cluster is for */
+.use { margin-top: 16px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.use h3 { margin: 0; font-size: 18px; } .use .fm { margin-top: 8px; } .use .figs { margin: 12px 0 0; } .use .figs svg { width: 132px; height: auto; } .use .figs .arrows { width: 150px; }
+.use dl { margin: 12px 0 0; font-size: 16px; line-height: 24px; } .use dt { font-weight: 600; } .use dd { margin: 0; } .use dt:not(:first-child) { margin-top: 10px; }
+@media (min-width: 700px) { .use dl { display: grid; grid-template-columns: 96px 1fr; gap: 8px 12px; } .use dt:not(:first-child) { margin-top: 0; } }
