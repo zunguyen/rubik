@@ -231,8 +231,12 @@
   });
   addEventListener('keydown', event => { if (event.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
 
+  const toTop = document.getElementById('to-top');
+  toTop.addEventListener('click', () => { scrollTo({ top: 0, behavior: smooth() }); app.focus({ preventScroll: true }); });
+
   // Which part of the lesson is on screen.
   function where() {
+    toTop.hidden = scrollY < innerHeight * .5;
     if (bar.hidden) return;
     const links = [...bar.children], line = scrollY + innerHeight * .4, end = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
     let now = 0;

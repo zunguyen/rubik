@@ -1,5 +1,9 @@
 # Rubik Interactive
 
+## v2.9.3
+
+- Thêm nút lên đầu trang. Trên điện thoại nó nằm trong thanh dưới, trên máy tính là nút tròn ở góc phải.
+
 ## v2.9.2
 
 - Khung Sune và Anti-Sune có thêm Khi nào dùng, nói rõ cách phân biệt hai cụm. Bỏ mục Nhờ đâu vì tối nghĩa, viết lại các câu khó hiểu trong khung.
