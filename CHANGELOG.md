@@ -1,5 +1,9 @@
 # Rubik Interactive
 
+## v2.9.6
+
+- Câu chỉ cách cầm khối được in đậm ở mọi bài, trên trang học và trang Công thức.
+
 ## v2.9.5
 
 - Công thức phải làm nhiều lần thì số lần nổi bật: nhãn vàng cạnh chữ Công thức, và in đậm trong câu hướng dẫn.

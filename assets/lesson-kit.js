@@ -125,8 +125,11 @@
     const lines = [0, 1, 2].map(n => drawn.map(d => d[n]).join('')).join('');
     return `<svg class="arrows" viewBox="8 8 104 122" role="img" aria-label="Tầng trên nhìn từ trên xuống, mũi tên chỉ chỗ viên sẽ tới"><g fill="none">${cells}${lines}</g><text x="60" y="126" text-anchor="middle" font-size="12" fill="currentColor">phía trước</text></svg>`;
   };
-  // A formula done more than once: the words that say how many times stand out, since missing them ruins the cube.
-  const loud = c => c.times > 1 ? c.text.replace(/(Làm|làm) \d lần( liền)?/, '<strong>$&</strong>') : c.text;
+  // The two things that ruin the cube when missed stand out: how to hold it, and how many times to do a formula.
+  const loud = c => {
+    const held = c.text.replace(/(^|\. )((?:Cầm|Để) (?!sao).*?)(?=, làm |\.|$)/g, '$1<strong>$2</strong>');
+    return c.times > 1 ? held.replace(/(Làm|làm) \d lần( liền)?/, '<strong>$&</strong>') : held;
+  };
   // Only the pieces a cluster touches keep their colours.
   const touched = moves => { const s = solved(), end = apply(s, moves), hit = new Set(s.filter((k, i) => !same3(k.p, end[i].p) || !same3(k.n, end[i].n)).map(k => k.p.join())); return show(s, k => hit.has(k.p.join())); };
   const fig = (picture, text = '', kind = '') => `<figure${kind ? ` class="${kind}"` : ''}>${picture}${text ? `<figcaption>${text}</figcaption>` : ''}</figure>`;
@@ -153,7 +156,7 @@
   // A lesson as one plain page. Lessons with a board (assets/board.js) list their cases as cards here.
   const still = l => {
     if (!l.board) return l.body();
-    const cases = l.sheet ? l.sheet() : l.board.groups.flatMap(g => g.items).map(c => card({ id: c.id, title: c.title, hold: c.text, moves: c.print || c.moves, spoken: c.spoken, why: c.why, pic: cube({ state: c.start, view: c.view, same: c.same, ring: c.follow }, ''), extra: c.flat ? sides(c.flat(c.raw, true), 'Cùng khối đó, nhìn từ trên.') : '' })).join('');
+    const cases = l.sheet ? l.sheet() : l.board.groups.flatMap(g => g.items).map(c => card({ id: c.id, title: c.title, hold: loud(c), moves: c.print || c.moves, spoken: c.spoken, why: c.why, pic: cube({ state: c.start, view: c.view, same: c.same, ring: c.follow }, ''), extra: c.flat ? sides(c.flat(c.raw, true), 'Cùng khối đó, nhìn từ trên.') : '' })).join('');
     return `<section class="part"><h2>Mục tiêu</h2>${aside(l.board.picture(), p(l.board.goal))}</section>${l.board.before?.() || ''}${find('<h2>Các trường hợp</h2>', l.board.how ? p(l.board.how) : '', cases)}${l.body()}`;
   };
 
