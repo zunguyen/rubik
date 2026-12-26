@@ -125,6 +125,8 @@
     const lines = [0, 1, 2].map(n => drawn.map(d => d[n]).join('')).join('');
     return `<svg class="arrows" viewBox="8 8 104 122" role="img" aria-label="Tầng trên nhìn từ trên xuống, mũi tên chỉ chỗ viên sẽ tới"><g fill="none">${cells}${lines}</g><text x="60" y="126" text-anchor="middle" font-size="12" fill="currentColor">phía trước</text></svg>`;
   };
+  // A formula done more than once: the words that say how many times stand out, since missing them ruins the cube.
+  const loud = c => c.times > 1 ? c.text.replace(/(Làm|làm) \d lần( liền)?/, '<strong>$&</strong>') : c.text;
   // Only the pieces a cluster touches keep their colours.
   const touched = moves => { const s = solved(), end = apply(s, moves), hit = new Set(s.filter((k, i) => !same3(k.p, end[i].p) || !same3(k.n, end[i].n)).map(k => k.p.join())); return show(s, k => hit.has(k.p.join())); };
   const fig = (picture, text = '', kind = '') => `<figure${kind ? ` class="${kind}"` : ''}>${picture}${text ? `<figcaption>${text}</figcaption>` : ''}</figure>`;
@@ -155,5 +157,5 @@
     return `<section class="part"><h2>Mục tiêu</h2>${aside(l.board.picture(), p(l.board.goal))}</section>${l.board.before?.() || ''}${find('<h2>Các trường hợp</h2>', l.board.how ? p(l.board.how) : '', cases)}${l.body()}`;
   };
 
-  globalThis.Kit = { still, times, use, arrows, touched, P, PINK, same3, is, at, show, whole, step, run, inside, svg, cube, WORDS, nice, words, formula, TURNERS, turner, frame, tap, demo, p, note, fig, figs, part, aside, card, strip, sides, LAST, LAMPS, HIGH, FROM_LEFT, find, done, start, caseMoves };
+  globalThis.Kit = { still, times, loud, use, arrows, touched, P, PINK, same3, is, at, show, whole, step, run, inside, svg, cube, WORDS, nice, words, formula, TURNERS, turner, frame, tap, demo, p, note, fig, figs, part, aside, card, strip, sides, LAST, LAMPS, HIGH, FROM_LEFT, find, done, start, caseMoves };
 })();

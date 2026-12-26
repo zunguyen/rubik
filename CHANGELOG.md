@@ -1,5 +1,9 @@
 # Rubik Interactive
 
+## v2.9.5
+
+- Công thức phải làm nhiều lần thì số lần nổi bật: nhãn vàng cạnh chữ Công thức, và in đậm trong câu hướng dẫn.
+
 ## v2.9.4
 
 - PLL 1 nói rõ: chỉ làm T-perm khi đúng 1 mặt có đèn pha, và mặt trái đang đủ 3 ô thì làm xong ô giữa lệch là bình thường.

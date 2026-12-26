@@ -36,7 +36,7 @@
 .blk[class*=k-].deep button { background: color-mix(in srgb, var(--kl) 78%, var(--k)); }
 .keys .blk .done { opacity: .45; }
 .keys .blk .due { border-color: #111; background: #111; color: #fff; }
-.fm-t span { margin-left: 8px; font-weight: 400; font-size: 15px; color: #66645e; }
+.fm-t span { display: inline-block; margin: -4px 0 -4px 10px; padding: 3px 12px; border-radius: 99px; background: var(--accent); font-weight: 700; font-size: 16px; line-height: 22px; color: var(--ink); } .fm-t span:empty { display: none; }
 .info .wd { margin-top: 10px; font-size: 15px; line-height: 22px; } .info .wd:empty { display: none; }
 .because { margin-top: 20px; font-size: 15px; line-height: 22px; color: #66645e; }
 .because strong { color: #202020; }

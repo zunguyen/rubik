@@ -31,7 +31,7 @@
     const sync = () => {
       const now = at - round() * size;
       keys.querySelectorAll('button').forEach((k, n) => { k.classList.toggle('due', n === now); k.classList.toggle('done', n < now); });
-      box.querySelector('.fm-t span').textContent = c.times < 2 ? '' : at ? `lần ${round() + 1} trong ${c.times}` : `làm ${c.times} lần`;
+      box.querySelector('.fm-t span').textContent = c.times < 2 ? '' : at ? `Đang làm lần ${round() + 1} trong ${c.times}` : `Làm ${c.times} lần`;
       if (raw) flat.innerHTML = c.flat(raw[at], !at);
       act('play').innerHTML = busy ? ICON.pause : ICON.play;
       act('play').setAttribute('aria-label', busy ? 'Dừng' : 'Chạy công thức');
@@ -77,7 +77,7 @@
         if (pics.dataset.g !== String(g)) { pics.dataset.g = g; pics.innerHTML = n < 2 ? '' : board.groups[g].items.map((x, k) => `<button type="button" data-i="${k}">${small(x)}<span>${x.short}</span></button>`).join(''); }
         [...pics.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
       }
-      box.querySelector('.say').textContent = c.text;
+      box.querySelector('.say').innerHTML = Kit.loud(c);
       box.querySelector('.because').innerHTML = c.why ? `<strong>${c.say || 'Vì sao?'}</strong> ${c.why}` : '';
       if (drop) { drop.firstElementChild.innerHTML = small(c); drop.querySelector('span').innerHTML = `${c.sec} <small>kiểu ${i + 1} trong ${n}</small>`; drop.setAttribute('aria-label', `${c.sec}, kiểu ${i + 1} trong ${n}. Đổi hình khác`); }
       box.querySelector('.wd').textContent = c.spoken ? words(c.moves) : '';

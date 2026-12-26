@@ -141,7 +141,7 @@
   const BOOK = [{ id: 'co-ban', path: PATHS[1] }, { id: 'cfop', path: PATHS[2] }];
   const bookOf = spot => BOOK.find(b => b.id === spot) || BOOK.find(b => b.path.list.includes(byId(spot)));
   const row = (pic, name, hold, moves) => `<div class="fr">${pic}<div><b>${name}</b>${hold ? `<p>${hold}</p>` : ''}${moves}</div></div>`;
-  const formulas = l => (l.sheet ? l.sheet() : l.board.groups.flatMap(g => g.items).map(c => row(Kit.tap({ ...c, moves: Kit.times(c.moves, c.times) }), c.title, c.text, formula(c.print || c.moves))).join(''))
+  const formulas = l => (l.sheet ? l.sheet() : l.board.groups.flatMap(g => g.items).map(c => row(Kit.tap({ ...c, moves: Kit.times(c.moves, c.times) }), c.title, Kit.loud(c), formula(c.print || c.moves))).join(''))
     + `<a class="why-link" href="#${l.id}">Vì sao làm vậy? Mở bài ${title(l)}</a>`;
   // The named clusters, and the lessons of this way of solving that use them. Counted from the lessons, not typed.
   function clusters(b) {
