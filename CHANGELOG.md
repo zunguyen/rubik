@@ -1,5 +1,10 @@
 # Rubik Interactive
 
+## v2.9.8
+
+- Bỏ dòng Vì sao dưới công thức ở mọi bài đã có mục Vì sao bên dưới. Ý nào chỉ có ở dòng đó thì dời xuống mục Vì sao.
+- Sửa mũi tên hai chiều bị thò đuôi.
+
 ## v2.9.7
 
 - U-perm đọc thành tiếng: rú ru, ru rú, r′ ú r2 (Zu nghĩ ra). Thay cho mẹo nhớ cũ và tên từng nhịp.

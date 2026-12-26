@@ -62,6 +62,8 @@ for (const [m, from, to] of [["R U R' U R U2 R'", '-1,1,1', '1,1,-1'], ["R U2 R'
   let seen = 0; for (const a of ['', 'U', 'U2', "U'"]) for (const b of ['', UP, UP + ' ' + UP]) for (const c of ['', 'U', 'U2', "U'"]) for (const d of ['', UP, UP + ' ' + UP]) { let s = solved(); for (const m of [TP, a, b, c, d]) if (m) s = apply(s, m);
     if (lit(s).length === 1 && lit(s)[0][0] === -1 && new Set(row(s, four[0])).size === 1) { seen++; const e = apply(s, TP); need(lit(e).length === 4 && new Set(row(e, four[0])).size === 2, 'T-perm with a full bar on the left'); } }
   need(seen > 0, 'a full bar was tried'); need(lit(apply(solved(), TP)).length === 1, 'T-perm on finished corners spoils them'); }
+// The reason is said once: a lesson with a reason section has no reason line under its formulas.
+for (const l of [...BASIC_LESSONS, ...CFOP_LESSONS]) if (l.board && /id="ly-do"/.test(l.body())) for (const c of l.board.groups.flatMap(g => g.items)) need(!c.why || c.say, l.id + '/' + c.id + ': the reason is said twice');
 // After the last key the picture itself shows the yellow cross.
 for (const g of YELLOW_CROSS.groups) for (const c of g.items) { const end = apply(c.start, Kit.times(c.moves, c.times)); need(end.filter(k => k.n[1] === 1 && k.p[1] === 1 && k.c === 'Y').length === 5, 'yellow cross: the picture does not end with a cross, ' + c.id); }
 // Cases that stand side by side need a few words each, and no two alike.

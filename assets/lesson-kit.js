@@ -117,7 +117,7 @@
     s.forEach((k, i) => { const a = k.p, b = end[i].p; if (a[1] === 1 && b[1] === 1 && !same3(a, b) && only(a)) go.set(a.join(), b); });
     const X = v => 60 + v[0] * 32, Y = v => 60 + v[2] * 32, cells = [-1, 0, 1].flatMap(z => [-1, 0, 1].map(x => `<rect x="${45 + x * 32}" y="${45 + z * 32}" width="30" height="30" rx="4" fill="${go.has([x, 1, z].join()) ? COL.Y : '#dfe2e6'}"/>`)).join('');
     const drawn = [...go].map(([a, b]) => {
-      const f = a.split(',').map(Number), dx = X(b) - X(f), dy = Y(b) - Y(f), n = Math.hypot(dx, dy), u = [dx / n, dy / n], x1 = X(f) + u[0] * 5, y1 = Y(f) + u[1] * 5, x2 = X(b) - u[0] * 6, y2 = Y(b) - u[1] * 6;
+      const f = a.split(',').map(Number), dx = X(b) - X(f), dy = Y(b) - Y(f), n = Math.hypot(dx, dy), u = [dx / n, dy / n], gap = String(go.get(b.join())) === a ? 13 : 5, x1 = X(f) + u[0] * gap, y1 = Y(f) + u[1] * gap, x2 = X(b) - u[0] * 6, y2 = Y(b) - u[1] * 6;
       const line = `M${x1} ${y1}L${x2 - u[0] * 5} ${y2 - u[1] * 5}`;
       return [`<path d="${line}" stroke="#fff" stroke-width="7"/>`, `<path d="${line}" stroke="${PINK}" stroke-width="3"/>`, `<path d="M${x2} ${y2}l${-u[0] * 10 - u[1] * 6} ${-u[1] * 10 + u[0] * 6}l${u[1] * 12} ${-u[0] * 12}z" fill="${PINK}"/>`];
     });

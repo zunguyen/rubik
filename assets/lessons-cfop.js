@@ -101,13 +101,13 @@
   // The three sides in view are enough to tell all seven cases apart, however the top layer is turned (tests/lessons.cjs).
   const look = lamps => ({ same: LAMPS[lamps?.[0]] || [], view: lamps?.[0] === 'L' ? FROM_LEFT : HIGH });
   const OLL = [
-    { id: 'mot-goc-truoc', short: 'Góc kế bên, vàng ở trước', n: 1, title: '1 góc ngửa, ô vàng của góc kế bên ở mặt trước', text: 'Cầm góc ngửa ở phía trước, bên trái. Góc kế bên, ở bên phải, có ô vàng nằm ở mặt trước (F).', steps: [['Sune', SUNE]], why: 'Công thức này có tên là Sune. Nó xoay ba góc cùng lúc. Riêng góc ở phía trước, bên trái có đổi chỗ nhưng vẫn ngửa, nên phải để góc ngửa ở đó.' },
-    { id: 'mot-goc-phai', short: 'Góc kế bên, vàng bên phải', n: 1, title: '1 góc ngửa, ô vàng của góc kế bên ở mặt phải', text: 'Cầm góc ngửa ở phía trước, bên trái. Góc kế bên, ở bên phải, có ô vàng nằm ở mặt phải (R).', steps: [['U2', 'U2'], ['Anti-Sune', BACK]], why: 'Bảy nước sau là Sune làm ngược từ cuối lên đầu. Góc vẫn ngửa là góc ở phía sau, bên phải, nên phải đưa góc ngửa về đó trước.' },
-    { id: 'hai-goc-cheo', short: 'Nằm chéo', n: 2, title: '2 góc ngửa nằm chéo nhau', text: 'Cầm một góc ngửa ở phía trước, bên phải. Góc bên trái có ô vàng nằm ở mặt trước (F). Chưa giống hình thì xoay U2.', steps: [['Sune', SUNE], ['U2', 'U2'], ['Anti-Sune', BACK]], why: 'Sune đầu ra kiểu 1 góc ngửa nằm ở đối diện, nên xoay U2.' },
-    { id: 'hai-goc-den-pha', short: '1 mặt có 2 ô vàng', n: 2, lamps: 'F', title: '2 góc ngửa cạnh nhau, 1 mặt có 2 ô vàng', text: 'Một mặt bên có 2 ô vàng ở hai đầu hàng trên. Để mặt đó ở phía trước (F).', steps: [['Sune', SUNE], ['U', 'U'], ['Anti-Sune', BACK]], why: 'Sune đầu đổi nó thành kiểu 1 góc ngửa. Xoay U đưa góc ngửa về chỗ Anti-Sune chừa ra.' },
-    { id: 'hai-goc-khong-den', short: '2 ô vàng ở 2 mặt', n: 2, turn: "U'", title: '2 góc ngửa cạnh nhau, 2 ô vàng ở 2 mặt khác nhau', text: 'Hai góc ngửa nằm cạnh nhau, không mặt bên nào có 2 ô vàng. Để hai góc ngửa ở bên phải.', steps: [['Sune', SUNE], ['U′', "U'"], ['Anti-Sune', BACK]], why: 'Cũng ra kiểu 1 góc ngửa sau Sune đầu, chỉ khác chỗ nên xoay U′.' },
-    { id: 'khong-goc-mot-den', short: '1 mặt có 2 ô vàng', n: 0, lamps: 'L', title: 'Không góc ngửa, 1 mặt có 2 ô vàng', text: 'Chỉ một mặt bên có 2 ô vàng ở hai đầu hàng trên. Để mặt đó ở bên trái (L). Hình nhìn từ bên trái.', steps: [['Sune', SUNE], ['U′', "U'"], ['Sune', SUNE]], why: 'Sau Sune đầu, nó thành đúng kiểu làm Sune được. Làm thêm lần nữa là xong.' },
-    { id: 'khong-goc-hai-den', short: '2 mặt có 2 ô vàng', n: 0, lamps: 'FB', title: 'Không góc ngửa, 2 mặt đều có 2 ô vàng', text: 'Hai mặt bên đối diện nhau đều có 2 ô vàng ở hai đầu hàng trên. Để hai mặt đó ở phía trước (F) và phía sau (B).', steps: [['Anti-Sune', BACK], ['Anti-Sune', BACK]], why: 'Anti-Sune lần đầu ra kiểu 1 góc ngửa nằm sẵn đúng chỗ, nên làm liền lần hai. Hai nước R′ và R ở giữa triệt tiêu nhau, bỏ qua cả hai cũng được.' }
+    { id: 'mot-goc-truoc', short: 'Góc kế bên, vàng ở trước', n: 1, title: '1 góc ngửa, ô vàng của góc kế bên ở mặt trước', text: 'Cầm góc ngửa ở phía trước, bên trái. Góc kế bên, ở bên phải, có ô vàng nằm ở mặt trước (F).', steps: [['Sune', SUNE]] },
+    { id: 'mot-goc-phai', short: 'Góc kế bên, vàng bên phải', n: 1, title: '1 góc ngửa, ô vàng của góc kế bên ở mặt phải', text: 'Cầm góc ngửa ở phía trước, bên trái. Góc kế bên, ở bên phải, có ô vàng nằm ở mặt phải (R).', steps: [['U2', 'U2'], ['Anti-Sune', BACK]] },
+    { id: 'hai-goc-cheo', short: 'Nằm chéo', n: 2, title: '2 góc ngửa nằm chéo nhau', text: 'Cầm một góc ngửa ở phía trước, bên phải. Góc bên trái có ô vàng nằm ở mặt trước (F). Chưa giống hình thì xoay U2.', steps: [['Sune', SUNE], ['U2', 'U2'], ['Anti-Sune', BACK]] },
+    { id: 'hai-goc-den-pha', short: '1 mặt có 2 ô vàng', n: 2, lamps: 'F', title: '2 góc ngửa cạnh nhau, 1 mặt có 2 ô vàng', text: 'Một mặt bên có 2 ô vàng ở hai đầu hàng trên. Để mặt đó ở phía trước (F).', steps: [['Sune', SUNE], ['U', 'U'], ['Anti-Sune', BACK]] },
+    { id: 'hai-goc-khong-den', short: '2 ô vàng ở 2 mặt', n: 2, turn: "U'", title: '2 góc ngửa cạnh nhau, 2 ô vàng ở 2 mặt khác nhau', text: 'Hai góc ngửa nằm cạnh nhau, không mặt bên nào có 2 ô vàng. Để hai góc ngửa ở bên phải.', steps: [['Sune', SUNE], ['U′', "U'"], ['Anti-Sune', BACK]] },
+    { id: 'khong-goc-mot-den', short: '1 mặt có 2 ô vàng', n: 0, lamps: 'L', title: 'Không góc ngửa, 1 mặt có 2 ô vàng', text: 'Chỉ một mặt bên có 2 ô vàng ở hai đầu hàng trên. Để mặt đó ở bên trái (L). Hình nhìn từ bên trái.', steps: [['Sune', SUNE], ['U′', "U'"], ['Sune', SUNE]] },
+    { id: 'khong-goc-hai-den', short: '2 mặt có 2 ô vàng', n: 0, lamps: 'FB', title: 'Không góc ngửa, 2 mặt đều có 2 ô vàng', text: 'Hai mặt bên đối diện nhau đều có 2 ô vàng ở hai đầu hàng trên. Để hai mặt đó ở phía trước (F) và phía sau (B).', steps: [['Anti-Sune', BACK], ['Anti-Sune', BACK]] }
   ].map(c => { const s = from(c.steps.map(x => x[1]).join(' ')); return { ...c, start: s, seen: c.turn ? apply(s, c.turn) : s }; });
   const boardItems = n => OLL.filter(c => c.n === n).map(c => ({ ...c, moves: c.steps.map(x => x[1]).join(' '), start: LAST.yellowCorners(c.start), ...look(c.lamps) }));
   const congVang = {
@@ -117,6 +117,7 @@
         use({ name: 'F, Sexy Move, F′', moves: YELLOW_CROSS.moves, pic: figs(...[YELLOW_CROSS.start, apply(YELLOW_CROSS.start, YELLOW_CROSS.moves)].map((x, k) => fig(cube({ state: LAST.cross(x), view: HIGH }, ''), k ? 'Sau' : 'Trước'))),
           de: 'Lật các viên cạnh cho ô vàng lên mặt trên, thành dấu cộng.', doi: 'Chỉ các viên ở tầng trên.', giu: 'Cả hai tầng dưới.' }),
         demo({ start: show(YELLOW_CROSS.start, YELLOW_CROSS.keep), rows: [['F', 'Mở mặt trước (F).'], ["R U R' U'", 'Làm cụm bốn nước, còn gọi là Sexy Move.'], ["F'", 'Đóng mặt trước. Hai tầng dưới y như cũ.']] }),
+        p('Chữ L làm lần 1 thì thành đường thẳng nằm ngang sẵn, nên làm tiếp lần 2 luôn được.'),
         p('Phần giải thích đầy đủ nằm ở <a href="#dau-cong-vang">bước 4 của cách cơ bản</a>.'))
   };
   const twoLayers = k => k.p[1] < 1 || k.c === 'Y';
@@ -134,7 +135,8 @@
           giu: 'Góc viền hồng: ô vàng vẫn ở mặt trên, chỉ chạy qua chỗ khác. Dấu cộng vàng và hai tầng dưới cũng còn nguyên.' }); }),
         p('Vì sao hai tầng dưới không hư? Bấm từng nước của Sune và nhìn hai viên viền hồng.'),
         demo({ start: show(OLL[0].start, twoLayers), follow: [P.slot, P.home], view: [.65, .55], rows: [["R U R'", 'Hai viên viền hồng, bạn đã lắp ở bài F2L, lên tầng trên.'], ['U', 'Tầng trên xoay, hai viên đi theo.'], ["R U2 R'", 'Hai viên đi đủ một vòng, rồi về đúng chỗ cũ. Mặt trên cũng vừa vàng kín.']] }),
-        p('Còn kiểu 2 góc ngửa và kiểu không có góc ngửa thì làm một cụm trước, nó sẽ thành kiểu 1 góc ngửa. Vì vậy hai cụm này là đủ.'))
+        p('Còn kiểu 2 góc ngửa và kiểu không có góc ngửa thì làm một cụm trước, nó sẽ thành kiểu 1 góc ngửa. Nước U, U2 hoặc U′ ở giữa là để đưa góc ngửa về đúng chỗ cho cụm sau. Vì vậy hai cụm này là đủ.'),
+        p('Có một công thức làm Anti-Sune hai lần liền. Hai nước R′ và R nằm sát nhau ở giữa thì bỏ qua cả hai cũng được, vì xoay rồi trả lại ngay.'))
   };
 
   /* ---- PLL, góc ---- */
@@ -150,15 +152,15 @@
       goal: 'Mặt vàng đã kín. Bài này đưa 4 góc ở tầng trên về đúng chỗ, bài sau tới 4 viên cạnh.', picture: () => goal('pll-goc'),
       how: 'Mấy mặt có hai đèn pha? Đủ cả 4 mặt thì góc đã xong, đừng làm T-perm. Xoay tầng trên (U) cho khớp ô tâm rồi qua bài sau.',
       groups: [
-        { name: '1 mặt có đèn pha', items: [{ id: 'mot-den-pha', title: '1 mặt có hai đèn pha: T-perm', text: 'Chỉ làm khi ba mặt kia không có đèn pha. Cầm mặt có đèn pha ở bên trái (L), làm 1 lần. Hình nhìn từ bên trái.', moves: T, start: LAST.cornerSides(tS), ...look('L'), raw: tS, flat: (x, first) => sc(x, first ? 'L' : ''), why: 'T-perm đổi chỗ hai góc bên phải. Hai góc bên trái đã đúng với nhau nên phải để ở chỗ không bị đụng tới. Mặt trái đang đủ 3 ô cùng màu thì làm xong ô giữa hàng trên sẽ lệch. Không phải làm sai, bài sau xếp.' }] },
-        { name: 'Không có đèn pha', items: [{ id: 'khong-den-pha', title: 'Không mặt nào có đèn pha: Y-perm', text: 'Cầm sao cũng được, miễn mặt vàng ở trên. Chưa thuộc thì làm T-perm một lần, rồi xem mục 1 mặt có đèn pha.', moves: Y, start: LAST.cornerSides(yS), view: HIGH, raw: yS, flat: x => sc(x), why: 'Y-perm đổi chỗ hai góc nằm chéo nhau.' }] }],
+        { name: '1 mặt có đèn pha', items: [{ id: 'mot-den-pha', title: '1 mặt có hai đèn pha: T-perm', text: 'Chỉ làm khi ba mặt kia không có đèn pha. Cầm mặt có đèn pha ở bên trái (L), làm 1 lần. Hình nhìn từ bên trái.', moves: T, start: LAST.cornerSides(tS), ...look('L'), raw: tS, flat: (x, first) => sc(x, first ? 'L' : '') }] },
+        { name: 'Không có đèn pha', items: [{ id: 'khong-den-pha', title: 'Không mặt nào có đèn pha: Y-perm', text: 'Cầm sao cũng được, miễn mặt vàng ở trên. Chưa thuộc thì làm T-perm một lần, rồi xem mục 1 mặt có đèn pha.', moves: Y, start: LAST.cornerSides(yS), view: HIGH, raw: yS, flat: x => sc(x) }] }],
       before: () => part('Tìm hai đèn pha', figs(fig(c3(tS, 'L'), 'Khối trên tay bạn, nhìn từ bên trái'), fig(sc(tS, 'L'), 'Cùng khối đó, nhìn từ trên')),
         p('Cầm mặt vàng ở trên. Nhìn hàng trên của từng mặt bên: hai ô ở hai đầu cùng màu là <strong>hai đèn pha</strong>, như hai ô cam trong hình.'), p('Xoay cả khối, tìm đủ bốn mặt.'))
     },
-    body: () => done(p('Xoay tầng trên (U) tới khi ở cả bốn mặt bên, 2 ô ở hai đầu hàng trên cùng màu với ô tâm. Ô ở giữa hàng trên còn sai là bình thường.'), figs(fig(goal('pll-goc'), '', 'yes')))
+    body: () => done(p('Xoay tầng trên (U) tới khi ở cả bốn mặt bên, 2 ô ở hai đầu hàng trên cùng màu với ô tâm. Ô ở giữa hàng trên còn sai là bình thường, kể cả ở mặt lúc đầu đã đủ 3 ô cùng màu.'), figs(fig(goal('pll-goc'), '', 'yes')))
       + part(['ly-do', 'Vì sao công thức dài vậy?'],
         use({ name: 'T-perm', moves: T, pic: figs(fig(arrows(T), 'Hai góc bên phải đổi chỗ.')), de: 'Đổi chỗ hai góc nằm cạnh nhau.',
-          doi: 'Hai góc bên phải đổi cho nhau. Kéo theo hai viên cạnh bên trái và bên phải cũng đổi, bài sau mới lo.', giu: 'Mặt vàng vẫn kín, hai góc bên trái và hai tầng dưới nằm yên.' }),
+          doi: 'Hai góc bên phải đổi cho nhau. Kéo theo hai viên cạnh bên trái và bên phải cũng đổi. Vì vậy mặt trái đang đủ 3 ô cùng màu thì làm xong ô giữa hàng trên sẽ lệch. Không phải làm sai, bài sau xếp.', giu: 'Mặt vàng vẫn kín, hai góc bên trái và hai tầng dưới nằm yên.' }),
         use({ name: 'Y-perm', moves: Y, pic: figs(fig(arrows(Y), 'Hai góc chéo nhau đổi chỗ.')), de: 'Đổi chỗ hai góc nằm chéo nhau.',
           doi: 'Góc ở phía trước, bên phải đổi với góc ở phía sau, bên trái. Kéo theo hai viên cạnh ở phía sau và bên trái cũng đổi.', giu: 'Mặt vàng vẫn kín, hai góc kia và hai tầng dưới nằm yên.' }),
         demo({ start: show(tS, topView), rows: [[HALF_A, 'Nửa thứ nhất: đổi chỗ vài viên, nhưng làm hỏng mặt vàng.'], [HALF_B, 'Nửa thứ hai: đưa mặt vàng về kín. Hai góc bên phải đã đổi chỗ cho nhau.']] }),
@@ -183,10 +185,10 @@
       groups: [
         { name: '1 mặt đã khớp', items: [
           { id: 'u-phai', short: 'Phía trước giống mặt phải', title: '1 mặt đã khớp, ô ở phía trước giống mặt phải', text: 'Cầm cho mặt đã khớp ở phía sau (B). Ô giữa hàng trên của mặt trước (F) cùng màu với mặt phải (R). Làm 1 lần.', moves: UPERM, start: uaS, ...goes.phai, raw: uaS, flat: edges4, say: 'Mẹo nhớ.', why: 'Đọc thành tiếng: <strong>rú ru, ru rú, r′ ú r2</strong>. Ú có dấu là U′, u không dấu là U.' },
-          { id: 'u-trai', short: 'Phía trước giống mặt trái', title: '1 mặt đã khớp, ô ở phía trước giống mặt trái', text: 'Cầm cho mặt đã khớp ở phía sau (B). Ô giữa hàng trên của mặt trước (F) cùng màu với mặt trái (L). Làm 2 lần liền, giữ nguyên cách cầm. Hình nhìn từ bên trái.', moves: UPERM, times: 2, print: `${UPERM} ${UPERM}`, start: ubS, ...goes.trai, raw: ubS, flat: edges4, why: 'Làm 2 lần bằng cho ba viên chạy một vòng theo chiều ngược lại.' }] },
+          { id: 'u-trai', short: 'Phía trước giống mặt trái', title: '1 mặt đã khớp, ô ở phía trước giống mặt trái', text: 'Cầm cho mặt đã khớp ở phía sau (B). Ô giữa hàng trên của mặt trước (F) cùng màu với mặt trái (L). Làm 2 lần liền, giữ nguyên cách cầm. Hình nhìn từ bên trái.', moves: UPERM, times: 2, print: `${UPERM} ${UPERM}`, start: ubS, ...goes.trai, raw: ubS, flat: edges4 }] },
         { name: 'Chưa mặt nào khớp', items: [
-          { id: 'doi-dien-nhau', short: 'Phía trước giống mặt sau', title: 'Chưa mặt nào khớp, ô ở phía trước giống mặt sau', text: 'Ô giữa hàng trên của mặt trước (F) cùng màu với mặt sau (B). Cầm sao cũng được.', moves: `${UPERM} U ${UPERM} U'`, start: hS, ...goes.sau, raw: hS, flat: edges4, why: 'Bốn viên đổi chỗ qua lại từng đôi. Làm một lần, xoay U cho lệch đi một mặt, làm lần nữa rồi xoay U′ trả các góc về.' },
-          { id: 'canh-ben-nhau', short: 'Phía trước giống mặt phải', title: 'Chưa mặt nào khớp, ô ở phía trước giống mặt phải', text: 'Ô viền hồng giống mặt phải (R). Giống mặt trái thì xoay cả khối, đưa mặt đó ra trước.', moves: `${UPERM} U' ${UPERM} U`, start: zS, ...goes.phai, raw: zS, flat: edges4, why: 'Giống trường hợp 1, chỉ khác chiều xoay tầng trên ở giữa hai lần.' }] }],
+          { id: 'doi-dien-nhau', short: 'Phía trước giống mặt sau', title: 'Chưa mặt nào khớp, ô ở phía trước giống mặt sau', text: 'Ô giữa hàng trên của mặt trước (F) cùng màu với mặt sau (B). Cầm sao cũng được.', moves: `${UPERM} U ${UPERM} U'`, start: hS, ...goes.sau, raw: hS, flat: edges4 },
+          { id: 'canh-ben-nhau', short: 'Phía trước giống mặt phải', title: 'Chưa mặt nào khớp, ô ở phía trước giống mặt phải', text: 'Ô viền hồng giống mặt phải (R). Giống mặt trái thì xoay cả khối, đưa mặt đó ra trước.', moves: `${UPERM} U' ${UPERM} U`, start: zS, ...goes.phai, raw: zS, flat: edges4 }] }],
       before: () => part('Xem viên cạnh phải đi đâu', figs(fig(e3(uaS, 'phai'), 'Khối trên tay bạn'), fig(sd(uaS, [P.topFront]), 'Cùng khối đó, nhìn từ trên')),
         p('Xoay tầng trên (U) cho bốn góc khớp ô tâm. Rồi nhìn ô giữa hàng trên của mặt trước: trong hình nó màu đỏ, giống mặt phải, nên phải sang mặt phải.'))
     },
@@ -195,7 +197,8 @@
         use({ name: 'U-perm', moves: UPERM, pic: figs(fig(arrows(UPERM), 'Ba viên cạnh chạy một vòng.')), de: 'Đưa các viên cạnh cuối cùng về đúng mặt.',
           doi: 'Ba viên cạnh: trái ra trước, trước sang phải, phải sang trái.', giu: 'Viên cạnh ở phía sau, cả bốn góc, mặt vàng và hai tầng dưới.' }),
         demo({ start: uaS, follow: [P.topFront], rows: [["R U' R U", 'Nhịp 1: rú ru. Khối bắt đầu rối, đó là bình thường.'], ["R U R U'", 'Nhịp 2: ru rú. Vẫn còn rối, cứ làm tiếp.'], ["R' U' R2", 'Nhịp 3: r′ ú r2. Hai tầng dưới về như cũ. Viên viền hồng đã sang mặt phải (R), khớp màu.']] }),
-        p('Ba viên chạy vòng tròn thì làm 3 lần là về như cũ. Vậy làm 2 lần cũng bằng chạy một vòng theo chiều ngược lại.'))
+        p('Ba viên chạy vòng tròn thì làm 3 lần là về như cũ. Vậy làm 2 lần cũng bằng chạy một vòng theo chiều ngược lại.'),
+        p('Chưa mặt nào khớp thì cả bốn viên cạnh đều sai chỗ, mà mỗi lần U-perm chỉ đổi ba viên. Nên phải làm 2 lần, ở giữa xoay tầng trên một nước, cuối cùng xoay trả lại.'))
   };
 
   globalThis.F2L_CASES = F2L_CASES;
