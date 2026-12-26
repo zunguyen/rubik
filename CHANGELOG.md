@@ -1,5 +1,9 @@
 # Rubik Interactive
 
+## v2.9.7
+
+- U-perm đọc thành tiếng: rú ru, ru rú, r′ ú r2 (Zu nghĩ ra). Thay cho mẹo nhớ cũ và tên từng nhịp.
+
 ## v2.9.6
 
 - Câu chỉ cách cầm khối được in đậm ở mọi bài, trên trang học và trang Công thức.

@@ -85,7 +85,10 @@
       let k = 0;
       const key = m => `<button type="button" data-k="${k}" aria-label="Xoay tới nước ${++k}: ${nice(m)}">${nice(m)}</button>`;
       const blocks = formulaChunks(c.moves, !!c.end).flatMap(chunkParts).flatMap(x => { const rows = []; for (let n = 0; n < x.moves.length; n += 8) rows.push({ ...x, moves: x.moves.slice(n, n + 8), label: n ? '' : x.label }); return rows; });
-      keys.innerHTML = blocks.map(x => `${x.row ? '<i></i>' : ''}<div class="blk${x.tone ? ' k-' + x.tone : ''}${x.shade ? ' deep' : ''}" style="--n:${x.moves.length}"${x.label ? ` role="group" aria-label="${x.label}"` : ''}>${x.label ? `<small>${x.label}</small>` : ''}${x.moves.map(key).join('')}</div>`).join('');
+      // The name of U-perm's last beat goes on its right, where it costs no height. If another key stands there, the colour alone keeps the beat together.
+      const beside = x => x.tone === 'uperm' && x.moves.length === 3;
+      blocks.forEach((x, n) => { if (beside(x) && blocks[n + 1]) x.label = ''; });
+      keys.innerHTML = blocks.map(x => `${x.row ? '<i></i>' : ''}<div class="blk${x.tone ? ' k-' + x.tone : ''}${x.shade ? ' deep' : ''}${beside(x) ? ' beside' : ''}" style="--n:${x.moves.length}"${x.label ? ` role="group" aria-label="${x.label}"` : ''}>${x.label ? `<small>${x.label}</small>` : ''}${x.moves.map(key).join('')}</div>`).join('');
       keys.classList.toggle('many', size > 13);
       paint(); sync();
     }

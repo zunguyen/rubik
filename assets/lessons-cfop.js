@@ -182,7 +182,7 @@
       how: 'Có mặt bên nào đã kín một màu chưa?',
       groups: [
         { name: '1 mặt đã khớp', items: [
-          { id: 'u-phai', short: 'Phía trước giống mặt phải', title: '1 mặt đã khớp, ô ở phía trước giống mặt phải', text: 'Cầm cho mặt đã khớp ở phía sau (B). Ô giữa hàng trên của mặt trước (F) cùng màu với mặt phải (R). Làm 1 lần.', moves: UPERM, start: uaS, ...goes.phai, raw: uaS, flat: edges4, say: 'Mẹo nhớ.', why: 'Bốn lần R liền nhau, xen giữa là U′, U, U, U′. Rồi R′ U′ R2 để về.' },
+          { id: 'u-phai', short: 'Phía trước giống mặt phải', title: '1 mặt đã khớp, ô ở phía trước giống mặt phải', text: 'Cầm cho mặt đã khớp ở phía sau (B). Ô giữa hàng trên của mặt trước (F) cùng màu với mặt phải (R). Làm 1 lần.', moves: UPERM, start: uaS, ...goes.phai, raw: uaS, flat: edges4, say: 'Mẹo nhớ.', why: 'Đọc thành tiếng: <strong>rú ru, ru rú, r′ ú r2</strong>. Ú có dấu là U′, u không dấu là U.' },
           { id: 'u-trai', short: 'Phía trước giống mặt trái', title: '1 mặt đã khớp, ô ở phía trước giống mặt trái', text: 'Cầm cho mặt đã khớp ở phía sau (B). Ô giữa hàng trên của mặt trước (F) cùng màu với mặt trái (L). Làm 2 lần liền, giữ nguyên cách cầm. Hình nhìn từ bên trái.', moves: UPERM, times: 2, print: `${UPERM} ${UPERM}`, start: ubS, ...goes.trai, raw: ubS, flat: edges4, why: 'Làm 2 lần bằng cho ba viên chạy một vòng theo chiều ngược lại.' }] },
         { name: 'Chưa mặt nào khớp', items: [
           { id: 'doi-dien-nhau', short: 'Phía trước giống mặt sau', title: 'Chưa mặt nào khớp, ô ở phía trước giống mặt sau', text: 'Ô giữa hàng trên của mặt trước (F) cùng màu với mặt sau (B). Cầm sao cũng được.', moves: `${UPERM} U ${UPERM} U'`, start: hS, ...goes.sau, raw: hS, flat: edges4, why: 'Bốn viên đổi chỗ qua lại từng đôi. Làm một lần, xoay U cho lệch đi một mặt, làm lần nữa rồi xoay U′ trả các góc về.' },
@@ -194,7 +194,7 @@
       + part(['ly-do', 'Vì sao chỉ cần thuộc một công thức?'],
         use({ name: 'U-perm', moves: UPERM, pic: figs(fig(arrows(UPERM), 'Ba viên cạnh chạy một vòng.')), de: 'Đưa các viên cạnh cuối cùng về đúng mặt.',
           doi: 'Ba viên cạnh: trái ra trước, trước sang phải, phải sang trái.', giu: 'Viên cạnh ở phía sau, cả bốn góc, mặt vàng và hai tầng dưới.' }),
-        demo({ start: uaS, follow: [P.topFront], rows: [["R U' R U", 'Nhịp 1: U′ rồi U. Khối bắt đầu rối, đó là bình thường.'], ["R U R U'", 'Nhịp 2: U rồi U′. Vẫn còn rối, cứ làm tiếp.'], ["R' U' R2", 'Nhịp 3: hai tầng dưới về như cũ. Viên viền hồng đã sang mặt phải (R), khớp màu.']] }),
+        demo({ start: uaS, follow: [P.topFront], rows: [["R U' R U", 'Nhịp 1: rú ru. Khối bắt đầu rối, đó là bình thường.'], ["R U R U'", 'Nhịp 2: ru rú. Vẫn còn rối, cứ làm tiếp.'], ["R' U' R2", 'Nhịp 3: r′ ú r2. Hai tầng dưới về như cũ. Viên viền hồng đã sang mặt phải (R), khớp màu.']] }),
         p('Ba viên chạy vòng tròn thì làm 3 lần là về như cũ. Vậy làm 2 lần cũng bằng chạy một vòng theo chiều ngược lại.'))
   };
 
