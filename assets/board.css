@@ -109,3 +109,5 @@
 .menu-p details[open] summary::after { transform: rotate(45deg); }
 .menu-p ol { margin: 0 0 10px; padding: 0; list-style: none; } .top .menu-p ol a { min-height: 40px; padding-left: 4px; }
 .top .menu-p [aria-current] { font-weight: 600; } .menu-p ol [aria-current]::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #111; }
+/* a whole worked example: 26 keys still fit between the two bars of a phone */
+@media (max-width: 699px) { .keys.most { row-gap: 5px; } .keys.most button { height: 36px; } }

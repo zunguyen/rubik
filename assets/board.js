@@ -90,6 +90,7 @@
       blocks.forEach((x, n) => { if (beside(x) && blocks[n + 1]) x.label = ''; });
       keys.innerHTML = blocks.map(x => `${x.row ? '<i></i>' : ''}<div class="blk${x.tone ? ' k-' + x.tone : ''}${x.shade ? ' deep' : ''}${beside(x) ? ' beside' : ''}" style="--n:${x.moves.length}"${x.label ? ` role="group" aria-label="${x.label}"` : ''}>${x.label ? `<small>${x.label}</small>` : ''}${x.moves.map(key).join('')}</div>`).join('');
       keys.classList.toggle('many', size > 13);
+      keys.classList.toggle('most', size > 24);
       paint(); sync();
     }
     // On a phone the tabs stay at the top. If the cube has slipped under them, bring it back so the new case is seen whole.

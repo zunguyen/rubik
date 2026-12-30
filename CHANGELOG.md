@@ -1,5 +1,10 @@
 # Rubik Interactive
 
+## v2.10.0
+
+- Xoay góc vàng có 2 cách để chọn: Cách 1 vàng ở trên (R′ D′ R D), Cách 2 vàng ở đáy (Sexy Move). Mỗi cách có ví dụ cả khối, mỗi nước một nút.
+- Nước đổi góc (U hoặc D) là một nút trong công thức, không chỉ nằm trong câu chữ.
+
 ## v2.9.10
 
 - Xoay góc vàng: tab Mặt phải và Mặt trước nói rõ xong một góc thì xoay U đưa góc khác tới.

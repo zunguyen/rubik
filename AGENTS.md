@@ -175,3 +175,5 @@ Prefer shared parts and data over per-lesson exceptions. Keep scope small; prese
 **U-perm is read aloud** (Zu, December 26, 2026): rú ru, ru rú, r′ ú r2. Ú with an accent is U′, u without is U. These are the labels of its three beats; do not go back to describing the turns.
 
 **One place for the reason** (Zu, December 26, 2026): a lesson with a Vì sao section has no Vì sao line under its formulas. Mẹo nhớ and the F2L Cách làm lines stay, they are not reasons. Dấu cộng trắng has no such section, so its lines stay. Checked in tests/lessons.cjs.
+
+**A turn the learner must make is a key** (Zu, December 30, 2026): the U that brings the next corner in Xoay góc vàng was only in a sentence, and leaving it out ruins the cube. A formula shows every turn, and every round when they must be counted.

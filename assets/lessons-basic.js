@@ -239,21 +239,30 @@
   /* ---- 7. Xoay góc vàng ---- */
   const TWIST = "R' D' R D", fin = start('finish', 'finish'), finNext = run(fin, times(TWIST, 2) + ' U');
   const topCorner = s => show(s, k => is.centre(k) || k.p[1] === 1 && is.corner(k));
+  // The second way holds the cube upside down, yellow at the bottom, so Sexy Move does the same job.
+  const over = S.map(k => ({ ...k, p: [-k.p[0], -k.p[1], k.p[2]], n: [-k.n[0], -k.n[1], k.n[2]] })), LOW = [1, -1, 1], UNDER = [.65, -.42];
+  const WHOLE2 = `${times(SEXY, 2)} D ${times(SEXY, 4)} D'`, low2 = run(over, inverse(WHOLE2).join(' ')), low4 = run(low2, times(SEXY, 2) + ' D');
+  const lowCorner = s => show(s, k => is.centre(k) || k.p[1] === -1 && is.corner(k));
   const xoayGoc = {
-    id: 'xoay-goc', step: 7, name: 'Xoay góc vàng', short: 'Lặp bốn nước R′ D′ R D',
+    id: 'xoay-goc', step: 7, name: 'Xoay góc vàng', short: 'Hai cách, chọn một',
     board: {
-      goal: 'Bước cuối cùng. Các góc đã đúng chỗ, chỉ còn xoay cho ô vàng lên mặt trên. Cả bước chỉ lặp bốn nước R′ D′ R D. Đọc hết trang này một lần rồi hãy làm.', picture: () => goal('xoay-goc'),
-      how: 'Nhìn góc ở phía trước, bên phải: ô vàng của nó ở mặt nào? Đã ở mặt trên thì xoay tầng trên (U) đưa góc khác tới.',
+      goal: 'Bước cuối cùng. Các góc đã đúng chỗ, chỉ còn xoay cho mặt vàng kín. Có 2 cách, chọn một cách rồi làm tới xong. Đọc hết trang này một lần rồi hãy làm.', picture: () => goal('xoay-goc'),
+      how: '<strong>Cách 1</strong> để vàng ở trên, học thêm bốn nước mới. <strong>Cách 2</strong> lật khối cho vàng xuống đáy, dùng lại Sexy Move. Chọn cách rồi nhìn góc viền hồng: ô vàng của nó ở mặt nào?',
       groups: [
-        { name: 'Mặt phải (R)', items: [{ id: 'vang-phai', title: 'Ô vàng ở mặt phải (R)', text: 'Làm 2 lần. Xong thì <strong>xoay U</strong> đưa góc chưa xong tới đúng chỗ này, đừng xoay cả khối. Hết góc thì xoay U cho khớp màu.', moves: TWIST, times: 2, spoken: true, start: topCorner(fin), follow: [P.corner] }] },
-        { name: 'Mặt trước (F)', items: [{ id: 'vang-truoc', title: 'Ô vàng ở mặt trước (F)', text: 'Làm 4 lần. Xong thì <strong>xoay U</strong> đưa góc chưa xong tới đúng chỗ này, đừng xoay cả khối. Hết góc thì xoay U cho khớp màu.', moves: TWIST, times: 4, spoken: true, start: topCorner(finNext), follow: [P.corner] }] },
-        { name: 'Ví dụ', items: [{ id: 'vi-du', example: true, title: 'Ví dụ: xoay hết 2 góc', text: 'Góc 1 làm 2 lần, xoay U, góc 2 làm 4 lần.', moves: `${times(TWIST, 2)} U ${times(TWIST, 4)} U'`, start: fin, follow: [P.corner, [1, 1, -1]] }] }],
-      before: () => part('Hai điều phải giữ', '<ul class="rules"><li>Lần nào cũng làm đủ 4 nước rồi mới dừng.</li><li>Từ đầu tới cuối giữ nguyên cách cầm, vàng ở trên. Muốn đổi góc thì chỉ xoay tầng trên (U).</li></ul>',
-        p('Giữa chừng hai tầng dưới sẽ rối tung lên. Đừng sửa, cứ làm tiếp.'))
-        + part('Xoay từng góc một',
-        p('Đếm các góc ở tầng trên (U) có ô vàng còn nằm ở mặt bên. Có từ 2 góc trở lên là bình thường. Không còn góc nào thì khối đã xong.'),
+        { name: 'Cách 1: vàng ở trên', items: [
+          { id: 'vang-phai', short: 'Vàng ở mặt phải', title: 'Cách 1, ô vàng ở mặt phải (R)', text: '<strong>Vàng ở trên.</strong> Làm cụm này <strong>2 lần</strong>, rồi <strong>xoay U</strong> đưa góc sai khác tới.', moves: `${times(TWIST, 2)} U`, start: topCorner(fin), follow: [P.corner] },
+          { id: 'vang-truoc', short: 'Vàng ở mặt trước', title: 'Cách 1, ô vàng ở mặt trước (F)', text: '<strong>Vàng ở trên.</strong> Làm cụm này <strong>4 lần</strong>, rồi <strong>xoay U</strong> đưa góc sai khác tới.', moves: `${times(TWIST, 4)} U`, start: topCorner(finNext), follow: [P.corner] },
+          { id: 'vi-du', example: true, short: 'Ví dụ cả khối', title: 'Cách 1, ví dụ cả khối', text: 'Hai góc sai. Bấm từng nút tới khi xong cả khối.', moves: `${times(TWIST, 2)} U ${times(TWIST, 4)} U'`, start: fin, follow: [P.corner, [1, 1, -1]] }] },
+        { name: 'Cách 2: Sexy Move', items: [
+          { id: 'day-phai', short: 'Vàng ở mặt phải', title: 'Cách 2, ô vàng ở mặt phải (R)', text: '<strong>Vàng ở đáy.</strong> Làm Sexy Move <strong>2 lần</strong>, rồi <strong>xoay D</strong> đưa góc sai khác tới. Hình nhìn từ dưới lên.', moves: `${times(SEXY, 2)} D`, start: lowCorner(low2), view: UNDER, follow: [LOW] },
+          { id: 'day-truoc', short: 'Vàng ở mặt trước', title: 'Cách 2, ô vàng ở mặt trước (F)', text: '<strong>Vàng ở đáy.</strong> Làm Sexy Move <strong>4 lần</strong>, rồi <strong>xoay D</strong> đưa góc sai khác tới. Hình nhìn từ dưới lên.', moves: `${times(SEXY, 4)} D`, start: lowCorner(low4), view: UNDER, follow: [LOW] },
+          { id: 'vi-du-2', example: true, short: 'Ví dụ cả khối', title: 'Cách 2, ví dụ cả khối', text: 'Hai góc sai. Hình nhìn từ dưới lên.', moves: WHOLE2, start: low2, view: UNDER, follow: [LOW, [-1, -1, 1]] }] }],
+      before: () => part('Ba điều phải giữ', '<ul class="rules"><li>Lần nào cũng làm đủ 4 nước rồi mới dừng.</li><li>Xong một góc thì chỉ xoay tầng vàng để đưa góc khác tới: Cách 1 xoay U, Cách 2 xoay D. Bỏ nước này là hỏng khối.</li><li>Từ đầu tới cuối giữ nguyên cách cầm, không xoay cả khối, không đổi cách.</li></ul>',
+        p('Giữa chừng hai tầng kia sẽ rối tung lên. Đừng sửa, cứ làm tiếp. Hết góc sai thì xoay tầng vàng cho khớp màu là xong.'))
+        + part('Đếm góc trước',
+        p('Đếm các góc của tầng vàng có ô vàng còn nằm ở mặt bên. Có từ 2 góc trở lên là bình thường. Không còn góc nào thì khối đã xong.'),
         p('<strong>Chỉ có đúng 1 góc?</strong> Đừng làm công thức. Viên góc đó từng bị vặn lệch, thường là do rớt khối, vì công thức nào cũng xoay từ hai góc trở lên. Cầm chắc khối, vặn riêng viên góc đó cho ô vàng về mặt vàng.'),
-        p('Đếm xong, cầm khối cho một góc như vậy ở phía trước, bên phải. Muốn xem trọn một khối thì mở tab <strong>Ví dụ</strong> ở dưới, bấm từng nút để xoay từng nước.'))
+        p('Đếm xong, cầm khối cho một góc sai ở phía trước, bên phải. Cách 1 thì góc đó ở tầng trên, Cách 2 thì ở tầng dưới.'))
     },
     body: () => done(p('Cả 6 mặt đều một màu. Chúc mừng, bạn vừa giải xong một khối Rubik!'), figs(fig(goal('xoay-goc'), '', 'yes')),
         p('Xáo lên và làm lại từ đầu. Lần thứ ba, thứ tư là bạn bắt đầu nhớ mà không cần mở bài.'))
@@ -262,9 +271,11 @@
           de: 'Xoay một góc tại chỗ cho ô vàng lên mặt trên. Phải làm 2 hoặc 4 lần.',
           doi: 'Ở tầng trên, chỉ góc ở phía trước, bên phải. Hai tầng dưới thì có vài viên bị xáo.',
           giu: 'Các viên khác ở tầng trên. Hai tầng dưới bị rối tạm, làm đủ các góc thì tự về.' }),
+        p('Cách 2 cũng y như vậy, chỉ là khối bị lật ngược. Sexy Move chỉ đụng một góc của tầng dưới, nên vàng ở đáy thì nó xoay góc vàng.'),
         demo({ start: topCorner(fin), follow: [P.corner], rows: [["R'", 'Kéo cột phải xuống.'], ["D'", 'Gạt tầng dưới (D) qua trái.'], ['R', 'Đẩy cột phải lên.'], ['D', 'Gạt tầng dưới qua phải. Góc đang ở tầng dưới, làm thêm lần nữa nó mới lên lại.']] }),
         p('Cụm này chỉ lấy đúng một viên góc của tầng trên xuống, xoay nó, rồi đưa lên lại. Các viên khác ở tầng trên nằm yên.'),
-        p('Mỗi góc cần 2 hoặc 4 lần. Cộng tất cả các góc lại luôn ra 6 hoặc 12 lần, mà cứ đủ 6 lần thì mọi thứ về như cũ. Xong góc cuối cùng cũng là lúc phần bị rối vừa về đủ vòng.'))
+        p('Mỗi góc cần 2 hoặc 4 lần. Cộng tất cả các góc lại luôn ra 6 hoặc 12 lần, mà cứ đủ 6 lần thì mọi thứ về như cũ. Xong góc cuối cùng cũng là lúc phần bị rối vừa về đủ vòng.'),
+        p('Nước U hay D ở giữa để làm gì? Để góc vừa xong đi chỗ khác, góc sai tới thế chỗ. Không xoay mà làm tiếp thì góc vừa xong lại bị xoay hỏng.'))
   };
 
   globalThis.YELLOW_CROSS = { moves: CROSS, start: line0, keep: crossView, groups: crossGroups(['cong-thang', 'cong-l', 'cong-cham']) };

@@ -64,8 +64,10 @@ for (const [m, from, to] of [["R U R' U R U2 R'", '-1,1,1', '1,1,-1'], ["R U2 R'
   need(seen > 0, 'a full bar was tried'); need(lit(apply(solved(), TP)).length === 1, 'T-perm on finished corners spoils them'); }
 // The reason is said once: a lesson with a reason section has no reason line under its formulas.
 for (const l of [...BASIC_LESSONS, ...CFOP_LESSONS]) if (l.board && /id="ly-do"/.test(l.body())) for (const c of l.board.groups.flatMap(g => g.items)) need(!c.why || c.say, l.id + '/' + c.id + ': the reason is said twice');
-// The worked example of the last step ends in a solved cube.
-{ const c = BASIC_LESSONS.find(l => l.id === 'xoay-goc').board.groups.flatMap(g => g.items).find(c => c.example); const e = apply(c.start, c.moves); need(e.every(k => pieceSolved(e, k.p)), 'the worked example solves the cube'); }
+// Both worked examples of the last step end in a solved cube, and every other case carries the turn that brings the next corner.
+{ const items = BASIC_LESSONS.find(l => l.id === 'xoay-goc').board.groups.flatMap(g => g.items), whole = e => e.every(k => k.c === e.find(c => c.n.join() === k.n.join() && c.p.join() === k.n.join()).c);
+  need(items.filter(c => c.example).length === 2, 'two worked examples');
+  for (const c of items) if (c.example) need(whole(apply(c.start, c.moves)) && !whole(c.start), 'the worked example solves the cube: ' + c.id); else need(/ [UD]$/.test(c.moves) && /<strong>xoay [UD]</.test(c.text), 'the turn to the next corner is a key: ' + c.id); }
 // After the last key the picture itself shows the yellow cross.
 for (const g of YELLOW_CROSS.groups) for (const c of g.items) { const end = apply(c.start, Kit.times(c.moves, c.times)); need(end.filter(k => k.n[1] === 1 && k.p[1] === 1 && k.c === 'Y').length === 5, 'yellow cross: the picture does not end with a cross, ' + c.id); }
 // Cases that stand side by side need a few words each, and no two alike.
@@ -163,24 +165,24 @@ function yellowCorners(s) {
   if (good() !== 4) throw new Error('corners in place: ' + good());
   return s;
 }
-function lastCorners(s) {
-  const bad = (t, p) => sticker(t, p, P.up) !== 'Y', left = () => topCorners.filter(p => bad(s, p)).length;
+// Way 1 keeps yellow on top, way 2 turns the cube over and uses Sexy Move. Both follow the cards to the letter, the turn to the next corner included.
+const tipped = s => s.map(k => ({ ...k, p: [-k.p[0], -k.p[1], k.p[2]], n: [-k.n[0], -k.n[1], k.n[2]] }));
+const lastCorners = way => s => {
+  const y = way === 1 ? 1 : -1, face = [0, y, 0], spinner = way === 1 ? 'U' : 'D', here = [1, y, 1], after = way === 1 ? [-1, 1, 1] : [1, -1, -1], corners = [[1, y, 1], [1, y, -1], [-1, y, 1], [-1, y, -1]];
+  if (way === 2) s = tipped(s);
+  const bad = p => sticker(s, p, face) !== 'Y', left = () => corners.filter(bad).length;
   if (left() === 1) throw new Error('a single twisted corner from a legal scramble');
-  if (left()) s = spin(s, t => bad(t, P.corner));
   let total = 0;
-  while (left()) {
-    if (bad(s, P.corner)) {
-      const [card, times] = sticker(s, P.corner, P.right) === 'Y' ? ['vang-phai', 2] : ['vang-truoc', 4];
-      hit(card); total += times;
-      for (let i = 0; i < times; i++) { if (!bad(s, P.corner)) throw new Error(card + ' needs fewer'); s = apply(s, F('xoay-goc', card)); }
-      if (bad(s, P.corner)) throw new Error(card);
-      // While the rest is scrambled only the top corners tell the truth, which is what the page tells the learner to look at.
-    } else s = turn(s, 'U');
+  for (let guard = 0; left() && guard < 20; guard++) {
+    if (!bad(here)) { s = turn(s, spinner); continue; }
+    const [card, n] = sticker(s, here, P.right) === 'Y' ? [way === 1 ? 'vang-phai' : 'day-phai', 2] : [way === 1 ? 'vang-truoc' : 'day-truoc', 4];
+    hit(card); total += n; s = apply(s, F('xoay-goc', card));
+    if (bad(after)) throw new Error(card);
   }
   if (![0, 6, 12].includes(total)) throw new Error('step 7 took ' + total);
-  for (let i = 0; i < 4 && !s.every(k => k.c === centre(s, k.n)); i++) s = turn(s, 'U');
-  return s;
-}
+  for (let i = 0; i < 4 && !s.every(k => k.c === centre(s, k.n)); i++) s = turn(s, spinner);
+  return way === 2 ? tipped(s) : s;
+};
 const finished = s => s.every(k => k.c === centre(s, k.n));
 
 /* ---- F2L: the sheet, then used as a lookup table ---- */
@@ -271,7 +273,7 @@ function pllEdges(s) {
 const same = (a, b) => a.every(k => sticker(b, k.p, k.n) === k.c), S = solved(), moved = m => places.filter(p => !pieceSolved(apply(S, m), p)).length;
 need(same(apply(S, "R U U' R'"), S) && moved(SEXY) === 7, 'R U R′ U′ changes 7 pieces and leaves 13');
 need(same(apply(S, repeat(SEXY, 6)), S), 'six times is back to the start');
-{ const t = F('xoay-goc', 'vang-phai'), s = apply(S, t); need(same(apply(S, repeat(t, 6)), S) && places.filter(p => p[1] === 1 && !pieceSolved(s, p)).join('|') === P.corner.join(), 'R′ D′ R D touches one piece of the top layer and is back after six times'); }
+{ const t = "R' D' R D", s = apply(S, t); need(same(apply(S, repeat(t, 6)), S) && places.filter(p => p[1] === 1 && !pieceSolved(s, p)).join('|') === P.corner.join(), 'R′ D′ R D touches one piece of the top layer and is back after six times'); }
 const sune = "R U R' U R U2 R'", anti = "R U2 R' U' R U' R'";
 need(inverse(sune).join(' ') === anti && OLL_CASES.every(c => F('oll', c.id).includes(sune) || F('oll', c.id).includes(anti)), 'OLL uses two clusters');
 for (const [m, left, what] of [[sune, P.cornerLeft, 'Sune leaves the corner that starts front left'], [anti, P.cornerBack, 'Anti Sune leaves the corner that starts back right']]) {
@@ -287,10 +289,10 @@ for (const h of [A, B]) need(lowerSolved(apply(S, h)) && !places.filter(p => p[1
 
 /* ---- random cubes, both ways ---- */
 const N = Number(process.env.CUBES) || 600, run = (name, steps) => { let good = 0; for (let i = 0; i < N; i++) { try { if (finished(steps.reduce((s, f) => f(s), scramble()))) good++; } catch (e) { failures.push(name + ': ' + e.message); if (failures.length > 8) break; } } need(good === N, name + ': solved ' + good + '/' + N); return good + '/' + N; };
-const basic = run('7 steps', [whiteCross, layerOne, layerTwo, yellowCross('dau-cong-vang', ['duong-thang', 'chu-l', 'cham-giua']), yellowEdges, yellowCorners, lastCorners]);
+const basic = run('7 steps', [whiteCross, layerOne, layerTwo, yellowCross('dau-cong-vang', ['duong-thang', 'chu-l', 'cham-giua']), yellowEdges, yellowCorners, lastCorners(1)]), basic2 = run('7 steps, second way', [whiteCross, layerOne, layerTwo, yellowCross('dau-cong-vang', ['duong-thang', 'chu-l', 'cham-giua']), yellowEdges, yellowCorners, lastCorners(2)]);
 const cfop = run('CFOP', [whiteCross, f2l, yellowCross('cfop-cong-vang', ['cong-thang', 'cong-l', 'cong-cham']), oll, pllCorners, pllEdges]);
-for (const [l, list] of Object.entries(cardsOf)) for (const [id, moves] of Object.entries(list)) if (moves) need(seen[id] || seen['oll ' + id] || id === 'vuong-canh-hoa' || id === 'vi-du', 'card never used: ' + l + '/' + id);
-return { lessons: LESSONS.length, basic, cfop, f2lGroups: Object.fromEntries(Object.entries(seen).filter(([k]) => k.startsWith('f2l'))), failures: [...new Set(failures)] };
+for (const [l, list] of Object.entries(cardsOf)) for (const [id, moves] of Object.entries(list)) if (moves) need(seen[id] || seen['oll ' + id] || id === 'vuong-canh-hoa' || /^vi-du/.test(id), 'card never used: ' + l + '/' + id);
+return { lessons: LESSONS.length, basic, basic2, cfop, f2lGroups: Object.fromEntries(Object.entries(seen).filter(([k]) => k.startsWith('f2l'))), failures: [...new Set(failures)] };
 `)(process);
 console.log(result);
 if (result.failures.length) process.exitCode = 1;

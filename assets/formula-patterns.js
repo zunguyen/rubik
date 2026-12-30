@@ -15,8 +15,6 @@ const KNOWN_MOVEMENTS = [
 
 // Formulas whose clusters are not simply the known ones, one after the other.
 const FORMULA_PATTERNS = Object.fromEntries([
-  // the worked example of Xoay góc vàng: every round has its own name, every turn its own key
-  [["R' D' R D", 'Góc 1: lần 1', 'twist'], ["R' D' R D", 'lần 2', 'twist'], ['U', 'Đổi', ''], ["R' D' R D", 'Góc 2: lần 1', 'twist'], ["R' D' R D", 'lần 2', 'twist'], ["R' D' R D", 'lần 3', 'twist'], ["R' D' R D", 'lần 4', 'twist'], ["U'", 'Khớp màu', '']],
   [["U R U' R'", 'Mở chỗ trống', 'inverse'], ["U' F' U F", 'Lắp cạnh', 'in']],
   [["U' L' U L", 'Mở chỗ trống', 'inverse'], ["U F U' F'", 'Lắp cạnh', 'in']],
   [["U R U' L'", 'Nửa đầu', 'half'], ["U R' U' L", 'Nửa sau', 'half2']],
@@ -28,6 +26,14 @@ const FORMULA_PATTERNS = Object.fromEntries([
 
 // The parts of a cluster, each with its own turns.
 const chunkParts = c => { let n = 0; return (c.parts || [[c.moves.length]]).map(([size, hint], k) => ({ ...c, row: !k && c.row, moves: c.moves.slice(n, n += size), label: hint || (k ? '' : c.label), shade: k % 2 })); };
+
+// Xoay góc vàng: every round is named and the turn that brings the next corner is a key of its own, never only a sentence.
+for (const [m, label, tone, next, back] of [["R' D' R D", 'Cụm xoay góc', 'twist', 'U', "U'"], ["R U R' U'", 'Sexy Move', 'sexy', 'D', "D'"]]) {
+  const round = (hint, row) => ({ moves: m.split(' '), label, tone, row, parts: [[4, hint]] }), one = (t, hint) => ({ moves: [t], label: '', tone: '', parts: [[1, hint]] }), put = list => { FORMULA_PATTERNS[list.flatMap(c => c.moves).join(' ')] = list; };
+  put([round('Lần 1'), round('Lần 2'), one(next, 'Đổi góc')]);
+  put([round('Lần 1'), round('Lần 2'), round('Lần 3'), round('Lần 4'), one(next, 'Đổi góc')]);
+  put([round('Góc 1: lần 1'), round('Lần 2'), one(next, 'Đổi'), round('Góc 2: lần 1'), round('Lần 2'), round('Lần 3'), round('Lần 4'), one(back, 'Khớp màu')]);
+}
 
 /* The clusters of a formula, in order; put together they are the formula again. Moves that belong to none have no label.
    pairs: an F2L formula, where the last three turns always drop the pair into its place. */
