@@ -64,6 +64,8 @@ for (const [m, from, to] of [["R U R' U R U2 R'", '-1,1,1', '1,1,-1'], ["R U2 R'
   need(seen > 0, 'a full bar was tried'); need(lit(apply(solved(), TP)).length === 1, 'T-perm on finished corners spoils them'); }
 // The reason is said once: a lesson with a reason section has no reason line under its formulas.
 for (const l of [...BASIC_LESSONS, ...CFOP_LESSONS]) if (l.board && /id="ly-do"/.test(l.body())) for (const c of l.board.groups.flatMap(g => g.items)) need(!c.why || c.say, l.id + '/' + c.id + ': the reason is said twice');
+// The worked example of the last step ends in a solved cube.
+{ const c = BASIC_LESSONS.find(l => l.id === 'xoay-goc').board.groups.flatMap(g => g.items).find(c => c.example); const e = apply(c.start, c.moves); need(e.every(k => pieceSolved(e, k.p)), 'the worked example solves the cube'); }
 // After the last key the picture itself shows the yellow cross.
 for (const g of YELLOW_CROSS.groups) for (const c of g.items) { const end = apply(c.start, Kit.times(c.moves, c.times)); need(end.filter(k => k.n[1] === 1 && k.p[1] === 1 && k.c === 'Y').length === 5, 'yellow cross: the picture does not end with a cross, ' + c.id); }
 // Cases that stand side by side need a few words each, and no two alike.
@@ -287,7 +289,7 @@ for (const h of [A, B]) need(lowerSolved(apply(S, h)) && !places.filter(p => p[1
 const N = Number(process.env.CUBES) || 600, run = (name, steps) => { let good = 0; for (let i = 0; i < N; i++) { try { if (finished(steps.reduce((s, f) => f(s), scramble()))) good++; } catch (e) { failures.push(name + ': ' + e.message); if (failures.length > 8) break; } } need(good === N, name + ': solved ' + good + '/' + N); return good + '/' + N; };
 const basic = run('7 steps', [whiteCross, layerOne, layerTwo, yellowCross('dau-cong-vang', ['duong-thang', 'chu-l', 'cham-giua']), yellowEdges, yellowCorners, lastCorners]);
 const cfop = run('CFOP', [whiteCross, f2l, yellowCross('cfop-cong-vang', ['cong-thang', 'cong-l', 'cong-cham']), oll, pllCorners, pllEdges]);
-for (const [l, list] of Object.entries(cardsOf)) for (const [id, moves] of Object.entries(list)) if (moves) need(seen[id] || seen['oll ' + id] || id === 'vuong-canh-hoa', 'card never used: ' + l + '/' + id);
+for (const [l, list] of Object.entries(cardsOf)) for (const [id, moves] of Object.entries(list)) if (moves) need(seen[id] || seen['oll ' + id] || id === 'vuong-canh-hoa' || id === 'vi-du', 'card never used: ' + l + '/' + id);
 return { lessons: LESSONS.length, basic, cfop, f2lGroups: Object.fromEntries(Object.entries(seen).filter(([k]) => k.startsWith('f2l'))), failures: [...new Set(failures)] };
 `)(process);
 console.log(result);

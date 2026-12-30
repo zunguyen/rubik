@@ -141,12 +141,12 @@
   const BOOK = [{ id: 'co-ban', path: PATHS[1] }, { id: 'cfop', path: PATHS[2] }];
   const bookOf = spot => BOOK.find(b => b.id === spot) || BOOK.find(b => b.path.list.includes(byId(spot)));
   const row = (pic, name, hold, moves) => `<div class="fr">${pic}<div><b>${name}</b>${hold ? `<p>${hold}</p>` : ''}${moves}</div></div>`;
-  const formulas = l => (l.sheet ? l.sheet() : l.board.groups.flatMap(g => g.items).map(c => row(Kit.tap({ ...c, moves: Kit.times(c.moves, c.times) }), c.title, Kit.loud(c), formula(c.print || c.moves))).join(''))
+  const formulas = l => (l.sheet ? l.sheet() : l.board.groups.flatMap(g => g.items).filter(c => !c.example).map(c => row(Kit.tap({ ...c, moves: Kit.times(c.moves, c.times) }), c.title, Kit.loud(c), formula(c.print || c.moves))).join(''))
     + `<a class="why-link" href="#${l.id}">Vì sao làm vậy? Mở bài ${title(l)}</a>`;
   // The named clusters, and the lessons of this way of solving that use them. Counted from the lessons, not typed.
   function clusters(b) {
     const used = new Map();
-    for (const l of b.path.list) if (l.board) for (const c of l.board.groups.flatMap(g => g.items)) for (const x of formulaChunks(c.moves, !!c.end)) if (x.label && x.moves[0][0] !== 'L') { const k = used.get(x.label) || used.set(x.label, { ...x, lessons: new Set() }).get(x.label); k.lessons.add(l); }
+    for (const l of b.path.list) if (l.board) for (const c of l.board.groups.flatMap(g => g.items)) if (!c.example) for (const x of formulaChunks(c.moves, !!c.end)) if (x.label && x.moves[0][0] !== 'L') { const k = used.get(x.label) || used.set(x.label, { ...x, lessons: new Set() }).get(x.label); k.lessons.add(l); }
     const known = [...used.values()].filter(x => !/^(half2?|middle|inverse)$/.test(x.tone) && x.label !== 'Lắp cạnh');
     return '<p class="note">Thuộc các cụm này thì công thức dài chỉ còn là vài cụm ghép lại. Cụm nào màu nấy, bài nào cũng vậy.</p>'
       + known.map(x => `<div class="cl"><p class="fm"><span class="ch k-${x.tone}" data-n="${x.label}">${(x.tone === 'in' ? ["R U R'", "R U' R'", "F' U' F", "F' U F"] : chunkParts(x).map(y => y.moves.join(' '))).map(m => `<span class="pt">${Kit.nice(m)}</span>`).join(' ')}</span></p><p>${[...x.lessons].map(l => `<a href="#${l.id}">${title(l)}</a>`).join(', ')}</p></div>`).join('');

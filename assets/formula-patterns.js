@@ -15,6 +15,8 @@ const KNOWN_MOVEMENTS = [
 
 // Formulas whose clusters are not simply the known ones, one after the other.
 const FORMULA_PATTERNS = Object.fromEntries([
+  // the worked example of Xoay góc vàng: every round has its own name, every turn its own key
+  [["R' D' R D", 'Góc 1: lần 1', 'twist'], ["R' D' R D", 'lần 2', 'twist'], ['U', 'Đổi', ''], ["R' D' R D", 'Góc 2: lần 1', 'twist'], ["R' D' R D", 'lần 2', 'twist'], ["R' D' R D", 'lần 3', 'twist'], ["R' D' R D", 'lần 4', 'twist'], ["U'", 'Khớp màu', '']],
   [["U R U' R'", 'Mở chỗ trống', 'inverse'], ["U' F' U F", 'Lắp cạnh', 'in']],
   [["U' L' U L", 'Mở chỗ trống', 'inverse'], ["U F U' F'", 'Lắp cạnh', 'in']],
   [["U R U' L'", 'Nửa đầu', 'half'], ["U R' U' L", 'Nửa sau', 'half2']],

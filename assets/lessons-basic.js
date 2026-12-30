@@ -246,14 +246,14 @@
       how: 'Nhìn góc ở phía trước, bên phải: ô vàng của nó ở mặt nào? Đã ở mặt trên thì xoay tầng trên (U) đưa góc khác tới.',
       groups: [
         { name: 'Mặt phải (R)', items: [{ id: 'vang-phai', title: 'Ô vàng ở mặt phải (R)', text: 'Làm 2 lần.', moves: TWIST, times: 2, spoken: true, start: topCorner(fin), follow: [P.corner] }] },
-        { name: 'Mặt trước (F)', items: [{ id: 'vang-truoc', title: 'Ô vàng ở mặt trước (F)', text: 'Làm 4 lần.', moves: TWIST, times: 4, spoken: true, start: topCorner(finNext), follow: [P.corner] }] }],
+        { name: 'Mặt trước (F)', items: [{ id: 'vang-truoc', title: 'Ô vàng ở mặt trước (F)', text: 'Làm 4 lần.', moves: TWIST, times: 4, spoken: true, start: topCorner(finNext), follow: [P.corner] }] },
+        { name: 'Ví dụ', items: [{ id: 'vi-du', example: true, title: 'Ví dụ: xoay hết 2 góc', text: 'Góc 1 làm 2 lần, xoay U, góc 2 làm 4 lần.', moves: `${times(TWIST, 2)} U ${times(TWIST, 4)} U'`, start: fin, follow: [P.corner, [1, 1, -1]] }] }],
       before: () => part('Hai điều phải giữ', '<ul class="rules"><li>Lần nào cũng làm đủ 4 nước rồi mới dừng.</li><li>Từ đầu tới cuối giữ nguyên cách cầm, vàng ở trên. Muốn đổi góc thì chỉ xoay tầng trên (U).</li></ul>',
         p('Giữa chừng hai tầng dưới sẽ rối tung lên. Đừng sửa, cứ làm tiếp.'))
         + part('Xoay từng góc một',
         p('Đếm các góc ở tầng trên (U) có ô vàng còn nằm ở mặt bên. Có từ 2 góc trở lên là bình thường. Không còn góc nào thì khối đã xong.'),
         p('<strong>Chỉ có đúng 1 góc?</strong> Đừng làm công thức. Viên góc đó từng bị vặn lệch, thường là do rớt khối, vì công thức nào cũng xoay từ hai góc trở lên. Cầm chắc khối, vặn riêng viên góc đó cho ô vàng về mặt vàng.'),
-        p('Đếm xong, cầm khối cho một góc như vậy ở phía trước, bên phải.'),
-        demo({ start: fin, follow: [P.corner], rows: [[times(TWIST, 2), 'Lặp tới khi ô vàng của góc này lên mặt trên.', 'R′ D′ R D, làm 2 lần'], ['U', 'Chỉ xoay tầng trên, đưa góc chưa xong tới chỗ đó.'], [times(TWIST, 4), 'Lại lặp tới khi ô vàng lên mặt trên.', 'R′ D′ R D, làm 4 lần'], ["U'", 'Hết góc phải xoay thì xoay tầng trên cho khớp màu. Xong cả khối.']] }))
+        p('Đếm xong, cầm khối cho một góc như vậy ở phía trước, bên phải. Muốn xem trọn một khối thì mở tab <strong>Ví dụ</strong> ở dưới, bấm từng nút để xoay từng nước.'))
     },
     body: () => done(p('Cả 6 mặt đều một màu. Chúc mừng, bạn vừa giải xong một khối Rubik!'), figs(fig(goal('xoay-goc'), '', 'yes')),
         p('Xáo lên và làm lại từ đầu. Lần thứ ba, thứ tư là bạn bắt đầu nhớ mà không cần mở bài.'))

@@ -1,5 +1,9 @@
 # Rubik Interactive
 
+## v2.9.9
+
+- Xoay góc vàng: ví dụ xoay cả khối nằm trong khung các trường hợp, tab Ví dụ, mỗi nước một nút. Bỏ kiểu bấm Play chạy cả cụm.
+
 ## v2.9.8
 
 - Bỏ dòng Vì sao dưới công thức ở mọi bài đã có mục Vì sao bên dưới. Ý nào chỉ có ở dòng đó thì dời xuống mục Vì sao.
