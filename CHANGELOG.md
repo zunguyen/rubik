@@ -1,5 +1,9 @@
 # Rubik Interactive
 
+## v2.9.10
+
+- Xoay góc vàng: tab Mặt phải và Mặt trước nói rõ xong một góc thì xoay U đưa góc khác tới.
+
 ## v2.9.9
 
 - Xoay góc vàng: ví dụ xoay cả khối nằm trong khung các trường hợp, tab Ví dụ, mỗi nước một nút. Bỏ kiểu bấm Play chạy cả cụm.

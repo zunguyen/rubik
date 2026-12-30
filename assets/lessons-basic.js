@@ -245,8 +245,8 @@
       goal: 'Bước cuối cùng. Các góc đã đúng chỗ, chỉ còn xoay cho ô vàng lên mặt trên. Cả bước chỉ lặp bốn nước R′ D′ R D. Đọc hết trang này một lần rồi hãy làm.', picture: () => goal('xoay-goc'),
       how: 'Nhìn góc ở phía trước, bên phải: ô vàng của nó ở mặt nào? Đã ở mặt trên thì xoay tầng trên (U) đưa góc khác tới.',
       groups: [
-        { name: 'Mặt phải (R)', items: [{ id: 'vang-phai', title: 'Ô vàng ở mặt phải (R)', text: 'Làm 2 lần.', moves: TWIST, times: 2, spoken: true, start: topCorner(fin), follow: [P.corner] }] },
-        { name: 'Mặt trước (F)', items: [{ id: 'vang-truoc', title: 'Ô vàng ở mặt trước (F)', text: 'Làm 4 lần.', moves: TWIST, times: 4, spoken: true, start: topCorner(finNext), follow: [P.corner] }] },
+        { name: 'Mặt phải (R)', items: [{ id: 'vang-phai', title: 'Ô vàng ở mặt phải (R)', text: 'Làm 2 lần. Xong thì <strong>xoay U</strong> đưa góc chưa xong tới đúng chỗ này, đừng xoay cả khối. Hết góc thì xoay U cho khớp màu.', moves: TWIST, times: 2, spoken: true, start: topCorner(fin), follow: [P.corner] }] },
+        { name: 'Mặt trước (F)', items: [{ id: 'vang-truoc', title: 'Ô vàng ở mặt trước (F)', text: 'Làm 4 lần. Xong thì <strong>xoay U</strong> đưa góc chưa xong tới đúng chỗ này, đừng xoay cả khối. Hết góc thì xoay U cho khớp màu.', moves: TWIST, times: 4, spoken: true, start: topCorner(finNext), follow: [P.corner] }] },
         { name: 'Ví dụ', items: [{ id: 'vi-du', example: true, title: 'Ví dụ: xoay hết 2 góc', text: 'Góc 1 làm 2 lần, xoay U, góc 2 làm 4 lần.', moves: `${times(TWIST, 2)} U ${times(TWIST, 4)} U'`, start: fin, follow: [P.corner, [1, 1, -1]] }] }],
       before: () => part('Hai điều phải giữ', '<ul class="rules"><li>Lần nào cũng làm đủ 4 nước rồi mới dừng.</li><li>Từ đầu tới cuối giữ nguyên cách cầm, vàng ở trên. Muốn đổi góc thì chỉ xoay tầng trên (U).</li></ul>',
         p('Giữa chừng hai tầng dưới sẽ rối tung lên. Đừng sửa, cứ làm tiếp.'))
